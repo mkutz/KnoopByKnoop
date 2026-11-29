@@ -1304,7 +1304,7 @@ On a guided way, the header, the Android notification and the iOS Live Activity 
 - **THEN** it announces "Off route, next 02, Left in 120 m, Weierstraße, 1.9 km"
 
 ### Requirement: Guided way back to the route
-While navigating a cycling route and off route, the app SHALL find a way along suitable paths from the rider to the end of the line in "Way to the route on the map", as soon as the path data allows. It SHALL NOT change the planned route and SHALL NOT need network access at that moment.
+While navigating a cycling route and off route, the app SHALL find a way along suitable paths from the rider back to the route, as soon as the path data allows. With the network's courses and after the first knot, the way SHALL end on the course of the leg to the next knot, after the last place the rider was on the route, at the point where the way plus the course from there to the next knot is shortest; it SHALL NOT pass the course there and come back along it to another point. Where the way meets the course, the turn onto the course in the riding direction SHALL be told like any turn on the way. Without the courses or before the first knot, the way SHALL end at the end of the line in "Way to the route on the map". It SHALL NOT change the planned route and SHALL NOT need network access at that moment.
 
 #### Scenario: Starting away from the route
 - **WHEN** the rider starts navigating at home, off route, with the squares installed and 24 as the first knot
@@ -1313,6 +1313,18 @@ While navigating a cycling route and off route, the app SHALL find a way along s
 #### Scenario: Wrong turn
 - **WHEN** the rider left the course of the leg to 45 and is off route with the squares installed
 - **THEN** the app finds a way to the course ahead of where they left it
+
+#### Scenario: Road beside the route
+- **WHEN** the rider on the leg 19 → 15 near Rheidt left the course towards the Rhine bank and rides south-east along the bank path, 250 m from the course, and the only paths back lead south along a road that meets the course 500 m further ahead
+- **THEN** the way follows that road and ends where it meets the course, and does not turn left there to lead back north beside the route to the course point nearest the rider
+
+#### Scenario: Turn onto the route
+- **WHEN** the guided way meets the course from the west and the route goes on to the south
+- **THEN** the app says "In 90 m, turn right" for that turn, once and about 100 m before it as for any turn on the way, and then "Back on route" as in "Off route"
+
+#### Scenario: Shortest way plus route
+- **WHEN** the way back could reach the course after 300 m at a point 2.0 km before the next knot, or after 200 m at a point the course reaches only after a 1.5 km loop, 2.6 km before the next knot
+- **THEN** the way ends at the first point, as 300 m plus 2.0 km is shorter than 200 m plus 2.6 km
 
 #### Scenario: Without courses
 - **WHEN** the network's courses aren't installed and the rider is off route with the squares installed
