@@ -14,7 +14,7 @@ class WayFinder(private val store: PathStore) {
   /** The way for [search], `null` if there is none, see [PathRouter.way]. */
   fun way(search: WaySearch): PathWay? {
     refresh()
-    return router.way(search.from, search.to, search.heading)
+    return router.way(search)
   }
 
   /**

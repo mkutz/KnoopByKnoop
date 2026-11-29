@@ -17,7 +17,7 @@ While navigating a cycling route and off route, the app SHALL find a way along s
 
 #### Scenario: Turn onto the route
 - **WHEN** the guided way meets the course from the west and the route goes on to the south
-- **THEN** the app says "In 90 m, turn right" and "Turn right now" for that turn, and then "Back on route" as in "Off route"
+- **THEN** the app says "In 90 m, turn right" for that turn, once and about 100 m before it as for any turn on the way, and then "Back on route" as in "Off route"
 
 #### Scenario: Shortest way plus route
 - **WHEN** the way back could reach the course after 300 m at a point 2.0 km before the next knot, or after 200 m at a point the course reaches only after a 1.5 km loop, 2.6 km before the next knot

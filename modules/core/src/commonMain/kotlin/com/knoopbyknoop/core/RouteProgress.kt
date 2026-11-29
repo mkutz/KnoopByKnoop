@@ -221,6 +221,32 @@ private constructor(
     return if (saving >= threshold) cheapest.copy(ahead = true) else nearest
   }
 
+  /**
+   * The course of the leg to the knot at [nextIndex] from [place] on, for a way back to end on, see
+   * `knot-navigation` "Guided way back to the route": up to [STRETCH_BEYOND_METERS] beyond
+   * [rejoin], headed for that. `null` without a course or before the first knot.
+   */
+  fun stretchAhead(nextIndex: Int, place: Double, rejoin: Rejoin): CourseStretch? {
+    if (nextIndex == 0) return null
+    val leg = nextIndex - 1
+    if (rejoin.leg != leg) return null
+    val course = courses?.getOrNull(leg)?.takeIf { it.size >= 2 } ?: return null
+    val line = Polyline(course)
+    val total = line.length
+    val fromFraction =
+      if (legLength(leg) > 0) ((place - offsets[leg]) / legLength(leg)).coerceIn(0.0, 1.0) else 0.0
+    val fromAlong = fromFraction * total
+    val toAlong = min(total, max(rejoin.along, fromAlong) + STRETCH_BEYOND_METERS)
+    if (toAlong - fromAlong < 1.0) return null
+    val points =
+      generateSequence(fromAlong) { it + REJOIN_STEP_METERS }
+        .takeWhile { it < toAlong }
+        .plus(toAlong)
+        .map { line.pointAt(it) }
+        .toList()
+    return CourseStretch(points, total - toAlong, rejoin.point)
+  }
+
   /** The straight distance from [fix] to the signpost used at the knot at [index]. */
   fun straightTo(fix: Fix, index: Int): Double {
     val signpost = headedFor[index]
@@ -483,6 +509,9 @@ private constructor(
 
     /** How far apart the candidate points along the course are. */
     private const val REJOIN_STEP_METERS = 10.0
+
+    /** How far beyond the rejoining point a way back may meet the course. */
+    const val STRETCH_BEYOND_METERS = 1000.0
 
     private val assumedKilometersPerHour =
       mapOf(NetworkType.CYCLING to 16.0, NetworkType.HIKING to 4.5)

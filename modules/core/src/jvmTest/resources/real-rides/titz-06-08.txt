@@ -117,51 +117,51 @@
 116 51.00270,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 220 m | 3.0 km east to 08 | guided Turn back · 220 m
 117 51.00281,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 240 m | 3.0 km east to 08 | guided Turn back · 240 m
 118 51.00292,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 250 m | 3.0 km east to 08 | guided Turn back · 250 m
-119 51.00303,6.44071 ±5 | LIVE | way 357 m starting back, turns LEFT at 296 m | Off route, next 08, Turn back, 360 m | 3.0 km east to 08 | guided Turn back · 360 m
-120 51.00313,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 360 m | 3.0 km east to 08 | guided Turn back · 360 m
-121 51.00324,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 380 m | 3.0 km east to 08 | guided Turn back · 380 m
-122 51.00335,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 390 m | 3.0 km east to 08 | guided Turn back · 390 m
-123 51.00346,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 410 m | 3.0 km east to 08 | guided Turn back · 410 m
-124 51.00357,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 420 m | 3.0 km east to 08 | guided Turn back · 420 m
-125 51.00367,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 430 m | 3.0 km east to 08 | guided Turn back · 430 m
-126 51.00378,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 440 m | 3.0 km east to 08 | guided Turn back · 440 m
-127 51.00389,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 450 m | 3.0 km east to 08 | guided Turn back · 450 m
-128 51.00400,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 470 m | 3.0 km east to 08 | guided Turn back · 470 m
-129 51.00411,6.44071 ±5 | LIVE | way 514 m starting back, turns LEFT at 433 m | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
-130 51.00421,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
-131 51.00432,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 540 m | 3.0 km east to 08 | guided Turn back · 540 m
-132 51.00443,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 550 m | 3.0 km east to 08 | guided Turn back · 550 m
-133 51.00454,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 560 m | 3.0 km east to 08 | guided Turn back · 560 m
-134 51.00443,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 550 m | 3.0 km east to 08 | guided Turn back · 550 m
-135 51.00432,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 540 m | 3.0 km east to 08 | guided Turn back · 540 m
-136 51.00421,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
-137 51.00411,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
-138 51.00400,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
-139 51.00389,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 530 m | 3.0 km east to 08 | guided Turn back · 530 m
-140 51.00378,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 550 m | 3.0 km east to 08 | guided Turn back · 550 m
-141 51.00367,6.44071 ±5 | LIVE | way 449 m, turns LEFT at 378 m | Off route, next 08, Left in 380 m, 450 m | 3.0 km east to 08 | guided Left in 380 m · 450 m
-142 51.00357,6.44071 ±5 | LIVE | Off route, next 08, Left in 380 m, 450 m | 3.0 km east to 08 | guided Left in 380 m · 450 m
-143 51.00346,6.44071 ±5 | LIVE | Off route, next 08, Left in 400 m, 470 m | 3.0 km east to 08 | guided Left in 400 m · 470 m
-144 51.00335,6.44071 ±5 | LIVE | Off route, next 08, Left in 410 m, 480 m | 3.0 km east to 08 | guided Left in 410 m · 480 m
-145 51.00324,6.44071 ±5 | LIVE | Off route, next 08, Left in 420 m, 490 m | 3.0 km east to 08 | guided Left in 420 m · 490 m
-146 51.00313,6.44071 ±5 | LIVE | Off route, next 08, Left in 430 m, 500 m | 3.0 km east to 08 | guided Left in 430 m · 500 m
-147 51.00303,6.44071 ±5 | LIVE | Off route, next 08, Left in 450 m, 520 m | 3.0 km east to 08 | guided Left in 450 m · 520 m
-148 51.00292,6.44071 ±5 | LIVE | Off route, next 08, Left in 450 m, 520 m | 3.0 km east to 08 | guided Left in 450 m · 520 m
-149 51.00281,6.44071 ±5 | LIVE | Off route, next 08, Left in 440 m, 520 m | 3.0 km east to 08 | guided Left in 440 m · 520 m
-150 51.00270,6.44071 ±5 | LIVE | Off route, next 08, Left in 440 m, 510 m | 3.0 km east to 08 | guided Left in 440 m · 510 m
-151 51.00259,6.44071 ±5 | LIVE | way 217 m, turns  | Off route, next 08, Follow the way, 220 m | 3.0 km east to 08 | guided Follow the way · 220 m
-152 51.00249,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 210 m | 3.0 km east to 08 | guided Follow the way · 210 m
-153 51.00238,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 190 m | 3.0 km east to 08 | guided Follow the way · 190 m
-154 51.00227,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 180 m | 3.0 km east to 08 | guided Follow the way · 180 m
-155 51.00216,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 170 m | 3.0 km east to 08 | guided Follow the way · 170 m
-156 51.00205,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 160 m | 3.0 km east to 08 | guided Follow the way · 160 m
-157 51.00195,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 150 m | 3.0 km east to 08 | guided Follow the way · 150 m
-158 51.00184,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 130 m | 3.0 km east to 08 | guided Follow the way · 130 m
-159 51.00173,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 120 m | 3.0 km east to 08 | guided Follow the way · 120 m
-160 51.00162,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 110 m | 3.0 km east to 08 | guided Follow the way · 110 m
-161 51.00151,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 100 m | 3.0 km east to 08 | guided Follow the way · 100 m
-162 51.00141,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 110 m | 3.0 km east to 08 | guided Follow the way · 110 m
-163 51.00130,6.44071 ±5 | LIVE | Off route, next 08, Follow the way, 100 m | 3.0 km east to 08 | guided Follow the way · 100 m
+119 51.00303,6.44071 ±5 | LIVE | way 347 m starting back, turns LEFT at 296 m | Off route, next 08, Turn back, 350 m | 3.0 km east to 08 | guided Turn back · 350 m
+120 51.00313,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 350 m | 3.0 km east to 08 | guided Turn back · 350 m
+121 51.00324,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 370 m | 3.0 km east to 08 | guided Turn back · 370 m
+122 51.00335,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 380 m | 3.0 km east to 08 | guided Turn back · 380 m
+123 51.00346,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 390 m | 3.0 km east to 08 | guided Turn back · 390 m
+124 51.00357,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 410 m | 3.0 km east to 08 | guided Turn back · 410 m
+125 51.00367,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 420 m | 3.0 km east to 08 | guided Turn back · 420 m
+126 51.00378,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 430 m | 3.0 km east to 08 | guided Turn back · 430 m
+127 51.00389,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 440 m | 3.0 km east to 08 | guided Turn back · 440 m
+128 51.00400,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 450 m | 3.0 km east to 08 | guided Turn back · 450 m
+129 51.00411,6.44071 ±5 | LIVE | way 483 m starting back, turns LEFT at 433 m | Off route, next 08, Turn back, 480 m | 3.0 km east to 08 | guided Turn back · 480 m
+130 51.00421,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 480 m | 3.0 km east to 08 | guided Turn back · 480 m
+131 51.00432,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
+132 51.00443,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 520 m | 3.0 km east to 08 | guided Turn back · 520 m
+133 51.00454,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 530 m | 3.0 km east to 08 | guided Turn back · 530 m
+134 51.00443,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 520 m | 3.0 km east to 08 | guided Turn back · 520 m
+135 51.00432,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 510 m | 3.0 km east to 08 | guided Turn back · 510 m
+136 51.00421,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 480 m | 3.0 km east to 08 | guided Turn back · 480 m
+137 51.00411,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 480 m | 3.0 km east to 08 | guided Turn back · 480 m
+138 51.00400,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 480 m | 3.0 km east to 08 | guided Turn back · 480 m
+139 51.00389,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 500 m | 3.0 km east to 08 | guided Turn back · 500 m
+140 51.00378,6.44071 ±5 | LIVE | Off route, next 08, Turn back, 520 m | 3.0 km east to 08 | guided Turn back · 520 m
+141 51.00367,6.44071 ±5 | LIVE | way 429 m, turns LEFT at 378 m | Off route, next 08, Left in 380 m, 430 m | 3.0 km east to 08 | guided Left in 380 m · 430 m
+142 51.00357,6.44071 ±5 | LIVE | Off route, next 08, Left in 380 m, 430 m | 3.0 km east to 08 | guided Left in 380 m · 430 m
+143 51.00346,6.44071 ±5 | LIVE | Off route, next 08, Left in 400 m, 450 m | 3.0 km east to 08 | guided Left in 400 m · 450 m
+144 51.00335,6.44071 ±5 | LIVE | Off route, next 08, Left in 410 m, 460 m | 3.0 km east to 08 | guided Left in 410 m · 460 m
+145 51.00324,6.44071 ±5 | LIVE | Off route, next 08, Left in 420 m, 470 m | 3.0 km east to 08 | guided Left in 420 m · 470 m
+146 51.00313,6.44071 ±5 | LIVE | Off route, next 08, Left in 430 m, 480 m | 3.0 km east to 08 | guided Left in 430 m · 480 m
+147 51.00303,6.44071 ±5 | LIVE | Off route, next 08, Left in 450 m, 500 m | 3.0 km east to 08 | guided Left in 450 m · 500 m
+148 51.00292,6.44071 ±5 | LIVE | Off route, next 08, Left in 450 m, 500 m | 3.0 km east to 08 | guided Left in 450 m · 500 m
+149 51.00281,6.44071 ±5 | LIVE | Off route, next 08, Left in 440 m, 490 m | 3.0 km east to 08 | guided Left in 440 m · 490 m
+150 51.00270,6.44071 ±5 | LIVE | Off route, next 08, Left in 440 m, 490 m | 3.0 km east to 08 | guided Left in 440 m · 490 m
+151 51.00259,6.44071 ±5 | LIVE | way 241 m, turns LEFT at 191 m | Off route, next 08, Left in 190 m, 240 m | 3.0 km east to 08 | guided Left in 190 m · 240 m
+152 51.00249,6.44071 ±5 | LIVE | Off route, next 08, Left in 180 m, 230 m | 3.0 km east to 08 | guided Left in 180 m · 230 m
+153 51.00238,6.44071 ±5 | LIVE | Off route, next 08, Left in 170 m, 220 m | 3.0 km east to 08 | guided Left in 170 m · 220 m
+154 51.00227,6.44071 ±5 | LIVE | Off route, next 08, Left in 160 m, 210 m | 3.0 km east to 08 | guided Left in 160 m · 210 m
+155 51.00216,6.44071 ±5 | LIVE | Off route, next 08, Left in 140 m, 190 m | 3.0 km east to 08 | guided Left in 140 m · 190 m
+156 51.00205,6.44071 ±5 | LIVE | Off route, next 08, Left in 130 m, 180 m | 3.0 km east to 08 | guided Left in 130 m · 180 m
+157 51.00195,6.44071 ±5 | LIVE | Off route, next 08, Left in 120 m, 170 m | 3.0 km east to 08 | guided Left in 120 m · 170 m
+158 51.00184,6.44071 ±5 | LIVE | Off route, next 08, Left in 110 m, 160 m | 3.0 km east to 08 | guided Left in 110 m · 160 m
+159 51.00173,6.44071 ±5 | TURN In 100 m, turn left | LIVE | Off route, next 08, Left in 100 m, 150 m | 3.0 km east to 08 | guided Left in 100 m · 150 m
+160 51.00162,6.44071 ±5 | LIVE | Off route, next 08, Left in 80 m, 130 m | 3.0 km east to 08 | guided Left in 80 m · 130 m
+161 51.00151,6.44071 ±5 | LIVE | Off route, next 08, Left in 70 m, 120 m | 3.0 km east to 08 | guided Left in 70 m · 120 m
+162 51.00141,6.44071 ±5 | LIVE | Off route, next 08, Left in 80 m, 130 m | 3.0 km east to 08 | guided Left in 80 m · 130 m
+163 51.00130,6.44071 ±5 | LIVE | Off route, next 08, Left in 70 m, 120 m | 3.0 km east to 08 | guided Left in 70 m · 120 m
 164 51.00119,6.44071 ±5 | BACK_ON_ROUTE Back on route, next 08 | LIVE | 08 is the end, 3.4 km | 3.4 km to the end
 165 51.00108,6.44071 ±5 | LIVE | 08 is the end, 3.4 km | 3.4 km to the end
 166 51.00098,6.44071 ±5 | LIVE | 08 is the end, 3.4 km | 3.4 km to the end

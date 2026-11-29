@@ -375,6 +375,17 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     return route.rejoinAhead(fix, nextIndex, place, rejoin)?.point ?: headedFor(nextIndex)
   }
 
+  /**
+   * The course ahead a way back to the route may end on from [fix] while off route, see
+   * `knot-navigation` "Guided way back to the route"; `null` without courses, before the first
+   * knot, or on route.
+   */
+  fun stretchToRoute(fix: Fix): CourseStretch? {
+    if (!offRoute || arrived) return null
+    val rejoin = route.rejoinAhead(fix, nextIndex, place, rejoin) ?: return null
+    return route.stretchAhead(nextIndex, place, rejoin)
+  }
+
   /** This navigation with the line back to the route renewed for [fix], see [wayToRoute]. */
   private fun withRejoin(fix: Fix): Navigation = with {
     it.copy(

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Off route, the way back now ends where it meets the route ahead and tells the turn onto it, instead of leading past the route and back along it to its nearest point
+
 ## 1.1.0
 
 - Plan in the browser at knoopbyknoop.com/plan: the cycling and hiking networks on a big map, planned by clicking knots as in the app, with places, search and ferries; take the route along by scanning its QR code, as a link, a route file or GPX

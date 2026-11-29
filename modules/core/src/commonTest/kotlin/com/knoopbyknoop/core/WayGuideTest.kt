@@ -118,6 +118,106 @@ class WayGuideTest {
     assertEquals(longitude(600.0), search.to.longitude, 0.001)
   }
 
+  /**
+   * Paths around the leg 24 → 45 along north 0: its course, a bank path 250 m north of it, and a
+   * road from the bank path down to the course at east 600.
+   */
+  private fun bankAndRoad(): PathRouter {
+    val segments =
+      listOf(
+        PathSegment(1, 2, PathKind.CYCLE, true, true, 1.0, null, listOf(point(0.0), point(600.0))),
+        PathSegment(
+          2,
+          3,
+          PathKind.CYCLE,
+          true,
+          true,
+          1.0,
+          null,
+          listOf(point(600.0), point(1000.0)),
+        ),
+        PathSegment(
+          4,
+          5,
+          PathKind.CYCLE,
+          true,
+          true,
+          1.0,
+          null,
+          listOf(point(100.0, 250.0), point(600.0, 250.0)),
+        ),
+        PathSegment(
+          5,
+          2,
+          PathKind.STREET,
+          true,
+          true,
+          1.2,
+          null,
+          listOf(point(600.0, 250.0), point(600.0)),
+        ),
+      )
+    val squares = HashMap<PathSquare, MutableList<PathSegment>>()
+    segments.forEach { segment ->
+      listOf(segment.points.first(), segment.points.last())
+        .map { PathSquare.of(it.latitude, it.longitude) }
+        .distinct()
+        .forEach { squares.getOrPut(it) { mutableListOf() }.add(segment) }
+    }
+    val bytes = PathFile.toBytes(squares, "2026-11-29", "OSM")
+    return PathRouter(
+      PathFile.open { offset, size -> bytes.copyOfRange(offset.toInt(), offset.toInt() + size) }
+    )
+  }
+
+  /** Off the route of 24 → 45 at east 300 onto the bank path, riding east along it. */
+  private fun onTheBank(): Pair<Navigation, WaySearch> {
+    val started = start(fix(0.0))
+    val (on, _) = started.step(fix(200.0))
+    val (toBank, _) = on.step(fix(250.0, north = 200.0))
+    guide.reset()
+    val (off, step) = toBank.step(fix(300.0, north = 250.0))
+    assertTrue(off.offRoute)
+    return off to assertNotNull(step.search)
+  }
+
+  @Test
+  fun `Road beside the route - the way back ends where the road meets the course ahead`() {
+    val (navigation, search) = onTheBank()
+    assertNotNull(search.course)
+    val way = assertNotNull(bankAndRoad().way(search))
+    guide.found(way, navigation)
+    // East along the bank, down the road, and not back west along the course to east 300.
+    assertEquals(550.0, way.lengthMeters, 20.0)
+    assertTrue(way.points.none { it.latitude < latitude(10.0) && it.longitude < longitude(590.0) })
+  }
+
+  @Test
+  fun `Turn onto the route - told before the rider is back on route`() {
+    val (start, search) = onTheBank()
+    guide.found(bankAndRoad().way(search), start)
+    val told = mutableListOf<String>()
+    var navigation = start
+    val positions =
+      (1..30).map { point(300.0 + it * 10.0, 250.0) } +
+        (1..25).map { point(600.0, 250.0 - it * 10.0) } +
+        (1..5).map { point(600.0 + it * 10.0, 0.0) }
+    for (position in positions) {
+      time += millisBetweenFixes
+      val fix = Fix(position.latitude, position.longitude, 5.0, time)
+      val update = navigation.update(fix)
+      navigation = update.navigation
+      val step =
+        guide.onFix(navigation, update.notices, fix, NetworkType.CYCLING, null, time, Language.EN)
+      step.search?.let { guide.found(bankAndRoad().way(it), navigation) }
+      told += step.notices.map { it.text }
+    }
+    // Onto the course to the east, from the road coming down from the north: a left turn.
+    val turn = told.indexOfFirst { it.startsWith("In ") && it.contains("left") }
+    val back = told.indexOfFirst { it.startsWith("Back on route") }
+    assertTrue(turn >= 0 && back > turn, told.toString())
+  }
+
   @Test
   fun `Without courses it looks for a way to the next knot`() {
     val knot77 = Knot(77, "77", NetworkType.CYCLING, latitude(500.0), longitude(500.0))
@@ -161,7 +261,7 @@ class WayGuideTest {
     val navigation = leftTheRoute()
     val (first, step) = navigation.step(fix(300.0, north = 600.0))
     val search = assertNotNull(step.search)
-    guide.found(empty.way(search.from, search.to, search.heading), first)
+    guide.found(empty.way(search), first)
     assertNull(guide.way)
     waitForNextSearch()
     assertNotNull(first.step(fix(300.0, north = 590.0)).second.search)

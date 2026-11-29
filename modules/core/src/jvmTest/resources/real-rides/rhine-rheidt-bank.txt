@@ -1,0 +1,465 @@
+0 50.82010,7.03298 ±5 | NEXT Next 15 | LIVE | 15 is the end, 6.7 km | 6.7 km to the end
+1 50.82003,7.03293 ±5 | LIVE | 15 is the end, 6.7 km | 6.7 km to the end
+2 50.81995,7.03289 ±5 | LIVE | 15 is the end, 6.7 km | 6.7 km to the end
+3 50.81988,7.03280 ±5 | LIVE | 15 is the end, 6.7 km | 6.7 km to the end
+4 50.81984,7.03268 ±5 | LIVE | 15 is the end, 6.6 km | 6.7 km to the end
+5 50.81979,7.03256 ±5 | LIVE | 15 is the end, 6.6 km | 6.7 km to the end
+6 50.81974,7.03244 ±5 | LIVE | 15 is the end, 6.6 km | 6.7 km to the end
+7 50.81970,7.03232 ±5 | LIVE | 15 is the end, 6.6 km | 6.7 km to the end
+8 50.81965,7.03220 ±5 | LIVE | 15 is the end, 6.6 km | 6.7 km to the end
+9 50.81960,7.03207 ±5 | LIVE | 15 is the end, 6.6 km | 6.6 km to the end
+10 50.81955,7.03195 ±5 | LIVE | 15 is the end, 6.6 km | 6.6 km to the end
+11 50.81951,7.03183 ±5 | LIVE | 15 is the end, 6.6 km | 6.6 km to the end
+12 50.81945,7.03172 ±5 | LIVE | 15 is the end, 6.6 km | 6.6 km to the end
+13 50.81938,7.03165 ±5 | LIVE | 15 is the end, 6.6 km | 6.6 km to the end
+14 50.81930,7.03157 ±5 | LIVE | 15 is the end, 6.5 km | 6.6 km to the end
+15 50.81923,7.03149 ±5 | LIVE | 15 is the end, 6.5 km | 6.6 km to the end
+16 50.81915,7.03141 ±5 | LIVE | 15 is the end, 6.5 km | 6.6 km to the end
+17 50.81908,7.03133 ±5 | LIVE | 15 is the end, 6.5 km | 6.6 km to the end
+18 50.81900,7.03125 ±5 | LIVE | 15 is the end, 6.5 km | 6.6 km to the end
+19 50.81892,7.03117 ±5 | LIVE | 15 is the end, 6.5 km | 6.5 km to the end
+20 50.81886,7.03107 ±5 | LIVE | 15 is the end, 6.5 km | 6.5 km to the end
+21 50.81881,7.03096 ±5 | LIVE | 15 is the end, 6.5 km | 6.5 km to the end
+22 50.81875,7.03085 ±5 | LIVE | 15 is the end, 6.5 km | 6.5 km to the end
+23 50.81869,7.03074 ±5 | LIVE | 15 is the end, 6.5 km | 6.5 km to the end
+24 50.81863,7.03063 ±5 | LIVE | 15 is the end, 6.4 km | 6.5 km to the end
+25 50.81858,7.03052 ±5 | LIVE | 15 is the end, 6.4 km | 6.5 km to the end
+26 50.81852,7.03041 ±5 | LIVE | 15 is the end, 6.4 km | 6.5 km to the end
+27 50.81846,7.03030 ±5 | LIVE | 15 is the end, 6.4 km | 6.5 km to the end
+28 50.81840,7.03019 ±5 | LIVE | 15 is the end, 6.4 km | 6.5 km to the end
+29 50.81835,7.03008 ±5 | LIVE | 15 is the end, 6.4 km | 6.4 km to the end
+30 50.81828,7.03010 ±5 | LIVE | 15 is the end, 6.4 km | 6.4 km to the end
+31 50.81821,7.03019 ±5 | LIVE | 15 is the end, 6.4 km | 6.4 km to the end
+32 50.81814,7.03028 ±5 | LIVE | 15 is the end, 6.4 km | 6.4 km to the end
+33 50.81807,7.03037 ±5 | LIVE | 15 is the end, 6.3 km | 6.4 km to the end
+34 50.81800,7.03046 ±5 | LIVE | 15 is the end, 6.3 km | 6.4 km to the end
+35 50.81793,7.03055 ±5 | LIVE | 15 is the end, 6.3 km | 6.4 km to the end
+36 50.81786,7.03064 ±5 | LIVE | 15 is the end, 6.3 km | 6.4 km to the end
+37 50.81779,7.03072 ±5 | LIVE | 15 is the end, 6.3 km | 6.4 km to the end
+38 50.81772,7.03081 ±5 | LIVE | 15 is the end, 6.3 km | 6.4 km to the end
+39 50.81765,7.03090 ±5 | LIVE | 15 is the end, 6.3 km | 6.3 km to the end
+40 50.81758,7.03099 ±5 | LIVE | 15 is the end, 6.3 km | 6.3 km to the end
+41 50.81751,7.03108 ±5 | LIVE | 15 is the end, 6.3 km | 6.3 km to the end
+42 50.81744,7.03117 ±5 | LIVE | 15 is the end, 6.3 km | 6.3 km to the end
+43 50.81736,7.03124 ±5 | LIVE | 15 is the end, 6.2 km | 6.3 km to the end
+44 50.81728,7.03132 ±5 | LIVE | 15 is the end, 6.2 km | 6.3 km to the end
+45 50.81721,7.03139 ±5 | LIVE | 15 is the end, 6.2 km | 6.3 km to the end
+46 50.81713,7.03146 ±5 | LIVE | 15 is the end, 6.2 km | 6.3 km to the end
+47 50.81705,7.03153 ±5 | LIVE | 15 is the end, 6.2 km | 6.3 km to the end
+48 50.81697,7.03160 ±5 | LIVE | 15 is the end, 6.2 km | 6.3 km to the end
+49 50.81690,7.03168 ±5 | LIVE | 15 is the end, 6.2 km | 6.2 km to the end
+50 50.81682,7.03175 ±5 | LIVE | 15 is the end, 6.2 km | 6.2 km to the end
+51 50.81674,7.03182 ±5 | LIVE | 15 is the end, 6.2 km | 6.2 km to the end
+52 50.81666,7.03189 ±5 | LIVE | 15 is the end, 6.2 km | 6.2 km to the end
+53 50.81658,7.03196 ±5 | LIVE | 15 is the end, 6.1 km | 6.2 km to the end
+54 50.81650,7.03202 ±5 | LIVE | 15 is the end, 6.1 km | 6.2 km to the end
+55 50.81642,7.03206 ±5 | LIVE | 15 is the end, 6.1 km | 6.2 km to the end
+56 50.81633,7.03211 ±5 | LIVE | 15 is the end, 6.1 km | 6.2 km to the end
+57 50.81625,7.03215 ±5 | LIVE | 15 is the end, 6.1 km | 6.2 km to the end
+58 50.81616,7.03219 ±5 | LIVE | 15 is the end, 6.1 km | 6.2 km to the end
+59 50.81607,7.03224 ±5 | LIVE | 15 is the end, 6.1 km | 6.1 km to the end
+60 50.81599,7.03228 ±5 | LIVE | 15 is the end, 6.1 km | 6.1 km to the end
+61 50.81590,7.03232 ±5 | LIVE | 15 is the end, 6.1 km | 6.1 km to the end
+62 50.81582,7.03237 ±5 | LIVE | 15 is the end, 6.1 km | 6.1 km to the end
+63 50.81573,7.03241 ±5 | LIVE | 15 is the end, 6.0 km | 6.1 km to the end
+64 50.81565,7.03245 ±5 | LIVE | 15 is the end, 6.0 km | 6.1 km to the end
+65 50.81556,7.03250 ±5 | LIVE | 15 is the end, 6.0 km | 6.1 km to the end
+66 50.81547,7.03254 ±5 | LIVE | 15 is the end, 6.0 km | 6.1 km to the end
+67 50.81539,7.03258 ±5 | LIVE | 15 is the end, 6.0 km | 6.1 km to the end
+68 50.81530,7.03263 ±5 | LIVE | 15 is the end, 6.0 km | 6.1 km to the end
+69 50.81522,7.03267 ±5 | LIVE | 15 is the end, 6.0 km | 6.0 km to the end
+70 50.81513,7.03271 ±5 | LIVE | 15 is the end, 6.0 km | 6.0 km to the end
+71 50.81504,7.03276 ±5 | LIVE | 15 is the end, 6.0 km | 6.0 km to the end
+72 50.81496,7.03280 ±5 | LIVE | 15 is the end, 6.0 km | 6.0 km to the end
+73 50.81491,7.03269 ±5 | LIVE | 15 is the end, 5.9 km | 6.0 km to the end
+74 50.81487,7.03256 ±5 | LIVE | 15 is the end, 5.9 km | 6.0 km to the end
+75 50.81483,7.03244 ±5 | LIVE | 15 is the end, 5.9 km | 6.0 km to the end
+76 50.81478,7.03231 ±5 | LIVE | 15 is the end, 5.9 km | 6.0 km to the end
+77 50.81474,7.03219 ±5 | LIVE | 15 is the end, 5.9 km | 6.0 km to the end
+78 50.81469,7.03206 ±5 | LIVE | 15 is the end, 5.9 km | 6.0 km to the end
+79 50.81465,7.03194 ±5 | LIVE | 15 is the end, 5.9 km | 5.9 km to the end
+80 50.81461,7.03181 ±5 | LIVE | 15 is the end, 5.9 km | 5.9 km to the end
+81 50.81456,7.03169 ±5 | LIVE | 15 is the end, 5.9 km | 5.9 km to the end
+82 50.81450,7.03168 ±5 | LIVE | 15 is the end, 5.9 km | 5.9 km to the end
+83 50.81442,7.03175 ±5 | LIVE | 15 is the end, 5.8 km | 5.9 km to the end
+84 50.81434,7.03182 ±5 | LIVE | 15 is the end, 5.8 km | 5.9 km to the end
+85 50.81427,7.03189 ±5 | LIVE | 15 is the end, 5.8 km | 5.9 km to the end
+86 50.81419,7.03196 ±5 | LIVE | 15 is the end, 5.8 km | 5.9 km to the end
+87 50.81411,7.03204 ±5 | LIVE | 15 is the end, 5.8 km | 5.9 km to the end
+88 50.81403,7.03211 ±5 | LIVE | 15 is the end, 5.8 km | 5.9 km to the end
+89 50.81395,7.03218 ±5 | LIVE | 15 is the end, 5.8 km | 5.8 km to the end
+90 50.81388,7.03225 ±5 | LIVE | 15 is the end, 5.8 km | 5.8 km to the end
+91 50.81380,7.03232 ±5 | LIVE | 15 is the end, 5.8 km | 5.8 km to the end
+92 50.81372,7.03240 ±5 | LIVE | 15 is the end, 5.8 km | 5.8 km to the end
+93 50.81364,7.03247 ±5 | LIVE | 15 is the end, 5.7 km | 5.8 km to the end
+94 50.81357,7.03254 ±5 | LIVE | 15 is the end, 5.7 km | 5.8 km to the end
+95 50.81349,7.03261 ±5 | LIVE | 15 is the end, 5.7 km | 5.8 km to the end
+96 50.81341,7.03268 ±5 | LIVE | 15 is the end, 5.7 km | 5.8 km to the end
+97 50.81333,7.03275 ±5 | LIVE | 15 is the end, 5.7 km | 5.8 km to the end
+98 50.81326,7.03283 ±5 | LIVE | 15 is the end, 5.7 km | 5.8 km to the end
+99 50.81318,7.03290 ±5 | LIVE | 15 is the end, 5.7 km | 5.7 km to the end
+100 50.81310,7.03297 ±5 | LIVE | 15 is the end, 5.7 km | 5.7 km to the end
+101 50.81302,7.03304 ±5 | LIVE | 15 is the end, 5.7 km | 5.7 km to the end
+102 50.81294,7.03311 ±5 | LIVE | 15 is the end, 5.7 km | 5.7 km to the end
+103 50.81287,7.03319 ±5 | LIVE | 15 is the end, 5.6 km | 5.7 km to the end
+104 50.81279,7.03326 ±5 | LIVE | 15 is the end, 5.6 km | 5.7 km to the end
+105 50.81271,7.03333 ±5 | LIVE | 15 is the end, 5.6 km | 5.7 km to the end
+106 50.81263,7.03340 ±5 | LIVE | 15 is the end, 5.6 km | 5.7 km to the end
+107 50.81256,7.03347 ±5 | LIVE | 15 is the end, 5.6 km | 5.7 km to the end
+108 50.81248,7.03354 ±5 | LIVE | 15 is the end, 5.6 km | 5.7 km to the end
+109 50.81240,7.03361 ±5 | LIVE | 15 is the end, 5.6 km | 5.6 km to the end
+110 50.81232,7.03367 ±5 | LIVE | 15 is the end, 5.6 km | 5.6 km to the end
+111 50.81223,7.03372 ±5 | LIVE | 15 is the end, 5.6 km | 5.6 km to the end
+112 50.81215,7.03378 ±5 | LIVE | 15 is the end, 5.6 km | 5.6 km to the end
+113 50.81207,7.03383 ±5 | LIVE | 15 is the end, 5.5 km | 5.6 km to the end
+114 50.81198,7.03389 ±5 | LIVE | 15 is the end, 5.5 km | 5.6 km to the end
+115 50.81190,7.03394 ±5 | LIVE | 15 is the end, 5.5 km | 5.6 km to the end
+116 50.81182,7.03400 ±5 | LIVE | 15 is the end, 5.5 km | 5.6 km to the end
+117 50.81173,7.03405 ±5 | LIVE | 15 is the end, 5.5 km | 5.6 km to the end
+118 50.81165,7.03411 ±5 | LIVE | 15 is the end, 5.5 km | 5.6 km to the end
+119 50.81157,7.03416 ±5 | LIVE | 15 is the end, 5.5 km | 5.5 km to the end
+120 50.81149,7.03422 ±5 | LIVE | 15 is the end, 5.5 km | 5.5 km to the end
+121 50.81140,7.03427 ±5 | LIVE | 15 is the end, 5.5 km | 5.5 km to the end
+122 50.81132,7.03433 ±5 | LIVE | 15 is the end, 5.5 km | 5.5 km to the end
+123 50.81124,7.03438 ±5 | LIVE | 15 is the end, 5.4 km | 5.5 km to the end
+124 50.81115,7.03444 ±5 | LIVE | 15 is the end, 5.4 km | 5.5 km to the end
+125 50.81107,7.03449 ±5 | LIVE | 15 is the end, 5.4 km | 5.5 km to the end
+126 50.81099,7.03454 ±5 | LIVE | 15 is the end, 5.4 km | 5.5 km to the end
+127 50.81090,7.03460 ±5 | LIVE | 15 is the end, 5.4 km | 5.5 km to the end
+128 50.81082,7.03465 ±5 | LIVE | 15 is the end, 5.4 km | 5.5 km to the end
+129 50.81074,7.03471 ±5 | LIVE | 15 is the end, 5.4 km | 5.4 km to the end
+130 50.81065,7.03476 ±5 | LIVE | 15 is the end, 5.4 km | 5.4 km to the end
+131 50.81057,7.03482 ±5 | LIVE | 15 is the end, 5.4 km | 5.4 km to the end
+132 50.81048,7.03486 ±5 | LIVE | 15 is the end, 5.4 km | 5.4 km to the end
+133 50.81040,7.03490 ±5 | LIVE | 15 is the end, 5.3 km | 5.4 km to the end
+134 50.81031,7.03493 ±5 | LIVE | 15 is the end, 5.3 km | 5.4 km to the end
+135 50.81022,7.03497 ±5 | LIVE | 15 is the end, 5.3 km | 5.4 km to the end
+136 50.81014,7.03501 ±5 | LIVE | 15 is the end, 5.3 km | 5.4 km to the end
+137 50.81005,7.03505 ±5 | LIVE | 15 is the end, 5.3 km | 5.4 km to the end
+138 50.80996,7.03508 ±5 | LIVE | 15 is the end, 5.3 km | 5.4 km to the end
+139 50.80987,7.03510 ±5 | LIVE | 15 is the end, 5.3 km | 5.3 km to the end
+140 50.80979,7.03512 ±5 | LIVE | 15 is the end, 5.3 km | 5.3 km to the end
+141 50.80970,7.03514 ±5 | LIVE | 15 is the end, 5.3 km | 5.3 km to the end
+142 50.80961,7.03516 ±5 | LIVE | 15 is the end, 5.3 km | 5.3 km to the end
+143 50.80952,7.03519 ±5 | LIVE | 15 is the end, 5.2 km | 5.3 km to the end
+144 50.80943,7.03518 ±5 | LIVE | 15 is the end, 5.2 km | 5.3 km to the end
+145 50.80934,7.03517 ±5 | LIVE | 15 is the end, 5.2 km | 5.3 km to the end
+146 50.80925,7.03516 ±5 | LIVE | 15 is the end, 5.2 km | 5.3 km to the end
+147 50.80916,7.03514 ±5 | LIVE | 15 is the end, 5.2 km | 5.3 km to the end
+148 50.80907,7.03513 ±5 | LIVE | 15 is the end, 5.2 km | 5.3 km to the end
+149 50.80898,7.03512 ±5 | LIVE | 15 is the end, 5.2 km | 5.2 km to the end
+150 50.80889,7.03510 ±5 | LIVE | 15 is the end, 5.2 km | 5.2 km to the end
+151 50.80880,7.03509 ±5 | LIVE | 15 is the end, 5.2 km | 5.2 km to the end
+152 50.80871,7.03508 ±5 | LIVE | 15 is the end, 5.2 km | 5.2 km to the end
+153 50.80862,7.03506 ±5 | LIVE | 15 is the end, 5.1 km | 5.2 km to the end
+154 50.80853,7.03505 ±5 | LIVE | 15 is the end, 5.1 km | 5.2 km to the end
+155 50.80844,7.03504 ±5 | LIVE | 15 is the end, 5.1 km | 5.2 km to the end
+156 50.80835,7.03503 ±5 | LIVE | 15 is the end, 5.1 km | 5.2 km to the end
+157 50.80826,7.03501 ±5 | LIVE | 15 is the end, 5.1 km | 5.2 km to the end
+158 50.80817,7.03500 ±5 | LIVE | 15 is the end, 5.1 km | 5.2 km to the end
+159 50.80808,7.03499 ±5 | LIVE | 15 is the end, 5.1 km | 5.1 km to the end
+160 50.80799,7.03497 ±5 | LIVE | 15 is the end, 5.1 km | 5.1 km to the end
+161 50.80790,7.03496 ±5 | LIVE | 15 is the end, 5.1 km | 5.1 km to the end
+162 50.80781,7.03495 ±5 | LIVE | 15 is the end, 5.1 km | 5.1 km to the end
+163 50.80773,7.03493 ±5 | LIVE | 15 is the end, 5.0 km | 5.1 km to the end
+164 50.80764,7.03492 ±5 | LIVE | 15 is the end, 5.0 km | 5.1 km to the end
+165 50.80755,7.03491 ±5 | LIVE | 15 is the end, 5.0 km | 5.1 km to the end
+166 50.80746,7.03489 ±5 | LIVE | 15 is the end, 5.0 km | 5.1 km to the end
+167 50.80737,7.03488 ±5 | LIVE | 15 is the end, 5.0 km | 5.1 km to the end
+168 50.80728,7.03487 ±5 | LIVE | 15 is the end, 5.0 km | 5.1 km to the end
+169 50.80719,7.03486 ±5 | LIVE | 15 is the end, 5.0 km | 5.0 km to the end
+170 50.80710,7.03484 ±5 | LIVE | 15 is the end, 5.0 km | 5.0 km to the end
+171 50.80701,7.03483 ±5 | LIVE | 15 is the end, 5.0 km | 5.0 km to the end
+172 50.80692,7.03482 ±5 | LIVE | 15 is the end, 5.0 km | 5.0 km to the end
+173 50.80683,7.03480 ±5 | LIVE | 15 is the end, 4.9 km | 5.0 km to the end
+174 50.80674,7.03479 ±5 | LIVE | 15 is the end, 4.9 km | 5.0 km to the end
+175 50.80665,7.03478 ±5 | LIVE | 15 is the end, 4.9 km | 5.0 km to the end
+176 50.80656,7.03476 ±5 | LIVE | 15 is the end, 4.9 km | 5.0 km to the end
+177 50.80647,7.03475 ±5 | LIVE | 15 is the end, 4.9 km | 5.0 km to the end
+178 50.80638,7.03474 ±5 | LIVE | 15 is the end, 4.9 km | 5.0 km to the end
+179 50.80629,7.03473 ±5 | LIVE | 15 is the end, 4.9 km | 4.9 km to the end
+180 50.80620,7.03471 ±5 | LIVE | 15 is the end, 4.9 km | 4.9 km to the end
+181 50.80611,7.03470 ±5 | LIVE | 15 is the end, 4.9 km | 4.9 km to the end
+182 50.80602,7.03469 ±5 | LIVE | 15 is the end, 4.9 km | 4.9 km to the end
+183 50.80593,7.03467 ±5 | LIVE | 15 is the end, 4.8 km | 4.9 km to the end
+184 50.80584,7.03466 ±5 | LIVE | 15 is the end, 4.8 km | 4.9 km to the end
+185 50.80575,7.03465 ±5 | LIVE | 15 is the end, 4.8 km | 4.9 km to the end
+186 50.80566,7.03463 ±5 | LIVE | 15 is the end, 4.8 km | 4.9 km to the end
+187 50.80557,7.03464 ±5 | LIVE | 15 is the end, 4.8 km | 4.9 km to the end
+188 50.80548,7.03466 ±5 | LIVE | 15 is the end, 4.8 km | 4.9 km to the end
+189 50.80539,7.03467 ±5 | LIVE | 15 is the end, 4.8 km | 4.8 km to the end
+190 50.80531,7.03469 ±5 | LIVE | 15 is the end, 4.8 km | 4.8 km to the end
+191 50.80522,7.03470 ±5 | LIVE | 15 is the end, 4.8 km | 4.8 km to the end
+192 50.80513,7.03472 ±5 | LIVE | 15 is the end, 4.8 km | 4.8 km to the end
+193 50.80504,7.03473 ±5 | LIVE | 15 is the end, 4.7 km | 4.8 km to the end
+194 50.80495,7.03476 ±5 | LIVE | 15 is the end, 4.7 km | 4.8 km to the end
+195 50.80486,7.03479 ±5 | LIVE | 15 is the end, 4.7 km | 4.8 km to the end
+196 50.80477,7.03483 ±5 | LIVE | 15 is the end, 4.7 km | 4.8 km to the end
+197 50.80469,7.03486 ±5 | LIVE | 15 is the end, 4.7 km | 4.8 km to the end
+198 50.80460,7.03490 ±5 | LIVE | 15 is the end, 4.7 km | 4.8 km to the end
+199 50.80451,7.03493 ±5 | LIVE | 15 is the end, 4.7 km | 4.7 km to the end
+200 50.80442,7.03497 ±5 | LIVE | 15 is the end, 4.7 km | 4.7 km to the end
+201 50.80434,7.03500 ±5 | LIVE | 15 is the end, 4.7 km | 4.7 km to the end
+202 50.80425,7.03504 ±5 | LIVE | 15 is the end, 4.7 km | 4.7 km to the end
+203 50.80416,7.03508 ±5 | LIVE | 15 is the end, 4.6 km | 4.7 km to the end
+204 50.80408,7.03511 ±5 | LIVE | 15 is the end, 4.6 km | 4.7 km to the end
+205 50.80399,7.03515 ±5 | LIVE | 15 is the end, 4.6 km | 4.7 km to the end
+206 50.80390,7.03518 ±5 | LIVE | 15 is the end, 4.6 km | 4.7 km to the end
+207 50.80381,7.03522 ±5 | LIVE | 15 is the end, 4.6 km | 4.7 km to the end
+208 50.80373,7.03525 ±5 | LIVE | 15 is the end, 4.6 km | 4.7 km to the end
+209 50.80364,7.03529 ±5 | LIVE | 15 is the end, 4.6 km | 4.6 km to the end
+210 50.80355,7.03532 ±5 | LIVE | 15 is the end, 4.6 km | 4.6 km to the end
+211 50.80347,7.03536 ±5 | LIVE | 15 is the end, 4.6 km | 4.6 km to the end
+212 50.80338,7.03539 ±5 | LIVE | 15 is the end, 4.6 km | 4.6 km to the end
+213 50.80329,7.03543 ±5 | LIVE | 15 is the end, 4.5 km | 4.6 km to the end
+214 50.80320,7.03546 ±5 | LIVE | 15 is the end, 4.5 km | 4.6 km to the end
+215 50.80312,7.03550 ±5 | LIVE | 15 is the end, 4.5 km | 4.6 km to the end
+216 50.80303,7.03553 ±5 | LIVE | 15 is the end, 4.5 km | 4.6 km to the end
+217 50.80294,7.03556 ±5 | LIVE | 15 is the end, 4.5 km | 4.6 km to the end
+218 50.80285,7.03558 ±5 | LIVE | 15 is the end, 4.5 km | 4.6 km to the end
+219 50.80276,7.03560 ±5 | LIVE | 15 is the end, 4.5 km | 4.5 km to the end
+220 50.80267,7.03562 ±5 | LIVE | 15 is the end, 4.5 km | 4.5 km to the end
+221 50.80258,7.03564 ±5 | LIVE | 15 is the end, 4.5 km | 4.5 km to the end
+222 50.80250,7.03566 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+223 50.80241,7.03568 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+224 50.80232,7.03570 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+225 50.80223,7.03572 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+226 50.80214,7.03574 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+227 50.80205,7.03576 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+228 50.80196,7.03578 ±5 | LIVE | 15 is the end, 4.4 km | 4.5 km to the end
+229 50.80187,7.03580 ±5 | LIVE | 15 is the end, 4.4 km | 4.4 km to the end
+230 50.80178,7.03582 ±5 | LIVE | 15 is the end, 4.4 km | 4.4 km to the end
+231 50.80169,7.03583 ±5 | LIVE | 15 is the end, 4.4 km | 4.4 km to the end
+232 50.80160,7.03585 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+233 50.80151,7.03587 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+234 50.80143,7.03589 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+235 50.80134,7.03591 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+236 50.80125,7.03593 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+237 50.80116,7.03595 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+238 50.80107,7.03597 ±5 | LIVE | 15 is the end, 4.3 km | 4.4 km to the end
+239 50.80098,7.03599 ±5 | LIVE | 15 is the end, 4.3 km | 4.3 km to the end
+240 50.80089,7.03601 ±5 | LIVE | 15 is the end, 4.3 km | 4.3 km to the end
+241 50.80080,7.03602 ±5 | LIVE | 15 is the end, 4.3 km | 4.3 km to the end
+242 50.80071,7.03602 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+243 50.80062,7.03603 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+244 50.80053,7.03603 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+245 50.80044,7.03604 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+246 50.80035,7.03604 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+247 50.80026,7.03605 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+248 50.80017,7.03605 ±5 | LIVE | 15 is the end, 4.2 km | 4.3 km to the end
+249 50.80008,7.03606 ±5 | LIVE | 15 is the end, 4.2 km | 4.2 km to the end
+250 50.79999,7.03606 ±5 | LIVE | 15 is the end, 4.2 km | 4.2 km to the end
+251 50.79990,7.03607 ±5 | LIVE | 15 is the end, 4.2 km | 4.2 km to the end
+252 50.79981,7.03607 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+253 50.79972,7.03608 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+254 50.79963,7.03605 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+255 50.79954,7.03602 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+256 50.79946,7.03599 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+257 50.79937,7.03597 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+258 50.79928,7.03594 ±5 | LIVE | 15 is the end, 4.1 km | 4.2 km to the end
+259 50.79919,7.03591 ±5 | LIVE | 15 is the end, 4.1 km | 4.1 km to the end
+260 50.79910,7.03588 ±5 | LIVE | 15 is the end, 4.1 km | 4.1 km to the end
+261 50.79901,7.03585 ±5 | LIVE | 15 is the end, 4.1 km | 4.1 km to the end
+262 50.79893,7.03583 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+263 50.79884,7.03580 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+264 50.79875,7.03577 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+265 50.79866,7.03574 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+266 50.79857,7.03571 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+267 50.79848,7.03569 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+268 50.79840,7.03569 ±5 | LIVE | 15 is the end, 4.0 km | 4.1 km to the end
+269 50.79831,7.03569 ±5 | LIVE | 15 is the end, 4.0 km | 4.0 km to the end
+270 50.79822,7.03570 ±5 | LIVE | 15 is the end, 4.0 km | 4.0 km to the end
+271 50.79813,7.03570 ±5 | LIVE | 15 is the end, 4.0 km | 4.0 km to the end
+272 50.79804,7.03571 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+273 50.79795,7.03571 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+274 50.79786,7.03572 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+275 50.79777,7.03573 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+276 50.79768,7.03577 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+277 50.79759,7.03580 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+278 50.79750,7.03583 ±5 | LIVE | 15 is the end, 3.9 km | 4.0 km to the end
+279 50.79742,7.03586 ±5 | LIVE | 15 is the end, 3.9 km | 3.9 km to the end
+280 50.79733,7.03589 ±5 | LIVE | 15 is the end, 3.9 km | 3.9 km to the end
+281 50.79724,7.03593 ±5 | LIVE | 15 is the end, 3.9 km | 3.9 km to the end
+282 50.79715,7.03596 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+283 50.79706,7.03599 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+284 50.79698,7.03602 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+285 50.79689,7.03605 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+286 50.79680,7.03608 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+287 50.79671,7.03612 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+288 50.79663,7.03615 ±5 | LIVE | 15 is the end, 3.8 km | 3.9 km to the end
+289 50.79654,7.03618 ±5 | LIVE | 15 is the end, 3.8 km | 3.8 km to the end
+290 50.79645,7.03622 ±5 | LIVE | 15 is the end, 3.8 km | 3.8 km to the end
+291 50.79637,7.03626 ±5 | LIVE | 15 is the end, 3.8 km | 3.8 km to the end
+292 50.79628,7.03630 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+293 50.79619,7.03634 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+294 50.79611,7.03638 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+295 50.79602,7.03643 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+296 50.79598,7.03630 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+297 50.79594,7.03617 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+298 50.79599,7.03607 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+299 50.79601,7.03593 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+300 50.79597,7.03580 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+301 50.79594,7.03566 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+302 50.79591,7.03552 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+303 50.79587,7.03539 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+304 50.79584,7.03525 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+305 50.79580,7.03512 ±5 | LIVE | 15 is the end, 3.7 km | 3.8 km to the end
+306 50.79577,7.03498 ±5 | OFF_ROUTE Off route, next 15, 3.5 km to the south-east | LIVE | way 187 m starting back, turns  | Off route, next 15, Turn back, 190 m | 3.5 km south-east to 15 | guided Turn back · 190 m
+307 50.79574,7.03484 ±5 | TURN Turn back now | LIVE | Off route, next 15, Turn back, 190 m | 3.5 km south-east to 15 | guided Turn back · 190 m
+308 50.79570,7.03471 ±5 | LIVE | Off route, next 15, Turn back, 210 m | 3.5 km south-east to 15 | guided Turn back · 210 m
+309 50.79567,7.03457 ±5 | LIVE | Off route, next 15, Turn back, 220 m | 3.5 km south-east to 15 | guided Turn back · 220 m
+310 50.79564,7.03444 ±5 | LIVE | Off route, next 15, Turn back, 230 m | 3.5 km south-east to 15 | guided Turn back · 230 m
+311 50.79560,7.03430 ±5 | LIVE | way 510 m, turns SLIGHT_LEFT at 510 m | Off route, next 15, Sharp left, 510 m | 3.5 km south-east to 15 | guided Sharp left · 510 m
+312 50.79557,7.03416 ±5 | TURN Turn sharp left now | LIVE | Off route, next 15, Sharp left, 500 m | 3.5 km south-east to 15 | guided Sharp left · 500 m
+313 50.79554,7.03403 ±5 | LIVE | Off route, next 15, Slight left in 490 m, 490 m | 3.5 km south-east to 15 | guided Slight left in 490 m · 490 m
+314 50.79550,7.03389 ±5 | LIVE | Off route, next 15, Slight left in 500 m, 500 m | 3.5 km south-east to 15 | guided Slight left in 500 m · 500 m
+315 50.79547,7.03375 ±5 | LIVE | Off route, next 15, Slight left in 500 m, 500 m | 3.5 km south-east to 15 | guided Slight left in 500 m · 500 m
+316 50.79546,7.03362 ±5 | LIVE | Off route, next 15, Slight left in 500 m, 500 m | 3.5 km south-east to 15 | guided Slight left in 500 m · 500 m
+317 50.79549,7.03348 ±5 | LIVE | Off route, next 15, Slight left in 510 m, 510 m | 3.5 km south-east to 15 | guided Slight left in 510 m · 510 m
+318 50.79552,7.03334 ±5 | LIVE | way 554 m, turns SLIGHT_LEFT at 554 m | Off route, next 15, Sharp left, 550 m | 3.5 km south-east to 15 | guided Sharp left · 550 m
+319 50.79551,7.03322 ±5 | LIVE | Off route, next 15, Sharp left, 550 m | 3.5 km south-east to 15 | guided Sharp left · 550 m
+320 50.79544,7.03313 ±5 | LIVE | Off route, next 15, Sharp left, 570 m | 3.5 km south-east to 15 | guided Sharp left · 570 m
+321 50.79537,7.03303 ±5 | LIVE | Off route, next 15, Sharp left, 580 m | 3.5 km south-east to 15 | guided Sharp left · 580 m
+322 50.79544,7.03312 ±5 | LIVE | Off route, next 15, Sharp left, 570 m | 3.5 km south-east to 15 | guided Sharp left · 570 m
+323 50.79551,7.03322 ±5 | LIVE | Off route, next 15, Sharp left, 550 m | 3.5 km south-east to 15 | guided Sharp left · 550 m
+324 50.79552,7.03334 ±5 | LIVE | Off route, next 15, Sharp left, 550 m | 3.5 km south-east to 15 | guided Sharp left · 550 m
+325 50.79549,7.03348 ±5 | LIVE | Off route, next 15, Slight left in 510 m, 510 m | 3.5 km south-east to 15 | guided Slight left in 510 m · 510 m
+326 50.79546,7.03361 ±5 | LIVE | Off route, next 15, Slight left in 500 m, 500 m | 3.5 km south-east to 15 | guided Slight left in 500 m · 500 m
+327 50.79542,7.03374 ±5 | LIVE | Off route, next 15, Slight left in 490 m, 490 m | 3.5 km south-east to 15 | guided Slight left in 490 m · 490 m
+328 50.79537,7.03386 ±5 | LIVE | Off route, next 15, Slight left in 480 m, 480 m | 3.5 km south-east to 15 | guided Slight left in 480 m · 480 m
+329 50.79531,7.03397 ±5 | LIVE | Off route, next 15, Slight left in 470 m, 470 m | 3.5 km south-east to 15 | guided Slight left in 470 m · 470 m
+330 50.79526,7.03409 ±5 | LIVE | Off route, next 15, Slight left in 460 m, 460 m | 3.5 km south-east to 15 | guided Slight left in 460 m · 460 m
+331 50.79521,7.03421 ±5 | LIVE | Off route, next 15, Slight left in 450 m, 450 m | 3.5 km south-east to 15 | guided Slight left in 450 m · 450 m
+332 50.79515,7.03433 ±5 | LIVE | Off route, next 15, Slight left in 440 m, 440 m | 3.5 km south-east to 15 | guided Slight left in 440 m · 440 m
+333 50.79510,7.03444 ±5 | LIVE | Off route, next 15, Slight left in 430 m, 430 m | 3.5 km south-east to 15 | guided Slight left in 430 m · 430 m
+334 50.79504,7.03456 ±5 | LIVE | Off route, next 15, Slight left in 420 m, 420 m | 3.5 km south-east to 15 | guided Slight left in 420 m · 420 m
+335 50.79499,7.03468 ±5 | LIVE | Off route, next 15, Slight left in 410 m, 410 m | 3.5 km south-east to 15 | guided Slight left in 410 m · 410 m
+336 50.79493,7.03480 ±5 | LIVE | Off route, next 15, Slight left in 400 m, 400 m | 3.5 km south-east to 15 | guided Slight left in 400 m · 400 m
+337 50.79488,7.03491 ±5 | LIVE | Off route, next 15, Slight left in 390 m, 390 m | 3.5 km south-east to 15 | guided Slight left in 390 m · 390 m
+338 50.79483,7.03503 ±5 | LIVE | Off route, next 15, Slight left in 380 m, 380 m | 3.5 km south-east to 15 | guided Slight left in 380 m · 380 m
+339 50.79477,7.03515 ±5 | LIVE | Off route, next 15, Slight left in 370 m, 370 m | 3.5 km south-east to 15 | guided Slight left in 370 m · 370 m
+340 50.79472,7.03526 ±5 | LIVE | Off route, next 15, Slight left in 360 m, 360 m | 3.5 km south-east to 15 | guided Slight left in 360 m · 360 m
+341 50.79466,7.03538 ±5 | LIVE | Off route, next 15, Slight left in 350 m, 350 m | 3.4 km south-east to 15 | guided Slight left in 350 m · 350 m
+342 50.79461,7.03550 ±5 | LIVE | Off route, next 15, Slight left in 340 m, 340 m | 3.4 km south-east to 15 | guided Slight left in 340 m · 340 m
+343 50.79456,7.03562 ±5 | LIVE | Off route, next 15, Slight left in 330 m, 330 m | 3.4 km south-east to 15 | guided Slight left in 330 m · 330 m
+344 50.79450,7.03573 ±5 | LIVE | Off route, next 15, Slight left in 320 m, 320 m | 3.4 km south-east to 15 | guided Slight left in 320 m · 320 m
+345 50.79445,7.03585 ±5 | LIVE | Off route, next 15, Slight left in 310 m, 310 m | 3.4 km south-east to 15 | guided Slight left in 310 m · 310 m
+346 50.79439,7.03597 ±5 | LIVE | Off route, next 15, Slight left in 300 m, 300 m | 3.4 km south-east to 15 | guided Slight left in 300 m · 300 m
+347 50.79433,7.03604 ±5 | LIVE | Off route, next 15, Slight left in 290 m, 290 m | 3.4 km south-east to 15 | guided Slight left in 290 m · 290 m
+348 50.79426,7.03596 ±5 | LIVE | Off route, next 15, Slight left in 290 m, 290 m | 3.4 km south-east to 15 | guided Slight left in 290 m · 290 m
+349 50.79419,7.03587 ±5 | LIVE | Off route, next 15, Slight left in 310 m, 310 m | 3.4 km south-east to 15 | guided Slight left in 310 m · 310 m
+350 50.79411,7.03579 ±5 | LIVE | Off route, next 15, Slight left in 320 m, 320 m | 3.4 km south-east to 15 | guided Slight left in 320 m · 320 m
+351 50.79404,7.03570 ±5 | LIVE | way 827 m, turns RIGHT at 746 m, STRAIGHT at 786 m | Off route, next 15, Left, 830 m | 3.4 km south-east to 15 | guided Left · 830 m
+352 50.79396,7.03561 ±5 | LIVE | Off route, next 15, Left, 820 m | 3.4 km south-east to 15 | guided Left · 820 m
+353 50.79389,7.03553 ±5 | LIVE | Off route, next 15, Right in 730 m, 810 m | 3.4 km south-east to 15 | guided Right in 730 m · 810 m
+354 50.79382,7.03544 ±5 | LIVE | Off route, next 15, Right in 720 m, 800 m | 3.4 km south-east to 15 | guided Right in 720 m · 800 m
+355 50.79374,7.03536 ±5 | LIVE | Off route, next 15, Right in 700 m, 790 m | 3.4 km south-east to 15 | guided Right in 700 m · 790 m
+356 50.79367,7.03527 ±5 | LIVE | Off route, next 15, Right in 690 m, 780 m | 3.4 km south-east to 15 | guided Right in 690 m · 780 m
+357 50.79359,7.03519 ±5 | LIVE | Off route, next 15, Right in 680 m, 770 m | 3.4 km south-east to 15 | guided Right in 680 m · 770 m
+358 50.79352,7.03510 ±5 | LIVE | Off route, next 15, Right in 670 m, 760 m | 3.4 km south-east to 15 | guided Right in 670 m · 760 m
+359 50.79344,7.03501 ±5 | LIVE | Off route, next 15, Right in 660 m, 750 m | 3.4 km south-east to 15 | guided Right in 660 m · 750 m
+360 50.79337,7.03493 ±5 | LIVE | Off route, next 15, Right in 660 m, 740 m | 3.4 km south-east to 15 | guided Right in 660 m · 740 m
+361 50.79330,7.03484 ±5 | LIVE | Off route, next 15, Right in 680 m, 760 m | 3.4 km south-east to 15 | guided Right in 680 m · 760 m
+362 50.79322,7.03476 ±5 | LIVE | Off route, next 15, Right in 690 m, 770 m | 3.4 km south-east to 15 | guided Right in 690 m · 770 m
+363 50.79315,7.03467 ±5 | LIVE | Off route, next 15, Right in 700 m, 780 m | 3.4 km south-east to 15 | guided Right in 700 m · 780 m
+364 50.79307,7.03459 ±5 | LIVE | way 792 m starting back, turns RIGHT at 711 m, STRAIGHT at 751 m | Off route, next 15, Turn back, 790 m | 3.4 km south-east to 15 | guided Turn back · 790 m
+365 50.79300,7.03450 ±5 | TURN Turn back now | LIVE | Off route, next 15, Turn back, 790 m | 3.4 km south-east to 15 | guided Turn back · 790 m
+366 50.79299,7.03436 ±5 | LIVE | Off route, next 15, Turn back, 810 m | 3.4 km south-east to 15 | guided Turn back · 810 m
+367 50.79297,7.03422 ±5 | LIVE | Off route, next 15, Turn back, 820 m | 3.4 km south-east to 15 | guided Turn back · 820 m
+368 50.79296,7.03408 ±5 | LIVE | Off route, next 15, Turn back, 830 m | 3.4 km south-east to 15 | guided Turn back · 830 m
+369 50.79294,7.03393 ±5 | LIVE | way 997 m, turns LEFT at 498 m, RIGHT at 916 m, STRAIGHT at 955 m | Off route, next 15, Left, 1.0 km | 3.4 km south-east to 15 | guided Left · 1.0 km
+370 50.79293,7.03379 ±5 | TURN Turn left now | LIVE | Off route, next 15, Left, 990 m | 3.4 km south-east to 15 | guided Left · 990 m
+371 50.79291,7.03365 ±5 | LIVE | Off route, next 15, Left in 480 m, 980 m | 3.4 km south-east to 15 | guided Left in 480 m · 980 m
+372 50.79284,7.03365 ±5 | LIVE | Off route, next 15, Left in 470 m, 970 m | 3.4 km south-east to 15 | guided Left in 470 m · 970 m
+373 50.79275,7.03367 ±5 | LIVE | Off route, next 15, Left in 460 m, 960 m | 3.4 km south-east to 15 | guided Left in 460 m · 960 m
+374 50.79266,7.03370 ±5 | LIVE | Off route, next 15, Left in 450 m, 950 m | 3.4 km south-east to 15 | guided Left in 450 m · 950 m
+375 50.79257,7.03374 ±5 | LIVE | Off route, next 15, Left in 440 m, 940 m | 3.4 km south-east to 15 | guided Left in 440 m · 940 m
+376 50.79248,7.03377 ±5 | LIVE | Off route, next 15, Left in 430 m, 930 m | 3.4 km south-east to 15 | guided Left in 430 m · 930 m
+377 50.79240,7.03381 ±5 | LIVE | Off route, next 15, Left in 420 m, 920 m | 3.4 km south-east to 15 | guided Left in 420 m · 920 m
+378 50.79231,7.03385 ±5 | LIVE | Off route, next 15, Left in 410 m, 910 m | 3.4 km south-east to 15 | guided Left in 410 m · 910 m
+379 50.79222,7.03388 ±5 | LIVE | Off route, next 15, Left in 400 m, 900 m | 3.3 km south-east to 15 | guided Left in 400 m · 900 m
+380 50.79213,7.03392 ±5 | LIVE | Off route, next 15, Left in 390 m, 890 m | 3.3 km south-east to 15 | guided Left in 390 m · 890 m
+381 50.79205,7.03396 ±5 | LIVE | Off route, next 15, Left in 380 m, 880 m | 3.3 km south-east to 15 | guided Left in 380 m · 880 m
+382 50.79196,7.03400 ±5 | LIVE | Off route, next 15, Left in 370 m, 870 m | 3.3 km south-east to 15 | guided Left in 370 m · 870 m
+383 50.79188,7.03405 ±5 | LIVE | Off route, next 15, Left in 360 m, 860 m | 3.3 km south-east to 15 | guided Left in 360 m · 860 m
+384 50.79179,7.03410 ±5 | LIVE | Off route, next 15, Left in 350 m, 850 m | 3.3 km south-east to 15 | guided Left in 350 m · 850 m
+385 50.79171,7.03415 ±5 | LIVE | Off route, next 15, Left in 340 m, 840 m | 3.3 km south-east to 15 | guided Left in 340 m · 840 m
+386 50.79162,7.03421 ±5 | LIVE | Off route, next 15, Left in 330 m, 830 m | 3.3 km south-east to 15 | guided Left in 330 m · 830 m
+387 50.79154,7.03426 ±5 | LIVE | Off route, next 15, Left in 320 m, 820 m | 3.3 km south-east to 15 | guided Left in 320 m · 820 m
+388 50.79145,7.03431 ±5 | LIVE | Off route, next 15, Left in 310 m, 810 m | 3.3 km south-east to 15 | guided Left in 310 m · 810 m
+389 50.79137,7.03436 ±5 | LIVE | Off route, next 15, Left in 300 m, 800 m | 3.3 km south-east to 15 | guided Left in 300 m · 800 m
+390 50.79129,7.03442 ±5 | LIVE | Off route, next 15, Left in 290 m, 790 m | 3.3 km south-east to 15 | guided Left in 290 m · 790 m
+391 50.79120,7.03447 ±5 | LIVE | Off route, next 15, Left in 280 m, 780 m | 3.2 km south-east to 15 | guided Left in 280 m · 780 m
+392 50.79114,7.03453 ±5 | LIVE | Off route, next 15, Left in 270 m, 770 m | 3.2 km south-east to 15 | guided Left in 270 m · 770 m
+393 50.79117,7.03467 ±5 | LIVE | Off route, next 15, Left in 270 m, 770 m | 3.2 km south-east to 15 | guided Left in 270 m · 770 m
+394 50.79120,7.03480 ±5 | LIVE | Off route, next 15, Left in 290 m, 790 m | 3.2 km south-east to 15 | guided Left in 290 m · 790 m
+395 50.79124,7.03493 ±5 | LIVE | Off route, next 15, Left in 300 m, 800 m | 3.2 km south-east to 15 | guided Left in 300 m · 800 m
+396 50.79127,7.03507 ±5 | LIVE | way 809 m starting back, turns LEFT at 311 m, RIGHT at 728 m, STRAIGHT at 768 m | Off route, next 15, Turn back, 810 m | 3.2 km south-east to 15 | guided Turn back · 810 m
+397 50.79130,7.03520 ±5 | TURN Turn back now | LIVE | Off route, next 15, Turn back, 810 m | 3.2 km south-east to 15 | guided Turn back · 810 m
+398 50.79134,7.03533 ±5 | LIVE | Off route, next 15, Turn back, 830 m | 3.2 km south-east to 15 | guided Turn back · 830 m
+399 50.79137,7.03547 ±5 | LIVE | Off route, next 15, Turn back, 840 m | 3.2 km south-east to 15 | guided Turn back · 840 m
+400 50.79140,7.03560 ±5 | LIVE | Off route, next 15, Turn back, 850 m | 3.2 km south-east to 15 | guided Turn back · 850 m
+401 50.79143,7.03573 ±5 | LIVE | way 677 m, turns RIGHT at 596 m, STRAIGHT at 636 m | Off route, next 15, Right, 680 m | 3.2 km south-east to 15 | guided Right · 680 m
+402 50.79147,7.03587 ±5 | TURN Turn right now | LIVE | Off route, next 15, Right, 670 m | 3.2 km south-east to 15 | guided Right · 670 m
+403 50.79150,7.03600 ±5 | LIVE | Off route, next 15, Right in 580 m, 660 m | 3.2 km south-east to 15 | guided Right in 580 m · 660 m
+404 50.79156,7.03611 ±5 | LIVE | Off route, next 15, Right in 570 m, 650 m | 3.2 km south-east to 15 | guided Right in 570 m · 650 m
+405 50.79162,7.03621 ±5 | LIVE | Off route, next 15, Right in 560 m, 640 m | 3.2 km south-east to 15 | guided Right in 560 m · 640 m
+406 50.79168,7.03632 ±5 | LIVE | Off route, next 15, Right in 550 m, 630 m | 3.2 km south-east to 15 | guided Right in 550 m · 630 m
+407 50.79174,7.03643 ±5 | LIVE | Off route, next 15, Right in 540 m, 620 m | 3.2 km south-east to 15 | guided Right in 540 m · 620 m
+408 50.79180,7.03653 ±5 | LIVE | Off route, next 15, Right in 530 m, 610 m | 3.2 km south-east to 15 | guided Right in 530 m · 610 m
+409 50.79186,7.03664 ±5 | LIVE | Off route, next 15, Right in 520 m, 600 m | 3.2 km south-east to 15 | guided Right in 520 m · 600 m
+410 50.79193,7.03674 ±5 | LIVE | Off route, next 15, Right in 510 m, 590 m | 3.2 km south-east to 15 | guided Right in 510 m · 590 m
+411 50.79199,7.03685 ±5 | LIVE | Off route, next 15, Right in 500 m, 580 m | 3.2 km south-east to 15 | guided Right in 500 m · 580 m
+412 50.79205,7.03696 ±5 | LIVE | Off route, next 15, Right in 490 m, 570 m | 3.2 km south-east to 15 | guided Right in 490 m · 570 m
+413 50.79211,7.03706 ±5 | LIVE | Off route, next 15, Right in 480 m, 560 m | 3.2 km south-east to 15 | guided Right in 480 m · 560 m
+414 50.79217,7.03717 ±5 | LIVE | Off route, next 15, Right in 450 m, 530 m | 3.2 km south-east to 15 | guided Right in 450 m · 530 m
+415 50.79218,7.03727 ±5 | LIVE | Off route, next 15, Right in 450 m, 530 m | 3.2 km south-east to 15 | guided Right in 450 m · 530 m
+416 50.79211,7.03737 ±5 | LIVE | Off route, next 15, Right in 440 m, 520 m | 3.2 km south-east to 15 | guided Right in 440 m · 520 m
+417 50.79204,7.03746 ±5 | LIVE | Off route, next 15, Right in 430 m, 510 m | 3.2 km south-east to 15 | guided Right in 430 m · 510 m
+418 50.79197,7.03756 ±5 | LIVE | Off route, next 15, Right in 420 m, 500 m | 3.1 km south-east to 15 | guided Right in 420 m · 500 m
+419 50.79191,7.03766 ±5 | LIVE | Off route, next 15, Right in 410 m, 490 m | 3.1 km south-east to 15 | guided Right in 410 m · 490 m
+420 50.79184,7.03775 ±5 | LIVE | Off route, next 15, Right in 400 m, 480 m | 3.1 km south-east to 15 | guided Right in 400 m · 480 m
+421 50.79177,7.03784 ±5 | LIVE | Off route, next 15, Right in 390 m, 470 m | 3.1 km south-east to 15 | guided Right in 390 m · 470 m
+422 50.79169,7.03791 ±5 | LIVE | Off route, next 15, Right in 380 m, 460 m | 3.1 km south-east to 15 | guided Right in 380 m · 460 m
+423 50.79161,7.03799 ±5 | LIVE | Off route, next 15, Right in 370 m, 450 m | 3.1 km south-east to 15 | guided Right in 370 m · 450 m
+424 50.79154,7.03806 ±5 | LIVE | Off route, next 15, Right in 360 m, 440 m | 3.1 km south-east to 15 | guided Right in 360 m · 440 m
+425 50.79146,7.03813 ±5 | LIVE | Off route, next 15, Right in 350 m, 430 m | 3.1 km south-east to 15 | guided Right in 350 m · 430 m
+426 50.79138,7.03821 ±5 | LIVE | Off route, next 15, Right in 340 m, 420 m | 3.1 km south-east to 15 | guided Right in 340 m · 420 m
+427 50.79130,7.03828 ±5 | LIVE | Off route, next 15, Right in 330 m, 410 m | 3.1 km south-east to 15 | guided Right in 330 m · 410 m
+428 50.79122,7.03835 ±5 | LIVE | Off route, next 15, Right in 320 m, 400 m | 3.1 km south-east to 15 | guided Right in 320 m · 400 m
+429 50.79115,7.03843 ±5 | LIVE | Off route, next 15, Right in 310 m, 390 m | 3.0 km south-east to 15 | guided Right in 310 m · 390 m
+430 50.79107,7.03850 ±5 | LIVE | Off route, next 15, Right in 300 m, 380 m | 3.0 km south-east to 15 | guided Right in 300 m · 380 m
+431 50.79099,7.03857 ±5 | LIVE | Off route, next 15, Right in 290 m, 370 m | 3.0 km south-east to 15 | guided Right in 290 m · 370 m
+432 50.79091,7.03865 ±5 | LIVE | Off route, next 15, Right in 280 m, 360 m | 3.0 km south-east to 15 | guided Right in 280 m · 360 m
+433 50.79084,7.03872 ±5 | LIVE | Off route, next 15, Right in 270 m, 350 m | 3.0 km south-east to 15 | guided Right in 270 m · 350 m
+434 50.79076,7.03879 ±5 | LIVE | Off route, next 15, Right in 260 m, 340 m | 3.0 km south-east to 15 | guided Right in 260 m · 340 m
+435 50.79068,7.03887 ±5 | LIVE | Off route, next 15, Right in 250 m, 330 m | 3.0 km south-east to 15 | guided Right in 250 m · 330 m
+436 50.79060,7.03894 ±5 | LIVE | Off route, next 15, Right in 240 m, 320 m | 3.0 km south-east to 15 | guided Right in 240 m · 320 m
+437 50.79052,7.03901 ±5 | LIVE | Off route, next 15, Right in 230 m, 310 m | 3.0 km south-east to 15 | guided Right in 230 m · 310 m
+438 50.79045,7.03909 ±5 | LIVE | Off route, next 15, Right in 220 m, 300 m | 3.0 km south-east to 15 | guided Right in 220 m · 300 m
+439 50.79037,7.03916 ±5 | LIVE | Off route, next 15, Right in 210 m, 290 m | 3.0 km south-east to 15 | guided Right in 210 m · 290 m
+440 50.79029,7.03923 ±5 | LIVE | Off route, next 15, Right in 200 m, 280 m | 2.9 km south-east to 15 | guided Right in 200 m · 280 m
+441 50.79021,7.03931 ±5 | LIVE | Off route, next 15, Right in 190 m, 270 m | 2.9 km south-east to 15 | guided Right in 190 m · 270 m
+442 50.79013,7.03938 ±5 | LIVE | Off route, next 15, Right in 180 m, 260 m | 2.9 km south-east to 15 | guided Right in 180 m · 260 m
+443 50.79006,7.03945 ±5 | LIVE | Off route, next 15, Right in 170 m, 250 m | 2.9 km south-east to 15 | guided Right in 170 m · 250 m
+444 50.78998,7.03953 ±5 | LIVE | Off route, next 15, Right in 160 m, 240 m | 2.9 km south-east to 15 | guided Right in 160 m · 240 m
+445 50.78990,7.03960 ±5 | LIVE | Off route, next 15, Right in 150 m, 230 m | 2.9 km south-east to 15 | guided Right in 150 m · 230 m
+446 50.78985,7.03971 ±5 | LIVE | Off route, next 15, Right in 140 m, 220 m | 2.9 km south-east to 15 | guided Right in 140 m · 220 m
+447 50.78982,7.03984 ±5 | LIVE | Off route, next 15, Right in 130 m, 210 m | 2.9 km south-east to 15 | guided Right in 130 m · 210 m
+448 50.78978,7.03998 ±5 | LIVE | Off route, next 15, Right in 120 m, 200 m | 2.9 km south-east to 15 | guided Right in 120 m · 200 m
+449 50.78975,7.04011 ±5 | LIVE | Off route, next 15, Right in 110 m, 190 m | 2.9 km south-east to 15 | guided Right in 110 m · 190 m
+450 50.78972,7.04024 ±5 | TURN In 100 m, turn right | LIVE | Off route, next 15, Right in 100 m, 180 m | 2.9 km south-east to 15 | guided Right in 100 m · 180 m
+451 50.78972,7.04039 ±5 | LIVE | Off route, next 15, Right in 90 m, 170 m | 2.8 km south-east to 15 | guided Right in 90 m · 170 m
+452 50.78972,7.04053 ±5 | LIVE | Off route, next 15, Right in 80 m, 160 m | 2.8 km south-east to 15 | guided Right in 80 m · 160 m
+453 50.78974,7.04067 ±5 | LIVE | Off route, next 15, Right in 70 m, 150 m | 2.8 km south-east to 15 | guided Right in 70 m · 150 m
+454 50.78978,7.04080 ±5 | LIVE | Off route, next 15, Right in 60 m, 140 m | 2.8 km south-east to 15 | guided Right in 60 m · 140 m
+455 50.78982,7.04093 ±5 | LIVE | Off route, next 15, Right in 50 m, 130 m | 2.8 km south-east to 15 | guided Right in 50 m · 130 m
+456 50.78985,7.04106 ±5 | LIVE | Off route, next 15, Right in 40 m, 120 m | 2.8 km south-east to 15 | guided Right in 40 m · 120 m
+457 50.78989,7.04119 ±5 | LIVE | Off route, next 15, Right in 30 m, 110 m | 2.8 km south-east to 15 | guided Right in 30 m · 110 m
+458 50.78993,7.04132 ±5 | BACK_ON_ROUTE Back on route, next 15 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end
+459 50.78996,7.04145 ±5 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end
+460 50.78994,7.04155 ±5 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end
+461 50.78986,7.04161 ±5 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end
+462 50.78978,7.04167 ±5 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end
+463 50.78970,7.04173 ±5 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end
+464 50.78974,7.04186 ±5 | LIVE | 15 is the end, 2.9 km | 2.9 km to the end

@@ -120,11 +120,25 @@ class PathWay(
   val doubtful: List<DoubtfulJunction> = listOf(),
   internal val decisionMeters: List<Double> = listOf(),
   val startTurn: TurnDirection? = null,
+  /**
+   * How much of the end of [points] is the course the way meets, only there so the turn onto it is
+   * told, see `knot-navigation` "Guided way back to the route"; not part of [lengthMeters].
+   */
+  val tailMeters: Double = 0.0,
 ) {
 
   val lengthMeters: Double
-    get() = meters.lastOrNull() ?: 0.0
+    get() = (meters.lastOrNull() ?: 0.0) - tailMeters
 }
+
+/**
+ * A stretch of a leg's course to end a way on, see `path-routing` "A way to a stretch of course".
+ *
+ * @property points the course from the last place on the route on
+ * @property restMeters how far the route goes on after the last of [points]
+ * @property toward the point the way is mostly headed for, for the search's area
+ */
+class CourseStretch(val points: List<GeoPoint>, val restMeters: Double, val toward: GeoPoint)
 
 /**
  * Finds ways for a bicycle from a [PathFile] on the device, see `path-routing`. Squares are loaded
@@ -156,6 +170,8 @@ class PathRouter(private val file: PathSquareSource) {
     val along: Double = 0.0,
     val place: GeoPoint? = null,
     val offsetCost: Double = 0.0,
+    /** Where the place is along a [CourseStretch] the way ends on, if any. */
+    val stretchAlong: Double? = null,
   )
 
   private val loaded = HashSet<PathSquare>()
@@ -190,6 +206,99 @@ class PathRouter(private val file: PathSquareSource) {
       null
     }
 
+  /** The way for [search], to its course stretch if it has one, see [WaySearch]. */
+  fun way(search: WaySearch): PathWay? =
+    search.course?.let { way(search.from, it, search.heading) }
+      ?: way(search.from, search.to, search.heading)
+
+  /**
+   * The way from [from] to wherever it best meets [stretch], see `path-routing` "A way to a stretch
+   * of course": each point of it weighted by how far the route goes on from there. `null` as for
+   * [way] to a point, also when no path runs along the stretch.
+   */
+  fun way(from: GeoPoint, stretch: CourseStretch, heading: Double? = null): PathWay? =
+    try {
+      searchStretch(from, stretch, heading)
+    } catch (exception: Exception) {
+      forgetSquares()
+      null
+    }
+
+  private fun searchStretch(from: GeoPoint, stretch: CourseStretch, heading: Double?): PathWay? {
+    if (loaded.size > MAX_KEPT_SQUARES) forgetSquares()
+    if (stretch.points.size < 2) return null
+    val line = Polyline(stretch.points)
+    val total = line.length
+    val samples =
+      generateSequence(0.0) { it + STRETCH_STEP_METERS }
+        .takeWhile { it < total }
+        .plus(total)
+        .map { it to line.pointAt(it) }
+        .toList()
+    val targets = samples.flatMap { (along, point) ->
+      // Weighted a little below any path's cost, so of two places along the course the way
+      // ends at the first it meets.
+      val rest = (total - along + stretch.restMeters) * REST_WEIGHT
+      candidates(point, leaving = false, within = STRETCH_TARGET_METERS).map {
+        Partial(
+          it.points,
+          it.cost + rest,
+          it.step,
+          it.along,
+          it.place,
+          it.offsetCost + rest,
+          along,
+        )
+      }
+    }
+    // The point headed for counts too, with paths as far as for any way, so where the paths lie
+    // off the drawn course the way is no worse than one to that point; it ends there as such a way.
+    val towardAlong = samples.minBy { (_, point) -> flatDistance(point, stretch.toward) }.first
+    val towardRest = (total - towardAlong + stretch.restMeters) * REST_WEIGHT
+    val towardTargets =
+      candidates(stretch.toward, leaving = false).map {
+        Partial(
+          it.points,
+          it.cost + towardRest,
+          it.step,
+          it.along,
+          it.place,
+          it.offsetCost + towardRest,
+        )
+      }
+    val allTargets = targets + towardTargets
+    if (allTargets.isEmpty()) return null
+    val starts = candidates(from, leaving = true)
+    if (starts.isEmpty()) return null
+    val closest = starts.minOf { it.offsetCost }
+    val close = starts.filter { it.offsetCost <= closest + CLOSE_STARTS_METERS * OFFSET_COST }
+    val bounds = SearchBounds(listOf(from, stretch.toward) + stretch.points)
+    val leastRest = stretch.restMeters * REST_WEIGHT
+    val estimate = { point: GeoPoint ->
+      val nearest = samples.minOf { (_, sample) ->
+        distanceMeters(point.latitude, point.longitude, sample.latitude, sample.longitude)
+      }
+      max(0.0, nearest - STRETCH_STEP_METERS) + leastRest
+    }
+    fun tail(along: Double): List<GeoPoint> {
+      if (along >= total) return listOf()
+      val end = min(total, along + TAIL_METERS)
+      return generateSequence(along) { it + TAIL_STEP_METERS }
+        .takeWhile { it < end }
+        .plus(end)
+        .drop(1)
+        .map { line.pointAt(it) }
+        .toList()
+    }
+    return search(from, stretch.toward, heading, close, allTargets, bounds, estimate, ::tail)
+      ?: if (close.size < starts.size) {
+        search(from, stretch.toward, heading, starts, allTargets, bounds, estimate, ::tail)
+      } else null
+  }
+
+  private fun flatDistance(from: GeoPoint, to: GeoPoint) =
+    distanceMeters(from.latitude, from.longitude, to.latitude, to.longitude)
+
   private fun searchWay(from: GeoPoint, to: GeoPoint, heading: Double?): PathWay? {
     if (loaded.size > MAX_KEPT_SQUARES) forgetSquares()
     val starts = candidates(from, leaving = true)
@@ -209,8 +318,10 @@ class PathRouter(private val file: PathSquareSource) {
     heading: Double?,
     starts: List<Partial>,
     targets: List<Partial>,
+    bounds: SearchBounds = SearchBounds(listOf(from, to)),
+    estimate: (GeoPoint) -> Double = { estimate(it, to) },
+    tail: ((Double) -> List<GeoPoint>)? = null,
   ): PathWay? {
-    val bounds = SearchBounds(from, to)
     val targetsByNode = HashMap<Long, MutableList<Partial>>()
     targets.forEach { target ->
       val node = if (target.step.reversed) target.step.segment.toId else target.step.segment.fromId
@@ -221,6 +332,7 @@ class PathRouter(private val file: PathSquareSource) {
     val queue = MinHeap<Label>()
     var result: Pair<Label?, Partial?>? = null
     var resultCost = Double.MAX_VALUE
+    var resultEnd: Partial? = null
     // On the same segment as the target and riding towards it: no junction in between.
     starts.forEach { start ->
       targets.forEach { target ->
@@ -229,12 +341,13 @@ class PathRouter(private val file: PathSquareSource) {
         if (direct != null && directCost != null && directCost < resultCost) {
           resultCost = directCost
           result = Label(start.step, directCost, null, direct) to null
+          resultEnd = target
         }
       }
     }
     starts.forEach { start ->
       val cost = start.cost + startingCost(from, start, heading)
-      queue.add(cost + estimate(start.step.end, to), Label(start.step, cost, null, start))
+      queue.add(cost + estimate(start.step.end), Label(start.step, cost, null, start))
     }
     visitedSteps = 0
     while (true) {
@@ -253,6 +366,7 @@ class PathRouter(private val file: PathSquareSource) {
         if (cost < resultCost) {
           resultCost = cost
           result = label to target
+          resultEnd = target
         }
       }
       for (next in stepsByNode[node].orEmpty()) {
@@ -261,11 +375,16 @@ class PathRouter(private val file: PathSquareSource) {
         val cost = label.cost + next.cost + turnCost(from, label, next, heading)
         val nextKnown = best[next]
         if (nextKnown != null && nextKnown <= cost) continue
-        queue.add(cost + estimate(next.end, to), Label(next, cost, label, null))
+        queue.add(cost + estimate(next.end), Label(next, cost, label, null))
       }
     }
     val (lastLabel, target) = result ?: return null
-    return assemble(from, to, lastLabel!!, target, heading)
+    val end = resultEnd
+    val along = end?.stretchAlong
+    if (tail == null || end == null || along == null) {
+      return assemble(from, to, lastLabel!!, target, heading)
+    }
+    return assemble(from, end.place ?: to, lastLabel!!, target, heading, tail(along))
   }
 
   private fun assemble(
@@ -274,6 +393,7 @@ class PathRouter(private val file: PathSquareSource) {
     last: Label,
     target: Partial?,
     heading: Double?,
+    tail: List<GeoPoint> = listOf(),
   ): PathWay {
     val labels = generateSequence(last) { it.previous }.toList().asReversed()
     val first = labels.first()
@@ -321,6 +441,19 @@ class PathRouter(private val file: PathSquareSource) {
       piece.points.forEach(::add)
     }
     add(to)
+    val wayMeters = meters.last()
+    if (tail.isNotEmpty()) {
+      // Meeting the course: the turn onto it, see `knot-navigation` "Guided way back to the route",
+      // unless the way met it at a junction just before.
+      val last = pieces.last()
+      val metAtJunction = junctions.any { wayMeters - it.atMeters <= MERGE_METERS }
+      if (!metAtJunction) {
+        junctions.add(
+          Junction(wayMeters, null, 2, false, last.step.segment.kind, last.step.segment.kind)
+        )
+      }
+      tail.forEach(::add)
+    }
     val waySegments = pieces.map { it.step.segment }
     val doubtful =
       merged(doubts).map { it.copy(picture = pictureOf(it, points, meters, waySegments)) }
@@ -337,6 +470,7 @@ class PathRouter(private val file: PathSquareSource) {
         // A turn close to the start is told as itself, see "Turn close to the start of the way".
         (wayTurns.firstOrNull()?.atMeters ?: Double.MAX_VALUE) > TurnNotice.NOW_METERS
       },
+      meters.last() - wayMeters,
     )
   }
 
@@ -681,7 +815,11 @@ class PathRouter(private val file: PathSquareSource) {
    * segment's ends. Several, so a stray piece of path without a connection doesn't strand the
    * search, see `path-routing` "Connecting to the paths".
    */
-  private fun candidates(place: GeoPoint, leaving: Boolean): List<Partial> {
+  private fun candidates(
+    place: GeoPoint,
+    leaving: Boolean,
+    within: Double = CONNECT_METERS,
+  ): List<Partial> {
     load(place)
     val nearby = ArrayList<Pair<Double, PathSegment>>()
     val seen = HashSet<PathSegment>()
@@ -690,7 +828,7 @@ class PathRouter(private val file: PathSquareSource) {
       segmentsBySquare[square].orEmpty().forEach { segment ->
         if ((segment.forward || segment.backward) && seen.add(segment)) {
           val distance = nearestOn(segment, place).distance
-          if (distance <= CONNECT_METERS) nearby.add(distance to segment)
+          if (distance <= within) nearby.add(distance to segment)
         }
       }
     }
@@ -840,11 +978,11 @@ class PathRouter(private val file: PathSquareSource) {
   }
 
   /** How far from the straight line a search may go, so a dead end doesn't load the whole file. */
-  private class SearchBounds(from: GeoPoint, to: GeoPoint) {
-    private val minimumLatitude = min(from.latitude, to.latitude) - MARGIN_DEGREES
-    private val maximumLatitude = max(from.latitude, to.latitude) + MARGIN_DEGREES
-    private val minimumLongitude = min(from.longitude, to.longitude) - MARGIN_DEGREES * 1.6
-    private val maximumLongitude = max(from.longitude, to.longitude) + MARGIN_DEGREES * 1.6
+  private class SearchBounds(points: List<GeoPoint>) {
+    private val minimumLatitude = points.minOf { it.latitude } - MARGIN_DEGREES
+    private val maximumLatitude = points.maxOf { it.latitude } + MARGIN_DEGREES
+    private val minimumLongitude = points.minOf { it.longitude } - MARGIN_DEGREES * 1.6
+    private val maximumLongitude = points.maxOf { it.longitude } + MARGIN_DEGREES * 1.6
 
     fun contains(point: GeoPoint) =
       point.latitude in minimumLatitude..maximumLatitude &&
@@ -853,6 +991,21 @@ class PathRouter(private val file: PathSquareSource) {
 
   internal companion object {
     const val CONNECT_METERS = 200.0
+
+    /** A course stretch is sampled this often for the ends of a way, see [CourseStretch]. */
+    const val STRETCH_STEP_METERS = 25.0
+
+    /** A way ends on a course stretch only on paths this close to it, the course's own. */
+    const val STRETCH_TARGET_METERS = 10.0
+
+    /**
+     * What a meter of the route left after a course stretch's point counts, see [CourseStretch].
+     */
+    const val REST_WEIGHT = 0.9
+
+    /** How much of the course a way to a stretch goes on along, for the turn onto it. */
+    const val TAIL_METERS = 40.0
+    const val TAIL_STEP_METERS = 5.0
 
     /** Paths this much further away than the closest one are only used if it leads nowhere. */
     const val CLOSE_STARTS_METERS = 50.0

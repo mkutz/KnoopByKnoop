@@ -312,8 +312,8 @@
 311 50.79078,7.19174 ±5 | LIVE | Off route, next 28, Turn back, 100 m | 1.9 km west to 28 | guided Turn back · 100 m
 312 50.79069,7.19169 ±5 | LIVE | Off route, next 28, Turn back, 120 m | 1.9 km west to 28 | guided Turn back · 120 m
 313 50.79061,7.19164 ±5 | LIVE | Off route, next 28, Turn back, 130 m | 1.9 km west to 28 | guided Turn back · 130 m
-314 50.79052,7.19159 ±5 | LIVE | way 53 m, turns  | Off route, next 28, Follow the way, 50 m | 1.9 km west to 28 | guided Follow the way · 50 m
-315 50.79044,7.19154 ±5 | LIVE | Off route, next 28, Follow the way, 40 m | 1.9 km west to 28 | guided Follow the way · 40 m
+314 50.79052,7.19159 ±5 | LIVE | way 64 m, turns  | Off route, next 28, Right, 60 m | 1.9 km west to 28 | guided Right · 60 m
+315 50.79044,7.19154 ±5 | TURN Turn right now | LIVE | Off route, next 28, Right, 50 m | 1.9 km west to 28 | guided Right · 50 m
 316 50.79035,7.19149 ±5 | BACK_ON_ROUTE Back on route, next 28 | LIVE | 28 is the end, 2.1 km | 2.1 km to the end
 317 50.79027,7.19144 ±5 | LIVE | 28 is the end, 2.1 km | 2.1 km to the end
 318 50.79018,7.19139 ±5 | LIVE | 28 is the end, 2.1 km | 2.1 km to the end

@@ -21,6 +21,8 @@ A replay on `rhine-luelsdorf`, on the leg 19 → 15 near Rheidt, with the rider 
 - *Alternative: cut the found way where it first comes near the course.* Simpler, but the road beside the route runs within 30 m of the course for long stretches. A distance cut would end the way on that road, short of a real junction, and it can't pick a better joining point. Rejected.
 - *Alternative: weight by straight distance as `rejoinAhead` does.* It is the cause. Rejected.
 
+**Ties go to the first meeting, and the old target stays in.** The rest of the leg is weighted 0.9 per metre, below any path's cost per metre. Riding on along the course to a later point therefore never costs the same as ending where the way meets it, and the way ends at the first meeting. The `rejoinAhead` point's own targets (paths within 200 m, as before) are added with their rest. Where the path data lies more than 10 m off the drawn course, as near 02 in `siegburg-way-behind`, the way is never worse than the old way to that point. Such a way ends at the point without the course appended.
+
 **`rejoinAhead` stays for the dashed line and for the search's bounds.** Its point is still the end of the dashed line before a way is found. It also seeds `SearchBounds`, so the search area doesn't grow along the whole leg: the bounds take the stretch from the last place to that point plus 1 km.
 
 **The turn onto the course comes from the way itself.** The found way gets the first 40 m of the course in the riding direction appended, so `PathRouter.turns` sees the junction and tells, e.g., "In 90 m, turn right". "Back on route" still comes from `Navigation` within 30 m of the course, as now. The appended stretch is not counted in `remainingMeters` beyond the meeting point.

@@ -2,8 +2,17 @@ package com.knoopbyknoop.core
 
 import kotlin.math.roundToInt
 
-/** A way to look for, off the main thread; hand the result to [WayGuide.found]. */
-class WaySearch(val from: GeoPoint, val to: GeoPoint, val heading: Double?)
+/**
+ * A way to look for, off the main thread; hand the result to [WayGuide.found]: from [from] to [to],
+ * or to wherever it best meets [course] when given, see `knot-navigation` "Guided way back to the
+ * route".
+ */
+class WaySearch(
+  val from: GeoPoint,
+  val to: GeoPoint,
+  val heading: Double?,
+  val course: CourseStretch? = null,
+)
 
 /**
  * What a fix brings.
@@ -85,7 +94,16 @@ class WayGuide {
     if (navigation.offRoute) {
       if (!offRouteWay) way = null
       offRouteWay = true
-      return follow(navigation, notices, fix, network, heading, nowMillis, speechLanguage) {
+      return follow(
+        navigation,
+        notices,
+        fix,
+        network,
+        heading,
+        nowMillis,
+        speechLanguage,
+        courseOf = { navigation.stretchToRoute(fix) },
+      ) {
         navigation.wayToRoute(fix)
       }
     }
@@ -125,6 +143,7 @@ class WayGuide {
     heading: Double?,
     nowMillis: Long,
     speechLanguage: Language,
+    courseOf: () -> CourseStretch? = { null },
     targetOf: () -> GeoPoint?,
   ): WayGuideStep {
     val target = targetOf()
@@ -135,7 +154,7 @@ class WayGuide {
     val again = way != null && wayFromImprecise && fix.accuracyMeters <= PRECISE_START_METERS
     val search =
       if (update == null || update.left || again) {
-        searchFor(target, fix, network, heading, nowMillis, again)
+        searchFor(target, fix, network, heading, nowMillis, again, courseOf)
       } else {
         null
       }
@@ -151,6 +170,7 @@ class WayGuide {
     heading: Double?,
     nowMillis: Long,
     again: Boolean = false,
+    courseOf: () -> CourseStretch? = { null },
   ): WaySearch? {
     if (searching || network != NetworkType.CYCLING) return null
     val last = lastSearchMillis
@@ -161,7 +181,7 @@ class WayGuide {
     lastSearchMillis = nowMillis
     searchAccuracy = fix.accuracyMeters
     if (again) wayFromImprecise = false
-    return WaySearch(GeoPoint(fix.latitude, fix.longitude), target, heading)
+    return WaySearch(GeoPoint(fix.latitude, fix.longitude), target, heading, courseOf())
   }
 
   /**

@@ -514,4 +514,84 @@ class PathRouterTest {
     broken = false
     assertNotNull(router.way(start, end))
   }
+
+  /**
+   * A course running south along east 0, a rider on a bank path 250 m to its west, and a road from
+   * the bank path's south end to the course 500 m further south.
+   */
+  private val courseSouth = listOf(at(0.0, 300.0), at(0.0, -500.0), at(0.0, -1000.0))
+
+  private fun bankAndRoad() =
+    routerOf(
+      segment(1, 2, at(-250.0, 100.0), at(-250.0, -500.0), kind = PathKind.CYCLE),
+      segment(2, 3, at(-250.0, -500.0), at(0.0, -500.0)),
+      segment(4, 3, at(0.0, 300.0), at(0.0, -500.0), kind = PathKind.CYCLE),
+      segment(3, 5, at(0.0, -500.0), at(0.0, -1000.0), kind = PathKind.CYCLE),
+    )
+
+  @Test
+  fun `Meeting the course ahead - the way ends where the road meets the course`() {
+    val way =
+      assertNotNull(
+        bankAndRoad().way(at(-250.0, 0.0), CourseStretch(courseSouth, 500.0, at(0.0, 0.0)), 180.0)
+      )
+    // Along the bank and the road, not on north along the course to its point nearest the rider.
+    assertEquals(750.0, way.lengthMeters, 20.0)
+    assertTrue(
+      way.points.none {
+        it.latitude > at(0.0, -450.0).latitude && it.longitude > at(-10.0, 0.0).longitude
+      }
+    )
+  }
+
+  @Test
+  fun `the way to a stretch of course has the turn onto the course as its last turn`() {
+    val way =
+      assertNotNull(
+        bankAndRoad().way(at(-250.0, 0.0), CourseStretch(courseSouth, 500.0, at(0.0, 0.0)), 180.0)
+      )
+    assertEquals(TurnDirection.RIGHT, way.turns.last().direction)
+    assertEquals(750.0, way.turns.last().atMeters, 20.0)
+    assertTrue(way.tailMeters > 0.0)
+  }
+
+  // Scenario: Shortest way plus route
+  @Test
+  fun `Weighted by the rest of the route - the way ends where the route goes on least`() {
+    // The course makes a 900 m loop between A (0, 0) and B (0, -100).
+    val course =
+      listOf(
+        at(0.0, 300.0),
+        at(0.0, 0.0),
+        at(400.0, 0.0),
+        at(400.0, -100.0),
+        at(0.0, -100.0),
+        at(0.0, -1000.0),
+      )
+    val router =
+      routerOf(
+        segment(1, 2, at(-200.0, 20.0), at(0.0, 0.0)),
+        segment(1, 3, at(-200.0, 20.0), at(0.0, -100.0)),
+        segment(4, 2, at(0.0, 300.0), at(0.0, 0.0), kind = PathKind.CYCLE),
+        segment(
+          2,
+          3,
+          at(0.0, 0.0),
+          at(400.0, 0.0),
+          at(400.0, -100.0),
+          at(0.0, -100.0),
+          kind = PathKind.CYCLE,
+        ),
+        segment(3, 5, at(0.0, -100.0), at(0.0, -1000.0), kind = PathKind.CYCLE),
+      )
+    val way = assertNotNull(router.way(at(-200.0, 20.0), CourseStretch(course, 0.0, at(0.0, 0.0))))
+    // To B, 233 m against 201 m to A, as the route goes on 900 m less from there.
+    assertEquals(233.0, way.lengthMeters, 10.0)
+  }
+
+  @Test
+  fun `Stretch out of reach - no way is found`() {
+    val far = listOf(at(5000.0, 0.0), at(5000.0, -1000.0))
+    assertNull(bankAndRoad().way(at(-250.0, 0.0), CourseStretch(far, 0.0, at(5000.0, 0.0))))
+  }
 }
