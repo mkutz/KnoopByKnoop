@@ -40,7 +40,7 @@ The app SHALL write after a knot's number the town or village the knot lies in w
 - **THEN** the waypoint list shows "Stop · lunch at the Fährhaus" for 83, also after a restart
 
 ### Requirement: Reading a route file
-When reading, the first knot SHALL be found by its node id, or where the id is missing or not in the network, by its number and its text matching the town of a knot. Every further knot, indented or not, SHALL be found among the knots connected directly to the knot before it, else as the nearest knot with its number within 5 km of the knot before. A knot after a route point SHALL be the nearest with its number within 5 km. A knot that cannot be found SHALL be left out and the next one found from the knot before it. The route SHALL be planned between the waypoints as on a restart; the knots passed SHALL only be used to find the knots after them. Blank lines and lines that are no list item SHALL be skipped.
+When reading, the first knot SHALL be found by its node id, or where the id is missing or not in the network, by its number and its text matching the town of a knot. Every further knot, indented or not, SHALL be found among the knots connected directly to the knot before it, else as the nearest knot with its number within 5 km of the knot before. A knot after a route point SHALL be the nearest with its number within 5 km. A knot that cannot be found SHALL be left out and the next one found from the knot before it. The route SHALL be planned between the waypoints as on a restart; the knots passed SHALL only be used to find the knots after them. Blank lines and lines that are no list item SHALL be skipped. The user SHALL be told that the route differs from the file's list only when the app has found a complete route; a route that is not complete, e.g. because a route point cannot be joined to the network yet, SHALL NOT be compared.
 
 #### Scenario: Knot found as a neighbour
 - **WHEN** the file lists `- 02 <node id> Siegburg`, then `  - 28`, and a knot 28 is connected to Siegburg 02 while another 28 lies closer elsewhere
@@ -70,6 +70,10 @@ When reading, the first knot SHALL be found by its node id, or where the id is m
 - **WHEN** a file has a paragraph of notes below the title and a line `Date: 2027-05-01`
 - **THEN** those lines are skipped and the knots are read
 
+#### Scenario: Incomplete route not compared
+- **WHEN** a file runs from a flag at home through 02 and 28 back to home, and the flags cannot be joined to the network yet
+- **THEN** the user is not told that the route differs from the file's list
+
 ### Requirement: Share the route
 Share in the panel SHALL offer two choices: "Route for Knoop by Knoop", which SHALL offer the route as a `.knoop` file in the system share sheet, and "GPX for other apps", the GPX export. "Route for Knoop by Knoop" SHALL be offered for a complete route whose course along the network is known, also offline, and not while navigating. The title SHALL be the start's and the end's numbers and towns, and the file SHALL be named like the GPX export with `.knoop` at the end. Route points SHALL be shared as they are, wherever they lie.
 
@@ -86,7 +90,7 @@ Share in the panel SHALL offer two choices: "Route for Knoop by Knoop", which SH
 - **THEN** the file's first item is that flag's position
 
 ### Requirement: Open a route file
-Opening a `.knoop` file from another app (Files, mail, a messenger, AirDrop, a downloads list) SHALL open the app and load the file's route in place of the one being planned, switching to the file's network where it differs, and show the whole route on the map. A route point SHALL connect to the network and find its way as a newly chosen one does. A file in which fewer than two waypoints can be found SHALL leave the route as it is, and the user SHALL be told the file holds no route the app can open. While navigating, the app SHALL say to stop navigating first and leave the route and the navigation as they are.
+Opening a `.knoop` file from another app (Files, mail, a messenger, AirDrop, a downloads list) SHALL open the app and load the file's route in place of the one being planned, switching to the file's network where it differs, and show the whole route on the map. A route point SHALL connect to the network and find its way as a newly chosen one does. A file in which fewer than two waypoints can be found SHALL leave the route as it is, and the user SHALL be told the file holds no route the app can open. While navigating, the app SHALL say to stop navigating first and leave the route and the navigation as they are. When the network's courses are installed but still loading, the route SHALL open once they have loaded, so its route points join the network at once; when none are installed, it SHALL open without them.
 
 #### Scenario: Open a shared route
 - **WHEN** the user taps a `.knoop` file of the route 02 → 83 → 73 in a messenger while the app has another route planned
@@ -111,3 +115,7 @@ Opening a `.knoop` file from another app (Files, mail, a messenger, AirDrop, a d
 #### Scenario: Undo an opened route
 - **WHEN** the route 12 → 45 is planned, the user opens a file with the route 02 → 28 on the same network and chooses Undo
 - **THEN** the route is 12 → 45 again
+
+#### Scenario: Opened before the courses
+- **WHEN** the app is closed, and the user opens a file whose route runs from a flag at home through 02, 28 and 29 back to home, on a network whose courses are installed
+- **THEN** the app opens with the whole route, its flags joined to the network, and the user is not told that it differs from the file's list
