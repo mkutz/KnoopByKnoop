@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A route file or link starting or ending at a flag, opened while the app was closed, no longer says the route differs from the file's list or shows "No route" first: it opens once the courses have loaded
 - Off route, the way back now ends where it meets the route ahead and tells the turn onto it, instead of leading past the route and back along it to its nearest point
 
 ## 1.1.0

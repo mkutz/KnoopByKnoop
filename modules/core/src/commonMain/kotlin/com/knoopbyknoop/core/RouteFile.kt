@@ -224,10 +224,11 @@ object RouteFile {
 
   /**
    * Whether the knots [route] passes differ from those the file [listed], see "Route different from
-   * the list".
+   * the list". Only a complete route is compared, see "Incomplete route not compared": e.g. before
+   * the courses, a route point can't join the network yet.
    */
   fun differsFrom(route: Route, listed: List<Long>): Boolean {
-    val summary = route.summary as? RouteSummary.Complete ?: return true
+    val summary = route.summary as? RouteSummary.Complete ?: return false
     return summary.knots.filterNot { it.isRoutePoint }.map { it.id } != listed
   }
 

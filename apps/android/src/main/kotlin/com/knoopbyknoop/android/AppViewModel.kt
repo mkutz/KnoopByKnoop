@@ -868,11 +868,18 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   }
 
   /** Opens [pendingRouteFile] once its network is loaded. */
-  private fun openPendingRouteFile() {
+  /**
+   * Opens the route file or link waiting to be opened, if its network is shown. While the network's
+   * installed courses still load, it waits for them, so its route points join the network at once,
+   * see `route-sharing` "Opened before the courses"; [withoutCourses] opens it anyway, when reading
+   * them failed.
+   */
+  private fun openPendingRouteFile(withoutCourses: Boolean = false) {
     val pending = pendingRouteFile ?: return
     val parsed = pending.parsed
     val asEdit = pending.asEdit
     val network = loaded ?: return
+    if (!network.hasGeometry && state.status.hasGeometry && !withoutCourses) return
     val session = state.session ?: return
     if (IndexedNetworkType.of(parsed.network) != state.network) return
     pendingRouteFile = null
@@ -1527,9 +1534,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
               .readText(),
           refs = withoutCourses.refs,
         )
-      } ?: return
+      }
     // Another network or newer data may have been loaded meanwhile.
     if (loaded !== withoutCourses) return
+    if (withCourses == null) {
+      // The courses can't be read: a route file waiting for them opens without.
+      openPendingRouteFile(withoutCourses = true)
+      return
+    }
     loaded = withCourses
     state.session?.let { session ->
       // Route points whose connection went away join the courses anew, see "Connection gone".
@@ -1550,6 +1562,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       state.session?.let {
         Navigating.lateCourses.value = withCourses.geometry.withRoutePoints(it.routeGraph)
       }
+    openPendingRouteFile()
     findWays()
   }
 

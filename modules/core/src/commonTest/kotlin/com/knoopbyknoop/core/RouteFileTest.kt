@@ -327,6 +327,21 @@ class RouteFileTest {
     assertNotNull(joined.route)
   }
 
+  // Scenario: Incomplete route not compared
+  @Test
+  fun `a route whose flags can't join the network yet is not told as differing`() {
+    val home = GeoPoint(LATITUDE + 0.001, LONGITUDE + -3_000.0 / metersPerDegreeLongitude)
+    val text =
+      "# Home\n- ${home.latitude}, ${home.longitude}\n- 02 6364701 Siegburg\n- 28\n" +
+        "- ${home.latitude}, ${home.longitude}"
+
+    // Restored without the courses: the flags aren't joined, so the route isn't complete.
+    val (resolved, opened) = open(text)
+
+    assertFalse(opened.route?.summary is RouteSummary.Complete)
+    assertFalse(RouteFile.differsFrom(opened.route!!, resolved.listed))
+  }
+
   // Scenario: Share a route
   @Test
   fun `the file is named like the GPX export with its own extension`() {

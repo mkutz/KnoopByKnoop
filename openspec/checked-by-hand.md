@@ -415,6 +415,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 
 ## route-sharing
 
+- Opened before the courses — on the emulator (link opened after `am force-stop`) and in the simulator (link opened after `simctl terminate`) with the maintainer's route of 29 November, flags at home at both ends: the whole route shows, without the message; on the iPhone or the iOS app on the Mac by opening such a file while the app is closed
 - Share while offline — on the emulator and in the simulator in flight mode: the share sheet with the file
 - Open a shared route — on the emulator a file opened through the documents provider, as from Files, and in the simulator with `simctl openurl`; between the phones through a messenger
 - Opened on the other network — on the devices: a hiking file opened while cycling is shown

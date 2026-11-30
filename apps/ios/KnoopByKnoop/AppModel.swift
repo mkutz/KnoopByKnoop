@@ -516,11 +516,15 @@ final class AppModel: ObservableObject {
     return false
   }
 
-  /// Opens `pendingRouteFile` once its network is loaded.
-  private func openPendingRouteFile() {
-    guard let pending = pendingRouteFile, loaded != nil,
+  /// Opens `pendingRouteFile` once its network is loaded. While the network's installed courses
+  /// still load, it waits for them, so its route points join the network at once, see
+  /// `route-sharing` "Opened before the courses"; `withoutCourses` opens it anyway, when reading them
+  /// failed.
+  private func openPendingRouteFile(withoutCourses: Bool = false) {
+    guard let pending = pendingRouteFile, let loadedNow = loaded,
       IndexedNetworkType.companion.of(network: pending.parsed.network) == network
     else { return }
+    if !loadedNow.hasGeometry && status.hasGeometry && !withoutCourses { return }
     pendingRouteFile = nil
     // Closes the note and drops a spot or place still being added.
     tapNotes += 1
@@ -1156,7 +1160,12 @@ final class AppModel: ObservableObject {
         refs: withoutCourses.refs)
     }.value
     // Another network or newer data may have been loaded meanwhile.
-    guard let withCourses, network == self.network, loaded?.connections == withoutCourses.connections else { return }
+    guard network == self.network, loaded?.connections == withoutCourses.connections else { return }
+    guard let withCourses else {
+      // The courses can't be read: a route file waiting for them opens without.
+      openPendingRouteFile(withoutCourses: true)
+      return
+    }
     loaded = withCourses
     if let session {
       // Route points whose connection went away join the courses anew, see "Connection gone".
@@ -1178,6 +1187,7 @@ final class AppModel: ObservableObject {
         Navigator.shared.takeCourses(withCourses.geometry.withRoutePoints(routeGraph: reattached.routeGraph))
       }
     }
+    openPendingRouteFile()
     findWays()
   }
 
