@@ -40,6 +40,8 @@ Pure maintenance (dependency updates, refactorings, build changes) needs no prop
 
 Releases are started by hand with the workflow **Release** in GitHub Actions, with the version as input.
 `CHANGELOG.md` needs a section `## <version>`; its entries become the release notes.
+Every entry also goes, translated, into `CHANGELOG.de.md`, `CHANGELOG.nl.md` and `CHANGELOG.fr.md`, in the same section: they give the release notes in German, Dutch and French on Google Play, in TestFlight and as the App Store's "What's new".
+The Specs workflow fails when a section or an entry is missing in one of them (`.github/scripts/changelog-languages-check.sh`), and a release or store listing run stops before uploading anything.
 The release only runs when the latest Build on `main` succeeded; later commits may only change Markdown files.
 It uploads the Android App Bundle to Google Play's internal testing track, with the run number of the Release workflow as build number.
 A platform whose secrets are not all set is skipped with a notice in the run, e.g. iOS until the App Store Connect secrets exist; the release fails only when neither platform can be released.

@@ -1,0 +1,21 @@
+# Wijzigingen
+
+De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
+
+## Unreleased
+
+- De versie-informatie op Google Play en in TestFlight, en „Nieuw in deze versie” in de App Store, is er nu in het Nederlands, Engels, Duits en Frans
+- De webplanner noemt de start, tussenstops en het einde in het Duits en Nederlands zoals de apps („Zwischenstopp” en „Ende”, „einde”), net als de hulppagina's en de beschrijving in de App Store
+- De webplanner toont na een klik die een knooppunt, plek of plaats aan de route toevoegt een melding zoals de apps: maak het met één klik de start, een tussenstop of het einde
+- Een knooppunt onder of naast een brug telt niet meer als gepasseerd terwijl je over de brug rijdt: het volgende knooppunt wordt genoemd zodra je langs de route naar beneden bij het knooppunt komt
+- Terugrijden voorbij het zojuist gepasseerde knooppunt geeft nu een waarschuwing voor de verkeerde richting, bijvoorbeeld na omkeren bij een veerpont die niet vaart, in plaats van niets te zeggen tot je van de route af bent
+- Een routebestand of link die bij een vlag begint of eindigt en wordt geopend terwijl de app gesloten is, meldt niet meer dat de route afwijkt van de lijst en toont niet eerst „Geen route”: de route opent zodra de trajecten geladen zijn
+- Buiten de route eindigt de weg terug nu waar die de route verderop bereikt, en meldt de afslag de route op, in plaats van langs de route te leiden en erlangs terug naar het dichtstbijzijnde punt
+
+## 1.1.0
+
+- Plannen in de browser op knoopbyknoop.com/plan: de fiets- en wandelnetwerken op een grote kaart, gepland door knooppunten aan te klikken zoals in de app, met plaatsen, zoeken en veerponten; neem de route mee via de QR-code, als link, routebestand of GPX
+- Routelinks (knoopbyknoop.com/route/…) openen de route in de app, zoals een routebestand
+- Een routebestand dat wordt geopend terwijl de app gesloten is, opent nu ook als de app het andere netwerk het laatst toonde, en een geopende route valt niet meer deels onder de knoppen van de kaart
+- Nieuwe website op knoopbyknoop.com, in het Nederlands, Engels, Duits en Frans: wat de app doet, hulp, het privacybeleid en de gebruiksvoorwaarden
+- iPhone: het Dynamic Island snijdt het kleine hoeksymbool van de start, een tussenstop of het einde niet meer af, en toont de afstand groter, zonder breder of smaller te worden tijdens het aftellen

@@ -434,6 +434,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Screenshots show the current apps — by looking at the screenshots before starting Release store listing
 - Listing update — by a run of Release store listing: both consoles show the texts and screenshots, no build or release changed
 - No App Store Connect credentials for the listing — by a run of Release store listing without the App Store Connect secrets
+- Update ready for review — by the next run of Release store listing after a release: the App Store version shows "What's new in this version" in all four languages, and "Add for Review" asks for none of them
 
 ## store-screenshots
 

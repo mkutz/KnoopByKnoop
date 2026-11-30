@@ -4,14 +4,18 @@
 # the full changelog when some were left out. An entry too long on its own is cut with "…".
 # Counts characters, as Play does, so in Python: awk on macOS and Ubuntu counts bytes.
 #
-# Usage: release-notes.sh <version> | play-release-notes.sh [limit]
+# The pointer goes to [changelog], CHANGELOG.md by default, in that changelog's language.
+#
+# Usage: release-notes.sh <version> [changelog] | play-release-notes.sh [limit] [changelog]
 set -eu
 
 exec python3 -c '
 import sys
 
 limit = int(sys.argv[1])
-more = "More: github.com/mkutz/KnoopByKnoop/blob/main/CHANGELOG.md"
+changelog = sys.argv[2]
+label = {"CHANGELOG.de.md": "Mehr", "CHANGELOG.nl.md": "Meer", "CHANGELOG.fr.md": "Plus"}.get(changelog, "More")
+more = label + ": github.com/mkutz/KnoopByKnoop/blob/main/" + changelog
 entries = []
 for line in sys.stdin.read().splitlines():
     if line.startswith("- "):
@@ -32,4 +36,4 @@ for entry in entries:
 if not kept:
     kept = [entries[0][: budget - 1] + "…"]
 print("\n".join(kept + [more]))
-' "${1:-500}"
+' "${1:-500}" "${2:-CHANGELOG.md}"

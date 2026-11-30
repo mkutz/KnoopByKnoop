@@ -29,6 +29,10 @@ jobs:
       # The OpenSpec version the specs are written with; raise it together with the local one.
       - run: npx --yes @fission-ai/openspec@1.17.0 validate --all --no-interactive
 
+      # Here and not in Build, which skips pushes changing only Markdown, see `release-delivery`
+      # "Changelog in every store language".
+      - run: sh .github/scripts/changelog-languages-check.sh
+
       - uses: actions/setup-java@v6
         with:
           java-version: 21

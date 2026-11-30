@@ -28,6 +28,9 @@ jobs:
 
     outputs:
       release-notes: ${{ steps.release-notes.outputs.release-notes }}
+      release-notes-de: ${{ steps.release-notes.outputs.release-notes-de }}
+      release-notes-nl: ${{ steps.release-notes.outputs.release-notes-nl }}
+      release-notes-fr: ${{ steps.release-notes.outputs.release-notes-fr }}
       android: ${{ steps.credentials.outputs.android }}
       ios: ${{ steps.credentials.outputs.ios }}
 
@@ -93,13 +96,24 @@ jobs:
         name: Extract release notes
         env:
           VERSION: ${{ inputs.version }}
+        # From the changelog of every store language; a missing section stops the release here, see
+        # `release-delivery` "Release notes from the changelog".
         run: |
-          notes=$(sh .github/scripts/release-notes.sh "$VERSION")
-          {
-            echo "release-notes<<RELEASE_NOTES"
-            echo "$notes"
-            echo "RELEASE_NOTES"
-          } >> "$GITHUB_OUTPUT"
+          for language in en de nl fr; do
+            if [ "$language" = en ]; then
+              changelog=CHANGELOG.md
+              name=release-notes
+            else
+              changelog="CHANGELOG.$language.md"
+              name="release-notes-$language"
+            fi
+            notes=$(sh .github/scripts/release-notes.sh "$VERSION" "$changelog")
+            {
+              echo "$name<<RELEASE_NOTES"
+              echo "$notes"
+              echo "RELEASE_NOTES"
+            } >> "$GITHUB_OUTPUT"
+          done
 
       # The latest finished Build on main must have passed, and later commits may only change
       # Markdown, which Build skips (e.g. adding the CHANGELOG.md section for this release). Finished
@@ -135,6 +149,9 @@ jobs:
       version: ${{ inputs.version }}
       build-number: ${{ github.run_number }}
       release-notes: ${{ needs.check.outputs.release-notes }}
+      release-notes-de: ${{ needs.check.outputs.release-notes-de }}
+      release-notes-nl: ${{ needs.check.outputs.release-notes-nl }}
+      release-notes-fr: ${{ needs.check.outputs.release-notes-fr }}
     secrets: inherit
 
   ios:
@@ -145,4 +162,7 @@ jobs:
       version: ${{ inputs.version }}
       build-number: ${{ github.run_number }}
       release-notes: ${{ needs.check.outputs.release-notes }}
+      release-notes-de: ${{ needs.check.outputs.release-notes-de }}
+      release-notes-nl: ${{ needs.check.outputs.release-notes-nl }}
+      release-notes-fr: ${{ needs.check.outputs.release-notes-fr }}
     secrets: inherit

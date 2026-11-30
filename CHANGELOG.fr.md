@@ -1,0 +1,21 @@
+# Modifications
+
+La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
+
+## Unreleased
+
+- Les notes de version sur Google Play et dans TestFlight, et « Nouveautés » dans l'App Store, sont maintenant en français, anglais, allemand et néerlandais
+- Le planificateur web nomme le départ, les étapes et l'arrivée en allemand et en néerlandais comme les apps (« Zwischenstopp » et « Ende », « einde »), tout comme les pages d'aide et la description dans l'App Store
+- Le planificateur web affiche une note après un clic qui ajoute un point-nœud, un endroit ou un lieu à l'itinéraire, comme les apps : en faire le départ, une étape ou l'arrivée en un clic
+- Un point-nœud sous un pont ou à côté ne compte plus comme passé quand vous roulez sur le pont : le point-nœud suivant est annoncé une fois descendu jusqu'à lui le long de l'itinéraire
+- Revenir en arrière après le point-nœud qui vient d'être passé avertit maintenant du mauvais sens, par exemple après avoir fait demi-tour à un bac fermé, au lieu de ne rien dire jusqu'à être hors itinéraire
+- Un fichier ou un lien d'itinéraire qui commence ou finit à un drapeau, ouvert app fermée, ne dit plus que l'itinéraire diffère de la liste et n'affiche plus d'abord « Aucun itinéraire » : il s'ouvre une fois les tracés chargés
+- Hors itinéraire, le chemin du retour s'arrête maintenant là où il rejoint l'itinéraire plus loin et annonce le virage pour le prendre, au lieu de mener au-delà de l'itinéraire puis le long de celui-ci jusqu'à son point le plus proche
+
+## 1.1.0
+
+- Planifier dans le navigateur sur knoopbyknoop.com/plan : les réseaux vélo et randonnée sur une grande carte, planifiés en cliquant sur les points-nœuds comme dans l'app, avec les lieux, la recherche et les bacs ; emportez l'itinéraire en scannant son code QR, par lien, fichier d'itinéraire ou GPX
+- Les liens d'itinéraire (knoopbyknoop.com/route/…) ouvrent l'itinéraire dans l'app, comme un fichier d'itinéraire
+- Un fichier d'itinéraire ouvert app fermée s'ouvre aussi quand l'app affichait l'autre réseau en dernier, et un itinéraire ouvert n'est plus en partie caché sous les boutons de la carte
+- Nouveau site sur knoopbyknoop.com, en français, anglais, allemand et néerlandais : ce que fait l'app, l'aide, la politique de confidentialité et les conditions d'utilisation
+- iPhone : la Dynamic Island ne coupe plus le petit symbole d'angle du départ, d'une étape ou de l'arrivée, et affiche la distance en plus grand, sans changer de largeur pendant le décompte

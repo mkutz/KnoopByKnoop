@@ -1,0 +1,21 @@
+# Änderungen
+
+Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
+
+## Unreleased
+
+- Die Versionshinweise bei Google Play und in TestFlight sowie „Neu in dieser Version“ im App Store gibt es jetzt auf Deutsch, Englisch, Niederländisch und Französisch
+- Der Web-Planer nennt Start, Zwischenstopps und Ende auf Deutsch und Niederländisch so wie die Apps („Zwischenstopp“ und „Ende“, „einde“), ebenso die Hilfeseiten und die Beschreibung im App Store
+- Der Web-Planer zeigt nach einem Klick, der einen Knotenpunkt, Punkt oder Ort zur Route hinzufügt, einen Hinweis wie die Apps: mit einem Klick zum Start, Zwischenstopp oder Ende machen
+- Ein Knotenpunkt unter oder neben einer Brücke gilt beim Fahren über die Brücke nicht mehr als erreicht: der nächste Knotenpunkt wird angesagt, sobald du entlang der Route zu ihm hinunterkommst
+- Wer hinter dem gerade erreichten Knotenpunkt zurückfährt, wird jetzt vor der falschen Richtung gewarnt, z. B. nach dem Umkehren an einer geschlossenen Fähre, statt bis zum Verlassen der Route nichts zu hören
+- Eine Routendatei oder ein Link, der an einer Flagge beginnt oder endet und bei geschlossener App geöffnet wird, meldet nicht mehr, die Route weiche von der Liste ab, und zeigt nicht erst „Keine Route“: sie öffnet sich, sobald die Verläufe geladen sind
+- Abseits der Route endet der Weg zurück jetzt dort, wo er die Route voraus erreicht, und sagt das Abbiegen auf sie an, statt an der Route vorbei und an ihr entlang zum nächsten Punkt zurückzuführen
+
+## 1.1.0
+
+- Planen im Browser auf knoopbyknoop.com/plan: die Rad- und Wandernetze auf einer großen Karte, geplant durch Klicken auf Knotenpunkte wie in der App, mit Orten, Suche und Fähren; nimm die Route per QR-Code, als Link, Routendatei oder GPX mit
+- Routenlinks (knoopbyknoop.com/route/…) öffnen die Route in der App, wie eine Routendatei
+- Eine Routendatei, die bei geschlossener App geöffnet wird, öffnet sich auch, wenn die App zuletzt das andere Netz zeigte, und eine geöffnete Route liegt nicht mehr teils unter den Knöpfen der Karte
+- Neue Website auf knoopbyknoop.com, auf Deutsch, Englisch, Niederländisch und Französisch: was die App kann, Hilfe, Datenschutzerklärung und Nutzungsbedingungen
+- iPhone: die Dynamic Island schneidet das kleine Ecksymbol von Start, Zwischenstopp oder Ende nicht mehr ab und zeigt die Entfernung größer, ohne beim Herunterzählen die Breite zu ändern

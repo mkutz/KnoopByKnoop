@@ -38,4 +38,14 @@ actual=$(printf '%s\n' "- $(printf 'x%.0s' $(seq 1 200))" | sh "$script" 100)
 [ "$(chars "$actual")" -le 100 ] || fail "a long entry is cut to the limit, got $(chars "$actual")"
 case "$actual" in *"…"*) ;; *) fail "a cut entry ends with …" ;; esac
 
+# Scenario: Long release notes in German
+german='- Erster Eintrag mit einigen Wörtern darin, etwa vierzig
+- Zweiter Eintrag mit einigen Wörtern darin, etwa vierzig
+- Dritter Eintrag mit einigen Wörtern darin, etwa zweiundvierzig'
+actual=$(printf '%s\n' "$german" | sh "$script" 150 CHANGELOG.de.md)
+expected="- Erster Eintrag mit einigen Wörtern darin, etwa vierzig
+Mehr: github.com/mkutz/KnoopByKnoop/blob/main/CHANGELOG.de.md"
+[ "$actual" = "$expected" ] || fail "German entries and the pointer to CHANGELOG.de.md, got: $actual"
+[ "$(chars "$actual")" -le 150 ] || fail "German within the limit, got $(chars "$actual")"
+
 echo "play-release-notes.sh: all tests passed"

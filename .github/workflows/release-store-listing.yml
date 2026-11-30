@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       app-version:
-        description: App Store version to write to, e.g. 1.0.0; empty for the one being prepared
+        description: App Store version to write to, e.g. 1.2.0; empty for the newest in CHANGELOG.md
         type: string
         required: false
 
@@ -131,19 +131,24 @@ jobs:
             --rawfile key "$RUNNER_TEMP/AuthKey.p8" \
             '{key_id: $key_id, issuer_id: $issuer_id, key: $key}' > "$RUNNER_TEMP/api-key.json"
 
-      # Writes to the version being prepared, or to the given one; the log names it. Needs a key
-      # with the App Manager or Admin role, see CONTRIBUTING.md.
+      # Writes to the given version, or else to the newest released one in CHANGELOG.md, with its
+      # "What's new" in every store language from a copy of the metadata; the log names the version,
+      # see `store-listing` "What's new in every store language". Needs a key with the App Manager
+      # or Admin role, see CONTRIBUTING.md.
       - name: Upload the listing
         env:
           APP_VERSION: ${{ inputs.app-version }}
         run: |
-          set -- --app_version "$APP_VERSION"
-          [ -n "$APP_VERSION" ] || set --
+          metadata="$RUNNER_TEMP/metadata-ios"
+          cp -R fastlane/metadata/ios "$metadata"
+          version=$(sh .github/scripts/app-store-release-notes.sh "$APP_VERSION" "$metadata")
+          echo "App Store version: $version"
           fastlane deliver \
             --api_key_path "$RUNNER_TEMP/api-key.json" \
             --app_identifier com.knoopbyknoop \
             --platform ios \
-            --metadata_path fastlane/metadata/ios \
+            --app_version "$version" \
+            --metadata_path "$metadata" \
             --screenshots_path fastlane/screenshots/ios \
             --app_rating_config_path fastlane/metadata/ios/app_rating_config.json \
             --skip_binary_upload true \
@@ -151,5 +156,4 @@ jobs:
             --automatic_release false \
             --overwrite_screenshots true \
             --run_precheck_before_submit false \
-            --force true \
-            "$@"
+            --force true

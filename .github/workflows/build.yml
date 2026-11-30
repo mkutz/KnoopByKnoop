@@ -31,6 +31,10 @@ jobs:
 
       - run: sh .github/scripts/play-release-notes-test.sh
 
+      - run: sh .github/scripts/changelog-languages-check-test.sh
+
+      - run: sh .github/scripts/app-store-release-notes-test.sh
+
       - run: sh .github/scripts/check-workflow-secrets-test.sh
 
       - run: sh .github/scripts/ios-device-family-test.sh
