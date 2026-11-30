@@ -24,6 +24,6 @@ On 29 November the maintainer planned a loop along both banks of the Rhine in th
 
 ## Impact
 
-- `web` module: `Planner` keeps the note's state, built with the core's `TapOptions` and `TapChoice` (no core change). `PlannerPage` renders the note at the top of the panel, like the place card, with the badges from `Badges.kt`.
+- `web` module: `Planner` keeps the note's state, built with the core's `TapOptions` and `TapChoice` (no core change). `PlannerPage` renders the note on the map beside the added knot, as a MapLibre popup, with the badges from `Badges.kt`.
 - `website/content/<lang>/planner.properties`: the note's texts in English, German, Dutch and French.
 - Tests in `web/src/jsTest` (`PlannerTest`), and a hand check in `openspec/checked-by-hand.md`.

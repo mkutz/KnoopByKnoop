@@ -265,6 +265,40 @@ class MapView(
     setData("offer", pointsOf(point))
   }
 
+  private var notePopup: dynamic = null
+
+  /**
+   * Shows [content] in a popup beside [at], or removes it when `null`, see `web-planner` "Changing
+   * what a clicked knot became". The planner decides when it closes, and it doesn't take the focus.
+   */
+  fun showNote(content: HTMLElement?, at: GeoPoint?) {
+    if (content == null || at == null) {
+      notePopup?.remove()
+      notePopup = null
+      return
+    }
+    val popup =
+      notePopup
+        ?: run {
+          val library = maplibregl
+          val options =
+            json(
+              "closeButton" to false,
+              "closeOnClick" to false,
+              "closeOnMove" to false,
+              "focusAfterOpen" to false,
+              "offset" to 24,
+              "maxWidth" to "min(340px, calc(100vw - 32px))",
+              "className" to "tap-note-popup",
+            )
+          js("new library.Popup(options)")
+        }
+    popup.setLngLat(arrayOf(at.longitude, at.latitude))
+    popup.setDOMContent(content)
+    if (notePopup == null) popup.addTo(map)
+    notePopup = popup
+  }
+
   fun fit(bounds: GeoBounds, maxZoom: Double = 15.0) {
     map.fitBounds(
       arrayOf(

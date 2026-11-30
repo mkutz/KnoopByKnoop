@@ -386,7 +386,7 @@ class PlannerPage(private val root: HTMLElement) {
     // Each part on its own, so one that fails to draw leaves the others.
     val parts: List<() -> Element?> =
       listOf(
-        { card?.let { cardOf(it) } ?: planner.note?.let { noteOf(it) } },
+        { card?.let { cardOf(it) } },
         { route() },
         { handOff() },
         { placesSwitch() },
@@ -504,7 +504,20 @@ class PlannerPage(private val root: HTMLElement) {
     noteTimer = null
     if (note == null) {
       noteAnnouncer.textContent = ""
+      mapView.showNote(null, null)
       return
+    }
+    // After a choice the note is drawn anew: the focus goes back to the chosen button.
+    val focused =
+      (document.activeElement as? HTMLElement)
+        ?.takeIf { it.closest(".tap-note") != null }
+        ?.getAttribute("aria-label")
+    val content = noteOf(note)
+    mapView.showNote(content, GeoPoint(note.knot.latitude, note.knot.longitude))
+    focused?.let { label ->
+      (content.querySelector("button[aria-label=\"$label\"]") as? HTMLElement)
+        ?.asDynamic()
+        ?.focus(json("preventScroll" to true))
     }
     noteAnnouncer.textContent = noteLine(note)
     startNoteTimer()
@@ -520,7 +533,7 @@ class PlannerPage(private val root: HTMLElement) {
       window.setTimeout(
         {
           noteTimer = null
-          val shown = panel.querySelector(".tap-note")
+          val shown = document.querySelector(".tap-note")
           val used = shown != null && (shown.matches(":hover") || shown.matches(":focus-within"))
           if (!used) planner.closeNote()
         },
