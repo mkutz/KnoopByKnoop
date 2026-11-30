@@ -137,7 +137,7 @@ While navigating, the panel's header SHALL show what to look for on the signs, a
 - **THEN** it announces "At 45 follow 12, 150 m"
 
 ### Requirement: Passing a knot
-A knot SHALL count as passed when the rider comes within 30 m of it, of any of the nodes it is tagged on. Passing the next knot SHALL make the knot after it the next knot and SHALL be announced with the next two knots, e.g. "Next 12, then 31". When the rider comes within 30 m of several consecutive knots of the route at once, all of them SHALL count as passed, and one announcement SHALL name the knot after the last of them.
+A knot SHALL count as passed when the rider comes within 30 m of it, of any of the nodes it is tagged on. With the network's courses, while on route, the next knot SHALL count as passed only once the rider has also come along the course of the leg to it, or of one of its signposts, to within 30 m of the course's end, where that end is at the node they came near; the place along the course SHALL be followed as the rider rides, so being near the knot on a bridge or ramp above or beside it does not count. Passing the next knot SHALL make the knot after it the next knot and SHALL be announced with the next two knots, e.g. "Next 12, then 31". When the rider comes within 30 m of several consecutive knots of the route at once, all of them SHALL count as passed, and one announcement SHALL name the knot after the last of them.
 
 #### Scenario: Passing the next knot
 - **WHEN** the rider heading to 45 on the route 24, 45, 12, 31 comes within 30 m of 45
@@ -166,6 +166,18 @@ A knot SHALL count as passed when the rider comes within 30 m of it, of any of t
 #### Scenario: Passing a merged knot that is not on the route
 - **WHEN** knot 77, not on the route, is tagged on two nodes, and the rider heading to 45 comes within 30 m of the node that is not 77's position on the map
 - **THEN** the app says "Off route, next 45" with the distance and direction to 45
+
+#### Scenario: On the bridge above the knot
+- **WHEN** the rider heading to 83 rides over a bridge that passes within 20 m of 83, and the course goes on over the bridge and down a ramp to 83
+- **THEN** 83 does not count as passed on the bridge, and counts as passed when they come down the ramp to it, with "Next 15" then
+
+#### Scenario: Passing on the course
+- **WHEN** the rider heading to 45 follows the course of the leg and comes within 30 m of 45
+- **THEN** 45 counts as passed as before
+
+#### Scenario: Passing off route
+- **WHEN** the rider is off route and comes within 30 m of the next knot 45 by another way
+- **THEN** 45 counts as passed, as it is not on the course that is followed
 
 ### Requirement: Reminder before a knot
 When the rider comes within 200 m of the next knot, the app SHALL remind them of the number to follow there, e.g. "45 ahead, then 12". The reminder SHALL be given once per knot.
