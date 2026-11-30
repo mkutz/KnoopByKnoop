@@ -33,6 +33,6 @@ The iPhone log of 29 November has "83 ahead" at 14:28:58 and "Next 15, then 19" 
 
 ## Risks / Trade-offs
 
-- [A course whose end is more than 30 m from the knot's node, e.g. a knot node set beside the path] → only nodes at the course's end get the extra check; the 30 m around the end covers usual offsets. Checked across all knots of the published data by a pipeline query in task 1.2: count the knots whose course ends lie more than 30 m from their nodes.
+- [A course whose end is more than 30 m from the knot's node, e.g. a knot node set beside the path] → only nodes at the course's end get the extra check; the 30 m around the end covers usual offsets. Checked across all knots of the published cycling data of 2026-11-23 in task 1.2: none of the 63,854 course ends of its 20,586 knots lies more than 30 m from all of its knot's nodes.
 - [Coarse positions with the screen off, 100 m apart] → the followed place can lag. The check uses the line between fixes like `entered`, so a fix after the knot on the next leg's course also counts, via "Passing a double knot"-like handling: the knot is passed when the rider is on the next leg's course beyond it.
 - [Recorded rides change] → reviewed; a pass a few metres later is expected.

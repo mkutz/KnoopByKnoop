@@ -5,6 +5,9 @@ import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -177,6 +180,35 @@ internal class Polyline(val points: List<GeoPoint>, knownMeters: List<Double>? =
       pointBetween(points[bestIndex], points[bestIndex + 1], bestShare),
       bestDistance,
     )
+  }
+
+  /**
+   * The place nearest to [position] between [from] and [to] meters along the line, both clamped to
+   * its ends: where a line passes near itself, as a course over a bridge and down to below it, the
+   * place near where the rider was.
+   */
+  fun nearest(position: GeoPoint, from: Double, to: Double): OnLine {
+    val start = from.coerceIn(0.0, length)
+    val end = to.coerceIn(start, length)
+    if (points.size == 1 || length == 0.0) return nearest(position)
+    val flat = FlatProjection(position)
+    var best: OnLine? = null
+    for (index in 0 until points.lastIndex) {
+      val segmentStart = meters[index]
+      val segmentEnd = meters[index + 1]
+      if (segmentEnd < start || segmentStart > end || segmentEnd == segmentStart) continue
+      val step = segmentEnd - segmentStart
+      val (share, _) = flat.nearestOnSegment(points[index], points[index + 1])
+      val along =
+        (segmentStart + step * share).coerceIn(max(start, segmentStart), min(end, segmentEnd))
+      val place = pointBetween(points[index], points[index + 1], (along - segmentStart) / step)
+      val distance = hypot(flat.x(place), flat.y(place))
+      if (best == null || distance < best.distance) {
+        best = OnLine(along, along / length, place, distance)
+      }
+    }
+    return best
+      ?: OnLine(start, start / length, pointAt(start), distanceMeters(position, pointAt(start)))
   }
 
   /** How far [position] is from the line, without the meters along it. */

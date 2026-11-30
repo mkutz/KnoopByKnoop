@@ -239,7 +239,7 @@
 238 50.78933,7.19933 ±5 | LIVE | At 02 follow 28 slightly to the left, 255 m | 255 m to 02
 239 50.78937,7.19921 ±5 | LIVE | At 02 follow 28 slightly to the left, 246 m | 255 m to 02
 240 50.78942,7.19909 ±5 | LIVE | At 02 follow 28 slightly to the left, 237 m | 255 m to 02
-241 50.78946,7.19896 ±5 | NEXT Next 28 | LIVE | 28 is the end, 2.6 km | 2.8 km to the end
-242 50.78951,7.19884 ±5 | LIVE | 28 is the end, 2.6 km | 2.6 km to the end
+241 50.78946,7.19896 ±5 | LIVE | At 02 follow 28 slightly to the left, 228 m | 255 m to 02
+242 50.78951,7.19884 ±5 | NEXT Next 28 | LIVE | 28 is the end, 2.6 km | 2.8 km to the end
 243 50.78958,7.19879 ±5 | LIVE | 28 is the end, 2.6 km | 2.6 km to the end
 244 50.78967,7.19877 ±5 | LIVE | 28 is the end, 2.6 km | 2.6 km to the end

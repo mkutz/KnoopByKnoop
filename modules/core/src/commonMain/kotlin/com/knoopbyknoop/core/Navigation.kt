@@ -193,6 +193,13 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     val speechLanguage: Language,
     /** Where the line back to the route ends, kept while off route, see [wayToRoute]. */
     val rejoin: RouteProgress.Rejoin? = null,
+    /**
+     * The meters the rider has come along the current leg's course and each of its signpost
+     * courses, in the order of [legLines], followed fix by fix, see `knot-navigation` "Passing a
+     * knot"; empty right after passing a knot, `null` off route, without courses and before the
+     * first knot.
+     */
+    val coursePlaces: List<Double>? = null,
   )
 
   /**
@@ -223,6 +230,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
           route.line(place, index, pace.metersPerSecond, fix.timeMillis, localTime, language),
         linePlace = place,
         directionWatch = null,
+        coursePlaces = listOf(),
       )
 
   val knots: List<Knot>
@@ -896,7 +904,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     if (fix.accuracyMeters > PRECISE_ACCURACY_METERS) return updateCoarse(fix, visible)
     // Each step starts from the navigation the one before it gave; `this` is the navigation before
     // the fix.
-    val start = forgetPassedKnot(fix)
+    val start = forgetPassedKnot(fix).followingCourses(fix)
     val passedIndex = start.passedRouteIndex(fix)
     val step =
       Step(start)
@@ -1228,6 +1236,75 @@ class Navigation private constructor(private val setup: RideSetup, private val s
   }
 
   /**
+   * The current leg's course and its signpost courses, see [RideState.coursePlaces]; empty off
+   * route, without courses and before the first knot.
+   */
+  private fun legLines(): List<Polyline> {
+    if (offRoute || arrived || nextIndex == 0) return listOf()
+    val leg = nextIndex - 1
+    val course = courses?.getOrNull(leg)?.takeIf { it.size >= 2 } ?: return listOf()
+    return (listOf(course) + signpostCourses.getOrElse(leg) { listOf() }.filter { it.size >= 2 })
+      .map(::Polyline)
+  }
+
+  /**
+   * This navigation with the places along the current leg's courses followed to [fix]: each near
+   * the place before, so it does not jump where a course passes near itself, as over a bridge and
+   * down to below it; where the rider is only near another part of the course, as after a short
+   * cut, there; off them, the nearest place near the one before. Starts at the place nearest to
+   * [fix], or at the start after passing a knot.
+   */
+  private fun followingCourses(fix: Fix): Navigation {
+    val lines = legLines()
+    if (lines.isEmpty())
+      return if (coursePlaces == null) this else with { it.copy(coursePlaces = null) }
+    val position = GeoPoint(fix.latitude, fix.longitude)
+    // Right after passing a knot, the rider is at the start of the leg's courses.
+    val before =
+      coursePlaces
+        ?.let { places -> if (places.isEmpty()) lines.map { 0.0 } else places }
+        ?.takeIf { it.size == lines.size }
+    val moved = lastPreciseFix?.let { distanceBetween(it, fix) } ?: 0.0
+    val reach = moved * PLACE_JUMP_RATIO + PLACE_JUMP_METERS
+    val places = lines.mapIndexed { index, line ->
+      val nearest = line.nearest(position)
+      val last = before?.get(index) ?: return@mapIndexed nearest.meters
+      val near = line.nearest(position, last - reach, last + reach)
+      when {
+        near.distance <= ON_COURSE_METERS -> near.meters
+        nearest.distance <= ON_COURSE_METERS -> nearest.meters
+        else -> near.meters
+      }
+    }
+    return with { it.copy(coursePlaces = places) }
+  }
+
+  private val coursePlaces: List<Double>?
+    get() = state.coursePlaces
+
+  /**
+   * Whether the rider at [fix] reached the next knot along the course, see `knot-navigation`
+   * "Passing a knot": near one of its nodes where a course of the leg ends, and come along that
+   * course to within [PASS_RADIUS_METERS] of its end. `null` where this does not decide: off route,
+   * without courses, away from the knot, and near a node where no course of the leg ends.
+   */
+  private fun reachedAlongCourse(fix: Fix): Boolean? {
+    val places = coursePlaces ?: return null
+    val lines = legLines().takeIf { it.size == places.size } ?: return null
+    val knot = knots[nextIndex]
+    if (knot.id == passedKnot?.id) return null
+    val near = nodesNear(fix, knot)
+    if (near.isEmpty()) return null
+    val ending =
+      lines.indices.filter { index ->
+        val end = lines[index].points.last()
+        near.any { distanceMeters(it, end) <= PASS_RADIUS_METERS }
+      }
+    if (ending.isEmpty()) return null
+    return ending.any { places[it] >= lines[it].length - PASS_RADIUS_METERS }
+  }
+
+  /**
    * The position of the last route knot passed with [fix], or `null`: the first one from the next
    * one that [fix] entered, and the knots right after it that [fix] is within the circle of, as at
    * a double knot. The end of a round trip only counts once the knots before it are passed, so
@@ -1235,6 +1312,11 @@ class Navigation private constructor(private val setup: RideSetup, private val s
    * riding around at a knot does not skip ahead to it.
    */
   private fun passedRouteIndex(fix: Fix): Int? {
+    // Near the next knot on route with courses, only coming along the course passes it, and no
+    // later knot is skipped to meanwhile.
+    reachedAlongCourse(fix)?.let { reached ->
+      return if (reached) lastWithin(knots, nextIndex, knots.lastIndex, fix) else null
+    }
     val roundTrip = knots.size > 2 && knots.first().id == knots.last().id
     val entered =
       // On the way to the start, only the start counts, see `knot-navigation` "Skipping ahead".
@@ -1260,16 +1342,26 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     val previous = lastPreciseFix
     if (previous != null && distanceToNearestNode(previous, knot) <= PASS_RADIUS_METERS)
       return false
-    val line =
-      previous?.takeIf { fix.timeMillis - it.timeMillis <= LINE_MAX_MILLIS }
-        ?: return distanceToNearestNode(fix, knot) <= PASS_RADIUS_METERS
-    return knot.reachPositions.any { position ->
-      distanceToLine(
-        position.latitude,
-        position.longitude,
-        GeoPoint(line.latitude, line.longitude),
-        GeoPoint(fix.latitude, fix.longitude),
-      ) <= PASS_RADIUS_METERS
+    return nodesNear(fix, knot).isNotEmpty()
+  }
+
+  /**
+   * The nodes of [knot] within [PASS_RADIUS_METERS] of [fix], checked on the line from the previous
+   * precise fix as in [entered].
+   */
+  private fun nodesNear(fix: Fix, knot: Knot): List<GeoPoint> {
+    val line = lastPreciseFix?.takeIf { fix.timeMillis - it.timeMillis <= LINE_MAX_MILLIS }
+    return knot.reachPositions.filter { position ->
+      if (line == null)
+        distanceMeters(position.latitude, position.longitude, fix.latitude, fix.longitude) <=
+          PASS_RADIUS_METERS
+      else
+        distanceToLine(
+          position.latitude,
+          position.longitude,
+          GeoPoint(line.latitude, line.longitude),
+          GeoPoint(fix.latitude, fix.longitude),
+        ) <= PASS_RADIUS_METERS
     }
   }
 

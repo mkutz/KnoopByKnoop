@@ -204,6 +204,80 @@ class NavigationTest {
     )
   }
 
+  /**
+   * The course 24-45 on a bridge 15 m north of the road, past 45 to 1150 m, down a ramp and back
+   * west below the bridge to 45.
+   */
+  private val bridgeOver45
+    get() =
+      withCourse24To45(
+        0.0 to 0.0,
+        50.0 to 15.0,
+        1150.0 to 15.0,
+        1150.0 to 0.0,
+        1000.0 to 0.0,
+      )
+
+  @Test
+  fun `On the bridge above the knot - passed only down the ramp`() {
+    val started = start(east = 0.0, geometry = bridgeOver45).navigation
+    val (onBridge, bridgeNotices) =
+      started.ride(*(1..28).map { fix(it * 40.0, north = 15.0) }.toTypedArray())
+
+    assertEquals(knot45, onBridge.nextKnot)
+    assertFalse(onBridge.offRoute)
+    assertTrue(bridgeNotices.none { it.kind == NoticeKind.NEXT }, bridgeNotices.toString())
+
+    val (down, downNotices) =
+      onBridge.ride(fix(1150.0, north = 15.0), fix(1150.0), fix(1110.0), fix(1070.0))
+    assertEquals(knot45, down.nextKnot)
+    assertTrue(downNotices.none { it.kind == NoticeKind.NEXT }, downNotices.toString())
+
+    val (at45, notices) = down.ride(fix(1030.0), fix(1000.0))
+    assertEquals(knot12, at45.nextKnot)
+    assertEquals(
+      listOf("Next 12, then 31"),
+      notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+  }
+
+  @Test
+  fun `Passing on the course - passed within 30 m of the knot`() {
+    val (navigation, notices) =
+      start(east = 0.0, geometry = bridgeOver45)
+        .navigation
+        .ride(
+          fix(1150.0, north = 15.0),
+          fix(1150.0),
+          fix(1110.0),
+          fix(1070.0),
+          fix(1025.0),
+        )
+
+    assertEquals(knot12, navigation.nextKnot)
+    assertEquals(
+      listOf("Next 12, then 31"),
+      notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+  }
+
+  @Test
+  fun `Passing off route - passed within 30 m of the knot`() {
+    val (navigation, notices) =
+      start(east = 0.0, geometry = bridgeOver45)
+        .navigation
+        .ride(
+          fix(300.0, north = 15.0),
+          fix(500.0, north = 200.0),
+          fix(1000.0, north = 200.0),
+          fix(1000.0, north = 100.0),
+          fix(1000.0, north = 10.0),
+        )
+
+    assertEquals(knot12, navigation.nextKnot)
+    assertTrue(notices.last().text.startsWith("Back on route, next 12"), notices.toString())
+  }
+
   @Test
   fun `a knot passed between two fixes 40 m apart`() {
     val (navigation, _) =

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A knot under or beside a bridge no longer counts as passed while riding over the bridge: the next knot is told once you come down to it along the route
 - Riding back past the knot just passed now warns of the wrong direction, e.g. after turning back at a closed ferry, instead of saying nothing until off route
 - A route file or link starting or ending at a flag, opened while the app was closed, no longer says the route differs from the file's list or shows "No route" first: it opens once the courses have loaded
 - Off route, the way back now ends where it meets the route ahead and tells the turn onto it, instead of leading past the route and back along it to its nearest point

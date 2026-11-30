@@ -1,0 +1,7 @@
+# Rhine at Lülsdorf, 27 → 83 → 15 as on the ride of 2026-11-29: the course of 27 → 83 comes over a
+# bridge beside 83 and down a ramp to it; 83 must not count as passed on the bridge ("reached it
+# horizontally, but not vertically").
+area rhine-luelsdorf
+route 249707327 796289866 248902813
+along 0 1
+leg 1 0 300

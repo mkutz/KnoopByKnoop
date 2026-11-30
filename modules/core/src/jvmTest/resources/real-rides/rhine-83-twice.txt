@@ -425,19 +425,19 @@
 424 50.76708,7.10487 ±5 | LIVE | At 83 follow 30 to the left, 172 m | 212 m to 83
 425 50.76713,7.10475 ±5 | LIVE | At 83 follow 30 to the left, 162 m | 212 m to 83
 426 50.76719,7.10464 ±5 | LIVE | At 83 follow 30 to the left, 152 m | 212 m to 83
-427 50.76724,7.10453 ±5 | NEXT Next 30 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-428 50.76730,7.10441 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-429 50.76735,7.10430 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-430 50.76741,7.10418 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-431 50.76746,7.10406 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-432 50.76751,7.10395 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-433 50.76756,7.10383 ±5 | LIVE | 30 is the end, 2.8 km | 2.9 km to the end
-434 50.76756,7.10386 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-435 50.76753,7.10400 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-436 50.76749,7.10413 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-437 50.76746,7.10426 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-438 50.76742,7.10439 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
-439 50.76739,7.10453 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
+427 50.76724,7.10453 ±5 | LIVE | At 83 follow 30 to the left, 142 m | 212 m to 83
+428 50.76730,7.10441 ±5 | LIVE | At 83 follow 30 to the left, 131 m | 212 m to 83
+429 50.76735,7.10430 ±5 | LIVE | At 83 follow 30 to the left, 121 m | 212 m to 83
+430 50.76741,7.10418 ±5 | LIVE | At 83 follow 30 to the left, 111 m | 111 m to 83
+431 50.76746,7.10406 ±5 | LIVE | At 83 follow 30 to the left, 101 m | 111 m to 83
+432 50.76751,7.10395 ±5 | LIVE | At 83 follow 30 to the left, 91 m | 111 m to 83
+433 50.76756,7.10383 ±5 | LIVE | At 83 follow 30 to the left, 81 m | 111 m to 83
+434 50.76756,7.10386 ±5 | LIVE | At 83 follow 30 to the left, 71 m | 111 m to 83
+435 50.76753,7.10400 ±5 | LIVE | At 83 follow 30 to the left, 61 m | 111 m to 83
+436 50.76749,7.10413 ±5 | LIVE | At 83 follow 30 to the left, 51 m | 111 m to 83
+437 50.76746,7.10426 ±5 | LIVE | At 83 follow 30 to the left, 40 m | 111 m to 83
+438 50.76742,7.10439 ±5 | LIVE | At 83 follow 30 to the left, 30 m | 111 m to 83
+439 50.76739,7.10453 ±5 | NEXT Next 30 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
 440 50.76741,7.10458 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
 441 50.76749,7.10452 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
 442 50.76757,7.10447 ±5 | LIVE | 30 is the end, 2.9 km | 2.9 km to the end
