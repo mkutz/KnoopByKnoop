@@ -1,7 +1,7 @@
 Knoop by Knoop plant und navigiert Touren auf den Knotenpunktnetzen: den nummerierten Kreuzungen zum Radfahren und Wandern in den Niederlanden, in Belgien und in Nordrhein-Westfalen.
 
 PLANEN DURCH ANTIPPEN
-Tippe einen Knotenpunkt als Start an, einen weiteren als Ziel, und die Route folgt dazwischen dem Netz, entlang der echten Wege. Füge überall Stopps hinzu, verschiebe oder entferne sie und mache jede Änderung rückgängig. Suche einen Ort oder zeig dir die Knotenpunkte in deiner Nähe. Die Wegpunktliste nennt den Ort jedes Knotenpunkts, wie ein handgeschriebener Knotenzettel.
+Tippe einen Knotenpunkt als Start an, einen weiteren als Ende, und die Route folgt dazwischen dem Netz, entlang der echten Wege. Füge überall Stopps hinzu, verschiebe oder entferne sie und mache jede Änderung rückgängig. Suche einen Ort oder zeig dir die Knotenpunkte in deiner Nähe. Die Wegpunktliste nennt den Ort jedes Knotenpunkts, wie ein handgeschriebener Knotenzettel.
 
 KNOTEN FÜR KNOTEN FAHREN
 Unterwegs sagt dir die App die Nummer, der du am nächsten Knotenpunkt folgst, per Sprache und auf dem Sperrbildschirm. So kann der Bildschirm aus bleiben, und der Akku hält. Sie warnt, wenn du die Route verlässt oder in die falsche Richtung fährst, führt dich zurück und zeigt knifflige Kreuzungen, bevor du dort bist.

@@ -1,7 +1,7 @@
 Knoop by Knoop plant en navigeert ritten op de knooppuntnetwerken: de genummerde kruispunten voor fietsen en wandelen in Nederland, België en Noordrijn-Westfalen.
 
 PLANNEN DOOR TE TIKKEN
-Tik een knooppunt aan als start, een ander als eindpunt, en de route volgt het netwerk daartussen, langs de echte paden. Voeg overal tussenstops toe, verplaats of verwijder ze en maak elke wijziging ongedaan. Zoek een plaats of toon de knooppunten bij jou in de buurt. De lijst met routepunten noemt het dorp van elk knooppunt, als een handgeschreven knooppuntenlijst.
+Tik een knooppunt aan als start, een ander als einde, en de route volgt het netwerk daartussen, langs de echte paden. Voeg overal tussenstops toe, verplaats of verwijder ze en maak elke wijziging ongedaan. Zoek een plaats of toon de knooppunten bij jou in de buurt. De lijst met routepunten noemt het dorp van elk knooppunt, als een handgeschreven knooppuntenlijst.
 
 KNOOP VOOR KNOOP
 Onderweg zegt de app je het nummer om te volgen bij het volgende knooppunt, gesproken en op het vergrendelscherm. Zo kan het scherm uit blijven en houdt de batterij het vol. Ze waarschuwt als je de route verlaat of de verkeerde kant op rijdt, leidt je terug en toont lastige kruispunten voordat je er bent.

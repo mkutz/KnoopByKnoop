@@ -6,7 +6,7 @@ Knoop by Knoop plant en navigeert routes op de knooppuntnetwerken: de genummerde
 ## Een route plannen
 
 - Kies bovenaan de kaart **Fietsen** of **Wandelen**.
-- Tik een genummerd knooppunt aan als start, dan een ander als eindpunt. De route volgt het netwerk daartussen, langs de echte paden.
+- Tik een genummerd knooppunt aan als start, dan een ander als einde. De route volgt het netwerk daartussen, langs de echte paden.
 - Tik meer knooppunten aan om tussenstops toe te voegen; elke stop komt waar hij op de route past. Verplaats of verwijder stops in de lijst met knooppunten, en maak met **Ongedaan maken** elke wijziging ongedaan.
 - Met **Plaats zoeken** vind je een dorp of bezienswaardigheid, **Dichtstbijzijnde knooppunten** toont die om je heen.
 - Het paneel toont de lengte van de route en de knooppunten in rijvolgorde, elk met het dorp waarin het ligt.

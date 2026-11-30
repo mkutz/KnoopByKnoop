@@ -6,7 +6,7 @@ Knoop by Knoop plant und navigiert Touren auf den Knotenpunktnetzen: den nummeri
 ## Eine Tour planen
 
 - Wähle oben auf der Karte **Radfahren** oder **Wandern**.
-- Tippe einen nummerierten Knotenpunkt als Start an, dann einen weiteren als Ziel. Die Route folgt dazwischen dem Netz, auf den tatsächlichen Wegen.
+- Tippe einen nummerierten Knotenpunkt als Start an, dann einen weiteren als Ende. Die Route folgt dazwischen dem Netz, auf den tatsächlichen Wegen.
 - Tippe weitere Knotenpunkte an, um Zwischenstopps hinzuzufügen; jeder kommt dahin, wo er auf der Route passt. In der Liste der Knotenpunkte verschiebst oder entfernst du Stopps, und **Rückgängig** nimmt jede Änderung zurück.
 - Mit **Ort suchen** findest du einen Ort oder eine Sehenswürdigkeit, **Nächste Knotenpunkte** zeigt die um dich herum.
 - Das Feld unten zeigt die Länge der Route und die Knotenpunkte in Fahrtrichtung, jeweils mit dem Ort, in dem sie liegen.
