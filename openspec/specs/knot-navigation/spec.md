@@ -1125,7 +1125,7 @@ While navigating, the map SHALL show the course to the next knot thick and with 
 - **THEN** the route is drawn as while planning, with arrows along all of it
 
 ### Requirement: Riding the wrong way
-While navigating with the network's courses, a rider within 30 m of the course of the current leg who has ridden at least 150 m back along it from the furthest place they reached on that leg, and has moved at least 100 m in a straight line from that place, SHALL be told they are riding the wrong way. The app SHALL say it once and show it until they turn around, pass the next knot or leave the course. It SHALL NOT plan a new route.
+While navigating with the network's courses, a rider within 30 m of the course of the current leg who has ridden at least 150 m back along it from the furthest place they reached on that leg, and has moved at least 100 m in a straight line from that place, SHALL be told they are riding the wrong way. The same SHALL apply on the course of the previous leg after passing a knot: a rider within 30 m of that course, and not within 30 m of the current leg's course, who has ridden at least 150 m back along it away from the knot just passed, and has moved at least 100 m in a straight line from the furthest place they reached, SHALL be told they are riding the wrong way, naming the next knot. The app SHALL say it once and show it until they turn around, pass the next knot or leave the course. It SHALL NOT plan a new route.
 
 #### Scenario: Riding back along the route
 - **WHEN** the rider heading to 28 joined the route 2.0 km before 28 and has ridden 150 m back along it, away from 28
@@ -1182,6 +1182,22 @@ While navigating with the network's courses, a rider within 30 m of the course o
 #### Scenario: Without geometry
 - **WHEN** the network's courses are not installed
 - **THEN** the app does not say they ride the wrong way
+
+#### Scenario: Turning back after the last knot
+- **WHEN** the rider passed 20, the next leg is the ferry to 21, and they turn around and ride 150 m back along the course 19 → 20, away from 20
+- **THEN** the app says "Wrong direction, turn around, next 21" once and shows the wrong-direction header
+
+#### Scenario: Turning around again after the last knot
+- **WHEN** that rider turns around and rides 50 m back towards 20
+- **THEN** the app says "Back on route, next 21"
+
+#### Scenario: Leaving the previous course
+- **WHEN** that rider, riding the wrong way, gets more than 100 m away from the courses of the route
+- **THEN** the app says they are off route, as on any other way off the course
+
+#### Scenario: Just past a knot and back
+- **WHEN** the rider passes 20 and rides 100 m back along 19 → 20, e.g. to read the signpost, and goes on
+- **THEN** the app says nothing
 
 ### Requirement: Leaving the guided way
 When the rider is more than 30 m from the guided way on two location fixes in a row, the app SHALL find a new way from their position and riding direction, at most once every 10 seconds. It SHALL keep the last way until it has a new one. While the rider is more than 15 m from the way, the distances shown SHALL include how far they are from it, and the line on the map SHALL start at the rider.
