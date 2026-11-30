@@ -7,8 +7,10 @@ import com.knoopbyknoop.core.PlanningSession
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteFile
 import com.knoopbyknoop.core.RouteSummary
+import com.knoopbyknoop.core.WaypointRole
 import com.knoopbyknoop.web.TestNetwork.K02
 import com.knoopbyknoop.web.TestNetwork.K12
+import com.knoopbyknoop.web.TestNetwork.K29
 import com.knoopbyknoop.web.TestNetwork.K34
 import com.knoopbyknoop.web.TestNetwork.K40
 import com.knoopbyknoop.web.TestNetwork.K73
@@ -129,6 +131,106 @@ class PlannerTest {
     assertEquals(spot.latitude, point.latitude, 1e-9)
     assertTrue(planner.session!!.route!!.summary is RouteSummary.Complete)
     assertTrue(source.squareLoads > 0, "path data around the route is asked for")
+  }
+
+  // Requirement: Changing what a clicked knot became
+
+  /** The refs of each choice's preview, the knot it is about marked with `*`. */
+  private val Planner.previews: List<String>
+    get() =
+      note!!.choices.map { choice ->
+        choice.preview.knots.withIndex().joinToString(" ") { (index, routeKnot) ->
+          routeKnot.knot.ref + if (index == choice.preview.highlighted) "*" else ""
+        }
+      }
+
+  @Test
+  fun `Note after a click - what 29 became and the three roles`() = runTest {
+    val planner = ready()
+    planner.clickOn(K02)
+    planner.clickOn(K83)
+    assertNull(planner.note, "the first two clicks make the start and the end")
+
+    planner.clickOn(K29)
+
+    val note = assertNotNull(planner.note)
+    assertEquals("29", note.knot.ref)
+    assertEquals(WaypointRole.STOP, note.role)
+    assertEquals(
+      listOf(WaypointRole.START, WaypointRole.STOP, WaypointRole.END),
+      note.choices.map { it.role },
+    )
+    assertEquals(listOf(false, true, false), note.choices.map { it.current })
+    assertEquals(
+      listOf(listOf("29", "02", "83"), listOf("02", "29", "83"), listOf("02", "83", "29")),
+      note.choices.map { choice -> choice.session.waypoints.map { it.ref } },
+    )
+    // Start and end show what changes; the stop shows the route around 29, as in the apps.
+    assertEquals(listOf("29* 02", "28 29* 30", "83 29*"), planner.previews)
+  }
+
+  @Test
+  fun `Stop made the end - one edit, the note stays with the end selected`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K29).forEach { planner.clickOn(it) }
+
+    planner.choose(planner.note!!.choices.single { it.role == WaypointRole.END })
+
+    assertEquals(listOf("02", "83", "29"), planner.waypoints)
+    assertEquals(WaypointRole.END, planner.note!!.role)
+    assertEquals(listOf(false, false, true), planner.note!!.choices.map { it.current })
+    planner.undo()
+    assertEquals(listOf("02", "29", "83"), planner.waypoints)
+    assertNull(planner.note)
+  }
+
+  @Test
+  fun `Note for an added spot - added as the end, previewed with the flag`() = runTest {
+    val planner = ready()
+    planner.clickOn(K02)
+    planner.clickOn(K83)
+    val spot = TestNetwork.position(-8_600.0, 300.0)
+
+    val offer = assertIs<Clicked.Offer>(planner.click(spot.latitude, spot.longitude, 30.0, null))
+    assertNull(planner.note)
+    planner.add(offer.offer)
+
+    val note = assertNotNull(planner.note)
+    assertTrue(note.knot.isRoutePoint)
+    assertEquals(WaypointRole.END, note.role)
+    val end = note.choices.single { it.role == WaypointRole.END }.preview
+    assertTrue(end.knots[end.highlighted].knot.isRoutePoint)
+  }
+
+  @Test
+  fun `Note replaced by the next click - the note of the knot clicked last`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K29).forEach { planner.clickOn(it) }
+
+    planner.clickOn(K12)
+
+    assertEquals("12", planner.note!!.knot.ref)
+  }
+
+  @Test
+  fun `a click that adds nothing closes the note`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K29).forEach { planner.clickOn(it) }
+    val far = TestNetwork.position(-4_000.0, -40_000.0)
+
+    planner.click(far.latitude, far.longitude, 30.0, null)
+
+    assertNull(planner.note)
+  }
+
+  @Test
+  fun `clearing the route closes the note`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K29).forEach { planner.clickOn(it) }
+
+    planner.clear()
+
+    assertNull(planner.note)
   }
 
   @Test

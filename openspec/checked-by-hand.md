@@ -404,6 +404,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Undo a cleared route — in Chrome on a local build: clear a route of three stops, Undo shows below the empty-route hint and brings the route back
 - Kept route in view — in Chrome on a local build: keep a route whose course bends away from its knots (99 → 75 near Zutphen), reload, and the whole route line is in view once the courses are in; zoom or pan while the courses load, and the map stays where it was put
 - New publication — by the next run of Update Network Data: the Website workflow runs after it, and https://knoopbyknoop.com/data/index.json names the new publication's folder within two hours
+- Note stays while used — in Chrome: keep the keyboard focus on the note's end button for more than 6 s, then Tab away; the note stays while focused and goes 6 s later; the same with the pointer over it (checked on a local build 2026-11-30)
 
 ## release-delivery
 

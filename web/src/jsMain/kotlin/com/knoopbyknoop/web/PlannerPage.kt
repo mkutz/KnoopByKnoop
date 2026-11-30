@@ -10,6 +10,8 @@ import com.knoopbyknoop.core.MapPlace
 import com.knoopbyknoop.core.MapTap
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteLink
+import com.knoopbyknoop.core.TapChoice
+import com.knoopbyknoop.core.TapOptions
 import com.knoopbyknoop.core.WaypointRole
 import com.knoopbyknoop.core.nameIn
 import kotlin.js.Date
@@ -201,12 +203,26 @@ class PlannerPage(private val root: HTMLElement) {
   private var fittedOpened = 0
   private var refitWithCourses = false
 
+  /** The note last shown, to tell a new one or a choice from a redraw. */
+  private var shownNote: TapOptions? = null
+  private var noteTimer: Int? = null
+
+  /**
+   * Where the note's line is announced, kept across redraws so screen readers hear it, see
+   * `web-planner` "Changing what a clicked knot became".
+   */
+  private val noteAnnouncer =
+    element("p", "visually-hidden") {
+      setAttribute("role", "status")
+      setAttribute("aria-live", "polite")
+    }
+
   /** The clicked spot or place, with its choices. */
   private class Card(val offer: MapTap.Offer?, val place: MapPlace?)
 
   init {
     root.textContent = ""
-    root.append(panel, mapElement)
+    root.append(panel, mapElement, noteAnnouncer)
     mapElement.append(mapStatus)
     darkQuery.addEventListener("change", { mapView.setDark(darkQuery.matches) })
     // Only other tabs' changes come as storage events.
@@ -366,9 +382,15 @@ class PlannerPage(private val root: HTMLElement) {
     planner.message?.let {
       panel.append(element("p", "message", it) { setAttribute("role", "status") })
     }
+    noteChanged()
     // Each part on its own, so one that fails to draw leaves the others.
     val parts: List<() -> Element?> =
-      listOf({ card?.let { cardOf(it) } }, { route() }, { handOff() }, { placesSwitch() })
+      listOf(
+        { card?.let { cardOf(it) } ?: planner.note?.let { noteOf(it) } },
+        { route() },
+        { handOff() },
+        { placesSwitch() },
+      )
     for (part in parts) {
       try {
         part()?.let { panel.append(it) }
@@ -444,6 +466,12 @@ class PlannerPage(private val root: HTMLElement) {
 
   private companion object {
     const val FOCUSABLE = "button, input, a[href], summary"
+
+    /** How long the note stays after it appeared or the last choice. */
+    const val NOTE_MILLIS = 6_000
+
+    /** The note's badges beside the map's, so three fit side by side in a button. */
+    const val PREVIEW_SCALE = 0.8
   }
 
   private fun networkSwitch() =
@@ -463,6 +491,104 @@ class PlannerPage(private val root: HTMLElement) {
         )
       }
     }
+
+  /**
+   * A new note or a choice: its line announced and its time started, see "Changing what a clicked
+   * knot became".
+   */
+  private fun noteChanged() {
+    val note = planner.note
+    if (note === shownNote) return
+    shownNote = note
+    noteTimer?.let { window.clearTimeout(it) }
+    noteTimer = null
+    if (note == null) {
+      noteAnnouncer.textContent = ""
+      return
+    }
+    noteAnnouncer.textContent = noteLine(note)
+    startNoteTimer()
+  }
+
+  /**
+   * Closes the note after [NOTE_MILLIS], unless the pointer is over it or the focus in it; then it
+   * waits for them to leave, see [noteOf].
+   */
+  private fun startNoteTimer() {
+    noteTimer?.let { window.clearTimeout(it) }
+    noteTimer =
+      window.setTimeout(
+        {
+          noteTimer = null
+          val shown = panel.querySelector(".tap-note")
+          val used = shown != null && (shown.matches(":hover") || shown.matches(":focus-within"))
+          if (!used) planner.closeNote()
+        },
+        NOTE_MILLIS,
+      )
+  }
+
+  private fun noteLine(note: TapOptions): String {
+    val role = note.role.name.lowercase()
+    return if (note.knot.isRoutePoint) text("tapNote.spot.$role")
+    else text("tapNote.knot.$role", note.knot.ref)
+  }
+
+  private fun roleText(role: WaypointRole) =
+    when (role) {
+      WaypointRole.START -> text("role.start")
+      WaypointRole.STOP -> text("role.stop")
+      WaypointRole.END -> text("role.end")
+    }
+
+  /** The note after a click: what the knot became, and the three roles with their badges. */
+  private fun noteOf(note: TapOptions) =
+    element("section", "tap-note") {
+      setAttribute("aria-label", text("tapNote.label"))
+      append(element("p", "line", noteLine(note)))
+      val choices = element("div", "choices")
+      for (choice in note.choices) choices.append(choiceButton(choice))
+      append(choices)
+      // Used when the time ran out: it starts again once the pointer or the focus leave.
+      fun leaving() {
+        if (noteTimer == null && planner.note != null) startNoteTimer()
+      }
+      addEventListener("mouseleave", { leaving() })
+      addEventListener(
+        "focusout",
+        { event ->
+          val to = event.asDynamic().relatedTarget as? org.w3c.dom.Node
+          if (to == null || !this.contains(to)) leaving()
+        },
+      )
+    }
+
+  private fun choiceButton(choice: TapChoice): HTMLButtonElement {
+    val label = roleText(choice.role)
+    return button("", if (choice.current) "selected" else null) {
+        if (!choice.current) planner.choose(choice)
+      }
+      .apply {
+        setAttribute("aria-label", label)
+        setAttribute("aria-pressed", choice.current.toString())
+        if (choice.current) setAttribute("aria-disabled", "true")
+        val preview = element("span", "preview") { setAttribute("aria-hidden", "true") }
+        if (choice.preview.moreBefore) preview.append(element("span", "more", "…"))
+        choice.preview.knots.forEach { routeKnot ->
+          val knot = routeKnot.knot
+          val name =
+            "route-${routeKnot.role.name.lowercase()}-${KnotPlate.of(knot.signRegion).key}-" +
+              "${knot.ref}-${knot.routePoint?.placeKind ?: ""}"
+          mapImage(name, darkQuery.matches)?.let { canvas ->
+            // Drawn at twice the size for sharpness, shown smaller, so three fit in a button.
+            canvas.style.width = "${canvas.width / PIXEL_RATIO * PREVIEW_SCALE}px"
+            preview.append(canvas)
+          }
+        }
+        if (choice.preview.moreAfter) preview.append(element("span", "more", "…"))
+        append(preview, element("span", "label", label))
+      }
+  }
 
   private fun cardOf(card: Card) =
     element("section", "card") {

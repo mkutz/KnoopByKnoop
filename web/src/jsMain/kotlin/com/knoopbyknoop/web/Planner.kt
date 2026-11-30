@@ -23,6 +23,8 @@ import com.knoopbyknoop.core.RouteHistory
 import com.knoopbyknoop.core.RouteLink
 import com.knoopbyknoop.core.RouteSnapshot
 import com.knoopbyknoop.core.RouteSummary
+import com.knoopbyknoop.core.TapChoice
+import com.knoopbyknoop.core.TapOptions
 import com.knoopbyknoop.core.WayFinder
 import com.knoopbyknoop.core.hasStraightLines
 import com.knoopbyknoop.core.reattached
@@ -139,6 +141,14 @@ class Planner(
   var history = RouteHistory()
     private set
 
+  /**
+   * The note after a clicked knot, spot or place was added to an existing route: what it became and
+   * the start, the stop and the end to choose instead, see `web-planner` "Changing what a clicked
+   * knot became"; gone with any other edit, Undo, and a click that adds nothing.
+   */
+  var note: TapOptions? = null
+    private set
+
   /** A message for the visitor, e.g. that a file holds no route; cleared by the next edit. */
   var message: String? = null
     private set
@@ -217,6 +227,7 @@ class Planner(
     val taken = restored?.session ?: PlanningSession.start(network.graph)
     session = if (network.hasGeometry) taken.reattached(network.geometry) else taken
     message = null
+    note = null
     changed()
     afterChange()
   }
@@ -239,6 +250,7 @@ class Planner(
     kept.write(NETWORK_KEY, other.name)
     loaded = null
     session = null
+    note = null
     loading?.cancel()
     changed()
     loading = scope.launch {
@@ -294,19 +306,27 @@ class Planner(
         current.tapAt(GeoPoint(latitude, longitude), radiusMeters, knot, network.geometry, place)
     ) {
       is MapTap.OnKnot -> {
-        edit(current.tap(tapped.knot))
+        val after = current.tap(tapped.knot)
+        val options = TapOptions.of(current, after, tapped.knot)
+        if (after === current) closeNote() else edit(after, options)
         Clicked.Done
       }
-      is MapTap.OnRoutePoint -> Clicked.Done
+      is MapTap.OnRoutePoint -> {
+        closeNote()
+        Clicked.Done
+      }
       is MapTap.Offer -> {
+        closeNote()
         tapped.place?.let(::loadDetails)
         Clicked.Offer(tapped)
       }
       is MapTap.PlaceOnly -> {
+        closeNote()
         loadDetails(tapped.place)
         Clicked.PlaceOnly(tapped.place)
       }
       is MapTap.TooFar -> {
+        note = null
         message =
           text(
             if (current.network.name == "CYCLING") "noCyclingKnotsWithin"
@@ -324,7 +344,25 @@ class Planner(
     val current = session ?: return
     val geometry = loaded?.geometry ?: return
     val point = current.routePointFor(offer, geometry) ?: return
-    edit(current.placed(point))
+    val after = current.placed(point)
+    edit(after, TapOptions.of(current, after, point))
+  }
+
+  /**
+   * The route of [choice] from the [note], as one edit, with the note kept open and that choice
+   * selected, see "Changing what a clicked knot became".
+   */
+  fun choose(choice: TapChoice) {
+    val shown = note ?: return
+    if (choice.current || choice !in shown.choices) return
+    edit(choice.session, shown.chosen(choice))
+  }
+
+  /** The note gone, by its time running out or a click on the map. */
+  fun closeNote() {
+    if (note == null) return
+    note = null
+    changed()
   }
 
   fun remove(position: Int) {
@@ -349,6 +387,7 @@ class Planner(
     val network = loaded ?: return
     val (restored, earlier) = history.undo(current.graph) ?: return
     remember(earlier)
+    note = null
     message =
       restored.removedWaypoints
         .takeIf { it.isNotEmpty() }
@@ -462,11 +501,12 @@ class Planner(
     return result
   }
 
-  /** An edit by the visitor, which Undo can take back. */
-  private fun edit(after: PlanningSession) {
+  /** An edit by the visitor, which Undo can take back, with the [note] it leaves open, if any. */
+  private fun edit(after: PlanningSession, note: TapOptions? = null) {
     val before = session ?: return
     if (loaded == null) return
     message = null
+    this.note = note
     remember(history.record(before, after))
     update(after)
   }
