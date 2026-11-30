@@ -30,6 +30,7 @@ import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.HTMLButtonElement
 import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLInputElement
+import org.w3c.dom.events.KeyboardEvent
 import org.w3c.dom.url.URL
 import org.w3c.fetch.RequestInit
 import org.w3c.files.Blob
@@ -159,20 +160,50 @@ class PlannerPage(private val root: HTMLElement) {
     if (response.ok) response.text().await() else null
   }
 
+  /** Whether the keys are shown as on Apple devices (⌘), see "Shortcut hints in the planner". */
+  private val apple: Boolean = run {
+    val navigator = window.navigator.asDynamic()
+    val platform =
+      (navigator.userAgentData?.platform as? String) ?: (navigator.platform as? String) ?: ""
+    Regex("mac|iphone|ipad|ios", RegexOption.IGNORE_CASE).containsMatchIn(platform)
+  }
+
+  /** Touch-only devices show no key hints. */
+  private val showKeyHints = !window.matchMedia("(hover: none) and (pointer: coarse)").matches
+
   private val panel = element("div", "planner-panel")
   private val searchResults = element("ul", "search-results")
-  /** Built once, so redrawing the panel keeps what is typed and the focus. */
-  private val searchBox =
-    element("div", "search") {
-      val input =
-        (element("input") as HTMLInputElement).apply {
-          type = "search"
-          placeholder = text("search.placeholder")
-          setAttribute("aria-label", text("search.placeholder"))
-          addEventListener("input", { search(value) })
-        }
-      append(input, searchResults)
+  private val searchInput =
+    (element("input") as HTMLInputElement).apply {
+      type = "search"
+      placeholder =
+        if (showKeyHints)
+          Shortcuts.withHint(text("search.placeholder"), ShortcutAction.FOCUS_SEARCH, apple)
+        else text("search.placeholder")
+      setAttribute("aria-label", text("search.placeholder"))
+      setAttribute("aria-keyshortcuts", Shortcuts.ariaKeys(ShortcutAction.FOCUS_SEARCH, apple))
+      addEventListener("input", { search(value) })
     }
+  /** Built once, so redrawing the panel keeps what is typed and the focus. */
+  private val searchBox = element("div", "search") { append(searchInput, searchResults) }
+
+  /** The choice of a route file, kept across redraws so a shortcut can open it. */
+  private val fileInput =
+    (element("input") as HTMLInputElement).apply {
+      type = "file"
+      accept = ".knoop,text/markdown,text/plain"
+      hidden = true
+      addEventListener(
+        "change",
+        {
+          files?.get(0)?.let { openFile(it) }
+          value = ""
+        },
+      )
+    }
+
+  /** The list of shortcuts, see "List of keyboard shortcuts"; built when first shown. */
+  private var shortcutList: HTMLElement? = null
   private val mapElement = element("div", "planner-map")
 
   /** Over the map while the network or its courses load, see `web-planner` "Loading shown". */
@@ -234,6 +265,7 @@ class PlannerPage(private val root: HTMLElement) {
     planner.onChange = { render() }
     planner.onDetails = { render() }
     enableDropping()
+    document.addEventListener("keydown", { event -> keyPressed(event.unsafeCast<KeyboardEvent>()) })
     planner.start()
     openFromAddress()
     render()
@@ -398,6 +430,16 @@ class PlannerPage(private val root: HTMLElement) {
         console.error("Knoop by Knoop: drawing the panel failed", exception)
       }
     }
+    if (showKeyHints)
+      panel.append(
+        button(text("shortcuts.hint"), "shortcuts-hint") { showShortcuts() }
+          .apply {
+            setAttribute(
+              "aria-keyshortcuts",
+              Shortcuts.ariaKeys(ShortcutAction.SHOW_SHORTCUTS, apple),
+            )
+          }
+      )
     kept()
   }
 
@@ -673,8 +715,8 @@ class PlannerPage(private val root: HTMLElement) {
       if (session.waypoints.isEmpty()) {
         append(element("p", "hint", text("route.empty")))
         // A cleared route can be brought back.
-        if (planner.canUndo)
-          append(element("div", "actions") { append(button(text("undo")) { planner.undo() }) })
+        if (planner.canUndo || planner.canRedo)
+          append(element("div", "actions") { undoAndRedo().forEach { append(it) } })
         return@element
       }
       val list = element("ol", "waypoints")
@@ -754,7 +796,7 @@ class PlannerPage(private val root: HTMLElement) {
         RouteDescription.Empty -> {}
       }
       val actions = element("div", "actions")
-      if (planner.canUndo) actions.append(button(text("undo")) { planner.undo() })
+      undoAndRedo().forEach { actions.append(it) }
       if (session.canReturnToStart)
         actions.append(button(text("backToStart")) { planner.returnToStart() })
       actions.append(button(text("clear")) { planner.clear() })
@@ -858,7 +900,7 @@ class PlannerPage(private val root: HTMLElement) {
               render()
             }
           },
-          button(text("share.knoop")) { download(file.first, file.second, "text/markdown") },
+          shortcutButton(text("share.knoop"), ShortcutAction.SAVE) { saveRouteFile() },
         )
         planner.gpx()?.let { gpx ->
           actions.append(
@@ -870,21 +912,127 @@ class PlannerPage(private val root: HTMLElement) {
       } else {
         append(element("p", "hint", text("share.needsRoute")))
       }
-      val input =
-        (element("input") as HTMLInputElement).apply {
-          type = "file"
-          accept = ".knoop,text/markdown,text/plain"
-          hidden = true
-          addEventListener(
-            "change",
-            {
-              files?.get(0)?.let { openFile(it) }
-              value = ""
-            },
-          )
-        }
-      append(input, button(text("open")) { input.click() }, element("p", "note", text("open.drop")))
+      append(
+        fileInput,
+        shortcutButton(text("open"), ShortcutAction.OPEN) { fileInput.click() },
+        element("p", "note", text("open.drop")),
+      )
     }
+
+  /** Undo and Redo, each shown while it has something to do, see "Undo in the planner". */
+  private fun undoAndRedo(): List<HTMLButtonElement> = buildList {
+    if (planner.canUndo) add(shortcutButton(text("undo"), ShortcutAction.UNDO) { planner.undo() })
+    if (planner.canRedo) add(shortcutButton(text("redo"), ShortcutAction.REDO) { planner.redo() })
+  }
+
+  /**
+   * A button for [action], naming its keys in its tooltip, to assistive technology and, where a
+   * keyboard is likely, after its label, see "Shortcut hints in the planner".
+   */
+  private fun shortcutButton(
+    label: String,
+    action: ShortcutAction,
+    className: String? = null,
+    onClick: () -> Unit,
+  ): HTMLButtonElement =
+    button(label, className, onClick).apply {
+      title = Shortcuts.withHint(label, action, apple)
+      setAttribute("aria-keyshortcuts", Shortcuts.ariaKeys(action, apple))
+      if (showKeyHints && (action == ShortcutAction.UNDO || action == ShortcutAction.REDO))
+        append(
+          element("kbd", "key-hint", Shortcuts.hint(action, apple)) {
+            setAttribute("aria-hidden", "true")
+          }
+        )
+    }
+
+  private fun saveRouteFile() {
+    planner.routeFile()?.let { download(it.first, it.second, "text/markdown") }
+  }
+
+  /** See "Keyboard shortcuts in the planner" and "Escape closes the top layer". */
+  private fun keyPressed(event: KeyboardEvent) {
+    if (event.defaultPrevented || event.asDynamic().isComposing == true) return
+    val active = document.activeElement as? HTMLElement
+    val context =
+      ShortcutContext(
+        inTextField = active != null && isTextField(active),
+        inSearch = active == searchInput,
+        hasRoute = planner.routeFile() != null,
+        topLayer =
+          Shortcuts.topLayer(
+            noteOpen = planner.note != null,
+            cardOpen = card != null,
+            hitsOpen = searchResult != SearchResult.None,
+          ),
+        listOpen = shortcutList?.asDynamic()?.open == true,
+      )
+    val press = KeyPress(event.key, event.ctrlKey, event.metaKey, event.shiftKey, event.altKey)
+    val action = Shortcuts.action(press, context) ?: return
+    event.preventDefault()
+    when (action) {
+      ShortcutAction.FOCUS_SEARCH -> {
+        searchInput.focus()
+        searchInput.select()
+      }
+      ShortcutAction.UNDO -> planner.undo()
+      ShortcutAction.REDO -> planner.redo()
+      ShortcutAction.SAVE -> saveRouteFile()
+      ShortcutAction.OPEN -> fileInput.click()
+      ShortcutAction.CLOSE_TOP ->
+        when (context.topLayer) {
+          Layer.NOTE -> planner.closeNote()
+          Layer.CARD -> closeCard()
+          Layer.HITS -> {
+            searchJob?.cancel()
+            searchResult = SearchResult.None
+            renderSearch()
+          }
+          null -> {}
+        }
+      ShortcutAction.SHOW_SHORTCUTS -> showShortcuts()
+    }
+  }
+
+  private fun isTextField(element: HTMLElement): Boolean =
+    when (element.tagName) {
+      "TEXTAREA" -> true
+      "INPUT" ->
+        (element as HTMLInputElement).type in
+          setOf("text", "search", "email", "url", "tel", "number", "password")
+      else -> element.isContentEditable
+    }
+
+  /** The list of shortcuts as a modal dialog, which closes with Escape by itself. */
+  private fun showShortcuts() {
+    val dialog =
+      shortcutList
+        ?: element("dialog", "shortcut-list") {
+            setAttribute("aria-labelledby", "shortcut-list-title")
+            append(
+              element("h2", text = text("shortcuts.title")) { id = "shortcut-list-title" },
+              element("dl") {
+                Shortcuts.list(apple).forEach { row ->
+                  append(
+                    element("dt") { append(element("kbd", text = row.keys)) },
+                    element("dd", text = text(row.labelKey)),
+                  )
+                }
+              },
+            )
+            val dialog = this
+            append(
+              element("div", "actions") {
+                append(button(text("shortcuts.done"), "primary") { dialog.asDynamic().close() })
+              }
+            )
+          }
+          .also {
+            root.append(it)
+            shortcutList = it
+          }
+    dialog.asDynamic().showModal()
+  }
 
   private fun qrCode(link: String): Element =
     element("figure", "qr") {

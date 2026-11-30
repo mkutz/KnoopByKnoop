@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The web planner has keyboard shortcuts, shown beside the search field and Undo: Cmd/Ctrl+F to search, Cmd/Ctrl+Z to undo, Cmd/Ctrl+Shift+Z to redo (new), Cmd/Ctrl+S and Cmd/Ctrl+O for route files, Escape to close; press ? for the list
 - The release notes on Google Play and in TestFlight, and "What's new" in the App Store, are now in English, German, Dutch and French
 - The web planner calls the start, stops and end by the apps' words in German and Dutch ("Zwischenstopp" and "Ende", "einde"), as do the help pages and the App Store description
 - The web planner shows a note after a click adds a knot, spot or place to the route, as the apps do: make it the start, a stop or the end in one click

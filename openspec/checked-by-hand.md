@@ -405,6 +405,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Kept route in view — in Chrome on a local build: keep a route whose course bends away from its knots (99 → 75 near Zutphen), reload, and the whole route line is in view once the courses are in; zoom or pan while the courses load, and the map stays where it was put
 - New publication — by the next run of Update Network Data: the Website workflow runs after it, and https://knoopbyknoop.com/data/index.json names the new publication's folder within two hours
 - Note stays while used — in Chrome: keep the keyboard focus on the note's end button for more than 6 s, then Tab away; the note stays while focused and goes 6 s later; the same with the pointer over it (checked on a local build 2026-11-30)
+- No key hints on touch — in Chrome's device toolbar as a phone (touch): the search field says "Search a place" without a key, Undo and Redo show no keys, and there is no "Keyboard shortcuts" line; on the Mac the keys show (checked on a local build 2026-11-30 for the Mac)
 
 ## release-delivery
 

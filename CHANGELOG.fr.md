@@ -4,6 +4,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 
 ## Unreleased
 
+- Le planificateur web a des raccourcis clavier, affichés à côté du champ de recherche et d'« Annuler » : Cmd/Ctrl+F pour chercher, Cmd/Ctrl+Z pour annuler, Cmd/Ctrl+Maj+Z pour rétablir (nouveau), Cmd/Ctrl+S et Cmd/Ctrl+O pour les fichiers d'itinéraire, Échap pour fermer ; ? affiche la liste
 - Les notes de version sur Google Play et dans TestFlight, et « Nouveautés » dans l'App Store, sont maintenant en français, anglais, allemand et néerlandais
 - Le planificateur web nomme le départ, les étapes et l'arrivée en allemand et en néerlandais comme les apps (« Zwischenstopp » et « Ende », « einde »), tout comme les pages d'aide et la description dans l'App Store
 - Le planificateur web affiche une note après un clic qui ajoute un point-nœud, un endroit ou un lieu à l'itinéraire, comme les apps : en faire le départ, une étape ou l'arrivée en un clic

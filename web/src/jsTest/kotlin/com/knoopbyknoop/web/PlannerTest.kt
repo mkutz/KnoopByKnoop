@@ -246,6 +246,46 @@ class PlannerTest {
     assertTrue(planner.canUndo)
   }
 
+  @Test
+  fun `Redo an undone edit - the stop is removed again`() = runTest {
+    val planner = ready()
+    listOf(K02, K73, K83).forEach { planner.clickOn(it) }
+    planner.remove(1)
+    planner.undo()
+    assertTrue(planner.canRedo)
+
+    planner.redo()
+
+    assertEquals(listOf("02", "73"), planner.waypoints)
+    assertFalse(planner.canRedo)
+    planner.undo()
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
+  }
+
+  @Test
+  fun `New edit drops redo - after Undo, a click leaves nothing to redo`() = runTest {
+    val planner = ready()
+    listOf(K02, K73, K83).forEach { planner.clickOn(it) }
+    planner.undo()
+    assertTrue(planner.canRedo)
+
+    planner.clickOn(K40)
+
+    assertFalse(planner.canRedo)
+  }
+
+  @Test
+  fun `Redo is dropped by a switch of network`() = runTest {
+    val planner = ready()
+    listOf(K02, K73).forEach { planner.clickOn(it) }
+    planner.undo()
+
+    planner.switchNetwork(IndexedNetworkType.HIKING)
+    advanceUntilIdle()
+
+    assertFalse(planner.canRedo)
+  }
+
   // Scenario: Reload
   @Test
   fun `Reload - the route and its undo history come back`() = runTest {
@@ -371,6 +411,40 @@ class PlannerTest {
 
     assertEquals("knoop-by-knoop-cycling-12-34.knoop", name)
     assertEquals(RouteFile.write(route, RouteFile.titleOf(route)), text)
+  }
+
+  /** What a key press does in the planner, as the page acts on it. */
+  private fun Planner.press(press: KeyPress): ShortcutAction? {
+    val action =
+      Shortcuts.action(press, ShortcutContext(hasRoute = routeFile() != null)) ?: return null
+    when (action) {
+      ShortcutAction.UNDO -> undo()
+      ShortcutAction.REDO -> redo()
+      else -> {}
+    }
+    return action
+  }
+
+  @Test
+  fun `Undo by key - Cmd+Z takes back, Cmd+Shift+Z brings back`() = runTest {
+    val planner = ready()
+    listOf(K02, K73, K83).forEach { planner.clickOn(it) }
+    planner.remove(1)
+
+    planner.press(KeyPress("z", meta = true))
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
+
+    planner.press(KeyPress("Z", meta = true, shift = true))
+    assertEquals(listOf("02", "73"), planner.waypoints)
+  }
+
+  @Test
+  fun `Save the route by key - Ctrl+S downloads the route file`() = runTest {
+    val planner = ready()
+    listOf(K12, K34, K40).forEach { planner.clickOn(it) }
+
+    assertEquals(ShortcutAction.SAVE, planner.press(KeyPress("s", ctrl = true)))
+    assertEquals("knoop-by-knoop-cycling-12-34.knoop", planner.routeFile()?.first)
   }
 
   // Scenario: GPX

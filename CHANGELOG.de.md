@@ -4,6 +4,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
 ## Unreleased
 
+- Der Web-Planer hat Tastenkürzel, angezeigt neben dem Suchfeld und „Rückgängig“: Cmd/Strg+F zum Suchen, Cmd/Strg+Z zum Rückgängigmachen, Cmd/Strg+Umschalt+Z zum Wiederholen (neu), Cmd/Strg+S und Cmd/Strg+O für Routendateien, Escape zum Schließen; ? zeigt die Liste
 - Die Versionshinweise bei Google Play und in TestFlight sowie „Neu in dieser Version“ im App Store gibt es jetzt auf Deutsch, Englisch, Niederländisch und Französisch
 - Der Web-Planer nennt Start, Zwischenstopps und Ende auf Deutsch und Niederländisch so wie die Apps („Zwischenstopp“ und „Ende“, „einde“), ebenso die Hilfeseiten und die Beschreibung im App Store
 - Der Web-Planer zeigt nach einem Klick, der einen Knotenpunkt, Punkt oder Ort zur Route hinzufügt, einen Hinweis wie die Apps: mit einem Klick zum Start, Zwischenstopp oder Ende machen

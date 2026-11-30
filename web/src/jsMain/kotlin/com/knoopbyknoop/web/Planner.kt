@@ -17,6 +17,7 @@ import com.knoopbyknoop.core.PlaceDownloader
 import com.knoopbyknoop.core.PlaceSquares
 import com.knoopbyknoop.core.PlaceStore
 import com.knoopbyknoop.core.PlanningSession
+import com.knoopbyknoop.core.RestoredRoute
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteFile
 import com.knoopbyknoop.core.RouteHistory
@@ -163,6 +164,15 @@ class Planner(
   val canUndo: Boolean
     get() = history.canUndo
 
+  /**
+   * The routes Undo took back, oldest first, for Redo to bring back, see `web-planner` "Undo in the
+   * planner". Only in memory: dropped by any other edit, a switch of network, and a reload.
+   */
+  private var redoSnapshots: List<RouteSnapshot> = listOf()
+
+  val canRedo: Boolean
+    get() = redoSnapshots.isNotEmpty()
+
   /** Blocked storage only loses the route on reload, see "Browser storage unavailable". */
   private val kept =
     object : Kept {
@@ -222,6 +232,7 @@ class Planner(
   fun keptElsewhere(key: String?) {
     if (key != null && key != routeKey(network) && key != historyKey(network)) return
     history = keptHistory(network)
+    redoSnapshots = listOf()
     val network = loaded ?: return
     val restored = keptSnapshot(this.network)?.restore(network.graph)
     val taken = restored?.session ?: PlanningSession.start(network.graph)
@@ -251,6 +262,7 @@ class Planner(
     loaded = null
     session = null
     note = null
+    redoSnapshots = listOf()
     loading?.cancel()
     changed()
     loading = scope.launch {
@@ -387,6 +399,22 @@ class Planner(
     val network = loaded ?: return
     val (restored, earlier) = history.undo(current.graph) ?: return
     remember(earlier)
+    redoSnapshots = redoSnapshots + RouteSnapshot.of(current)
+    showRestored(restored, network)
+  }
+
+  /** Brings back the route the last Undo took back, see "Undo in the planner". */
+  fun redo() {
+    val current = session ?: return
+    val network = loaded ?: return
+    val last = redoSnapshots.lastOrNull() ?: return
+    val restored = last.restore(current.graph)
+    redoSnapshots = redoSnapshots.dropLast(1)
+    remember(history.record(current, restored.session))
+    showRestored(restored, network)
+  }
+
+  private fun showRestored(restored: RestoredRoute, network: LoadedNetwork) {
     note = null
     message =
       restored.removedWaypoints
@@ -507,6 +535,7 @@ class Planner(
     if (loaded == null) return
     message = null
     this.note = note
+    redoSnapshots = listOf()
     remember(history.record(before, after))
     update(after)
   }

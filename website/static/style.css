@@ -209,3 +209,27 @@ a:hover { color: var(--link-hover); }
 @media (prefers-reduced-motion: reduce) { .map-status::before { animation: none; } }
 .map-status:not(.busy) { padding-left: 16px; }
 .map-status:not(.busy)::before { display: none; }
+
+/* Keyboard shortcuts, see web-planner "Shortcut hints in the planner". */
+.planner .key-hint {
+  margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px;
+  color: var(--muted); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.planner .shortcuts-hint {
+  align-self: flex-start; margin: 4px 0 0; padding: 0; border: 0; background: none;
+  min-height: 0; color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.planner .shortcuts-hint:hover { color: var(--link-hover); text-decoration: underline; }
+.shortcut-list {
+  max-width: min(420px, calc(100vw - 32px)); padding: 20px 24px; border: 1px solid var(--rule);
+  border-radius: 12px; background: var(--ground); color: var(--text);
+}
+.shortcut-list::backdrop { background: rgb(0 0 0 / 0.35); }
+.shortcut-list h2 { margin: 0 0 12px; font-size: 18px; }
+.shortcut-list dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 16px; }
+.shortcut-list dt, .shortcut-list dd { margin: 0; }
+.shortcut-list kbd {
+  padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--chip);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap;
+}
+.shortcut-list .actions { display: flex; justify-content: flex-end; }
