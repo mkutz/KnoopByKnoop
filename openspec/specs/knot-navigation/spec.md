@@ -268,7 +268,7 @@ Navigation SHALL keep running with the screen off and while other apps are in us
 
 Off route and riding the wrong way, its card SHALL take the opposite of its usual appearance, light on a dark lock screen and dark on a light one.
 
-**The Dynamic Island** has room for little, so it SHALL show one element: the number to follow on its plate when close, the next knot when far, the light tile with the arrow off route or riding the wrong way, and the plain arrow on the way to the route. The compact island SHALL show that element on the leading side and the distance on the trailing side, made smaller rather than cut off; the minimal island the element alone.
+**The Dynamic Island** has room for little, so it SHALL show one element: the number to follow on its plate when close, the next knot when far, the light tile with the arrow off route or riding the wrong way, and the plain arrow on the way to the route. The compact island SHALL show that element on the leading side and the distance on the trailing side, made smaller rather than cut off; the minimal island the element alone. In the compact and the minimal island, a badge SHALL show without the corner symbol of the start, a stop or the end; the expanded island and the lock screen keep it. The compact island's distance SHALL be large and bold, with digits of equal width, so the island keeps its width while the distance counts down.
 
 **On Android**, an ongoing notification SHALL show:
 - a title of numbers, arrow characters (↑ ↗ → ↘ ↓ ↙ ← ↖ for directions, → between a knot and the number to follow, › before the knot after) and distances
@@ -292,6 +292,18 @@ From Android 16 it SHALL be a Live Update with the route's progress and a status
 #### Scenario: Dynamic Island
 - **WHEN** the rider is navigating on an iPhone with a Dynamic Island, close to 45 with 12 to follow, and uses another app
 - **THEN** the compact Dynamic Island shows 12 on its plate and "150 m", and nothing is cut off
+
+#### Scenario: Stop next in the Dynamic Island
+- **WHEN** the rider uses another app while navigating, far from 71, which is the end of the route, 4.0 km away
+- **THEN** the compact island shows 71 without the end's corner symbol and "4.0 km", and the minimal island 71 without it, and nothing is cut off
+
+#### Scenario: Corner symbols in the expanded island
+- **WHEN** the same rider long-presses the island, or looks at the lock screen
+- **THEN** the badge 71 shows with the end's corner symbol, as in the app
+
+#### Scenario: Distance counting down in the Dynamic Island
+- **WHEN** the rider uses another app while navigating towards 45, and the distance counts down from "180 m" to "110 m"
+- **THEN** the compact island's distance is about as large as the badge, readable at a glance, and the island keeps its width
 
 #### Scenario: Dynamic Island with room for one number
 - **WHEN** the Dynamic Island is shared, e.g. with a screen recording, so it has room for one element
