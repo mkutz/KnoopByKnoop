@@ -29,6 +29,8 @@ The iPhone's log of 29 November shows it:
 
 **Only where the current course isn't close.** The previous watch acts only while the fix is more than 30 m from the current leg's course. On an out-and-back route the two courses lie on each other, so the current leg wins, as in "On the way back of an out-and-back route". Near the knot, where both courses meet, the current watch decides too.
 
+**It starts at the knot just passed.** Coming onto the previous course, the furthest place is the knot's own place and position, so the first position after the knot already counts towards the 150 m.
+
 **Its lifetime.** The previous watch is dropped:
 - when the rider gets onto the current course and has ridden 50 m along it,
 - when they pass the next knot,

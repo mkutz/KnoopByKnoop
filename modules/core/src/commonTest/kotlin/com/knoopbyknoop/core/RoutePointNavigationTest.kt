@@ -298,7 +298,7 @@ class RoutePointNavigationTest {
   fun `turning round at a detour`() {
     val stop = point(1500.0, north = 300.0, wayPoints = listOf(290.0, 150.0))
     val atStop =
-      start(knot24, stop, knot31, east = 0.0).along(0.0, 1500.0).along(0.0, 300.0).let {
+      start(knot24, stop, knot31, east = 0.0).along(0.0, 1500.0).let {
         it.through(*(1..7).map { step -> fix(1500.0, step * 40.0) }.toTypedArray())
       }
     assertEquals(knot12, atStop.navigation.nextKnot, "the next knot is named")

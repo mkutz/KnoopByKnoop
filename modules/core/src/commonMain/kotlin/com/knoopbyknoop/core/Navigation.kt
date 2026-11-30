@@ -347,12 +347,15 @@ class Navigation private constructor(private val setup: RideSetup, private val s
    * @property furthestFix where the rider was there
    * @property wrongWay whether the rider was told they ride the wrong way
    * @property lowestPlace how far back they got since
+   * @property backPlace the place last measured on the previous leg's course, riding back past the
+   *   knot just passed, see "Turning back after the last knot"; `null` when not on it
    */
   private data class DirectionWatch(
     val furthestPlace: Double,
     val furthestFix: Fix,
     val wrongWay: Boolean = false,
     val lowestPlace: Double = furthestPlace,
+    val backPlace: Double? = null,
   )
 
   /** Whether the rider rides back along the route, see `knot-navigation` "Riding the wrong way". */
@@ -1100,7 +1103,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
       )
     }
     if (Polyline(course).distanceTo(GeoPoint(fix.latitude, fix.longitude)) > ON_COURSE_METERS)
-      return Step(this)
+      return watchingBack(fix, watch)
     if (watch.wrongWay) {
       if (place >= watch.lowestPlace + TURNED_AROUND_METERS) {
         return Step(
@@ -1120,6 +1123,78 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     if (!wrongWay) return Step(this)
     return Step(
       with { it.copy(directionWatch = watch.copy(wrongWay = true, lowestPlace = place)) },
+      listOf(wrongWayNotice()),
+    )
+  }
+
+  /**
+   * Off the current leg's course: riding back along the previous leg's course past the knot just
+   * passed is watched like the current leg, see `knot-navigation` "Riding the wrong way". The place
+   * there counts along the route as on the current leg, so the knot's place is the furthest.
+   */
+  private fun watchingBack(fix: Fix, current: DirectionWatch): Step {
+    val leg = nextIndex - 2
+    val previous = courses?.getOrNull(leg)?.takeIf { leg >= 0 && it.size >= 2 }
+    val position = GeoPoint(fix.latitude, fix.longitude)
+    val line = previous?.let(::Polyline)
+    if (line == null || line.distanceTo(position) > ON_COURSE_METERS) {
+      return Step(with { it.copy(directionWatch = current.copy(backPlace = null)) })
+    }
+    val place = route.offsets[leg] + line.nearest(position).fraction * route.legLength(leg)
+    // Coming onto it, the rider was last at the knot just passed, as far as they got.
+    val knot = knots[nextIndex - 1]
+    val knotPlace = route.offsets[leg + 1]
+    val watch =
+      if (current.backPlace == null && !current.wrongWay && current.furthestPlace <= knotPlace) {
+        DirectionWatch(knotPlace, Fix(knot.latitude, knot.longitude, 0.0, fix.timeMillis))
+      } else current
+    // As on the current leg: a place that jumps, where the course doubles back, starts anew.
+    val last = watch.backPlace
+    val moved = lastPreciseFix?.let { distanceBetween(it, fix) } ?: 0.0
+    if (last != null && abs(place - last) > moved * PLACE_JUMP_RATIO + PLACE_JUMP_METERS) {
+      return Step(
+        with {
+          it.copy(
+            directionWatch =
+              watch.copy(
+                furthestPlace = place,
+                furthestFix = fix,
+                lowestPlace = place,
+                backPlace = place,
+              )
+          )
+        }
+      )
+    }
+    if (watch.wrongWay) {
+      if (place >= watch.lowestPlace + TURNED_AROUND_METERS) {
+        return Step(
+          with { it.copy(directionWatch = DirectionWatch(place, fix, backPlace = place)) },
+          listOf(backOnRouteNotice(nextIndex)),
+        )
+      }
+      return Step(
+        with {
+          it.copy(
+            directionWatch =
+              watch.copy(lowestPlace = min(watch.lowestPlace, place), backPlace = place)
+          )
+        }
+      )
+    }
+    if (place > watch.furthestPlace) {
+      return Step(with { it.copy(directionWatch = DirectionWatch(place, fix, backPlace = place)) })
+    }
+    val wrongWay =
+      place <= watch.furthestPlace - WRONG_WAY_METERS &&
+        distanceBetween(watch.furthestFix, fix) >= WRONG_WAY_MOVED_METERS
+    if (!wrongWay) return Step(with { it.copy(directionWatch = watch.copy(backPlace = place)) })
+    return Step(
+      with {
+        it.copy(
+          directionWatch = watch.copy(wrongWay = true, lowestPlace = place, backPlace = place)
+        )
+      },
       listOf(wrongWayNotice()),
     )
   }

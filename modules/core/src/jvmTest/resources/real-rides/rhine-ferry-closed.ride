@@ -1,0 +1,11 @@
+# Rhine at Lülsdorf, 19 → 20 → ferry → 21 → 12 on a Sunday in November: at 20 the ferry doesn't run,
+# and the rider turns back along 19 → 20 with the phone in the pocket, partly with coarse fixes; the
+# wrong way must be told within the first 200 m back (ride 2026-11-29: 23 minutes without a word).
+area rhine-luelsdorf
+clock 2026-11-29 15:00
+route 252053445 2032120439 258347663 258347119
+leg 0 0 3954
+screen off
+leg 0 3954 3654
+coarse 50.826786 6.997700
+leg 0 3654 3354

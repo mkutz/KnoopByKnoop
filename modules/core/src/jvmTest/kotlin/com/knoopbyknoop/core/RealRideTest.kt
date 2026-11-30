@@ -114,6 +114,10 @@ class RealRideTest {
 
   @Test fun `Rhine at Luelsdorf visiting 83 twice`() = assertRide("rhine-83-twice")
 
+  // Scenario: Turning back after the last knot
+  @Test
+  fun `Rhine at Luelsdorf turning back at the closed ferry`() = assertRide("rhine-ferry-closed")
+
   // Scenario: Road beside the route
   @Test fun `Rhine at Rheidt along the bank`() = assertRide("rhine-rheidt-bank")
 

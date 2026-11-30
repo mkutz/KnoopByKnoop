@@ -1267,6 +1267,55 @@ class NavigationTest {
     assertTrue(notices.none { it.kind == NoticeKind.WRONG_WAY }, notices.toString())
   }
 
+  /** Past 45 with 12 next, then back west along the course 24-45 to east 850. */
+  private fun backPast45() =
+    start(east = 0.0).navigation.ride(fix(500.0), fix(1000.0), fix(950.0), fix(900.0), fix(850.0))
+
+  @Test
+  fun `Turning back after the last knot - riding back along the leg before warns`() {
+    val (navigation, notices) = backPast45()
+
+    assertEquals(knot12, navigation.nextKnot)
+    assertTrue(navigation.wrongWay)
+    assertFalse(navigation.offRoute)
+    assertEquals(
+      listOf("Wrong direction, turn around, next 12"),
+      notices.filter { it.kind == NoticeKind.WRONG_WAY }.map { it.text },
+    )
+    assertEquals("Wrong direction, next 12", navigation.display.text)
+  }
+
+  @Test
+  fun `Turning around again after the last knot - back on route`() {
+    val (told, _) = backPast45()
+
+    // 60 m towards 45 again.
+    val (navigation, notices) = told.ride(fix(880.0), fix(910.0))
+
+    assertFalse(navigation.wrongWay)
+    assertEquals(listOf("Back on route, next 12"), notices.map { it.text })
+  }
+
+  @Test
+  fun `Leaving the previous course - off route`() {
+    val (told, _) = backPast45()
+
+    val (navigation, notices) = told.ride(fix(850.0, north = 60.0), fix(850.0, north = 150.0))
+
+    assertTrue(navigation.offRoute)
+    assertFalse(navigation.wrongWay)
+    assertTrue(notices.single().text.startsWith("Off route, next 12"), notices.toString())
+  }
+
+  @Test
+  fun `Just past a knot and back - nothing said`() {
+    val (navigation, notices) =
+      start(east = 0.0).navigation.ride(fix(500.0), fix(1000.0), fix(900.0), fix(1100.0))
+
+    assertFalse(navigation.wrongWay)
+    assertTrue(notices.none { it.kind == NoticeKind.WRONG_WAY }, notices.toString())
+  }
+
   @Test
   fun `following the branch to another signpost`() {
     val (navigation, notices) =
