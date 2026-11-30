@@ -4,14 +4,16 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
 ## Unreleased
 
-- Der Web-Planer hat Tastenkürzel, angezeigt neben dem Suchfeld und „Rückgängig“: Cmd/Strg+F zum Suchen, Cmd/Strg+Z zum Rückgängigmachen, Cmd/Strg+Umschalt+Z zum Wiederholen (neu), Cmd/Strg+S und Cmd/Strg+O für Routendateien, Escape zum Schließen; ? zeigt die Liste
-- Die Versionshinweise bei Google Play und in TestFlight sowie „Neu in dieser Version“ im App Store gibt es jetzt auf Deutsch, Englisch, Niederländisch und Französisch
-- Der Web-Planer nennt Start, Zwischenstopps und Ende auf Deutsch und Niederländisch so wie die Apps („Zwischenstopp“ und „Ende“, „einde“), ebenso die Hilfeseiten und die Beschreibung im App Store
-- Der Web-Planer zeigt nach einem Klick, der einen Knotenpunkt, Punkt oder Ort zur Route hinzufügt, einen Hinweis wie die Apps: mit einem Klick zum Start, Zwischenstopp oder Ende machen
+## 1.1.1
+
 - Ein Knotenpunkt unter oder neben einer Brücke gilt beim Fahren über die Brücke nicht mehr als erreicht: der nächste Knotenpunkt wird angesagt, sobald du entlang der Route zu ihm hinunterkommst
 - Wer hinter dem gerade erreichten Knotenpunkt zurückfährt, wird jetzt vor der falschen Richtung gewarnt, z. B. nach dem Umkehren an einer geschlossenen Fähre, statt bis zum Verlassen der Route nichts zu hören
 - Eine Routendatei oder ein Link, der an einer Flagge beginnt oder endet und bei geschlossener App geöffnet wird, meldet nicht mehr, die Route weiche von der Liste ab, und zeigt nicht erst „Keine Route“: sie öffnet sich, sobald die Verläufe geladen sind
 - Abseits der Route endet der Weg zurück jetzt dort, wo er die Route voraus erreicht, und sagt das Abbiegen auf sie an, statt an der Route vorbei und an ihr entlang zum nächsten Punkt zurückzuführen
+- Die Versionshinweise bei Google Play und in TestFlight sowie „Neu in dieser Version“ im App Store gibt es jetzt auf Deutsch, Englisch, Niederländisch und Französisch
+- Der Web-Planer hat Tastenkürzel, angezeigt neben dem Suchfeld und „Rückgängig“: Cmd/Strg+F zum Suchen, Cmd/Strg+Z zum Rückgängigmachen, Cmd/Strg+Umschalt+Z zum Wiederholen (neu), Cmd/Strg+S und Cmd/Strg+O für Routendateien, Escape zum Schließen; ? zeigt die Liste
+- Der Web-Planer nennt Start, Zwischenstopps und Ende auf Deutsch und Niederländisch so wie die Apps („Zwischenstopp“ und „Ende“, „einde“), ebenso die Hilfeseiten und die Beschreibung im App Store
+- Der Web-Planer zeigt nach einem Klick, der einen Knotenpunkt, Punkt oder Ort zur Route hinzufügt, einen Hinweis wie die Apps: mit einem Klick zum Start, Zwischenstopp oder Ende machen
 
 ## 1.1.0
 

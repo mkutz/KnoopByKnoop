@@ -4,14 +4,16 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 
 ## Unreleased
 
-- Le planificateur web a des raccourcis clavier, affichés à côté du champ de recherche et d'« Annuler » : Cmd/Ctrl+F pour chercher, Cmd/Ctrl+Z pour annuler, Cmd/Ctrl+Maj+Z pour rétablir (nouveau), Cmd/Ctrl+S et Cmd/Ctrl+O pour les fichiers d'itinéraire, Échap pour fermer ; ? affiche la liste
-- Les notes de version sur Google Play et dans TestFlight, et « Nouveautés » dans l'App Store, sont maintenant en français, anglais, allemand et néerlandais
-- Le planificateur web nomme le départ, les étapes et l'arrivée en allemand et en néerlandais comme les apps (« Zwischenstopp » et « Ende », « einde »), tout comme les pages d'aide et la description dans l'App Store
-- Le planificateur web affiche une note après un clic qui ajoute un point-nœud, un endroit ou un lieu à l'itinéraire, comme les apps : en faire le départ, une étape ou l'arrivée en un clic
+## 1.1.1
+
 - Un point-nœud sous un pont ou à côté ne compte plus comme passé quand vous roulez sur le pont : le point-nœud suivant est annoncé une fois descendu jusqu'à lui le long de l'itinéraire
 - Revenir en arrière après le point-nœud qui vient d'être passé avertit maintenant du mauvais sens, par exemple après avoir fait demi-tour à un bac fermé, au lieu de ne rien dire jusqu'à être hors itinéraire
 - Un fichier ou un lien d'itinéraire qui commence ou finit à un drapeau, ouvert app fermée, ne dit plus que l'itinéraire diffère de la liste et n'affiche plus d'abord « Aucun itinéraire » : il s'ouvre une fois les tracés chargés
 - Hors itinéraire, le chemin du retour s'arrête maintenant là où il rejoint l'itinéraire plus loin et annonce le virage pour le prendre, au lieu de mener au-delà de l'itinéraire puis le long de celui-ci jusqu'à son point le plus proche
+- Les notes de version sur Google Play et dans TestFlight, et « Nouveautés » dans l'App Store, sont maintenant en français, anglais, allemand et néerlandais
+- Le planificateur web a des raccourcis clavier, affichés à côté du champ de recherche et d'« Annuler » : Cmd/Ctrl+F pour chercher, Cmd/Ctrl+Z pour annuler, Cmd/Ctrl+Maj+Z pour rétablir (nouveau), Cmd/Ctrl+S et Cmd/Ctrl+O pour les fichiers d'itinéraire, Échap pour fermer ; ? affiche la liste
+- Le planificateur web nomme le départ, les étapes et l'arrivée en allemand et en néerlandais comme les apps (« Zwischenstopp » et « Ende », « einde »), tout comme les pages d'aide et la description dans l'App Store
+- Le planificateur web affiche une note après un clic qui ajoute un point-nœud, un endroit ou un lieu à l'itinéraire, comme les apps : en faire le départ, une étape ou l'arrivée en un clic
 
 ## 1.1.0
 

@@ -4,14 +4,16 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
 ## Unreleased
 
-- De webplanner heeft sneltoetsen, getoond naast het zoekveld en „Ongedaan maken“: Cmd/Ctrl+F om te zoeken, Cmd/Ctrl+Z om ongedaan te maken, Cmd/Ctrl+Shift+Z om opnieuw te doen (nieuw), Cmd/Ctrl+S en Cmd/Ctrl+O voor routebestanden, Escape om te sluiten; ? toont de lijst
-- De versie-informatie op Google Play en in TestFlight, en „Nieuw in deze versie” in de App Store, is er nu in het Nederlands, Engels, Duits en Frans
-- De webplanner noemt de start, tussenstops en het einde in het Duits en Nederlands zoals de apps („Zwischenstopp” en „Ende”, „einde”), net als de hulppagina's en de beschrijving in de App Store
-- De webplanner toont na een klik die een knooppunt, plek of plaats aan de route toevoegt een melding zoals de apps: maak het met één klik de start, een tussenstop of het einde
+## 1.1.1
+
 - Een knooppunt onder of naast een brug telt niet meer als gepasseerd terwijl je over de brug rijdt: het volgende knooppunt wordt genoemd zodra je langs de route naar beneden bij het knooppunt komt
 - Terugrijden voorbij het zojuist gepasseerde knooppunt geeft nu een waarschuwing voor de verkeerde richting, bijvoorbeeld na omkeren bij een veerpont die niet vaart, in plaats van niets te zeggen tot je van de route af bent
 - Een routebestand of link die bij een vlag begint of eindigt en wordt geopend terwijl de app gesloten is, meldt niet meer dat de route afwijkt van de lijst en toont niet eerst „Geen route”: de route opent zodra de trajecten geladen zijn
 - Buiten de route eindigt de weg terug nu waar die de route verderop bereikt, en meldt de afslag de route op, in plaats van langs de route te leiden en erlangs terug naar het dichtstbijzijnde punt
+- De versie-informatie op Google Play en in TestFlight, en „Nieuw in deze versie” in de App Store, is er nu in het Nederlands, Engels, Duits en Frans
+- De webplanner heeft sneltoetsen, getoond naast het zoekveld en „Ongedaan maken“: Cmd/Ctrl+F om te zoeken, Cmd/Ctrl+Z om ongedaan te maken, Cmd/Ctrl+Shift+Z om opnieuw te doen (nieuw), Cmd/Ctrl+S en Cmd/Ctrl+O voor routebestanden, Escape om te sluiten; ? toont de lijst
+- De webplanner noemt de start, tussenstops en het einde in het Duits en Nederlands zoals de apps („Zwischenstopp” en „Ende”, „einde”), net als de hulppagina's en de beschrijving in de App Store
+- De webplanner toont na een klik die een knooppunt, plek of plaats aan de route toevoegt een melding zoals de apps: maak het met één klik de start, een tussenstop of het einde
 
 ## 1.1.0
 
