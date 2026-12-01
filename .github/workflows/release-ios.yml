@@ -77,6 +77,12 @@ jobs:
             -c "Add :teamID string $TEAM_ID" \
             "$RUNNER_TEMP/ExportOptions.plist"
 
+      # The archive's automatic signing makes a new Apple Development certificate on a fresh
+      # runner. Noting the ones there before lets the last step revoke only that one, see
+      # `release-delivery` "Releases leave no development certificate behind".
+      - name: Note development certificates
+        run: sh .github/scripts/development-certificate-serials.sh > "$RUNNER_TEMP/certificates-before"
+
       # Build settings on the command line apply to both targets.
       - name: Archive
         env:
@@ -160,6 +166,59 @@ jobs:
           end
           FASTFILE
           cd "$RUNNER_TEMP" && fastlane testflight_upload
+
+      # Its private key is gone with the runner, so the certificate could never be used again, and
+      # Apple limits how many a team has. Never fails the release: a warning names what is left to
+      # revoke by hand, see `release-delivery` "Releases leave no development certificate behind".
+      - name: Revoke the run's development certificate
+        if: always()
+        continue-on-error: true
+        run: |
+          before="$RUNNER_TEMP/certificates-before"
+          after="$RUNNER_TEMP/certificates-after"
+          if [ ! -f "$before" ]; then
+            echo "The run stopped before the archive, so it made no development certificate."
+            exit 0
+          fi
+          sh .github/scripts/development-certificate-serials.sh > "$after" || true
+          NEW_SERIALS=$(sh .github/scripts/new-certificates.sh "$before" "$after")
+          if [ -z "$NEW_SERIALS" ]; then
+            echo "::warning::No new development certificate found in the keychain, nothing revoked"
+            exit 0
+          fi
+          export NEW_SERIALS
+          mkdir -p "$RUNNER_TEMP/revoke/fastlane"
+          cat > "$RUNNER_TEMP/revoke/fastlane/Fastfile" <<'FASTFILE'
+          lane :revoke_development_certificates do
+            app_store_connect_api_key(
+              key_id: ENV["API_KEY_ID"],
+              issuer_id: ENV["API_ISSUER_ID"],
+              key_filepath: ENV["API_KEY_PATH"],
+            )
+            types = [
+              Spaceship::ConnectAPI::Certificate::CertificateType::DEVELOPMENT,
+              Spaceship::ConnectAPI::Certificate::CertificateType::IOS_DEVELOPMENT,
+            ]
+            normalize = ->(serial) { serial.to_s.upcase.sub(/\A0+/, "") }
+            certificates = Spaceship::ConnectAPI::Certificate.all
+              .select { |certificate| types.include?(certificate.certificate_type) }
+            ENV["NEW_SERIALS"].split.each do |serial|
+              certificate = certificates.find { |c| normalize.(c.serial_number) == serial }
+              if certificate.nil?
+                puts "::warning::Development certificate #{serial} not found in the team, nothing revoked"
+                next
+              end
+              begin
+                certificate.delete!
+                puts "Revoked development certificate #{serial} (#{certificate.display_name})"
+              rescue => error
+                puts "::warning::Could not revoke development certificate #{serial}: #{error.message}"
+              end
+            end
+          end
+          FASTFILE
+          cd "$RUNNER_TEMP/revoke" && fastlane revoke_development_certificates ||
+            echo "::warning::Could not revoke the run's development certificate: $(echo "$NEW_SERIALS" | tr '\n' ' ')"
 
       - name: Remove keys
         if: always()

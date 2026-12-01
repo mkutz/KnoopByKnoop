@@ -414,6 +414,9 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Failing checks — by a release run
 - No App Store Connect credentials — by a release run
 - Credentials set — by a release run
+- Release revokes its development certificate — by the next release run: the step "Revoke the run's development certificate" logs "Revoked development certificate <serial>", and the developer portal's certificate list has no new "Created via API" development certificate
+- Failed release revokes its development certificate — by reading release-ios.yml (the step has `if: always()` and only needs the list noted before the archive), or by a release that fails after the archive
+- Revoking fails — by reading release-ios.yml: errors become a `::warning::` with the serial, and the step has `continue-on-error: true`
 
 ## route-sharing
 

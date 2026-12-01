@@ -2,7 +2,7 @@
 
 ## 1. Picking the run's certificate
 
-- [ ] 1.1 `.github/scripts/new-certificates.sh <before> <after>`:
+- [x] 1.1 `.github/scripts/new-certificates.sh <before> <after>`:
   - Prints the serial numbers in the file `<after>` that are not in `<before>`, one per line.
   - Serials are compared in upper case, without leading zeros.
   - An empty or missing `<before>` file counts as no certificates.
@@ -16,8 +16,8 @@
 
 ## 2. The release workflow
 
-- [ ] 2.1 `release-ios.yml`: a step "Note development certificates" before Archive, which writes the serials of the "Apple Development" certificates in the keychains to `$RUNNER_TEMP/certificates-before`. Verify: `actionlint` and `sh .github/scripts/check-workflow-secrets-test.sh` pass.
-- [ ] 2.2 `release-ios.yml`: a step "Revoke the run's development certificate", with `if: always()` and placed before "Remove keys":
+- [x] 2.1 `release-ios.yml`: a step "Note development certificates" before Archive, which writes the serials of the "Apple Development" certificates in the keychains to `$RUNNER_TEMP/certificates-before`. Verify: `actionlint` and `sh .github/scripts/check-workflow-secrets-test.sh` pass.
+- [x] 2.2 `release-ios.yml`: a step "Revoke the run's development certificate", with `if: always()` and placed before "Remove keys":
   - It does nothing without `certificates-before`.
   - It reads the serials again and calls `new-certificates.sh`.
   - It warns "no new development certificate found" when there is none.
@@ -30,9 +30,9 @@
 
 No changelog line: the apps don't change.
 
-- [ ] 3.1 Add to `openspec/checked-by-hand.md` under `release-delivery`:
+- [x] 3.1 Add to `openspec/checked-by-hand.md` under `release-delivery`:
   - `Release revokes its development certificate`: by the next release run. Its log names a revoked serial, and the developer portal's certificate list has no new "Created via API" development certificate.
   - `Failed release revokes its development certificate`: by reading the workflow, as the step has `if: always()`. Or by a release that fails after the archive.
   - `Revoking fails`: by reading the workflow, as errors become a warning and the step exits 0.
-- [ ] 3.2 `./gradlew check` and `npx @fission-ai/openspec validate --all` pass.
-- [ ] 3.3 Run `./gradlew checkScenarios -Pchange=revoke-release-development-certificate`. Verify: it passes.
+- [x] 3.2 `./gradlew check` and `npx @fission-ai/openspec validate --all` pass.
+- [x] 3.3 Run `./gradlew checkScenarios -Pchange=revoke-release-development-certificate`. Verify: it passes.

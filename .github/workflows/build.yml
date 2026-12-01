@@ -43,6 +43,8 @@ jobs:
 
       - run: sh .github/scripts/coming-saturday-test.sh
 
+      - run: sh .github/scripts/new-certificates-test.sh
+
       - run: sh .github/scripts/screenshots-workflow-test.sh
 
       - run: sh .github/scripts/store-listing-check.sh
