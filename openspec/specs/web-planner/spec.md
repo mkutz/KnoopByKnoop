@@ -25,7 +25,7 @@ A browser without JavaScript, or one too old for the planner, SHALL see a page t
 - **THEN** the page says in German that the planner needs JavaScript and shows the App Store and Google Play badges
 
 ### Requirement: Networks on the map
-The planner SHALL show the knots of the cycling or the hiking network with their numbers, and the courses between them, over a base map, as the apps draw them, with a switch between the two networks. Switching SHALL keep the map where it is.
+The planner SHALL show the knots of the cycling or the hiking network with their numbers, and the courses between them, over a base map, as the apps draw them, with a switch between the two networks on the map. Switching SHALL keep the map where it is.
 
 #### Scenario: Cycling network around Siegburg
 - **WHEN** a visitor opens the planner and moves the map to Siegburg
@@ -91,11 +91,11 @@ Without a kept route, the planner SHALL show the area of all networks. While the
 - **THEN** the map says to zoom in or search a place to see the knots
 
 ### Requirement: Panel keeps the focus
-When the route changes, the panel SHALL keep the keyboard focus on the control that was used, or on the same control of the next waypoint where its own went away, and SHALL keep its scroll position, opened lists and the text typed into the search field.
+When the route changes, the panel SHALL keep the keyboard focus on the control that was used, or on the same control of the next waypoint where its own went away, and SHALL keep its scroll position and opened lists.
 
 #### Scenario: Moving a stop with the keyboard
-- **WHEN** a keyboard user moves the stop 83 down with its button
-- **THEN** the focus stays on a move button in the list, so the next key press goes on from there
+- **WHEN** a keyboard user moves the stop 83 down with the arrow key on its handle
+- **THEN** the focus stays on the handle of 83 in its new place, so the next key press goes on from there
 
 ### Requirement: Plan by clicking knots
 Clicking a knot SHALL change the route as tapping it does in the apps (see `map-planning` "Plan by tapping knots"), with the route computed by the same rules as in the apps, so the same waypoints on the same data give the same route in the planner and in the apps.
@@ -109,10 +109,14 @@ Clicking a knot SHALL change the route as tapping it does in the apps (see `map-
 - **THEN** the route stays as it was, and the note for the start opens
 
 ### Requirement: Edit the waypoints
-A panel beside the map SHALL list the waypoints in riding order with their numbers and towns. The visitor SHALL be able to remove a waypoint, move it to another place in the list, return to the start for a round trip, and clear the route.
+The panel SHALL list the waypoints in riding order with their badges drawn as on the map, their numbers and towns. The visitor SHALL be able to remove a waypoint, move it to another place in the list by dragging its handle or with the arrow keys on it, return to the start for a round trip, and clear the route. While a waypoint is dragged, the others SHALL slide aside to show where it lands.
 
 #### Scenario: Reorder by dragging
 - **WHEN** the route is 02 → 83 → 73 and the visitor drags 73 above 83
+- **THEN** the route becomes 02 → 73 → 83
+
+#### Scenario: Reorder by keys
+- **WHEN** the route is 02 → 83 → 73 and the visitor presses the up arrow on the handle of 73
 - **THEN** the route becomes 02 → 73 → 83
 
 #### Scenario: Round trip in the planner
@@ -120,11 +124,15 @@ A panel beside the map SHALL list the waypoints in riding order with their numbe
 - **THEN** the route becomes the round trip 02 → 83 → 02
 
 ### Requirement: Route summary in the planner
-The panel SHALL show the route's total distance and the knots it passes, in riding order, as soon as the route is complete.
+The panel SHALL show the route's total distance as soon as the route is complete, and in the route list each waypoint's distance from the start. Between two waypoints, the list SHALL show the leg's length and the knots it passes, in riding order, folded into one line that opens to a row for each with its distance from the start.
 
 #### Scenario: Distance and knots
 - **WHEN** the route 02 → 83 is complete
-- **THEN** the panel shows its distance in kilometres and the knots from 02 to 83 in riding order
+- **THEN** the panel shows its distance in kilometres, and between 02 and 83 the leg's length and the knots it passes in riding order
+
+#### Scenario: Distance to a waypoint
+- **WHEN** the route 02 → 83 → 73 is complete
+- **THEN** 83 shows the length of the leg 02 → 83 as its distance from the start, and 73 the whole route's
 
 ### Requirement: Route points in the planner
 Clicking the map away from any knot SHALL offer to add a route point there. A route point SHALL join the network and find its way as in the apps (see `map-planning` "What a chosen route point does").
@@ -172,7 +180,7 @@ The route of each network with its undo history, and the network shown last, SHA
 - **THEN** the other tab shows 02 → 83 → 73, and Undo there takes back 73
 
 ### Requirement: Place search in the planner
-The planner SHALL offer a search field listing matching places, stations, addresses and businesses while the visitor types, in the page's language, within the area the networks cover, as the apps' search does (see `place-search` "Search while typing"). Choosing a hit SHALL move the map there.
+The planner SHALL offer a search button on the map that opens a search field over the map, listing matching places, stations, addresses and businesses while the visitor types, in the page's language, within the area the networks cover, as the apps' search does (see `place-search` "Search while typing"). Choosing a hit SHALL move the map there and close the search.
 
 #### Scenario: Station found in the planner
 - **WHEN** the visitor types "Utrecht Centraal" and chooses the hit
@@ -183,11 +191,11 @@ The planner SHALL offer a search field listing matching places, stations, addres
 - **THEN** the field says that search is not available right now, and planning works as before
 
 ### Requirement: Places in the planner
-The map SHALL show the places useful on a ride as the apps do (see `map-planning` "Places useful on a ride"), with the same switch to hide them. Clicking a place SHALL open a card with its name, its kind and, as far as known, its opening hours, website and phone number, and the choice to add it to the route as a route point named after it.
+The map SHALL show the places useful on a ride as the apps do (see `map-planning` "Places useful on a ride"), from the same zoom level, without a switch to hide them. Clicking a place SHALL open a card at the place on the map with its name, its kind and, as far as known, its opening hours, website and phone number, and the choice to add it to the route as a route point named after it.
 
 #### Scenario: Café on the card
 - **WHEN** the visitor clicks a café with tagged opening hours
-- **THEN** a card shows its name, that it is a café, and its opening hours
+- **THEN** a card shows at the café its name, that it is a café, and its opening hours
 
 #### Scenario: Place added to the route
 - **WHEN** the visitor chooses to add the café "Eiscafé Riviera" to the route
@@ -205,10 +213,10 @@ The panel SHALL list the ferries on the route with where they are on it, the kno
 - **THEN** the panel lists it as having no known operating times
 
 ### Requirement: Route link from the planner
-For a complete route, the planner SHALL offer to copy the route's link (see `route-sharing` "Route link") and SHALL show it as a QR code that a phone camera can read from the screen.
+For a complete route, the planner SHALL offer to copy the route's link (see `route-sharing` "Route link") and to show it as a QR code that a phone camera can read from the screen, both in Save/Share.
 
 #### Scenario: Scan to the phone
-- **WHEN** the visitor plans 02 → 83 → 73 and scans the QR code with a phone that has the app
+- **WHEN** the visitor plans 02 → 83 → 73, chooses QR code and scans it with a phone that has the app
 - **THEN** the app opens with the route 02 → 83 → 73
 
 #### Scenario: Copy the link
@@ -216,7 +224,7 @@ For a complete route, the planner SHALL offer to copy the route's link (see `rou
 - **THEN** the clipboard holds a link starting with `https://knoopbyknoop.com/route/#` that opens the same route
 
 ### Requirement: Downloads from the planner
-For a complete route, the planner SHALL offer to download it as a `.knoop` file and as GPX, with the same names and contents the apps write for the same route (see `route-sharing` "Share the route" and `map-planning` "Export the route as GPX").
+For a complete route, the planner SHALL offer in Save/Share to download it as a `.knoop` file and as GPX, with the same names and contents the apps write for the same route (see `route-sharing` "Share the route" and `map-planning` "Export the route as GPX").
 
 #### Scenario: Same file as the app
 - **WHEN** the visitor downloads the cycling route 12 → 40 → 34 as a route file
@@ -287,14 +295,14 @@ After a clicked knot, or a spot or place added with "Add to route", was added to
 
 ### Requirement: Keyboard shortcuts in the planner
 The planner SHALL act on these keys, taking Cmd and Ctrl alike and leaving all other keys to the browser:
-- Cmd/Ctrl+F focuses the place search; left to the browser when the focus is already there.
+- Cmd/Ctrl+F opens the place search with the focus in its field; left to the browser when the focus is already there.
 - Cmd/Ctrl+Z is Undo; Cmd/Ctrl+Shift+Z and Ctrl+Y are Redo; in a text field all three are left to the browser.
-- Cmd/Ctrl+S downloads the complete route as a `.knoop` file; left to the browser without one.
+- Cmd/Ctrl+S opens Save/Share over the map for a complete route; left to the browser without one.
 - Cmd/Ctrl+O opens the choice of a route file.
 
 #### Scenario: Find goes to the search
 - **WHEN** the visitor presses Ctrl+F while the focus is on the map
-- **THEN** the focus is in the place search, and the browser's find does not open
+- **THEN** the search opens with the focus in its field, and the browser's find does not open
 
 #### Scenario: Second find for the browser
 - **WHEN** the visitor presses Ctrl+F while the focus is in the place search
@@ -310,22 +318,26 @@ The planner SHALL act on these keys, taking Cmd and Ctrl alike and leaving all o
 
 #### Scenario: Save the route by key
 - **WHEN** the visitor presses Ctrl+S with the cycling route 12 → 40 → 34
-- **THEN** the planner downloads `knoop-by-knoop-cycling-12-34.knoop`, and the browser does not save the page
+- **THEN** Save/Share opens over the map, and the browser does not save the page
 
 #### Scenario: Save key without a route
 - **WHEN** the visitor presses Ctrl+S with no complete route
-- **THEN** nothing is downloaded, and the key is left to the browser
+- **THEN** nothing opens, and the key is left to the browser
 
 ### Requirement: Escape closes the top layer
-Escape SHALL close one open layer per press, the one on top first: the note after a click, then a place card, then the search hits.
+Escape SHALL close one open layer per press, the one on top first: Save/Share, then the note after a click, then a place card, then the search.
 
 #### Scenario: Escape closes the note
 - **WHEN** the note after a click and a place card are both open and the visitor presses Escape
 - **THEN** the note is closed and the place card stays open
 
 #### Scenario: Escape closes search hits
-- **WHEN** only the search hits are open and the visitor presses Escape
-- **THEN** the hits are closed and the typed text stays in the field
+- **WHEN** only the search with its hits is open and the visitor presses Escape
+- **THEN** the search is closed, and the typed text is there again when it is opened next
+
+#### Scenario: Escape closes Save/Share
+- **WHEN** Save/Share is open over the map and a place card is open, and the visitor presses Escape
+- **THEN** Save/Share is closed and the place card stays open
 
 ### Requirement: List of keyboard shortcuts
 Pressing ? outside a text field SHALL show a list of the planner's keyboard shortcuts in the page's language, with ⌘ on Apple devices and Ctrl elsewhere. The list SHALL close with Escape or its close button.
@@ -339,24 +351,23 @@ Pressing ? outside a text field SHALL show a list of the planner's keyboard shor
 - **THEN** the ? is typed into the field and no list opens
 
 ### Requirement: Shortcut hints in the planner
-The planner SHALL show the keys where they are used, with ⌘ on Apple devices and Ctrl elsewhere:
-- The empty search field names its key, such as "Search a place (⌘F)".
-- The Undo and Redo buttons show their key next to their label.
-- The panel names ? for the list of shortcuts.
-
-Every control with a shortcut SHALL also name it in its tooltip and to assistive technology. On a device without a keyboard, such as a phone or tablet with touch only, no key hints SHALL be shown.
+The planner SHALL show each key as a key cap, with ⌘ on Apple devices and Ctrl elsewhere, next to the label of every button with a shortcut, and SHALL name the keys of the search and shortcut list buttons in their tooltips. Each control with a shortcut SHALL also name its key to assistive technology. On a device without a keyboard, such as a phone or tablet with touch only, no key hints SHALL be shown.
 
 #### Scenario: Hint on the search field
 - **WHEN** the planner opens in English on a Windows computer
-- **THEN** the empty search field says "Search a place (Ctrl+F)"
+- **THEN** the search button's tooltip says "Search a place (Ctrl+F)"
 
 #### Scenario: Hint on the Undo button
 - **WHEN** the visitor has made an edit on a Mac
 - **THEN** the Undo button shows ⌘Z next to "Undo"
 
+#### Scenario: Hints on the file buttons
+- **WHEN** the visitor has a route on a Mac
+- **THEN** Save/Share shows ⌘S and "Open a route file" shows ⌘O, each next to its label
+
 #### Scenario: No key hints on touch
 - **WHEN** the planner opens on a phone
-- **THEN** neither the search field nor the buttons show key hints
+- **THEN** neither the buttons nor their tooltips show key hints
 
 ### Requirement: Note for a clicked waypoint
 Clicking a knot, spot or place that is a waypoint of a route SHALL open the planner's note for it as the apps do (see `map-planning` "Note for a tapped waypoint"), without changing the route: the role it has selected, the other roles, and "Remove from route". Each choice SHALL be one edit that Undo takes back; Remove SHALL close the note. The note SHALL go away as the note after a click does.
@@ -368,3 +379,21 @@ Clicking a knot, spot or place that is a waypoint of a route SHALL open the plan
 #### Scenario: Remove in the planner's note
 - **WHEN** the route is 02 → 83 → 73, the visitor clicks 83 and chooses "Remove from route"
 - **THEN** the waypoints are 02 and 73, the note is gone, and Undo brings back 02 → 83 → 73
+
+### Requirement: The panel holds the plan
+The panel beside the map SHALL hold the plan and what is done with it: the route's distance and time with Undo and Redo, the route list, returning to the start, clearing the route, Save/Share, opening a route file, and the ferries on the route. The network switch, the place search, the list of shortcuts and the card of a clicked place SHALL be on the map instead.
+
+#### Scenario: Controls on the map
+- **WHEN** a visitor opens the planner on a computer
+- **THEN** the network switch, a search button and a button for the shortcuts show over the map, and the panel shows no search field and no switch
+
+### Requirement: Save/Share in the planner
+For a complete route, the panel SHALL offer one Save/Share button that opens a menu of Copy link, Route file (.knoop), GPX and QR code. Cmd/Ctrl+S SHALL show the same choices as a dialog in the middle of the map. Choosing one SHALL act as its own button did, and close the menu or the dialog.
+
+#### Scenario: Save by key
+- **WHEN** the visitor presses Ctrl+S with the cycling route 12 → 40 → 34 and chooses Route file (.knoop)
+- **THEN** the planner downloads `knoop-by-knoop-cycling-12-34.knoop`, and the dialog closes
+
+#### Scenario: Save/Share without a route
+- **WHEN** no route is complete
+- **THEN** there is no Save/Share button, and Ctrl+S is left to the browser
