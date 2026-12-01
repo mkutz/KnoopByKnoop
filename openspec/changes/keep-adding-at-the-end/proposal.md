@@ -15,6 +15,7 @@ On a loop whose way back runs close to its way out, "where it fits" makes every 
 - A lock for the start, or for stops, which is the normal behaviour anyway.
 - A mode switch outside the note, like the "Add knots: Between | At end" switch removed in 0.16.0.
 - Changing "where it fits" itself (e.g. a neighbour of the end becoming the end). It might come later, judged after riding with the lock.
+- The note for a tapped waypoint from `note-for-route-knots`: the lock isn't offered there, and a tapped waypoint isn't moved to the end by the lock. Whichever change is applied second checks this.
 - Undo taking the lock back: Undo takes back route edits, and turning the lock on or off isn't one, except for making the tapped knot the end.
 
 ## Capabilities
