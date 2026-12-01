@@ -148,24 +148,41 @@ a:hover { color: var(--link-hover); }
 .planner button:hover { border-color: var(--line); }
 .planner button:focus-visible, .planner input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .planner button.primary { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
-.planner button.icon { min-width: 36px; min-height: 36px; padding: 4px 8px; background: transparent; }
+.planner button.icon { min-width: 36px; min-height: 36px; padding: 4px 8px; background: transparent; border-color: transparent; }
+.planner button.icon:hover { border-color: var(--line); }
 .planner h2 { font-size: 17px; margin: 0 0 8px; }
 .planner h3 { font-size: 15px; margin: 12px 0 6px; }
 .planner .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.network-switch { display: flex; gap: 0; }
-.network-switch button { flex: 1; border-radius: 0; }
-.network-switch button:first-child { border-radius: 10px 0 0 10px; }
-.network-switch button:last-child { border-radius: 0 10px 10px 0; }
-.network-switch button.selected { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
-.search input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--ground); color: var(--text); }
-.search-results { list-style: none; margin: 6px 0 0; padding: 0; }
+/* Controls over the map, see web-planner "The panel holds the plan". */
+.map-control { display: flex; gap: 10px; margin: 16px; pointer-events: auto; }
+.network-switch .segments { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--ground); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18); }
+.network-switch button { border: 0; background: transparent; min-height: 36px; }
+.network-switch button.selected { background: var(--green); color: #fff; font-weight: 600; }
+.map-buttons { flex-direction: column; align-items: flex-end; }
+.map-buttons button.round { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: var(--ground); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; }
+/* MapLibre's zoom buttons, made to look like the round map buttons above them. */
+.planner .maplibregl-ctrl-top-right .maplibregl-ctrl-group { margin: 0 16px 0 0; width: 48px; border-radius: 24px; overflow: hidden; background: var(--ground); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18); }
+.planner .maplibregl-ctrl-group button { width: 48px; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.planner .maplibregl-ctrl-group button + button { border-top: 1px solid var(--rule); }
+.planner .maplibregl-ctrl-group button:hover { background: var(--band); }
+.planner .maplibregl-ctrl-group button .maplibregl-ctrl-icon { background-size: 30px 30px; }
+@media (prefers-color-scheme: dark) { .planner .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); } }
+.search-popover { position: absolute; z-index: 3; top: 16px; right: 16px; width: min(380px, calc(100% - 32px)); box-sizing: border-box; padding: 8px; border-radius: 16px; background: var(--ground); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22); display: flex; align-items: flex-start; gap: 4px; }
+.search-popover[hidden] { display: none; }
+.search-popover .search { flex: 1 1 auto; min-width: 0; }
+.search input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--ground); color: var(--text); }
+.search-results { list-style: none; margin: 6px 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+.search-results:empty { display: none; }
 .search-results li.note { padding: 8px 4px; color: var(--muted); font-size: 14px; }
 .search-results button.hit { width: 100%; text-align: left; display: flex; flex-direction: column; align-items: flex-start; background: transparent; border: none; border-bottom: 1px solid var(--rule); border-radius: 0; }
 .search-results button.hit span { font-size: 13px; color: var(--muted); }
 .planner .message { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--note); border: 1px solid var(--note-border); font-size: 14px; }
 .planner .hint, .planner .note { margin: 0; color: var(--muted); font-size: 14px; }
-.planner .card { padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--band); }
+.planner .card { padding: 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--band); color: var(--text); width: 300px; max-width: 100%; box-sizing: border-box; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); font-size: 15px; }
+.planner .card h2 { margin: 0 0 4px; font-size: 16px; }
 .planner .card p { margin: 0 0 6px; font-size: 14px; }
+.card-popup .maplibregl-popup-content { padding: 0; background: transparent; box-shadow: none; }
+.card-popup .maplibregl-popup-tip { display: none; }
 .tap-note { padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--band); color: var(--text); font-family: inherit; width: 320px; max-width: 100%; box-sizing: border-box; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
 .tap-note-popup .maplibregl-popup-content { padding: 0; background: transparent; box-shadow: none; }
 .tap-note-popup .maplibregl-popup-tip { display: none; }
@@ -181,23 +198,60 @@ a:hover { color: var(--link-hover); }
 .tap-note .preview .more { color: var(--muted); font-size: 13px; }
 .tap-note .label { font-size: 13px; }
 .planner .status.open { color: var(--link); font-weight: 600; }
+/* The route list, see web-planner "Edit the waypoints" and "Route summary in the planner". */
+.route-head { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 8px; }
+.route-head .distance { flex: 1 1 auto; margin: 0; display: flex; flex-direction: column; }
+.route-head .distance strong { font-size: 26px; }
+.route-head .distance span { color: var(--muted); font-size: 14px; }
 .waypoints { list-style: none; margin: 0 0 12px; padding: 0; }
-.waypoints li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: grab; }
-.waypoints .badge { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-.waypoints .badge.point { background: var(--chip); color: var(--text); }
+.waypoints li.waypoint { display: flex; align-items: center; gap: 10px; min-height: 48px; border-radius: 10px; background: var(--ground); transition: transform 200ms ease, box-shadow 200ms ease; }
+.waypoints .handle { min-height: 36px; min-width: 24px; padding: 0 2px; border: 0; background: transparent; color: var(--line); letter-spacing: -2px; cursor: grab; touch-action: none; }
+/* Every badge in a box of one width, so plates and leg lines line up on one centre. */
+.waypoints .badge { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+.waypoints li.waypoint > .badge { width: 44px; }
 .waypoints .name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
 .waypoints .name strong { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.waypoints .controls { display: flex; gap: 2px; }
-.summary .distance { font-size: 18px; margin: 0 0 8px; }
-.summary .distance span { color: var(--muted); font-size: 15px; }
+.waypoints .total { font-variant-numeric: tabular-nums; font-weight: 600; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+.waypoints .total.changed { animation: total-changed 1.5s ease-out; }
+@keyframes total-changed { from { background: var(--note); outline: 1px solid var(--note-border); } to { background: transparent; outline-color: transparent; } }
+.waypoints li.leg { margin-left: 55px; padding: 2px 0 4px 16px; border-left: 2px solid var(--line); font-size: 13px; color: var(--muted); }
+.waypoints .leg-line { display: flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 13px; text-align: left; }
+.waypoints .passed { list-style: none; margin: 2px 0 4px; padding: 0 0 0 18px; }
+.waypoints .passed li { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.waypoints .passed .name { font-size: 13px; }
+.waypoints .passed .total { font-weight: 400; margin-right: 40px; }
+.waypoints li.leg { transition: opacity 200ms ease; }
+.waypoints.reordering li.leg { opacity: 0.2; }
+.waypoints li.waypoint.lifted { position: relative; z-index: 2; background: var(--band); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); transition: box-shadow 200ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .waypoints li.waypoint { transition: none; }
+  .waypoints .total.changed { animation: none; }
+}
 .ferries { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.ferries summary, .summary details.knots summary { cursor: pointer; padding: 4px 0; }
+.ferries summary { cursor: pointer; padding: 4px 0; }
 .ferries details p { margin: 4px 0 4px 16px; }
-.summary details.knots p { font-size: 14px; color: var(--muted); line-height: 1.6; }
-.qr { margin: 12px 0 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.qr svg { width: 168px; height: 168px; background: #fff; border-radius: 8px; }
+/* Save/Share, see web-planner "Save/Share in the planner". */
+.hand-off { padding-bottom: 12px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+.share { position: relative; }
+.share > button { display: flex; align-items: center; gap: 8px; }
+.share > button .key-hint { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.share-menu { position: absolute; z-index: 4; left: 0; top: calc(100% + 6px); width: 300px; }
+.share-menu, .share-items { display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 12px; border: 1px solid var(--rule); background: var(--ground); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.share-items { border: 0; box-shadow: none; padding: 0; }
+.share-menu .item, .share-items .item { display: flex; gap: 12px; align-items: center; text-align: left; border: 0; background: transparent; padding: 10px 12px; color: var(--text); }
+.share-menu .item:hover, .share-items .item:hover, .share-menu .item:focus, .share-items .item:focus { background: var(--band); }
+.share-menu .item svg, .share-items .item svg { flex: 0 0 auto; color: var(--link); }
+.share-menu .text, .share-items .text { display: flex; flex-direction: column; gap: 2px; }
+.share-menu .text span, .share-items .text span { font-size: 13px; color: var(--muted); }
+.share-overlay { position: absolute; inset: 0; z-index: 5; background: rgb(22 32 26 / 0.35); display: flex; align-items: center; justify-content: center; }
+.share-overlay[hidden] { display: none; }
+.share-dialog { width: min(400px, calc(100% - 32px)); box-sizing: border-box; padding: 18px; border-radius: 16px; background: var(--ground); color: var(--text); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; gap: 12px; }
+.share-dialog .head { display: flex; align-items: center; gap: 8px; }
+.share-dialog h2 { flex: 1 1 auto; margin: 0; font-size: 18px; }
+.share-dialog .route { font-size: 13px; color: var(--muted); }
+.qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.qr svg { width: 200px; height: 200px; background: #fff; border-radius: 8px; }
 .qr figcaption { font-size: 13px; color: var(--muted); text-align: center; }
-.places-switch { display: flex; gap: 8px; align-items: center; font-size: 14px; }
 .noscript { padding-top: 32px; }
 
 @media (max-width: 800px) {
@@ -218,11 +272,6 @@ a:hover { color: var(--link-hover); }
   margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px;
   color: var(--muted); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.planner .shortcuts-hint {
-  align-self: flex-start; margin: 4px 0 0; padding: 0; border: 0; background: none;
-  min-height: 0; color: var(--muted); font-size: 13px; cursor: pointer;
-}
-.planner .shortcuts-hint:hover { color: var(--link-hover); text-decoration: underline; }
 .shortcut-list {
   max-width: min(420px, calc(100vw - 32px)); padding: 20px 24px; border: 1px solid var(--rule);
   border-radius: 12px; background: var(--ground); color: var(--text);

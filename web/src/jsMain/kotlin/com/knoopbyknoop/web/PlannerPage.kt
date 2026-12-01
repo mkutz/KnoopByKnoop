@@ -5,17 +5,21 @@ import com.knoopbyknoop.core.GeoPoint
 import com.knoopbyknoop.core.IndexedNetworkType
 import com.knoopbyknoop.core.Knot
 import com.knoopbyknoop.core.KnotPlate
+import com.knoopbyknoop.core.KnotRole
 import com.knoopbyknoop.core.Language
+import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.MapPlace
 import com.knoopbyknoop.core.MapTap
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteLink
+import com.knoopbyknoop.core.RouteListItem
 import com.knoopbyknoop.core.TapChoice
 import com.knoopbyknoop.core.TapOptions
 import com.knoopbyknoop.core.WaypointRole
 import com.knoopbyknoop.core.nameIn
 import kotlin.js.Date
 import kotlin.js.json
+import kotlin.math.abs
 import kotlinx.browser.document
 import kotlinx.browser.localStorage
 import kotlinx.browser.window
@@ -114,6 +118,32 @@ private const val TRASH_ICON =
     "<path d=\"M4 7h16\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/>" +
     "<path d=\"M6 7l1 13h10l1-13\"/><path d=\"M9 7V4h6v3\"/></svg>"
 
+/** A magnifier, for the search button on the map. */
+private const val SEARCH_ICON =
+  "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" " +
+    "stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\">" +
+    "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></svg>"
+
+/** The icons of the Save/Share items: link, route file, GPX track, QR code. */
+private val SHARE_ICONS =
+  listOf(
+    "<path d=\"M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1\"/>" +
+      "<path d=\"M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1\"/>",
+    "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4\"/><path d=\"M12 11v6\"/>" +
+      "<path d=\"M9 14l3 3 3-3\"/>",
+    "<path d=\"M4 18c3-8 6 0 9-6s5-4 7-8\"/><circle cx=\"4\" cy=\"18\" r=\"1.5\"/>" +
+      "<circle cx=\"20\" cy=\"4\" r=\"1.5\"/>",
+    "<rect x=\"4\" y=\"4\" width=\"6\" height=\"6\"/><rect x=\"14\" y=\"4\" width=\"6\" " +
+      "height=\"6\"/><rect x=\"4\" y=\"14\" width=\"6\" height=\"6\"/>" +
+      "<path d=\"M14 14h2v2h-2z\"/><path d=\"M18 18h2v2h-2z\"/>",
+  )
+
+private fun icon(paths: String) =
+  "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" " +
+    "stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" +
+    paths +
+    "</svg>"
+
 private fun button(
   text: String,
   className: String? = null,
@@ -183,16 +213,66 @@ class PlannerPage(private val root: HTMLElement) {
   private val searchInput =
     (element("input") as HTMLInputElement).apply {
       type = "search"
-      placeholder =
-        if (showKeyHints)
-          Shortcuts.withHint(text("search.placeholder"), ShortcutAction.FOCUS_SEARCH, apple)
-        else text("search.placeholder")
+      placeholder = text("search.placeholder")
       setAttribute("aria-label", text("search.placeholder"))
       setAttribute("aria-keyshortcuts", Shortcuts.ariaKeys(ShortcutAction.FOCUS_SEARCH, apple))
       addEventListener("input", { search(value) })
     }
-  /** Built once, so redrawing the panel keeps what is typed and the focus. */
+  /** Built once, so redrawing keeps what is typed and the focus. */
   private val searchBox = element("div", "search") { append(searchInput, searchResults) }
+
+  /**
+   * The search over the map, opened by its button or Cmd/Ctrl+F, see `web-planner` "Place search in
+   * the planner".
+   */
+  private val searchPopover =
+    element("div", "search-popover") {
+      hidden = true
+      setAttribute("role", "search")
+      append(
+        searchBox,
+        button("✕", "icon close") { closeSearch() }
+          .apply { setAttribute("aria-label", text("search.close")) },
+      )
+    }
+  private var searchOpen = false
+
+  /** The network switch in the map's top left corner, drawn anew with the panel. */
+  private val networkControl = element("div", "map-control network-switch")
+
+  /** The search and shortcut list buttons in the map's top right corner. */
+  private val mapButtons =
+    element("div", "map-control map-buttons") {
+      append(
+        button("", "round") { openSearch() }
+          .apply {
+            innerHTML = SEARCH_ICON
+            setAttribute("aria-label", text("search.placeholder"))
+            setAttribute(
+              "aria-keyshortcuts",
+              Shortcuts.ariaKeys(ShortcutAction.FOCUS_SEARCH, apple),
+            )
+            title =
+              if (showKeyHints)
+                Shortcuts.withHint(text("search.placeholder"), ShortcutAction.FOCUS_SEARCH, apple)
+              else text("search.placeholder")
+          }
+      )
+      // Only where a keyboard is likely, as the list is about keys.
+      if (showKeyHints)
+        append(
+          button("?", "round") { showShortcuts() }
+            .apply {
+              setAttribute("aria-label", text("shortcuts.title"))
+              setAttribute(
+                "aria-keyshortcuts",
+                Shortcuts.ariaKeys(ShortcutAction.SHOW_SHORTCUTS, apple),
+              )
+              title =
+                Shortcuts.withHint(text("shortcuts.title"), ShortcutAction.SHOW_SHORTCUTS, apple)
+            }
+        )
+    }
 
   /** The choice of a route file, kept across redraws so a shortcut can open it. */
   private val fileInput =
@@ -236,7 +316,25 @@ class PlannerPage(private val root: HTMLElement) {
   private var searchJob: Job? = null
   private var card: Card? = null
   private var copied = false
-  private var placesShown = true
+
+  /** Save/Share opened from its button, see "Save/Share in the planner". */
+  private var shareMenuOpen = false
+
+  /** Save/Share over the map, opened by Cmd/Ctrl+S, or from the menu for the QR code. */
+  private val shareOverlay =
+    element("div", "share-overlay") {
+      hidden = true
+      addEventListener("click", { event -> if (event.target === this) closeShare() })
+    }
+
+  /** Where the focus was before Save/Share opened over the map, to go back to. */
+  private var focusBeforeShare: HTMLElement? = null
+
+  /** The legs opened in the route list, by their place in it. */
+  private val openLegs = mutableSetOf<Int>()
+
+  /** Each waypoint's distance from the start when the list was last drawn, by knot. */
+  private var shownTotals: Map<Long, Int> = mapOf()
   private var fittedNetwork: Any? = null
   private var fittedOpened = 0
   private var refitWithCourses = false
@@ -255,13 +353,26 @@ class PlannerPage(private val root: HTMLElement) {
       setAttribute("aria-live", "polite")
     }
 
-  /** The clicked spot or place, with its choices. */
-  private class Card(val offer: MapTap.Offer?, val place: MapPlace?)
+  /** The clicked spot or place, with its choices, shown at [position]. */
+  private class Card(val offer: MapTap.Offer?, val place: MapPlace?, val position: GeoPoint)
 
   init {
     root.textContent = ""
     root.append(panel, mapElement, noteAnnouncer)
-    mapElement.append(mapStatus)
+    mapElement.append(mapStatus, searchPopover, shareOverlay)
+    mapView.addControl(networkControl, "top-left")
+    mapView.addControl(mapButtons, "top-right")
+    // A click beside Save/Share's menu closes it.
+    document.addEventListener(
+      "pointerdown",
+      { event ->
+        val target = event.target as? Element
+        if (shareMenuOpen && target?.closest(".share") == null) {
+          shareMenuOpen = false
+          render()
+        }
+      },
+    )
     darkQuery.addEventListener("change", { mapView.setDark(darkQuery.matches) })
     // Only other tabs' changes come as storage events.
     window.addEventListener(
@@ -294,12 +405,12 @@ class PlannerPage(private val root: HTMLElement) {
     when (val clicked = planner.click(latitude, longitude, radius, place)) {
       is Clicked.Done -> closeCard()
       is Clicked.Offer -> {
-        card = Card(clicked.offer, clicked.offer.place)
+        card = Card(clicked.offer, clicked.offer.place, clicked.offer.position)
         mapView.showOffer(clicked.offer.position)
         render()
       }
       is Clicked.PlaceOnly -> {
-        card = Card(null, clicked.place)
+        card = Card(null, clicked.place, clicked.place.position)
         mapView.showOffer(clicked.place.position)
         render()
       }
@@ -333,6 +444,25 @@ class PlannerPage(private val root: HTMLElement) {
       val text = file.asDynamic().text().unsafeCast<kotlin.js.Promise<String>>().await()
       planner.open(text)
     }
+  }
+
+  private fun openSearch() {
+    searchOpen = true
+    searchPopover.hidden = false
+    searchInput.focus()
+    searchInput.select()
+    if (searchResult == SearchResult.None && searchInput.value.isNotBlank())
+      search(searchInput.value)
+  }
+
+  /** Closes the search; the text stays for the next time, see "Escape closes the top layer". */
+  private fun closeSearch() {
+    if (!searchOpen) return
+    searchOpen = false
+    searchPopover.hidden = true
+    searchJob?.cancel()
+    searchResult = SearchResult.None
+    renderSearch()
   }
 
   private fun search(query: String) {
@@ -375,8 +505,7 @@ class PlannerPage(private val root: HTMLElement) {
             element("li") {
               append(
                 button("", "hit") {
-                    searchResult = SearchResult.None
-                    renderSearch()
+                    closeSearch()
                     mapView.mark(GeoPoint(hit.latitude, hit.longitude))
                   }
                   .apply {
@@ -416,20 +545,16 @@ class PlannerPage(private val root: HTMLElement) {
     showMapStatus()
     val kept = keepFocus()
     panel.textContent = ""
-    panel.append(networkSwitch(), searchBox)
+    networkControl.textContent = ""
+    networkControl.append(networkSwitch())
     planner.dataProblem?.let { panel.append(element("p", "message problem", text("data.problem"))) }
     planner.message?.let {
       panel.append(element("p", "message", it) { setAttribute("role", "status") })
     }
     noteChanged()
     // Each part on its own, so one that fails to draw leaves the others.
-    val parts: List<() -> Element?> =
-      listOf(
-        { card?.let { cardOf(it) } },
-        { route() },
-        { handOff() },
-        { placesSwitch() },
-      )
+    // Save/Share and Open above the route, so the menu opens over it, not off the screen.
+    val parts: List<() -> Element?> = listOf({ handOff() }, { route() })
     for (part in parts) {
       try {
         part()?.let { panel.append(it) }
@@ -437,16 +562,12 @@ class PlannerPage(private val root: HTMLElement) {
         console.error("Knoop by Knoop: drawing the panel failed", exception)
       }
     }
-    if (showKeyHints)
-      panel.append(
-        button(text("shortcuts.hint"), "shortcuts-hint") { showShortcuts() }
-          .apply {
-            setAttribute(
-              "aria-keyshortcuts",
-              Shortcuts.ariaKeys(ShortcutAction.SHOW_SHORTCUTS, apple),
-            )
-          }
-      )
+    try {
+      card.let { mapView.showCard(it?.let { shown -> cardOf(shown) }, it?.position) }
+    } catch (exception: dynamic) {
+      console.error("Knoop by Knoop: drawing the place card failed", exception)
+    }
+    if (!shareOverlay.hidden && planner.link() == null) closeShare()
     kept()
   }
 
@@ -524,7 +645,7 @@ class PlannerPage(private val root: HTMLElement) {
   }
 
   private fun networkSwitch() =
-    element("div", "network-switch") {
+    element("div", "segments") {
       setAttribute("role", "group")
       setAttribute("aria-label", text("network.label"))
       for ((network, key) in
@@ -748,76 +869,24 @@ class PlannerPage(private val root: HTMLElement) {
       setAttribute("aria-label", text("route.label"))
       val session = planner.session ?: return@element
       val description = planner.description
+      val head = element("div", "route-head")
+      head.append(
+        element("p", "distance") {
+          if (description is RouteDescription.Complete)
+            append(
+              element("strong", text = description.distance),
+              element("span", text = description.duration),
+            )
+        }
+      )
+      undoAndRedo().forEach { head.append(it) }
       if (session.waypoints.isEmpty()) {
         append(element("p", "hint", text("route.empty")))
         // A cleared route can be brought back.
-        if (planner.canUndo || planner.canRedo)
-          append(element("div", "actions") { undoAndRedo().forEach { append(it) } })
+        if (planner.canUndo || planner.canRedo) append(head)
         return@element
       }
-      val list = element("ol", "waypoints")
-      session.waypoints.forEachIndexed { index, knot ->
-        val role =
-          when (session.roleOf(index)) {
-            WaypointRole.START -> text("role.start")
-            WaypointRole.STOP -> text("role.stop")
-            WaypointRole.END -> text("role.end")
-          }
-        val name = knotName(knot, index)
-        list.append(
-          element("li") {
-            setAttribute("draggable", "true")
-            addEventListener(
-              "dragstart",
-              { event -> event.asDynamic().dataTransfer.setData("text/plain", index.toString()) },
-            )
-            addEventListener("dragover", { event -> event.preventDefault() })
-            addEventListener(
-              "drop",
-              { event ->
-                event.preventDefault()
-                event.stopPropagation()
-                val from =
-                  (event.asDynamic().dataTransfer.getData("text/plain") as String).toIntOrNull()
-                if (from != null) planner.move(from, index)
-              },
-            )
-            append(
-              element(
-                "span",
-                if (knot.isRoutePoint) "badge point" else "badge",
-                knot.ref.ifEmpty { "⚑" },
-              ) {
-                if (!knot.isRoutePoint)
-                  style.background = cssColour(KnotPlate.of(knot.signRegion).colour)
-              },
-              element("span", "name") {
-                append(element("strong", text = role), element("span", text = name))
-              },
-            )
-            val controls = element("span", "controls")
-            if (index > 0)
-              controls.append(
-                button("↑", "icon") { planner.move(index, index - 1) }
-                  .apply { setAttribute("aria-label", text("move.up", knot.ref.ifEmpty { name })) }
-              )
-            if (index < session.waypoints.lastIndex)
-              controls.append(
-                button("↓", "icon") { planner.move(index, index + 1) }
-                  .apply {
-                    setAttribute("aria-label", text("move.down", knot.ref.ifEmpty { name }))
-                  }
-              )
-            if (session.canRemoveWaypoints)
-              controls.append(
-                button("✕", "icon") { planner.remove(index) }
-                  .apply { setAttribute("aria-label", text("remove", knot.ref.ifEmpty { name })) }
-              )
-            append(controls)
-          }
-        )
-      }
-      append(list)
+      append(head)
       when (description) {
         is RouteDescription.StartOnly -> append(element("p", "hint", text("route.startOnly")))
         is RouteDescription.Unreachable ->
@@ -828,132 +897,466 @@ class PlannerPage(private val root: HTMLElement) {
               text("route.unreachable", description.legs.joinToString(", ")),
             )
           )
-        is RouteDescription.Complete -> append(summary(description))
-        RouteDescription.Empty -> {}
+        else -> {}
       }
+      append(routeList())
       val actions = element("div", "actions")
-      undoAndRedo().forEach { actions.append(it) }
       if (session.canReturnToStart)
         actions.append(button(text("backToStart")) { planner.returnToStart() })
       actions.append(button(text("clear")) { planner.clear() })
       append(actions)
+      if (description is RouteDescription.Complete) ferries(description)?.let { append(it) }
     }
 
-  private fun summary(description: RouteDescription.Complete) =
-    element("div", "summary") {
-      append(
-        element("p", "distance") {
-          append(
-            element("strong", text = description.distance),
-            element("span", text = " · " + description.duration),
-          )
+  /**
+   * The waypoints with their distances from the start, and the legs between them with the knots
+   * they pass, see "Edit the waypoints" and "Route summary in the planner".
+   */
+  private fun routeList(): HTMLElement {
+    val session = planner.session!!
+    val items = MapFeatures.routeList(session)
+    val totals =
+      items
+        .filterIsInstance<RouteListItem.Waypoint>()
+        .mapNotNull { item ->
+          item.metersFromStart?.let { item.knot.id to it }
         }
+        .toMap()
+    // Totals that changed with the last edit light up, see the mockups' "Dropped".
+    val changed =
+      if (shownTotals.isEmpty()) setOf()
+      else totals.filter { (id, meters) -> shownTotals[id].let { it != null && it != meters } }.keys
+    shownTotals = totals
+    val positions = items.filterIsInstance<RouteListItem.Waypoint>().map { it.position }
+    val list = element("ol", "waypoints")
+    var legIndex = 0
+    var row = 0
+    for (item in items) {
+      when (item) {
+        is RouteListItem.Waypoint -> {
+          list.append(waypointRow(item, row, positions, list, item.knot.id in changed))
+          row++
+        }
+        is RouteListItem.Leg -> list.append(legRow(item, legIndex++))
+      }
+    }
+    return list
+  }
+
+  private fun roleText(role: KnotRole) =
+    when (role) {
+      KnotRole.START -> text("role.start")
+      KnotRole.END -> text("role.end")
+      else -> text("role.stop")
+    }
+
+  /** The badge of [knot] in [role], drawn as on the map, [scale] times the map's size. */
+  private fun badge(knot: Knot, role: KnotRole, scale: Double): HTMLElement =
+    element("span", "badge") {
+      setAttribute("aria-hidden", "true")
+      val name =
+        "route-${role.name.lowercase()}-${KnotPlate.of(knot.signRegion).key}-" +
+          "${knot.ref}-${knot.routePoint?.placeKind ?: ""}"
+      mapImage(name, darkQuery.matches)?.let { canvas ->
+        canvas.style.width = "${canvas.width / PIXEL_RATIO * scale}px"
+        append(canvas)
+      }
+    }
+
+  private fun distanceText(meters: Int) =
+    if (meters == 0) "0 km" else MapFeatures.formatDistance(meters, language)
+
+  private fun waypointRow(
+    item: RouteListItem.Waypoint,
+    row: Int,
+    positions: List<Int>,
+    list: HTMLElement,
+    changed: Boolean,
+  ): HTMLElement {
+    val session = planner.session!!
+    val knot = item.knot
+    val name = knotName(knot, item.position)
+    val label = knot.ref.ifEmpty { name }
+    return element("li", "waypoint") {
+      val li = this
+      if (positions.size > 1)
+        append(
+          button("⋮⋮", "handle") {}
+            .apply {
+              setAttribute("aria-label", text("move.handle", label))
+              addEventListener(
+                "keydown",
+                { event ->
+                  val key = event.unsafeCast<KeyboardEvent>().key
+                  val to =
+                    when (key) {
+                      "ArrowUp" -> row - 1
+                      "ArrowDown" -> row + 1
+                      else -> return@addEventListener
+                    }
+                  event.preventDefault()
+                  if (to in positions.indices) planner.move(positions[row], positions[to])
+                },
+              )
+              addEventListener(
+                "pointerdown",
+                { event -> startDrag(event.asDynamic(), li, list, row, positions) },
+              )
+            }
+        )
+      append(
+        badge(knot, item.role, 1.0),
+        element("span", "name") {
+          append(element("strong", text = roleText(item.role)), element("span", text = name))
+        },
+        element("span", if (changed) "total changed" else "total") {
+          item.metersFromStart?.let { textContent = distanceText(it) }
+        },
       )
-      if (description.ferries.isNotEmpty()) {
-        append(element("h3", text = text("ferries.title")))
-        val now = nowInCoveredArea()
-        val ferries = element("ul", "ferries")
-        description.ferries.forEach { ferry ->
-          ferries.append(
-            element("li") {
-              val status = ferry.statusAt(now)
+      if (session.canRemoveWaypoints)
+        append(
+          button("✕", "icon") { planner.remove(item.position) }
+            .apply { setAttribute("aria-label", text("remove", label)) }
+        )
+    }
+  }
+
+  private fun legRow(leg: RouteListItem.Leg, index: Int): HTMLElement =
+    element("li", "leg") {
+      val length = MapFeatures.formatDistance(leg.meters, language)
+      if (leg.passed.isEmpty()) {
+        append(element("span", "leg-line", length))
+        return@element
+      }
+      val open = index in openLegs
+      append(
+        button("", "leg-line") {
+            if (!openLegs.remove(index)) openLegs.add(index)
+            render()
+          }
+          .apply {
+            setAttribute("aria-expanded", open.toString())
+            append(
+              element("span", "chevron", if (open) "▾" else "▸") {
+                setAttribute("aria-hidden", "true")
+              },
+              element("span", text = length),
+            )
+            if (!open) {
+              append(element("span", text = "· " + text("route.passes")))
+              leg.passed.forEach { append(badge(it.knot, KnotRole.PASSED, 0.6)) }
               append(
-                element("details") {
+                element(
+                  "span",
+                  "visually-hidden",
+                  leg.passed.joinToString(", ") { it.knot.ref.ifEmpty { text("routePoint") } },
+                )
+              )
+            }
+          }
+      )
+      if (open)
+        append(
+          element("ul", "passed") {
+            leg.passed.forEach { passed ->
+              append(
+                element("li") {
                   append(
-                    element("summary") {
-                      append(
-                        element("strong", text = ferry.place),
-                        element("span", text = " " + ferry.title),
-                      )
-                      append(
-                        element(
-                          "span",
-                          if (status?.open == true) "status open" else "status",
-                          " · " +
-                            (status?.text ?: if (ferry.timesKnown) "" else text("ferry.noTimes")),
-                        )
-                      )
-                    },
-                    element("p", text = ferry.times),
+                    badge(passed.knot, KnotRole.PASSED, 0.75),
+                    element("span", "name", passed.knot.place?.nameIn(language) ?: ""),
+                    element("span", "total", distanceText(passed.metersFromStart)),
                   )
-                  ferry.fee?.let { append(element("p", text = it)) }
-                  ferry.ferry.website?.let { site ->
-                    append(
-                      element("p") {
-                        append(
-                          (element("a", text = site) as HTMLAnchorElement).apply {
-                            href = if ("://" in site) site else "https://$site"
-                            rel = "noopener"
-                          }
-                        )
-                      }
-                    )
-                  }
-                  append(element("p", "note", text("ferry.osm")))
                 }
               )
             }
-          )
-        }
-        append(ferries)
-      }
-      append(
-        element("details", "knots") {
-          append(element("summary", text = text("knots.title", description.knots.size.toString())))
-          append(
-            element(
-              "p",
-              text = description.knots.joinToString(" → ") { it.knot.ref.ifEmpty { "⚑" } },
-            )
-          )
-        }
-      )
+          }
+        )
     }
 
+  /**
+   * Drags the waypoint of [row] by its handle: it lifts and follows the pointer while the others
+   * slide aside, and is moved once let go, see "Edit the waypoints".
+   */
+  private fun startDrag(
+    event: dynamic,
+    row: HTMLElement,
+    list: HTMLElement,
+    from: Int,
+    positions: List<Int>,
+  ) {
+    if (event.button != 0) return
+    val handle = event.currentTarget as HTMLElement
+    handle.asDynamic().setPointerCapture(event.pointerId)
+    val rows =
+      list.querySelectorAll("li.waypoint").let { all ->
+        (0 until all.length).map { all.item(it) as HTMLElement }
+      }
+    val startY = event.clientY as Double
+    var dragging = false
+    var target = from
+    var tops = listOf<Double>()
+    fun move(moved: dynamic) {
+      val y = moved.clientY as Double
+      if (!dragging) {
+        if (abs(y - startY) < 4) return
+        dragging = true
+        // The legs fade while dragging; the waypoints take each other's places.
+        tops = rows.map { it.getBoundingClientRect().top }
+        list.classList.add("reordering")
+        row.classList.add("lifted")
+      }
+      val offset = y - startY
+      val at = tops[from] + offset
+      target = tops.indices.minBy { abs(tops[it] - at) }
+      row.style.transform = "translateY(${offset}px)"
+      rows.forEachIndexed { index, other ->
+        if (index == from) return@forEachIndexed
+        val shift =
+          when {
+            from < target && index in from + 1..target -> tops[index - 1] - tops[index]
+            target < from && index in target until from -> tops[index + 1] - tops[index]
+            else -> 0.0
+          }
+        other.style.transform = if (shift == 0.0) "" else "translateY(${shift}px)"
+      }
+    }
+    lateinit var end: (dynamic) -> Unit
+    val moveListener: (dynamic) -> Unit = { moved -> move(moved) }
+    end = { _ ->
+      handle.removeEventListener("pointermove", moveListener)
+      handle.removeEventListener("pointerup", end)
+      handle.removeEventListener("pointercancel", end)
+      list.classList.remove("reordering")
+      row.classList.remove("lifted")
+      rows.forEach { it.style.transform = "" }
+      if (dragging && target != from) planner.move(positions[from], positions[target])
+    }
+    handle.addEventListener("pointermove", moveListener)
+    handle.addEventListener("pointerup", end)
+    handle.addEventListener("pointercancel", end)
+  }
+
+  /** The ferries on the route, see "Ferries in the planner"; `null` without any. */
+  private fun ferries(description: RouteDescription.Complete): HTMLElement? {
+    if (description.ferries.isEmpty()) return null
+    return element("div", "summary") {
+      append(element("h3", text = text("ferries.title")))
+      val now = nowInCoveredArea()
+      val ferries = element("ul", "ferries")
+      description.ferries.forEach { ferry ->
+        ferries.append(
+          element("li") {
+            val status = ferry.statusAt(now)
+            append(
+              element("details") {
+                append(
+                  element("summary") {
+                    append(
+                      element("strong", text = ferry.place),
+                      element("span", text = " " + ferry.title),
+                    )
+                    append(
+                      element(
+                        "span",
+                        if (status?.open == true) "status open" else "status",
+                        " · " +
+                          (status?.text ?: if (ferry.timesKnown) "" else text("ferry.noTimes")),
+                      )
+                    )
+                  },
+                  element("p", text = ferry.times),
+                )
+                ferry.fee?.let { append(element("p", text = it)) }
+                ferry.ferry.website?.let { site ->
+                  append(
+                    element("p") {
+                      append(
+                        (element("a", text = site) as HTMLAnchorElement).apply {
+                          href = if ("://" in site) site else "https://$site"
+                          rel = "noopener"
+                        }
+                      )
+                    }
+                  )
+                }
+                append(element("p", "note", text("ferry.osm")))
+              }
+            )
+          }
+        )
+      }
+      append(ferries)
+    }
+  }
+
+  /** Save/Share and opening a route file, see "Save/Share in the planner". */
   private fun handOff() =
     element("section", "hand-off") {
       setAttribute("aria-label", text("share.label"))
-      append(element("h2", text = text("share.title")))
-      val link = planner.link()
-      val file = planner.routeFile()
-      if (link != null && file != null) {
-        val actions = element("div", "actions")
+      val actions = element("div", "actions")
+      if (planner.link() != null && planner.routeFile() != null) {
         actions.append(
-          button(if (copied) text("share.copied") else text("share.copyLink"), "primary") {
-            scope.launch {
-              runCatching {
-                window.navigator
-                  .asDynamic()
-                  .clipboard
-                  .writeText(link)
-                  .unsafeCast<kotlin.js.Promise<Any?>>()
-                  .await()
-              }
-              copied = true
-              render()
-              delay(2_000)
-              copied = false
-              render()
-            }
-          },
-          shortcutButton(text("share.knoop"), ShortcutAction.SAVE) { saveRouteFile() },
+          element("div", "share") {
+            append(
+              shortcutButton(
+                  if (copied) text("share.copied") else text("share.button"),
+                  ShortcutAction.SAVE,
+                  "primary",
+                ) {
+                  shareMenuOpen = !shareMenuOpen
+                  render()
+                  if (shareMenuOpen)
+                    (panel.querySelector(".share-menu button") as? HTMLElement)?.focus()
+                }
+                .apply {
+                  setAttribute("aria-haspopup", "menu")
+                  setAttribute("aria-expanded", shareMenuOpen.toString())
+                  append(element("span", "chevron", if (shareMenuOpen) "▴" else "▾"))
+                }
+            )
+            if (shareMenuOpen) append(shareItems("share-menu"))
+          }
         )
-        planner.gpx()?.let { gpx ->
-          actions.append(
-            button(text("share.gpx")) { download(gpx.first, gpx.second, "application/gpx+xml") }
-          )
-        }
-        append(actions)
-        append(qrCode(link))
-      } else {
-        append(element("p", "hint", text("share.needsRoute")))
       }
-      append(
-        fileInput,
-        shortcutButton(text("open"), ShortcutAction.OPEN) { fileInput.click() },
-        element("p", "note", text("open.drop")),
+      actions.append(shortcutButton(text("open"), ShortcutAction.OPEN) { fileInput.click() })
+      append(actions, fileInput, element("p", "note", text("open.drop")))
+    }
+
+  /**
+   * Copy link, Route file, GPX and QR code, as a menu with the arrow keys, see "Save/Share in the
+   * planner"; each closes Save/Share once chosen.
+   */
+  private fun shareItems(className: String): HTMLElement =
+    element("div", className) {
+      setAttribute("role", "menu")
+      setAttribute("aria-label", text("share.button"))
+      val link = planner.link()
+      val gpx = planner.gpx()
+      val items =
+        listOfNotNull(
+          Triple("share.copyLink", "share.link.sub", 0) to { copyLink() },
+          Triple("share.knoop", "share.knoop.sub", 1) to { saveRouteFile() },
+          gpx?.let {
+            Triple("share.gpx", "share.gpx.sub", 2) to
+              {
+                download(it.first, it.second, "application/gpx+xml")
+              }
+          },
+          link?.let { Triple("share.qrItem", "share.qr.sub", 3) to { showShare(qr = true) } },
+        )
+      items.forEach { (keys, act) ->
+        val (title, sub, iconIndex) = keys
+        append(
+          button("", "item") {
+              val qr = iconIndex == 3
+              shareMenuOpen = false
+              if (!qr) closeShare()
+              act()
+              if (!qr) render()
+            }
+            .apply {
+              setAttribute("role", "menuitem")
+              innerHTML = icon(SHARE_ICONS[iconIndex])
+              append(
+                element("span", "text") {
+                  append(element("strong", text = text(title)), element("span", text = text(sub)))
+                }
+              )
+            }
+        )
+      }
+      // Up and down move between the items, see the mockups' key line.
+      addEventListener(
+        "keydown",
+        { event ->
+          val key = event.unsafeCast<KeyboardEvent>().key
+          if (key != "ArrowDown" && key != "ArrowUp") return@addEventListener
+          event.preventDefault()
+          val buttons =
+            querySelectorAll("button").let { all ->
+              (0 until all.length).map { all.item(it) as HTMLElement }
+            }
+          val at = buttons.indexOf(document.activeElement)
+          val next = (at + if (key == "ArrowDown") 1 else -1).mod(buttons.size)
+          buttons[next].focus()
+        },
       )
     }
+
+  private fun copyLink() {
+    val link = planner.link() ?: return
+    scope.launch {
+      runCatching {
+        window.navigator
+          .asDynamic()
+          .clipboard
+          .writeText(link)
+          .unsafeCast<kotlin.js.Promise<Any?>>()
+          .await()
+      }
+      copied = true
+      render()
+      delay(2_000)
+      copied = false
+      render()
+    }
+  }
+
+  /**
+   * Save/Share over the map, see "Save/Share in the planner": its items, or with [qr] the route's
+   * QR code.
+   */
+  private fun showShare(qr: Boolean = false) {
+    val link = planner.link() ?: return
+    if (shareOverlay.hidden) focusBeforeShare = document.activeElement as? HTMLElement
+    shareMenuOpen = false
+    shareOverlay.textContent = ""
+    val description = planner.description as? RouteDescription.Complete
+    shareOverlay.append(
+      element("section", "share-dialog") {
+        setAttribute("role", "dialog")
+        setAttribute("aria-modal", "true")
+        setAttribute("aria-labelledby", "share-title")
+        append(
+          element("div", "head") {
+            append(element("h2", text = text("share.button")) { id = "share-title" })
+            description?.let { route ->
+              val refs = route.knots.map { it.knot.ref.ifEmpty { "⚑" } }
+              append(
+                element("span", "route", "${route.distance} · ${refs.first()} → ${refs.last()}")
+              )
+            }
+            append(
+              button("✕", "icon") { closeShare() }
+                .apply { setAttribute("aria-label", text("card.close")) }
+            )
+          }
+        )
+        if (qr) append(qrCode(link))
+        else {
+          append(shareItems("share-items"))
+          if (showKeyHints) append(element("p", "note", text("share.keys")))
+        }
+      }
+    )
+    shareOverlay.hidden = false
+    render()
+    (shareOverlay.querySelector(if (qr) ".share-dialog button" else ".share-items button")
+        as? HTMLElement)
+      ?.focus()
+  }
+
+  private fun closeShare() {
+    val wasOpen = !shareOverlay.hidden || shareMenuOpen
+    shareMenuOpen = false
+    if (!shareOverlay.hidden) {
+      shareOverlay.hidden = true
+      shareOverlay.textContent = ""
+      focusBeforeShare?.takeIf { it.isConnected }?.focus()
+      focusBeforeShare = null
+    }
+    if (wasOpen) render()
+  }
 
   /** Undo and Redo, each shown while it has something to do, see "Undo in the planner". */
   private fun undoAndRedo(): List<HTMLButtonElement> = buildList {
@@ -974,7 +1377,7 @@ class PlannerPage(private val root: HTMLElement) {
     button(label, className, onClick).apply {
       title = Shortcuts.withHint(label, action, apple)
       setAttribute("aria-keyshortcuts", Shortcuts.ariaKeys(action, apple))
-      if (showKeyHints && (action == ShortcutAction.UNDO || action == ShortcutAction.REDO))
+      if (showKeyHints)
         append(
           element("kbd", "key-hint", Shortcuts.hint(action, apple)) {
             setAttribute("aria-hidden", "true")
@@ -999,7 +1402,8 @@ class PlannerPage(private val root: HTMLElement) {
           Shortcuts.topLayer(
             noteOpen = planner.note != null,
             cardOpen = card != null,
-            hitsOpen = searchResult != SearchResult.None,
+            hitsOpen = searchOpen,
+            shareOpen = shareMenuOpen || !shareOverlay.hidden,
           ),
         listOpen = shortcutList?.asDynamic()?.open == true,
       )
@@ -1007,23 +1411,17 @@ class PlannerPage(private val root: HTMLElement) {
     val action = Shortcuts.action(press, context) ?: return
     event.preventDefault()
     when (action) {
-      ShortcutAction.FOCUS_SEARCH -> {
-        searchInput.focus()
-        searchInput.select()
-      }
+      ShortcutAction.FOCUS_SEARCH -> openSearch()
       ShortcutAction.UNDO -> planner.undo()
       ShortcutAction.REDO -> planner.redo()
-      ShortcutAction.SAVE -> saveRouteFile()
+      ShortcutAction.SAVE -> showShare()
       ShortcutAction.OPEN -> fileInput.click()
       ShortcutAction.CLOSE_TOP ->
         when (context.topLayer) {
+          Layer.SHARE -> closeShare()
           Layer.NOTE -> planner.closeNote()
           Layer.CARD -> closeCard()
-          Layer.HITS -> {
-            searchJob?.cancel()
-            searchResult = SearchResult.None
-            renderSearch()
-          }
+          Layer.HITS -> closeSearch()
           null -> {}
         }
       ShortcutAction.SHOW_SHORTCUTS -> showShortcuts()
@@ -1094,23 +1492,6 @@ class PlannerPage(private val root: HTMLElement) {
     anchor.remove()
     window.setTimeout({ URL.revokeObjectURL(url) }, 1_000)
   }
-
-  private fun placesSwitch() =
-    element("label", "places-switch") {
-      val box =
-        (element("input") as HTMLInputElement).apply {
-          type = "checkbox"
-          checked = placesShown
-          addEventListener(
-            "change",
-            {
-              placesShown = checked
-              mapView.setPlacesShown(checked)
-            },
-          )
-        }
-      append(box, element("span", text = text("places.show")))
-    }
 }
 
 /**

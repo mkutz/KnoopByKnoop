@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The web planner has a new layout: the sidebar holds only the route, with each waypoint's distance from the start, the length of each leg and the knots it passes; search, the cycling/hiking switch and a clicked place's card are on the map. Save/Share collects the link, route file, GPX and QR code, and ⌘S/Ctrl+S now opens it instead of downloading the route file at once. Waypoints slide into place while dragged
 - Tapping a knot, spot or place already on the route no longer does nothing: it opens the note to make it the start, a stop or the end, or to remove it from the route, in both apps and the web planner. For the start, the end makes a round trip, e.g. back home
 
 ## 1.1.1

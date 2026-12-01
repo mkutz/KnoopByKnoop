@@ -357,6 +357,50 @@ object MapFeatures {
     }
   }
 
+  /**
+   * The planner's route list, see `web-planner` "Route summary in the planner": the waypoints in
+   * riding order with their distance from the start, and between two of them the leg with its
+   * length and the knots it passes, each with its own distance from the start. Knots added to ride
+   * around a closed ferry count as passed. Without a complete route, the waypoints only, without
+   * distances.
+   */
+  fun routeList(session: PlanningSession): List<RouteListItem> {
+    val legs = session.route?.legs
+    val roles = waypointKnots(session)
+    if (legs == null || legs.any { !it.isReachable }) {
+      return roles.mapIndexed { index, routeKnot ->
+        RouteListItem.Waypoint(routeKnot.knot, routeKnot.role, index, metersFromStart = null)
+      }
+    }
+    val items =
+      mutableListOf<RouteListItem>(RouteListItem.Waypoint(roles[0].knot, roles[0].role, 0, 0))
+    var legStart = 0
+    var meters = 0
+    val passed = mutableListOf<RouteListItem.Passed>()
+    legs.forEachIndexed { index, leg ->
+      val path = leg.path!!
+      var along = meters
+      path.knots.zipWithNext().forEachIndexed { step, (from, to) ->
+        along += session.routeGraph.connectionBetween(from.id, to.id)?.lengthMeters ?: 0
+        if (step < path.knots.lastIndex - 1) {
+          passed += RouteListItem.Passed(to, minOf(along, meters + path.lengthMeters))
+        }
+      }
+      meters += path.lengthMeters
+      val position = index + 1
+      if (session.isTemporaryStop(position)) {
+        passed += RouteListItem.Passed(leg.to, meters)
+      } else {
+        items += RouteListItem.Leg(meters - legStart, passed.toList())
+        items +=
+          RouteListItem.Waypoint(roles[position].knot, roles[position].role, position, meters)
+        passed.clear()
+        legStart = meters
+      }
+    }
+    return items
+  }
+
   /** The waypoints with their roles, for the waypoint list. */
   fun waypointKnots(session: PlanningSession): List<RouteKnot> =
     session.waypoints.mapIndexed { index, knot ->
@@ -549,4 +593,25 @@ object MapFeatures {
     }
     append('"')
   }
+}
+
+/** One line of the planner's route list, see [MapFeatures.routeList]. */
+sealed interface RouteListItem {
+
+  /**
+   * A waypoint at [position] among the session's waypoints, [metersFromStart] along the route, or
+   * `null` while the route is incomplete.
+   */
+  data class Waypoint(
+    val knot: Knot,
+    val role: KnotRole,
+    val position: Int,
+    val metersFromStart: Int?,
+  ) : RouteListItem
+
+  /** The way between two waypoints, [meters] long, passing [passed] in riding order. */
+  data class Leg(val meters: Int, val passed: List<Passed>) : RouteListItem
+
+  /** A knot passed on a leg, [metersFromStart] along the route. */
+  data class Passed(val knot: Knot, val metersFromStart: Int)
 }

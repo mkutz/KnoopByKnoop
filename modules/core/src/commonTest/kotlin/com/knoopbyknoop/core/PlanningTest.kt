@@ -790,6 +790,44 @@ class PlanningTest {
 
   // improve-planner-map: Route knots stand out
 
+  // Requirement: Route summary in the planner (web-planner)
+
+  @Test
+  fun `Distance and knots - legs with their length and passed knots`() {
+    // 12 → 45 rides 12 – 7 (1500 m) – 45 (2000 m).
+    val items = MapFeatures.routeList(session.tapAll(knot12, knot45))
+
+    assertEquals(
+      listOf(
+        RouteListItem.Waypoint(knot12, KnotRole.START, 0, 0),
+        RouteListItem.Leg(3500, listOf(RouteListItem.Passed(knot7, 1500))),
+        RouteListItem.Waypoint(knot45, KnotRole.END, 1, 3500),
+      ),
+      items,
+    )
+  }
+
+  @Test
+  fun `Distance to a waypoint - totals from the start add up to the route`() {
+    val route = session.tapAll(knot12, knot30, knot45)
+
+    val totals =
+      MapFeatures.routeList(route).filterIsInstance<RouteListItem.Waypoint>().map {
+        it.metersFromStart
+      }
+
+    assertEquals(listOf(0, 2000, 5000), totals)
+    val summary = assertIs<RouteSummary.Complete>(route.route!!.summary)
+    assertEquals(summary.lengthMeters, totals.last())
+  }
+
+  @Test
+  fun `route list without a complete route has the waypoints only`() {
+    val items = MapFeatures.routeList(session.tap(knot12))
+
+    assertEquals(listOf(RouteListItem.Waypoint(knot12, KnotRole.START, 0, null)), items)
+  }
+
   @Test
   fun `passed knots`() {
     val routeKnots = MapFeatures.routeKnots(session.tapAll(knot12, knot45))

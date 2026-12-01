@@ -85,7 +85,6 @@ class MapView(
   }
 
   private var layers: Layers? = null
-  private var placesShown = true
   private var placesFilters: Map<String, dynamic> = mapOf()
 
   /** What the map shows, kept to draw it again after a style change. */
@@ -138,8 +137,7 @@ class MapView(
 
   private fun clickableLayers(): Array<String> =
     arrayOf("knots", "route-knots").filter { map.getLayer(it) != undefined }.toTypedArray() +
-      (if (placesShown) arrayOf(PlaceKind.LAYER_ID, PlaceKind.NAMED_LAYER_ID) else arrayOf())
-        .filter { map.getLayer(it) != undefined }
+      arrayOf(PlaceKind.LAYER_ID, PlaceKind.NAMED_LAYER_ID).filter { map.getLayer(it) != undefined }
 
   /** Whether the knots are drawn at the map's zoom, see `web-planner` "First view". */
   val knotsShown: Boolean
@@ -163,7 +161,7 @@ class MapView(
     val point = event.point
     val box = arrayOf(arrayOf(point.x - 8, point.y - 8), arrayOf(point.x + 8, point.y + 8))
     val place =
-      if (!placesShown || map.getLayer(PlaceKind.LAYER_ID) == undefined) null
+      if (map.getLayer(PlaceKind.LAYER_ID) == undefined) null
       else {
         val features: dynamic =
           map.queryRenderedFeatures(
@@ -266,6 +264,51 @@ class MapView(
   }
 
   private var notePopup: dynamic = null
+  private var cardPopup: dynamic = null
+
+  /**
+   * Adds [element] as a control in the map's [corner] (`top-left`, `top-right`, ...), above the
+   * controls already there, see `web-planner` "The panel holds the plan".
+   */
+  fun addControl(element: HTMLElement, corner: String) {
+    val control: dynamic = js("({})")
+    control.onAdd = { _: dynamic -> element }
+    control.onRemove = { -> element.remove() }
+    map.addControl(control, corner)
+    element.parentElement?.let { it.insertBefore(element, it.firstChild) }
+  }
+
+  /**
+   * Shows the card of a clicked place or spot in a popup at [at], or removes it when `null`, see
+   * `web-planner` "Places in the planner". The note stays on top of it.
+   */
+  fun showCard(content: HTMLElement?, at: GeoPoint?) {
+    if (content == null || at == null) {
+      cardPopup?.remove()
+      cardPopup = null
+      return
+    }
+    val popup =
+      cardPopup
+        ?: run {
+          val library = maplibregl
+          val options =
+            json(
+              "closeButton" to false,
+              "closeOnClick" to false,
+              "closeOnMove" to false,
+              "focusAfterOpen" to false,
+              "offset" to 18,
+              "maxWidth" to "min(320px, calc(100vw - 32px))",
+              "className" to "card-popup",
+            )
+          js("new library.Popup(options)")
+        }
+    popup.setLngLat(arrayOf(at.longitude, at.latitude))
+    popup.setDOMContent(content)
+    if (cardPopup == null) popup.addTo(map)
+    cardPopup = popup
+  }
 
   /**
    * Shows [content] in a popup beside [at], or removes it when `null`, see `web-planner` "Changing
@@ -307,11 +350,6 @@ class MapView(
       ),
       json("padding" to 48, "maxZoom" to maxZoom, "duration" to 0),
     )
-  }
-
-  fun setPlacesShown(shown: Boolean) {
-    placesShown = shown
-    updatePlaces()
   }
 
   private fun addLayers() {
@@ -439,19 +477,8 @@ class MapView(
     for ((id, filter) in placesFilters) {
       map.setFilter(
         id,
-        when {
-          placesShown ->
-            if (filter == null || filter == undefined) notPlaces
-            else arrayOf("all", filter, notPlaces)
-          else -> filter
-        },
+        if (filter == null || filter == undefined) notPlaces else arrayOf("all", filter, notPlaces),
       )
-    }
-    if (!placesShown) {
-      listOf(PlaceKind.NAMED_LAYER_ID, PlaceKind.LAYER_ID).forEach {
-        if (map.getLayer(it) != undefined) map.removeLayer(it)
-      }
-      return
     }
     if (map.getLayer(PlaceKind.LAYER_ID) != undefined) return
     fun places(id: String, named: Boolean): dynamic {

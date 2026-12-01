@@ -49,6 +49,42 @@ class ShortcutsTest {
   }
 
   @Test
+  fun `Save the route by key - Ctrl+S opens Save-Share with a route`() {
+    assertEquals(
+      ShortcutAction.SAVE,
+      Shortcuts.action(KeyPress("s", meta = true), ShortcutContext(hasRoute = true)),
+    )
+  }
+
+  // Scenario: Save/Share without a route
+  @Test
+  fun `Save-Share without a route - Ctrl+S is the browser's`() {
+    assertNull(Shortcuts.action(KeyPress("s", ctrl = true), ShortcutContext()))
+  }
+
+  // Scenario: Escape closes Save/Share
+  @Test
+  fun `Escape closes Save-Share - before the place card`() {
+    val top =
+      Shortcuts.topLayer(noteOpen = false, cardOpen = true, hitsOpen = false, shareOpen = true)
+    assertEquals(Layer.SHARE, top)
+    assertEquals(
+      ShortcutAction.CLOSE_TOP,
+      Shortcuts.action(KeyPress("Escape"), ShortcutContext(topLayer = top)),
+    )
+    assertEquals(
+      Layer.CARD,
+      Shortcuts.topLayer(noteOpen = false, cardOpen = true, hitsOpen = false),
+    )
+  }
+
+  @Test
+  fun `Hints on the file buttons - Cmd+S and Cmd+O on a Mac`() {
+    assertEquals("⌘S", Shortcuts.hint(ShortcutAction.SAVE, apple = true))
+    assertEquals("⌘O", Shortcuts.hint(ShortcutAction.OPEN, apple = true))
+  }
+
+  @Test
   fun `Open key opens the choice of a route file`() {
     assertEquals(
       ShortcutAction.OPEN,

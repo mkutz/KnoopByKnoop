@@ -4,6 +4,7 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
 ## Unreleased
 
+- De webplanner heeft een nieuwe indeling: de zijbalk toont alleen nog de route, met de afstand van elk routepunt vanaf de start, de lengte van elk stuk en de knooppunten onderweg; zoeken, de schakelaar fietsen/wandelen en de kaart van een aangeklikte plaats staan op de kaart. Opslaan/delen bundelt link, routebestand, GPX en QR-code, en ⌘S/Ctrl+S opent het nu in plaats van het routebestand meteen te downloaden. Routepunten schuiven tijdens het slepen op hun plek
 - Tikken op een knooppunt, plek of plaats die al op de route ligt, opent nu de melding om die de start, een tussenstop of het einde te maken, of uit de route te verwijderen, in beide apps en in de webplanner. Bij de start maakt het einde er een rondrit van, bijv. terug naar huis
 
 ## 1.1.1

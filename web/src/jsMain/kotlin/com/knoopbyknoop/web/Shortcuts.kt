@@ -11,6 +11,8 @@ data class KeyPress(
 
 /** What is open on top of the planner, closed one by one with Escape, the first on top. */
 enum class Layer {
+  /** Save/Share, as a menu or over the map. */
+  SHARE,
   NOTE,
   CARD,
   HITS,
@@ -26,9 +28,11 @@ data class ShortcutContext(
 )
 
 enum class ShortcutAction {
+  /** Opens the place search with the focus in its field. */
   FOCUS_SEARCH,
   UNDO,
   REDO,
+  /** Opens Save/Share over the map, see `web-planner` "Save/Share in the planner". */
   SAVE,
   OPEN,
   CLOSE_TOP,
@@ -67,9 +71,15 @@ object Shortcuts {
     }
   }
 
-  /** The layer Escape closes: the note, then the place card, then the search hits. */
-  fun topLayer(noteOpen: Boolean, cardOpen: Boolean, hitsOpen: Boolean): Layer? =
+  /** The layer Escape closes: Save/Share, the note, the place card, then the search. */
+  fun topLayer(
+    noteOpen: Boolean,
+    cardOpen: Boolean,
+    hitsOpen: Boolean,
+    shareOpen: Boolean = false,
+  ): Layer? =
     when {
+      shareOpen -> Layer.SHARE
       noteOpen -> Layer.NOTE
       cardOpen -> Layer.CARD
       hitsOpen -> Layer.HITS

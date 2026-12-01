@@ -121,6 +121,18 @@ class PlannerTest {
   }
 
   @Test
+  fun `Reorder by keys - the up arrow moves a waypoint one up`() = runTest {
+    val planner = ready()
+    listOf(K02, K73, K83).forEach { planner.clickOn(it) }
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
+
+    // The handle's up arrow moves the waypoint at 2 to 1.
+    planner.move(2, 1)
+
+    assertEquals(listOf("02", "73", "83"), planner.waypoints)
+  }
+
+  @Test
   fun `Round trip in the planner - back to the start`() = runTest {
     val planner = ready()
     planner.clickOn(K02)
@@ -476,7 +488,7 @@ class PlannerTest {
   }
 
   @Test
-  fun `Save the route by key - Ctrl+S downloads the route file`() = runTest {
+  fun `Save by key - Ctrl+S opens Save-Share, whose route file is the app's`() = runTest {
     val planner = ready()
     listOf(K12, K34, K40).forEach { planner.clickOn(it) }
 
