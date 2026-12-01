@@ -4,6 +4,8 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
 ## Unreleased
 
+- Ein Tipp auf einen Knotenpunkt, eine Stelle oder einen Ort, der schon auf der Route liegt, öffnet jetzt die Notiz, um ihn zum Start, Zwischenstopp oder Ende zu machen oder aus der Route zu entfernen, in beiden Apps und im Web-Planer. Beim Start macht „Ende“ eine Rundtour, z. B. zurück nach Hause
+
 ## 1.1.1
 
 - Ein Knotenpunkt unter oder neben einer Brücke gilt beim Fahren über die Brücke nicht mehr als erreicht: der nächste Knotenpunkt wird angesagt, sobald du entlang der Route zu ihm hinunterkommst

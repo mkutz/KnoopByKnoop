@@ -6,11 +6,13 @@ The note after a tap already offers start, stop and end with badge previews, so 
 
 ## What Changes
 
-- **Opening the note:** tapping (in the planner: clicking) a knot that is a waypoint of a route still doesn't change the route. It opens the note for that knot instead.
+- **Opening the note:** tapping (in the planner: clicking) a knot, spot or place that is a waypoint of a route still doesn't change the route. It opens the note for that knot instead.
   - The line says what the knot is ("30 is a stop").
   - The button of its role is selected and inactive, as in the note after a tap.
   - The other roles can be chosen.
-- **Remove from route:** a new button in this note, which acts as removing the waypoint in the list.
+- **Remove from route:** a new trash button in this note, which acts as removing the waypoint in the list.
+- **Reverse from the end:** in the end's note, the start button turns the route around. (Added after the Pixel check: making the end the start where it fits turned a stop into the end.)
+- **Round trip from the start:** in the start's note, the end button makes the route return to the start, e.g. back home. (Added after the maintainer tried it on the iPhone.)
 - **Undo:** each choice is one route edit that Undo takes back.
 - **Closing:**
   - A role choice keeps the note open, as now.
@@ -19,13 +21,12 @@ The note after a tap already offers start, stop and end with badge previews, so 
 - **Only start and end:** there is no stop button, and Remove leaves the other knot as the only waypoint, the start, as after the first tap.
 - **Round trip:**
   - A stop's note offers only Remove beside its selected stop button, so the round trip stays one.
-  - Tapping the knot that is both start and end still does nothing.
+  - Tapping the knot that is both start and end opens a note with the round trip selected and "start only", which ends the route at the waypoint before. (Added after the iPhone check.)
 - **Knots the route only passes:** tapping one still adds it as a stop, as today.
 - **Where:** in the Android app, the iOS app and the web planner.
 
 ## Out of scope
 
-- Spots and places that are already waypoints. Their place card could offer the same later.
 - A knot that is a waypoint twice, other than the start and end of a round trip: the note is about its first place in the list.
 - The lock of `keep-adding-at-the-end`. Whichever of the two changes comes second makes sure the lock isn't offered in this note, and that a tapped waypoint isn't moved to the end by the lock.
 
@@ -36,7 +37,7 @@ The note after a tap already offers start, stop and end with badge previews, so 
 ### Modified Capabilities
 - `map-planning`:
   - "Plan by tapping knots": a tapped waypoint opens the note instead of nothing.
-  - New: "Note for a tapped waypoint", and "Waypoint note on short routes and round trips".
+  - New: "Note for a tapped waypoint", "Waypoint note on short routes and round trips", and "Round trip from the start's note".
 - `web-planner`:
   - "Plan by clicking knots": a double click on a waypoint opens the note.
   - New: "Note for a clicked waypoint".

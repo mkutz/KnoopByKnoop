@@ -107,6 +107,13 @@ private fun element(
   return element
 }
 
+/** A trash can, as in the apps' remove buttons. */
+private const val TRASH_ICON =
+  "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" " +
+    "stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" +
+    "<path d=\"M4 7h16\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/>" +
+    "<path d=\"M6 7l1 13h10l1-13\"/><path d=\"M9 7V4h6v3\"/></svg>"
+
 private fun button(
   text: String,
   className: String? = null,
@@ -584,9 +591,16 @@ class PlannerPage(private val root: HTMLElement) {
   }
 
   private fun noteLine(note: TapOptions): String {
-    val role = note.role.name.lowercase()
-    return if (note.knot.isRoutePoint) text("tapNote.spot.$role")
-    else text("tapNote.knot.$role", note.knot.ref)
+    val role =
+      if (note.roundTrip && note.role == WaypointRole.END) "roundTrip"
+      else note.role.name.lowercase()
+    return when {
+      note.knot.isRoutePoint && note.fromWaypoint -> text("tapNote.spotIs.$role")
+      note.knot.isRoutePoint -> text("tapNote.spot.$role")
+      // A clicked waypoint: what it is, see "Note for a clicked waypoint".
+      note.fromWaypoint -> text("tapNote.is.$role", note.knot.ref)
+      else -> text("tapNote.knot.$role", note.knot.ref)
+    }
   }
 
   private fun roleText(role: WaypointRole) =
@@ -599,8 +613,24 @@ class PlannerPage(private val root: HTMLElement) {
   /** The note after a click: what the knot became, and the three roles with their badges. */
   private fun noteOf(note: TapOptions) =
     element("section", "tap-note") {
-      setAttribute("aria-label", text("tapNote.label"))
-      append(element("p", "line", noteLine(note)))
+      setAttribute(
+        "aria-label",
+        text(if (note.fromWaypoint) "tapNote.waypointLabel" else "tapNote.label"),
+      )
+      val head = element("div", "head")
+      head.append(element("p", "line", noteLine(note)))
+      if (note.remove != null) {
+        // A trash can alone, named for screen readers and as a tooltip.
+        head.append(
+          button("", "remove") { planner.removeFromNote() }
+            .apply {
+              innerHTML = TRASH_ICON
+              setAttribute("aria-label", text("tapNote.remove"))
+              title = text("tapNote.remove")
+            }
+        )
+      }
+      append(head)
       val choices = element("div", "choices")
       for (choice in note.choices) choices.append(choiceButton(choice))
       append(choices)
@@ -619,8 +649,14 @@ class PlannerPage(private val root: HTMLElement) {
     }
 
   private fun choiceButton(choice: TapChoice): HTMLButtonElement {
-    val label = roleText(choice.role)
-    return button("", if (choice.current) "selected" else null) {
+    val label = if (choice.roundTrip) text("role.roundTrip") else roleText(choice.role)
+    // The stop button is wider, for its three badges and longer names such as "Zwischenstopp".
+    val classes =
+      listOfNotNull(
+        "stop".takeIf { choice.role == WaypointRole.STOP },
+        "selected".takeIf { choice.current },
+      )
+    return button("", classes.joinToString(" ").ifEmpty { null }) {
         if (!choice.current) planner.choose(choice)
       }
       .apply {

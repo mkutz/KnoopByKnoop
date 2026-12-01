@@ -4,6 +4,8 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
 ## Unreleased
 
+- Tikken op een knooppunt, plek of plaats die al op de route ligt, opent nu de melding om die de start, een tussenstop of het einde te maken, of uit de route te verwijderen, in beide apps en in de webplanner. Bij de start maakt het einde er een rondrit van, bijv. terug naar huis
+
 ## 1.1.1
 
 - Een knooppunt onder of naast een brug telt niet meer als gepasseerd terwijl je over de brug rijdt: het volgende knooppunt wordt genoemd zodra je langs de route naar beneden bij het knooppunt komt

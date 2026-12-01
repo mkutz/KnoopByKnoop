@@ -169,6 +169,179 @@ class PlanningTest {
     assertEquals(listOf(knot12, knot45), route.tap(knot45).waypoints)
   }
 
+  @Test
+  fun `Tapping the start of a route again - the route stays and its note opens`() {
+    val route = session.tapAll(knot12, knot45)
+
+    assertSame(route, route.tap(knot12))
+    val options = assertNotNull(TapOptions.forWaypoint(route, knot12))
+    assertEquals(WaypointRole.START, options.role)
+    assertTrue(options.fromWaypoint)
+  }
+
+  // Requirement: Note for a tapped waypoint
+
+  private val withStop
+    get() = session.tapAll(knot12, knot30, knot45)
+
+  @Test
+  fun `Note for a tapped stop - the route stays with the stop selected and the others and Remove offered`() {
+    val route = withStop
+    assertEquals(listOf(knot12, knot30, knot45), route.waypoints)
+
+    val options = assertNotNull(TapOptions.forWaypoint(route, knot30))
+
+    assertEquals(WaypointRole.STOP, options.role)
+    assertTrue(options.fromWaypoint)
+    assertEquals(
+      listOf(WaypointRole.START, WaypointRole.STOP, WaypointRole.END),
+      options.choices.map { it.role },
+    )
+    assertEquals(listOf(false, true, false), options.choices.map { it.current })
+    assertSame(route, options.choices[1].session)
+    assertNotNull(options.remove)
+  }
+
+  @Test
+  fun `Stop made the end - the end selected and Remove still offered`() {
+    val options = assertNotNull(TapOptions.forWaypoint(withStop, knot30))
+    val end = options.choices[2]
+
+    assertEquals(listOf(knot12, knot45, knot30), end.session.waypoints)
+    val chosen = options.chosen(end)
+    assertEquals(WaypointRole.END, chosen.role)
+    assertEquals(listOf(false, false, true), chosen.choices.map { it.current })
+    assertTrue(chosen.fromWaypoint)
+    assertEquals(listOf(knot12, knot45), chosen.remove?.waypoints)
+  }
+
+  @Test
+  fun `Start made a stop - where it fits with the next knot the start`() {
+    val options = assertNotNull(TapOptions.forWaypoint(withStop, knot12))
+
+    assertEquals(WaypointRole.START, options.role)
+    val stop = options.choices[1]
+    assertEquals(WaypointRole.STOP, stop.role)
+    assertEquals(listOf(knot30, knot12, knot45), stop.session.waypoints)
+  }
+
+  @Test
+  fun `Start made the end - the route returns to the start`() {
+    val options = assertNotNull(TapOptions.forWaypoint(withStop, knot12))
+
+    val end = options.choices[2]
+    assertEquals(WaypointRole.END, end.role)
+    assertEquals(listOf(knot12, knot30, knot45, knot12), end.session.waypoints)
+    assertEquals(
+      listOf(KnotRole.STOP, KnotRole.ROUND_TRIP),
+      end.preview.knots.map { it.role },
+    )
+    assertEquals(listOf("45", "12"), end.preview.refs())
+    assertTrue(end.roundTrip, "labelled as the round trip")
+    assertTrue(options.choices.take(2).none { it.roundTrip })
+  }
+
+  @Test
+  fun `End made the start - the route turned around`() {
+    val options = assertNotNull(TapOptions.forWaypoint(withStop, knot45))
+
+    val start = options.choices[0]
+    assertEquals(WaypointRole.START, start.role)
+    assertEquals(listOf(knot45, knot30, knot12), start.session.waypoints)
+    assertEquals(listOf("45", "30"), start.preview.refs())
+    assertEquals(listOf(KnotRole.START, KnotRole.STOP), start.preview.knots.map { it.role })
+  }
+
+  @Test
+  fun `Spot made a round trip - the tapped start spot returns as the end`() {
+    // Home as a spot halfway along 7–45, then 30.
+    val home = TestNetwork.pointOn(knot7, knot45, 0.5)
+    val route = session.placed(home).tap(knot30)
+
+    val options = assertNotNull(TapOptions.forWaypoint(route, home))
+
+    assertEquals(WaypointRole.START, options.role)
+    assertEquals(listOf(WaypointRole.START, WaypointRole.END), options.choices.map { it.role })
+    assertEquals(listOf(home, knot30, home), options.choices[1].session.waypoints)
+    assertEquals(listOf(knot30), options.remove?.waypoints)
+  }
+
+  @Test
+  fun `Remove a stop from the note - the route without it`() {
+    val options = assertNotNull(TapOptions.forWaypoint(withStop, knot30))
+
+    assertEquals(listOf(knot12, knot45), options.remove?.waypoints)
+    assertNotNull(options.remove?.route)
+  }
+
+  @Test
+  fun `Remove from a route of two knots - no stop and the other knot stays as the start`() {
+    val route = session.tapAll(knot12, knot45)
+    val options = assertNotNull(TapOptions.forWaypoint(route, knot45))
+
+    assertEquals(WaypointRole.END, options.role)
+    assertEquals(listOf(WaypointRole.START, WaypointRole.END), options.choices.map { it.role })
+    assertEquals(listOf(false, true), options.choices.map { it.current })
+    val (start, end) = options.choices
+    assertEquals(listOf(knot45, knot12), start.session.waypoints)
+    // The other knot becomes the end, not a stop.
+    assertEquals(listOf("45", "12"), start.preview.refs())
+    assertEquals(listOf(KnotRole.START, KnotRole.END), start.preview.knots.map { it.role })
+    assertEquals(listOf(KnotRole.START, KnotRole.END), end.preview.knots.map { it.role })
+    assertEquals(listOf(knot12), options.remove?.waypoints)
+    assertNull(options.remove?.route)
+  }
+
+  // Requirement: Waypoint note on short routes and round trips
+
+  @Test
+  fun `Stop of a round trip - only the selected stop and Remove`() {
+    val roundTrip = session.tapAll(knot12, knot30).returnToStart()
+    assertEquals(listOf(knot12, knot30, knot12), roundTrip.waypoints)
+
+    val options = assertNotNull(TapOptions.forWaypoint(roundTrip, knot30))
+
+    assertEquals(listOf(WaypointRole.STOP), options.choices.map { it.role })
+    assertTrue(options.choices.single().current)
+    assertNotNull(options.remove)
+  }
+
+  @Test
+  fun `Start and end of a round trip - the round trip selected and start only offered`() {
+    val roundTrip = session.tapAll(knot12, knot30, knot45).returnToStart()
+    assertEquals(listOf(knot12, knot30, knot45, knot12), roundTrip.waypoints)
+
+    assertSame(roundTrip, roundTrip.tap(knot12))
+    val options = assertNotNull(TapOptions.forWaypoint(roundTrip, knot12))
+
+    assertTrue(options.roundTrip)
+    assertEquals(WaypointRole.END, options.role)
+    assertNull(options.remove)
+    val (startOnly, round) = options.choices
+    assertEquals(listOf(false, true), options.choices.map { it.current })
+    assertSame(roundTrip, round.session)
+    assertEquals(listOf(KnotRole.STOP, KnotRole.ROUND_TRIP), round.preview.knots.map { it.role })
+    assertEquals(WaypointRole.START, startOnly.role)
+    assertEquals(listOf(knot12, knot30, knot45), startOnly.session.waypoints)
+    assertEquals(listOf(KnotRole.START, KnotRole.STOP), startOnly.preview.knots.map { it.role })
+    assertEquals(WaypointRole.START, options.chosen(startOnly).role)
+  }
+
+  @Test
+  fun `No waypoint note without a route or for a knot that is no waypoint`() {
+    assertNull(TapOptions.forWaypoint(session.tap(knot12), knot12))
+    assertNull(TapOptions.forWaypoint(withStop, knot7))
+  }
+
+  @Test
+  fun `The note after a tap offers no Remove`() {
+    val before = session.tapAll(knot12, knot45)
+    val options = assertNotNull(TapOptions.of(before, before.tap(knot30), knot30))
+
+    assertNull(options.remove)
+    assertFalse(options.fromWaypoint)
+  }
+
   // Requirement: Changing what a tapped knot became, on the session before the tap
 
   @Test
@@ -667,6 +840,28 @@ class PlanningTest {
       MapFeatures.routeKnots(roundTrip).map { it.role },
       "the sheet still shows start and end",
     )
+  }
+
+  @Test
+  fun `a waypoint the route passes before reaching it keeps its waypoint marker`() {
+    // 12 → 45 passes 7, which is the end after 45.
+    val route = PlanningSession.start(graph, listOf(knot12, knot45, knot7))
+    assertTrue(MapFeatures.ridden(route).any { it == RouteKnot(knot7, KnotRole.PASSED) })
+
+    val markers = MapFeatures.routeKnotMarkers(route).filter { it.knot == knot7 }
+
+    assertEquals(listOf(RouteKnot(knot7, KnotRole.END)), markers)
+  }
+
+  @Test
+  fun `a waypoint passed again shows in its waypoint role in the route knots`() {
+    // 12 → 45 passes 7, which is the end after 45.
+    val route = PlanningSession.start(graph, listOf(knot12, knot45, knot7))
+
+    val sevens = MapFeatures.routeKnots(route).filter { it.knot == knot7 }
+
+    assertTrue(sevens.size >= 2)
+    assertTrue(sevens.all { it.role == KnotRole.END })
   }
 
   @Test

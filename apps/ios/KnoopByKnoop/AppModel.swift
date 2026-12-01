@@ -582,7 +582,18 @@ final class AppModel: ObservableObject {
     tapNotes += 1
     tapNote = TapNote(options: note.options.chosen(choice: choice), before: note.before, id: tapNotes)
     let session = choice.session
-    change { _ in session }
+    // After a tap the choices belong to the tap, which Undo takes back; for a tapped waypoint each is
+    // an edit of its own, see "Note for a tapped waypoint".
+    change(edit: note.options.fromWaypoint) { _ in session }
+  }
+
+  /// "Remove from route" in the note for a tapped waypoint, see `map-planning` "Note for a tapped
+  /// waypoint".
+  func removeFromNote() {
+    guard let remove = tapNote?.options.remove else { return }
+    tapNotes += 1
+    tapNote = nil
+    change(edit: true) { _ in remove }
   }
 
   /// Undo in the panel: takes back the last edit, see `map-planning` "Undo route edits". Restored on
@@ -685,6 +696,10 @@ final class AppModel: ObservableObject {
     case let onKnot as MapTapOnKnot:
       let knot = onKnot.knot
       let before = session
+      if session.waypoints.contains(where: { $0.id == knot.id }) {
+        openWaypointNote(knot)
+        return
+      }
       change(edit: true) { $0.tap(knot: knot) }
       let pending = changes
       tapNote = nil
@@ -701,6 +716,8 @@ final class AppModel: ObservableObject {
         guard let options, self.session === after, tapNotes == id else { return }
         tapNote = TapNote(options: options, before: before, id: id)
       }
+    case let routePoint as MapTapOnRoutePoint:
+      openWaypointNote(routePoint.point)
     // A spot or a place offers "Add to route" first, see "Choose a route point on the map" and
     // "Tapping a place on the map".
     case let place as MapTapOffer:
@@ -714,6 +731,24 @@ final class AppModel: ObservableObject {
         ? String(localized: "No hiking knots within \(kilometers) km", bundle: AppLanguage.bundle)
         : String(localized: "No cycling knots within \(kilometers) km", bundle: AppLanguage.bundle)
     default: break
+    }
+  }
+
+  /// A waypoint tapped again changes nothing and opens its note, see `map-planning` "Note for a
+  /// tapped waypoint".
+  private func openWaypointNote(_ waypoint: Knot) {
+    let pending = changes
+    tapNote = nil
+    tapNotes += 1
+    let id = tapNotes
+    Task {
+      await pending?.value
+      guard let current = self.session else { return }
+      let options = await Task.detached {
+        TapOptions.companion.forWaypoint(session: current, knot: waypoint)
+      }.value
+      guard let options, self.session === current, tapNotes == id else { return }
+      tapNote = TapNote(options: options, before: current, id: id)
     }
   }
 

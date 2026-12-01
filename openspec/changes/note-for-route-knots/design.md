@@ -15,7 +15,6 @@
 - No change to what a tap does to the route.
 
 **Non-Goals:**
-- Spots and places already on the route.
 - The keep-adding lock.
 
 ## Decisions
@@ -25,7 +24,8 @@
   - It finds the knot's first position among the waypoints.
   - It sets `before = session.removeWaypoint(position)` and builds the same choices as `of(before, session, knot)`, with the current role from `session.roleOf(position)`.
 - So "make it the end" gives the same route as a fresh tap made the end. It also gives the same previews.
-- It returns `null` without a route (a single waypoint) and for the shared start and end knot of a round trip. For those, nothing happens, as before.
+- It returns `null` without a route (a single waypoint); then nothing happens, as before.
+- For the shared start and end of a round trip, it returns a note with `roundTrip = true`: the end choice is the round trip as it is (selected), the start choice is `removeWaypoint(lastIndex)`, the route ending at the waypoint before. No `remove`: removing the knot that is both would be unclear. The line reads "12 is the start and end".
 - *Alternative: build the choices from the session as it is* (e.g. `endAt` on a route that already has the knot). That would leave the knot in the list twice. Rejected.
 
 **Short routes and round trips.**
@@ -38,10 +38,21 @@
 - The previews take the other knot's role from the session they preview, so they stay right in every case.
 - The note after a tap never has a single-waypoint `before`, so it doesn't change.
 
+**The start's end makes a round trip.**
+- For the start of a route that is no round trip, the end choice is `session.returnToStart()` instead of `endAt` on the route without it, with the preview `<last but one> <start>↻` (`KnotRole.ROUND_TRIP`).
+- The maintainer tried to make a round trip from home by tapping home again; moving the start to the end is rarely wanted and stays possible in the waypoint list.
+
+**The end's start turns the route around.**
+- For the end of a route that is no round trip, the start choice is `session.reversed()` instead of `startAt` on the route without it, which made the old start a stop and the last stop the end. Preview `<end>▶ <next>`.
+
+**Spots and places.**
+- `tapAt` already reports a tapped route point as `MapTap.OnRoutePoint`, which did nothing. It now opens the same note through `forWaypoint`, as the route point is a waypoint knot.
+- A spot without a name gets the line "This is the start / a stop / the end".
+
 **Remove as part of `TapOptions`.**
 - A new `remove: PlanningSession?` is `session.removeWaypoint(position)` in the waypoint note and `null` in the note after a tap.
 - So the note after a tap doesn't change.
-- The UIs show the Remove button when `remove` is set. Choosing it makes one edit and closes the note.
+- The UIs show the Remove button, a trash can named "Remove from route" for screen readers, when `remove` is set. Choosing it makes one edit and closes the note.
 - *Alternative: a separate note type.* That would mean a second note in three UIs. Rejected.
 
 **The line text.**

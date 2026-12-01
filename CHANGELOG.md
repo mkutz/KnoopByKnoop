@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tapping a knot, spot or place already on the route no longer does nothing: it opens the note to make it the start, a stop or the end, or to remove it from the route, in both apps and the web planner. For the start, the end makes a round trip, e.g. back home
+
 ## 1.1.1
 
 - A knot under or beside a bridge no longer counts as passed while riding over the bridge: the next knot is told once you come down to it along the route

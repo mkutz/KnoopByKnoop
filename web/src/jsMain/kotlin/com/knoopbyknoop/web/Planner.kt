@@ -4,6 +4,7 @@ import com.knoopbyknoop.core.GeoBounds
 import com.knoopbyknoop.core.GeoPoint
 import com.knoopbyknoop.core.Gpx
 import com.knoopbyknoop.core.IndexedNetworkType
+import com.knoopbyknoop.core.Knot
 import com.knoopbyknoop.core.Language
 import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.MapPlace
@@ -306,6 +307,19 @@ class Planner(
   }
 
   /**
+   * A waypoint clicked again changes nothing and opens its note, see "Note for a clicked waypoint".
+   */
+  private fun openWaypointNote(current: PlanningSession, waypoint: Knot) {
+    val options = TapOptions.forWaypoint(current, waypoint)
+    if (options == null) closeNote()
+    else {
+      message = null
+      note = options
+      changed()
+    }
+  }
+
+  /**
    * A click at [latitude], [longitude] with [radiusMeters] of tolerance, on [place] if the base map
    * has one there, see `web-planner` "Plan by clicking knots" and "Route points in the planner".
    */
@@ -319,12 +333,12 @@ class Planner(
     ) {
       is MapTap.OnKnot -> {
         val after = current.tap(tapped.knot)
-        val options = TapOptions.of(current, after, tapped.knot)
-        if (after === current) closeNote() else edit(after, options)
+        if (after === current) openWaypointNote(current, tapped.knot)
+        else edit(after, TapOptions.of(current, after, tapped.knot))
         Clicked.Done
       }
       is MapTap.OnRoutePoint -> {
-        closeNote()
+        openWaypointNote(current, tapped.point)
         Clicked.Done
       }
       is MapTap.Offer -> {
@@ -368,6 +382,11 @@ class Planner(
     val shown = note ?: return
     if (choice.current || choice !in shown.choices) return
     edit(choice.session, shown.chosen(choice))
+  }
+
+  /** "Remove from route" in the note for a clicked waypoint, as one edit that closes the note. */
+  fun removeFromNote() {
+    note?.remove?.let { edit(it) }
   }
 
   /** The note gone, by its time running out or a click on the map. */

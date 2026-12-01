@@ -14,7 +14,7 @@ Clicking a knot SHALL change the route as tapping it does in the apps (see `map-
 ## ADDED Requirements
 
 ### Requirement: Note for a clicked waypoint
-Clicking a knot that is a waypoint of a route SHALL open the planner's note for it as the apps do (see `map-planning` "Note for a tapped waypoint"), without changing the route: the role it has selected, the other roles, and "Remove from route". Each choice SHALL be one edit that Undo takes back; Remove SHALL close the note. The note SHALL go away as the note after a click does.
+Clicking a knot, spot or place that is a waypoint of a route SHALL open the planner's note for it as the apps do (see `map-planning` "Note for a tapped waypoint"), without changing the route: the role it has selected, the other roles, and "Remove from route". Each choice SHALL be one edit that Undo takes back; Remove SHALL close the note. The note SHALL go away as the note after a click does.
 
 #### Scenario: Note for a clicked stop
 - **WHEN** the route is 02 → 83 → 73 and the visitor clicks 83

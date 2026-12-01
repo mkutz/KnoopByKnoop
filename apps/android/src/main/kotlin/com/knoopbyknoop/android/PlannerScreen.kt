@@ -839,27 +839,73 @@ private fun TapNoteCard(note: TapNote, viewModel: AppViewModel, modifier: Modifi
         options.knot.ref.ifEmpty { null }
           ?: point?.placeName
           ?: point?.placeKind?.let { stringResource(placeKindLabel(it)) }
-      Text(
-        if (name != null)
-          stringResource(
-            when (options.role) {
-              WaypointRole.START -> R.string.tap_note_added_start
-              WaypointRole.END -> R.string.tap_note_added_end
-              WaypointRole.STOP -> R.string.tap_note_added_stop
-            },
-            name,
-          )
-        else
-          stringResource(
-            when (options.role) {
-              WaypointRole.START -> R.string.tap_note_spot_start
-              WaypointRole.END -> R.string.tap_note_spot_end
-              WaypointRole.STOP -> R.string.tap_note_spot_stop
-            }
-          ),
-        style = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-      )
+      Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Text(
+          when {
+            // A tapped waypoint: what it is, see "Note for a tapped waypoint".
+            options.fromWaypoint && options.roundTrip && options.role == WaypointRole.END ->
+              if (name != null) stringResource(R.string.tap_note_is_round_trip, name)
+              else stringResource(R.string.tap_note_spot_is_round_trip)
+            name != null && options.fromWaypoint ->
+              stringResource(
+                when (options.role) {
+                  WaypointRole.START -> R.string.tap_note_is_start
+                  WaypointRole.END -> R.string.tap_note_is_end
+                  WaypointRole.STOP -> R.string.tap_note_is_stop
+                },
+                name,
+              )
+            name != null ->
+              stringResource(
+                when (options.role) {
+                  WaypointRole.START -> R.string.tap_note_added_start
+                  WaypointRole.END -> R.string.tap_note_added_end
+                  WaypointRole.STOP -> R.string.tap_note_added_stop
+                },
+                name,
+              )
+            options.fromWaypoint ->
+              stringResource(
+                when (options.role) {
+                  WaypointRole.START -> R.string.tap_note_spot_is_start
+                  WaypointRole.END -> R.string.tap_note_spot_is_end
+                  WaypointRole.STOP -> R.string.tap_note_spot_is_stop
+                }
+              )
+            else ->
+              stringResource(
+                when (options.role) {
+                  WaypointRole.START -> R.string.tap_note_spot_start
+                  WaypointRole.END -> R.string.tap_note_spot_end
+                  WaypointRole.STOP -> R.string.tap_note_spot_stop
+                }
+              )
+          },
+          style = MaterialTheme.typography.bodyMedium,
+          modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        if (options.remove != null) {
+          OutlinedButton(
+            onClick = { viewModel.removeFromNote() },
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+            colors =
+              ButtonDefaults.outlinedButtonColors(
+                contentColor = MaterialTheme.colorScheme.onSurface
+              ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier.heightIn(min = 36.dp),
+          ) {
+            Icon(
+              painterResource(R.drawable.ic_remove),
+              contentDescription = stringResource(R.string.tap_note_remove),
+              modifier = Modifier.size(18.dp),
+            )
+          }
+        }
+      }
       Row(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -867,10 +913,14 @@ private fun TapNoteCard(note: TapNote, viewModel: AppViewModel, modifier: Modifi
         for (choice in options.choices) {
           val label =
             stringResource(
-              when (choice.role) {
-                WaypointRole.START -> R.string.tap_choice_as_start
-                WaypointRole.END -> R.string.tap_choice_as_end
-                WaypointRole.STOP -> R.string.tap_choice_as_stop
+              when {
+                choice.roundTrip -> R.string.tap_choice_as_round_trip
+                else ->
+                  when (choice.role) {
+                    WaypointRole.START -> R.string.tap_choice_as_start
+                    WaypointRole.END -> R.string.tap_choice_as_end
+                    WaypointRole.STOP -> R.string.tap_choice_as_stop
+                  }
               }
             )
           val selected = MaterialTheme.colorScheme.primary

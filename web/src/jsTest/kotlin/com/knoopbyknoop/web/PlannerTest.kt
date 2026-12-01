@@ -71,6 +71,43 @@ class PlannerTest {
     planner.clickOn(K02)
 
     assertEquals(listOf("02", "83"), planner.waypoints)
+    val note = assertNotNull(planner.note)
+    assertTrue(note.fromWaypoint)
+    assertEquals(WaypointRole.START, note.role)
+  }
+
+  @Test
+  fun `Note for a clicked stop - the route stays, the start, the end and Remove offered`() =
+    runTest {
+      val planner = ready()
+      listOf(K02, K73, K83).forEach { planner.clickOn(it) }
+      assertEquals(listOf("02", "83", "73"), planner.waypoints)
+
+      planner.clickOn(K83)
+
+      assertEquals(listOf("02", "83", "73"), planner.waypoints)
+      val note = assertNotNull(planner.note)
+      assertTrue(note.fromWaypoint)
+      assertEquals(WaypointRole.STOP, note.role)
+      assertEquals(
+        listOf(WaypointRole.START, WaypointRole.STOP, WaypointRole.END),
+        note.choices.map { it.role },
+      )
+      assertNotNull(note.remove)
+    }
+
+  @Test
+  fun `Remove in the planner's note - one edit Undo takes back`() = runTest {
+    val planner = ready()
+    listOf(K02, K73, K83).forEach { planner.clickOn(it) }
+    planner.clickOn(K83)
+
+    planner.removeFromNote()
+
+    assertEquals(listOf("02", "73"), planner.waypoints)
+    assertNull(planner.note)
+    planner.undo()
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
   }
 
   @Test

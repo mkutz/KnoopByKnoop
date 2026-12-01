@@ -1259,10 +1259,31 @@ private struct TapNoteCard: View {
     let name: String? =
       knot.ref.isEmpty ? (point?.placeName ?? point?.placeKind.map { PlaceIcons.kindName($0) }) : knot.ref
     guard let name else {
+      if note.options.fromWaypoint {
+        if note.options.roundTrip && note.options.role == .end {
+          return String(localized: "This is the start and end", bundle: AppLanguage.bundle)
+        }
+        switch note.options.role {
+        case .start: return String(localized: "This is the start", bundle: AppLanguage.bundle)
+        case .end: return String(localized: "This is the end", bundle: AppLanguage.bundle)
+        default: return String(localized: "This is a stop", bundle: AppLanguage.bundle)
+        }
+      }
       switch note.options.role {
       case .start: return String(localized: "Added as the start", bundle: AppLanguage.bundle)
       case .end: return String(localized: "Added as the end", bundle: AppLanguage.bundle)
       default: return String(localized: "Added as a stop", bundle: AppLanguage.bundle)
+      }
+    }
+    // A tapped waypoint: what it is, see "Note for a tapped waypoint".
+    if note.options.fromWaypoint {
+      if note.options.roundTrip && note.options.role == .end {
+        return String(localized: "\(name) is the start and end", bundle: AppLanguage.bundle)
+      }
+      switch note.options.role {
+      case .start: return String(localized: "\(name) is the start", bundle: AppLanguage.bundle)
+      case .end: return String(localized: "\(name) is the end", bundle: AppLanguage.bundle)
+      default: return String(localized: "\(name) is a stop", bundle: AppLanguage.bundle)
       }
     }
     switch note.options.role {
@@ -1273,6 +1294,7 @@ private struct TapNoteCard: View {
   }
 
   private func label(_ choice: TapChoice) -> String {
+    if choice.roundTrip { return String(localized: "As a round trip", bundle: AppLanguage.bundle) }
     switch choice.role {
     case .start: String(localized: "As the start", bundle: AppLanguage.bundle)
     case .end: String(localized: "As the end", bundle: AppLanguage.bundle)
@@ -1282,7 +1304,19 @@ private struct TapNoteCard: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
-      Text(line).font(.subheadline.weight(.semibold))
+      HStack(spacing: 8) {
+        Text(line).font(.subheadline.weight(.semibold))
+          .frame(maxWidth: .infinity, alignment: .leading)
+        if note.options.remove != nil {
+          Button { model.removeFromNote() } label: {
+            Label(String(localized: "Remove from route", bundle: AppLanguage.bundle), systemImage: "trash")
+              .labelStyle(.iconOnly)
+          }
+          .buttonStyle(.bordered)
+          .buttonBorderShape(.capsule)
+          .tint(.secondary)
+        }
+      }
       HStack(spacing: 6) {
         ForEach(Array(note.options.choices.enumerated()), id: \.offset) { _, choice in
           Button { model.chooseTap(choice) } label: {
@@ -1323,9 +1357,18 @@ private struct KnotPreviewRow: View {
   var highlightScale: CGFloat = 1
 
   var body: some View {
+    // Without "…" where the button is too narrow, rather than squeezed to a dot.
+    ViewThatFits(in: .horizontal) {
+      row(ellipses: true)
+      row(ellipses: false)
+    }
+    .accessibilityHidden(true)
+  }
+
+  private func row(ellipses: Bool) -> some View {
     // Room for the corner symbols, which reach beyond the badges.
     HStack(spacing: 7) {
-      if preview.moreBefore { Text("…").font(.headline).foregroundStyle(.secondary) }
+      if ellipses && preview.moreBefore { Text("…").font(.headline).foregroundStyle(.secondary).fixedSize() }
       ForEach(Array(preview.knots.enumerated()), id: \.offset) { index, routeKnot in
         let highlighted = index == Int(preview.highlighted)
         KnotBadge(
@@ -1336,8 +1379,8 @@ private struct KnotPreviewRow: View {
         .opacity(highlighted ? 1 : 0.55)
         .scaleEffect(highlighted ? highlightScale : 1)
       }
-      if preview.moreAfter { Text("…").font(.headline).foregroundStyle(.secondary) }
+      if ellipses && preview.moreAfter { Text("…").font(.headline).foregroundStyle(.secondary).fixedSize() }
     }
-    .accessibilityHidden(true)
+    .fixedSize()
   }
 }

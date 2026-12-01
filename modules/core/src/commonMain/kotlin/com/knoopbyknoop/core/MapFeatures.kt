@@ -318,6 +318,26 @@ object MapFeatures {
    * also where the route passes them again. Without a complete route, only the waypoints.
    */
   fun routeKnots(session: PlanningSession): List<RouteKnot> {
+    val ridden = ridden(session)
+    val waypointRoles =
+      ridden
+        .filter { it.role != KnotRole.PASSED }
+        .groupBy { it.knot.id }
+        .mapValues { (_, knots) ->
+          // The start and end of a round trip, passed between them, shows as the round trip.
+          val roles = knots.map { it.role }.toSet()
+          if (KnotRole.START in roles && KnotRole.END in roles) KnotRole.ROUND_TRIP
+          else knots.first().role
+        }
+    return ridden.map {
+      if (it.role == KnotRole.PASSED)
+        waypointRoles[it.knot.id]?.let { role -> RouteKnot(it.knot, role) } ?: it
+      else it
+    }
+  }
+
+  /** The knots of the complete route as ridden: waypoints in their role, all others passed. */
+  internal fun ridden(session: PlanningSession): List<RouteKnot> {
     val legs = session.route?.legs ?: return waypointKnots(session)
     if (legs.any { !it.isReachable }) return waypointKnots(session)
     val lastLeg = legs.lastIndex
@@ -354,7 +374,11 @@ object MapFeatures {
    * trip share one marker with the role [KnotRole.ROUND_TRIP], since they are at the same place.
    */
   fun routeKnotMarkers(session: PlanningSession): List<RouteKnot> {
-    val knots = routeKnots(session)
+    // A waypoint the route also passes shows as a waypoint only, see "Route knots stand out": the
+    // map would otherwise keep whichever marker comes first, e.g. a passed one before the stop.
+    val ridden = ridden(session)
+    val waypointIds = ridden.filter { it.role != KnotRole.PASSED }.map { it.knot.id }.toSet()
+    val knots = ridden.filterNot { it.role == KnotRole.PASSED && it.knot.id in waypointIds }
     val start = knots.firstOrNull()
     val end = knots.lastOrNull()
     if (knots.size < 2 || start?.role != KnotRole.START || end?.role != KnotRole.END) return knots

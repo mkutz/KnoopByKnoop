@@ -166,12 +166,15 @@ a:hover { color: var(--link-hover); }
 .planner .hint, .planner .note { margin: 0; color: var(--muted); font-size: 14px; }
 .planner .card { padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--band); }
 .planner .card p { margin: 0 0 6px; font-size: 14px; }
-.tap-note { padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--band); color: var(--text); font-family: inherit; width: 300px; max-width: 100%; box-sizing: border-box; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+.tap-note { padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--band); color: var(--text); font-family: inherit; width: 320px; max-width: 100%; box-sizing: border-box; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
 .tap-note-popup .maplibregl-popup-content { padding: 0; background: transparent; box-shadow: none; }
 .tap-note-popup .maplibregl-popup-tip { display: none; }
-.tap-note .line { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+.tap-note .head { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.tap-note .line { margin: 0; flex: 1 1 auto; font-size: 14px; font-weight: 600; }
+.tap-note .remove { flex: 0 0 auto; display: flex; align-items: center; padding: 6px 10px; }
 .tap-note .choices { display: flex; gap: 8px; }
 .tap-note .choices button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; }
+.tap-note .choices button.stop { flex-grow: 1.5; }
 .tap-note .choices button.selected { border: 2px solid var(--green); cursor: default; }
 .tap-note .preview { display: flex; align-items: center; justify-content: center; min-height: 35px; }
 .tap-note .preview canvas + canvas { margin-left: -3px; }

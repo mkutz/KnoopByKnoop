@@ -764,7 +764,17 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val note = state.tapNote ?: return
     // Stays with the choice selected and its time started again, so a mistap can be put right.
     state = state.copy(tapNote = TapNote(note.options.chosen(choice), note.before, ++tapNotes))
-    update(choice.session)
+    // After a tap the choices belong to the tap, which Undo takes back; for a tapped waypoint each
+    // is an edit of its own, see "Note for a tapped waypoint".
+    if (note.options.fromWaypoint) edit(choice.session) else update(choice.session)
+  }
+
+  /** "Remove from route" in the note for a tapped waypoint, see "Note for a tapped waypoint". */
+  fun removeFromNote() {
+    val remove = state.tapNote?.options?.remove ?: return
+    tapNotes++
+    state = state.copy(tapNote = null)
+    edit(remove)
   }
 
   /**
@@ -1146,6 +1156,29 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   /** The load started by the last [switchNetwork]. */
   private var networkLoad: Job? = null
 
+  /**
+   * Applies [after], the route once [knot] was tapped on [session], and shows the note. A waypoint
+   * tapped again changes nothing and opens its note, see "Note for a tapped waypoint"; otherwise a
+   * note only for a knot added to a route, see "Changing what a tapped knot became". The other
+   * roles' routes are worked out off the main thread.
+   */
+  private fun showTapNote(session: PlanningSession, knot: Knot, after: PlanningSession) {
+    val waypoint = after === session
+    if (!waypoint) edit(after)
+    state = state.copy(tapNote = null)
+    val id = ++tapNotes
+    viewModelScope.launch {
+      val options =
+        withContext(Dispatchers.Default) {
+          if (waypoint) TapOptions.forWaypoint(session, knot)
+          else TapOptions.of(session, after, knot)
+        }
+      if (options != null && state.session === after && tapNotes == id) {
+        state = state.copy(tapNote = TapNote(options, session, id))
+      }
+    }
+  }
+
   /** Handles a tap on the map; [radiusMeters] is the touch target at the current zoom level. */
   fun tap(
     latitude: Double,
@@ -1166,22 +1199,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val knot = network.locator.nearestAtAnyNode(latitude, longitude, radiusMeters)
     val position = GeoPoint(latitude, longitude)
     when (val tapped = session.tapAt(position, radiusMeters, knot, network.geometry, place)) {
-      is MapTap.OnKnot -> {
-        val after = session.tap(tapped.knot)
-        edit(after)
-        state = state.copy(tapNote = null)
-        // A note only for a knot added to a route, with the other roles' routes worked out off the
-        // main thread, see "Changing what a tapped knot became".
-        val id = ++tapNotes
-        viewModelScope.launch {
-          val options =
-            withContext(Dispatchers.Default) { TapOptions.of(session, after, tapped.knot) }
-          if (options != null && state.session === after && tapNotes == id) {
-            state = state.copy(tapNote = TapNote(options, session, id))
-          }
-        }
-      }
-      is MapTap.OnRoutePoint -> {}
+      is MapTap.OnKnot -> showTapNote(session, tapped.knot, session.tap(tapped.knot))
+      // A spot or place on the route opens its note as a waypoint knot does.
+      is MapTap.OnRoutePoint -> showTapNote(session, tapped.point, session)
       // While navigating, a place shows its name only, see `map-planning` "Place while navigating".
       is MapTap.Offer -> {
         // A spot or a place offers "Add to route" first, see "Choose a route point on the map" and

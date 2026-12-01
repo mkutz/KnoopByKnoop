@@ -4,6 +4,8 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 
 ## Unreleased
 
+- Toucher un point-nœud, un endroit ou un lieu déjà sur l'itinéraire ouvre maintenant la note pour en faire le départ, une étape ou l'arrivée, ou pour le retirer de l'itinéraire, dans les deux apps et le planificateur web. Pour le départ, l'arrivée en fait une boucle, p. ex. retour à la maison
+
 ## 1.1.1
 
 - Un point-nœud sous un pont ou à côté ne compte plus comme passé quand vous roulez sur le pont : le point-nœud suivant est annoncé une fois descendu jusqu'à lui le long de l'itinéraire

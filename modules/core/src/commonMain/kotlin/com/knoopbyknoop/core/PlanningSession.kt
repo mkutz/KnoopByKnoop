@@ -188,6 +188,9 @@ private constructor(
     return withRoute(Route.plan(waypoints + waypoints.first(), router))
   }
 
+  /** The route turned around: the end is the start, and the stops come in reverse order. */
+  fun reversed(): PlanningSession = if (route == null) this else planned(waypoints.reversed())
+
   fun moveWaypoint(from: Int, to: Int): PlanningSession =
     if (route == null) this else withRoute(route.moveWaypoint(from, to))
 
