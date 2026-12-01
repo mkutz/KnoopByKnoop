@@ -1,1 +1,1 @@
-fietsknooppunt,wandelknooppunt,fietsroute,wandelroute,fiets,routeplanner,navigatie,offline,GPX
+fietsknooppunt,wandelknooppunt,fietsroute,fietstocht,e-bike,routeplanner,navigatie,offline,GPX

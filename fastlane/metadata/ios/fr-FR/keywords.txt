@@ -1,1 +1,1 @@
-point-noeud,knooppunt,vélo,cyclisme,randonnée,itinéraire,planificateur,GPS,hors ligne,GPX
+point-noeud,knooppunt,vélo,VAE,cyclisme,randonnée,itinéraire,boucle,GPS,hors ligne,GPX

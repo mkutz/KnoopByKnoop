@@ -1,1 +1,1 @@
-Knotenpunktnetz,knooppunt,Fahrrad,Radtour,Radfahren,Wanderung,Routenplaner,Navi,offline,GPX
+Knotenpunktnetz,knooppunt,Fahrrad,Radtour,E-Bike,Rundtour,Wanderung,Routenplaner,Navi,offline,GPX

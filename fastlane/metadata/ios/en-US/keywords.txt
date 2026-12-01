@@ -1,1 +1,1 @@
-knooppunt,fietsknooppunt,knotenpunkt,bike,cycling,walking,route,planner,offline,navigation,GPX
+knooppunt,fietsknooppunt,node,bike,e-bike,cycling,walking,route,planner,offline,navigation,GPX
