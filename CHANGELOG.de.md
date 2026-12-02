@@ -7,6 +7,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 - Orte auf der Karte sehen jetzt aus wie Knoten: grau abseits der Route, in ihrer Farbe nahe der Route (etwa fünf Minuten Umweg hin und zurück) und gefüllt, wenn sie auf der Route liegen oder angetippt sind. Bei Zoomstufe 14 sind sie kleine Punkte, damit die Knoten hervortreten, in beiden Apps und im Web-Planer
 - Der Web-Planer hat ein neues Layout: Die Seitenleiste zeigt nur noch die Route, mit der Entfernung jedes Wegpunkts vom Start, der Länge jedes Abschnitts und den Knotenpunkten unterwegs; Suche, der Umschalter Rad/Wandern und die Karte eines angeklickten Orts liegen auf der Karte. Speichern/Teilen bündelt Link, Routendatei, GPX und QR-Code, und ⌘S/Strg+S öffnet es jetzt, statt die Routendatei sofort herunterzuladen. Wegpunkte gleiten beim Ziehen an ihren Platz
 - Ein Tipp auf einen Knotenpunkt, eine Stelle oder einen Ort, der schon auf der Route liegt, öffnet jetzt die Notiz, um ihn zum Start, Zwischenstopp oder Ende zu machen oder aus der Route zu entfernen, in beiden Apps und im Web-Planer. Beim Start macht „Ende“ eine Rundtour, z. B. zurück nach Hause
+- Unter Android holt „Rückgängig“ jetzt einen Wegpunkt zurück, der durch Wegwischen seiner Zeile im Panel entfernt wurde; bisher wurde er sofort wieder entfernt
 
 ## 1.1.1
 

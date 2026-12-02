@@ -72,11 +72,13 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxDefaults
+import androidx.compose.material3.SwipeToDismissBoxState
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.rememberBottomSheetScaffoldState
-import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -1455,7 +1457,12 @@ private fun WaypointList(
     items(order, key = { "${waypoints.hashCode()}-$it" }) { index ->
       val knot = waypoints[index]
       val isDragged = dragged == index
-      val dismissState = rememberSwipeToDismissBoxState()
+      // Not saved: after Undo the row comes back under the key it had, and a saved state would come
+      // back dismissed and remove the waypoint again, see `map-planning` "Undo route edits".
+      val positionalThreshold = SwipeToDismissBoxDefaults.positionalThreshold
+      val dismissState = remember {
+        SwipeToDismissBoxState(SwipeToDismissBoxValue.Settled, positionalThreshold)
+      }
       SwipeToDismissBox(
         state = dismissState,
         backgroundContent = {},
