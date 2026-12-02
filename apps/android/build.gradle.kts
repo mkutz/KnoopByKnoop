@@ -5,7 +5,7 @@ plugins {
 
 android {
   namespace = "com.knoopbyknoop.android"
-  compileSdk = 37
+  compileSdk { version = release(37) { minorApiLevel = 1 } }
 
   defaultConfig {
     applicationId = "com.knoopbyknoop"
