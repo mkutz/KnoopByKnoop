@@ -22,6 +22,8 @@ class PlaceKindTest {
     val subclass: String,
     val geometry: String = "Point",
     val name: String? = null,
+    /** Its distance from the route's line, what the `distance` operator gives. */
+    val metersFromRoute: Double = 0.0,
   )
 
   /** Evaluates the few MapLibre expressions the place filters use, for [place] at [zoom]. */
@@ -37,6 +39,9 @@ class PlaceKindTest {
       "any" -> array.drop(1).any { evaluate(it, place, zoom) == true }
       "!" -> argument(1) != true
       "==" -> argument(1) == argument(2)
+      "<" -> (argument(1) as Double) < (argument(2) as Double)
+      ">=" -> (argument(1) as Double) >= (argument(2) as Double)
+      "distance" -> place.metersFromRoute
       "get" ->
         when (array[1].jsonPrimitive.content) {
           "class" -> place.className
@@ -44,6 +49,7 @@ class PlaceKindTest {
           "name" -> place.name
           else -> null
         }
+      "has" -> false
       "geometry-type" -> place.geometry
       "zoom" -> zoom
       "coalesce" -> array.drop(1).firstNotNullOfOrNull { evaluate(it, place, zoom) }
@@ -73,7 +79,20 @@ class PlaceKindTest {
   private fun shown(place: Place) =
     evaluate(Json.parseToJsonElement(PlaceKind.placesFilter), place) == true
 
-  private fun icon(place: Place) = evaluate(Json.parseToJsonElement(PlaceKind.placesIcon), place)
+  private fun icon(place: Place, look: PlaceLook = PlaceLook.CLOSE) =
+    evaluate(Json.parseToJsonElement(PlaceKind.placesIcon(look)), place)
+
+  /** A route's line, as the map gets it; the test's `distance` takes the place's own distance. */
+  private val line = """{"type":"LineString","coordinates":[[7.13,50.8],[7.17,50.83]]}"""
+
+  /** The ids of the place layers that show [place] for a route with [line] on [network]. */
+  private fun layersShowing(place: Place, line: String?, network: NetworkType) =
+    PlaceKind.layers
+      .filter {
+        val filter = Json.parseToJsonElement(PlaceKind.filter(it, line, network))
+        evaluate(filter, place) == true
+      }
+      .map { it.id }
 
   private val town =
     mapOf(
@@ -216,7 +235,86 @@ class PlaceKindTest {
     assertEquals("Café am Markt", evaluate(text, cafe))
     assertEquals("", evaluate(text, cafe.copy(name = null)))
     assertEquals(14.0, PlaceKind.MIN_ZOOM)
+    assertEquals(15.0, PlaceKind.OUTLINE_ZOOM)
     assertEquals(16.0, PlaceKind.NAME_ZOOM)
+  }
+
+  // Scenario: Places close to a cycling route
+  @Test
+  fun `Places close to a cycling route - a cafe 300 m away in colour and a supermarket 1 km away grey`() {
+    assertEquals(513.0, PlaceKind.closeMeters(NetworkType.CYCLING), 1.0)
+    val cafe = Place("cafe", "cafe", metersFromRoute = 300.0)
+    val supermarket = Place("grocery", "supermarket", metersFromRoute = 1000.0)
+
+    assertEquals(
+      listOf("places-dots-close", "places-close", "places-named-close"),
+      layersShowing(cafe, line, NetworkType.CYCLING),
+    )
+    assertEquals(
+      listOf("places-dots", "places", "places-named"),
+      layersShowing(supermarket, line, NetworkType.CYCLING),
+    )
+  }
+
+  // Scenario: Places close to a hiking route
+  @Test
+  fun `Places close to a hiking route - a cafe 100 m away in colour and a bakery 300 m away grey`() {
+    assertEquals(144.0, PlaceKind.closeMeters(NetworkType.HIKING), 1.0)
+    val near = Place("cafe", "cafe", metersFromRoute = 100.0)
+    val far = Place("cafe", "cafe", metersFromRoute = 300.0)
+
+    assertTrue(layersShowing(near, line, NetworkType.HIKING).all { it.endsWith("-close") })
+    assertTrue(layersShowing(far, line, NetworkType.HIKING).none { it.endsWith("-close") })
+  }
+
+  // Scenario: Places in a town
+  @Test
+  fun `Places in a town - without a route every place is grey`() {
+    val cafe = Place("cafe", "cafe")
+
+    assertEquals(
+      listOf("places-dots", "places", "places-named"),
+      layersShowing(cafe, null, NetworkType.CYCLING),
+    )
+    val outlined = PlaceKind.layers.single { it.id == PlaceKind.LAYER_ID }
+    assertEquals(
+      "place-grey-food",
+      evaluate(Json.parseToJsonElement(PlaceKind.placesIcon(outlined)), cafe),
+    )
+  }
+
+  // Scenario: Dots at zoom 14
+  @Test
+  fun `Dots at zoom 14 - dots in colour close to the route and grey away from it with icons from 15`() {
+    val cafe = Place("cafe", "cafe")
+    val looks =
+      PlaceKind.layers.associate {
+        it.id to evaluate(Json.parseToJsonElement(PlaceKind.placesIcon(it)), cafe)
+      }
+
+    assertEquals("place-dot-food", looks["places-dots-close"])
+    assertEquals("place-dot-grey-food", looks["places-dots"])
+    assertEquals("place-food", looks["places-close"])
+    assertTrue(PlaceKind.layers.filter { it.dot }.all { it.minZoom == 14.0 && it.maxZoom == 15.0 })
+    assertTrue(PlaceKind.layers.filter { !it.dot }.all { it.minZoom >= 15.0 })
+  }
+
+  @Test
+  fun `every place filter is an expression array also without a route`() {
+    for (line in listOf(null, line)) {
+      for (layer in PlaceKind.layers) {
+        val filter = Json.parseToJsonElement(PlaceKind.filter(layer, line, NetworkType.CYCLING))
+        assertTrue(filter is JsonArray, "${layer.id} with line $line: $filter")
+      }
+    }
+  }
+
+  @Test
+  fun `close layers are above the grey ones`() {
+    val ids = PlaceKind.layers.map { it.id }
+    assertTrue(
+      ids.indexOfFirst { it.endsWith("-close") } > ids.indexOfLast { !it.endsWith("-close") }
+    )
   }
 
   private fun channels(colour: Long) =
@@ -264,9 +362,26 @@ class PlaceKindTest {
     for (kind in PlaceKind.entries) {
       for (knot in knotColours) {
         assertTrue(distinct(kind.colour, knot), "$kind is close to ${knot.toString(16)}")
+        assertTrue(distinct(kind.darkColour, knot), "$kind's tint is close to ${knot.toString(16)}")
       }
       val contrast = 1.05 / (luminance(kind.colour) + 0.05)
       assertTrue(contrast >= 3.0, "$kind: white glyph contrast $contrast")
+    }
+  }
+
+  private fun contrast(first: Long, second: Long): Double {
+    val (lighter, darker) = listOf(luminance(first), luminance(second)).sortedDescending()
+    return (lighter + 0.05) / (darker + 0.05)
+  }
+
+  // Scenario: Places on the dark map
+  @Test
+  fun `Places on the dark map - rings and icons stand out as on the light map`() {
+    // The discs off the route: white on the light map, as the knots' on the dark map.
+    val darkDisc = 0xFF2A2C2A
+    for (kind in PlaceKind.entries) {
+      assertTrue(contrast(kind.colour, 0xFFFFFFFF) >= 3.0, "$kind on white")
+      assertTrue(contrast(kind.darkColour, darkDisc) >= 3.0, "$kind's tint on the dark disc")
     }
   }
 
@@ -277,6 +392,15 @@ class PlaceKindTest {
         assertTrue(distinct(first.colour, second.colour), "$first is close to $second")
       }
     }
-    assertEquals(PlaceKind.entries.size, PlaceKind.entries.map { it.iconName }.toSet().size)
+    for (look in PlaceLook.entries) {
+      assertEquals(PlaceKind.entries.size, PlaceKind.entries.map { it.iconName(look) }.toSet().size)
+    }
+    assertEquals(
+      PlaceKind.entries.size * PlaceLook.entries.size,
+      PlaceKind.entries
+        .flatMap { kind -> PlaceLook.entries.map { kind.iconName(it) } }
+        .toSet()
+        .size,
+    )
   }
 }

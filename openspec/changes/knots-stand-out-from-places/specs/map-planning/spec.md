@@ -144,13 +144,13 @@ A tap on a highlighted place, its dot or its disc, SHALL show a card at the plac
 
 ## ADDED Requirements
 
-### Requirement: Corner symbols on the dark map
-On the dark map, the small dark symbol at the corner of a waypoint's badge, see "Route knots stand out", SHALL have a thin white edge, so it stays visible where it reaches past the badge onto the map. On the light map it SHALL stay as it is.
+### Requirement: Corner symbols with a white edge
+The small dark symbol at the corner of a waypoint's badge, see "Route knots stand out", SHALL have a thin white edge on the light and the dark map, and in the panels that show badges as on the map, so it stays visible where it reaches past the badge onto the map.
 
 #### Scenario: Start on the dark map
-- **WHEN** the app is dark and the route starts at knot 25
+- **WHEN** the app or the planner is dark and the route starts at knot 25
 - **THEN** the ▶ symbol at the corner of 25's badge has a thin white edge and stands out against the dark map
 
 #### Scenario: Corner symbol on the light map
-- **WHEN** the app is light and the route ends at knot 28
-- **THEN** the ■ symbol at the corner of 28's badge has no white edge, as before
+- **WHEN** the app or the planner is light and the route ends at knot 28
+- **THEN** the ■ symbol at the corner of 28's badge has the same thin white edge

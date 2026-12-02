@@ -101,6 +101,9 @@ data class MapLayers(
   val hasCourses: Boolean,
   /** The installed geometry, to split lines at bridges; `null` without courses. */
   val geometry: NetworkGeometry? = null,
+  /** The route's line for the places close to it, `null` without a route. */
+  val closeLine: String? = null,
+  val network: NetworkType = NetworkType.CYCLING,
 )
 
 /**
@@ -1598,6 +1601,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       refs = network.refs,
       hasCourses = network.hasGeometry,
       geometry = network.geometry.takeIf { network.hasGeometry },
+      closeLine = MapFeatures.closeLine(session, network.geometry),
+      network = session.network,
     )
   }
 

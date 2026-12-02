@@ -155,6 +155,9 @@ struct NetworkMapView: UIViewRepresentable {
   var offerPlace: GeoPoint? = nil
   /// Whether `offerPlace` gets its flag; not for a place whose name only is shown.
   var offerFlag = true
+  /// The kind of the place at `offerPlace`, drawn filled instead of the flag, see `map-planning`
+  /// "Tapping a place on the map"; `nil` for a spot.
+  var offerKind: PlaceKind? = nil
   /// Called with where `offerPlace` is on the screen while the map moves, so its choices follow.
   var onOfferMoved: (CGPoint) -> Void = { _ in }
 
@@ -296,7 +299,7 @@ struct NetworkMapView: UIViewRepresentable {
     context.coordinator.onMove = onMove
     context.coordinator.showMarker(marker, on: mapView)
     context.coordinator.onOfferMoved = onOfferMoved
-    context.coordinator.showOffer(offerPlace, flag: offerFlag)
+    context.coordinator.showOffer(offerPlace, flag: offerFlag, kind: offerKind)
     context.coordinator.showNavigation(
       position: position, nextKnot: nextKnot, wayToRoute: wayToRoute, guidedWay: guidedWay, direction: direction,
       focus: mapFocus, on: mapView)
@@ -751,10 +754,13 @@ struct NetworkMapView: UIViewRepresentable {
 
     private var offerFlag = true
 
-    func showOffer(_ place: GeoPoint?, flag: Bool = true) {
-      guard place !== offerPlace || flag != offerFlag else { return }
+    private var offerKind: PlaceKind?
+
+    func showOffer(_ place: GeoPoint?, flag: Bool = true, kind: PlaceKind? = nil) {
+      guard place !== offerPlace || flag != offerFlag || kind != offerKind else { return }
       offerPlace = place
       offerFlag = flag
+      offerKind = kind
       updateOffer()
     }
 
@@ -764,7 +770,7 @@ struct NetworkMapView: UIViewRepresentable {
       let area = CGRect(
         x: point.x - touchTargetPoints, y: point.y - touchTargetPoints, width: 2 * touchTargetPoints,
         height: 2 * touchTargetPoints)
-      let layers: Set<String> = [PlaceKind.companion.LAYER_ID, PlaceKind.companion.NAMED_LAYER_ID]
+      let layers = Set(PlaceKind.companion.layerIds)
       return mapView.visibleFeatures(in: area, styleLayerIdentifiers: layers)
         .compactMap { feature -> (MapPlace, CGFloat)? in
           guard let pointFeature = feature as? MLNPointFeature,
@@ -785,9 +791,12 @@ struct NetworkMapView: UIViewRepresentable {
 
     private func updateOffer() {
       guard let source = style?.source(withIdentifier: "offer") as? MLNShapeSource else { return }
-      if let offerPlace, offerFlag {
+      // A place is filled while its card shows, also with its name only; a spot gets the flag.
+      let icon = offerKind.map { $0.iconName(look: .chosen) } ?? (offerFlag ? "offer-flag" : nil)
+      if let offerPlace, let icon {
         let point = MLNPointFeature()
         point.coordinate = CLLocationCoordinate2D(latitude: offerPlace.latitude, longitude: offerPlace.longitude)
+        point.attributes = ["icon": icon]
         source.shape = point
       } else {
         source.shape = nil
@@ -1014,6 +1023,11 @@ struct NetworkMapView: UIViewRepresentable {
         (style.source(withIdentifier: "route-point-ways") as? MLNShapeSource)?.shape = shape(layers.routePointWays)
         shownRoute = layers.route + layers.routeKnots + layers.routePointWays
       }
+      if closeLine != layers.closeLine || network != layers.network {
+        closeLine = layers.closeLine
+        network = layers.network
+        updatePlaceFilters(on: style)
+      }
       if shownGraph !== graph, let graph {
         // The map keeps its place: the one saved when the app was left, or the one before
         // switching to another network. Without one, it shows the route if there is one, or the
@@ -1198,7 +1212,7 @@ struct NetworkMapView: UIViewRepresentable {
       }
       let rooms = [("knots", "places-knot-room"), ("route-knots", "places-route-knot-room")]
       guard placesShown else {
-        for identifier in rooms.map(\.1) + [companion.NAMED_LAYER_ID, companion.LAYER_ID] {
+        for identifier in rooms.map(\.1) + companion.layerIds {
           if let layer = style.layer(withIdentifier: identifier) { style.removeLayer(layer) }
         }
         return
@@ -1206,16 +1220,18 @@ struct NetworkMapView: UIViewRepresentable {
       guard style.layer(withIdentifier: companion.LAYER_ID) == nil,
         let marker = style.layer(withIdentifier: "marker")
       else { return }
-      for kind in [PlaceKind.food, .supermarket, .bicycle, .railway, .water] {
-        style.setImage(PlaceIcons.image(kind), forName: kind.iconName)
-      }
       let dark = styleDark == true
-      func places(_ identifier: String, named: Bool) -> MLNSymbolStyleLayer {
-        let layer = MLNSymbolStyleLayer(identifier: identifier, source: source)
+      for kind in PlaceIcons.kinds {
+        for look in PlaceIcons.looks {
+          style.setImage(PlaceIcons.image(kind, look: look, dark: dark), forName: kind.iconName(look: look))
+        }
+      }
+      func places(_ placeLayer: PlaceLayer) -> MLNSymbolStyleLayer {
+        let layer = MLNSymbolStyleLayer(identifier: placeLayer.id, source: source)
         layer.sourceLayerIdentifier = companion.SOURCE_LAYER
-        layer.predicate = NSPredicate(mglJSONObject: json(companion.placesFilter))
-        layer.iconImageName = NSExpression(mglJSONObject: json(companion.placesIcon))
-        if named {
+        layer.predicate = placesPredicate(placeLayer)
+        layer.iconImageName = NSExpression(mglJSONObject: json(companion.placesIcon(layer: placeLayer)))
+        if placeLayer.named {
           layer.text = NSExpression(mglJSONObject: json(companion.placesText))
           layer.textFontNames = NSExpression(forConstantValue: ["Noto Sans Regular"])
           layer.textFontSize = NSExpression(forConstantValue: 12)
@@ -1230,17 +1246,19 @@ struct NetworkMapView: UIViewRepresentable {
           layer.textHaloColor = NSExpression(
             forConstantValue: dark ? UIColor(red: 0x1E / 255, green: 0x23 / 255, blue: 0x20 / 255, alpha: 1) : .white)
           layer.textHaloWidth = NSExpression(forConstantValue: 1.2)
-          layer.minimumZoomLevel = Float(companion.NAME_ZOOM)
-        } else {
-          layer.minimumZoomLevel = Float(companion.MIN_ZOOM)
-          layer.maximumZoomLevel = Float(companion.NAME_ZOOM)
         }
+        layer.minimumZoomLevel = Float(placeLayer.minZoom)
+        layer.maximumZoomLevel = Float(placeLayer.maxZoom)
         return layer
       }
-      let icons = places(companion.LAYER_ID, named: false)
-      style.insertLayer(icons, below: marker)
-      let named = places(companion.NAMED_LAYER_ID, named: true)
-      style.insertLayer(named, above: icons)
+      // Back to front: the close places above the grey ones, so they are placed first.
+      var top: MLNStyleLayer? = nil
+      for placeLayer in companion.layers {
+        let layer = places(placeLayer)
+        if let below = top { style.insertLayer(layer, above: below) } else { style.insertLayer(layer, below: marker) }
+        top = layer
+      }
+      guard let named = top else { return }
       // Invisible copies of the badges, placed before the places and the base map's labels below,
       // so those give way to a knot, see `map-planning` "Knot next to a café".
       for (badgesIdentifier, identifier) in rooms {
@@ -1254,6 +1272,23 @@ struct NetworkMapView: UIViewRepresentable {
         room.iconIgnoresPlacement = NSExpression(forConstantValue: false)
         room.minimumZoomLevel = Float(companion.MIN_ZOOM)
         style.insertLayer(room, above: named)
+      }
+    }
+
+    /// The route's line the places are measured against, see `PlaceKind.filter`.
+    private var closeLine: String?
+    private var network = NetworkType.cycling
+
+    /// The filter of `placeLayer` for the shown route.
+    private func placesPredicate(_ placeLayer: PlaceLayer) -> NSPredicate {
+      NSPredicate(
+        mglJSONObject: json(PlaceKind.companion.filter(layer: placeLayer, closeLine: closeLine, network: network)))
+    }
+
+    /// Splits the places into those close to the shown route and the others again.
+    private func updatePlaceFilters(on style: MLNStyle) {
+      for placeLayer in PlaceKind.companion.layers {
+        (style.layer(withIdentifier: placeLayer.id) as? MLNSymbolStyleLayer)?.predicate = placesPredicate(placeLayer)
       }
     }
 
@@ -1443,8 +1478,14 @@ struct NetworkMapView: UIViewRepresentable {
       let offerSource = MLNShapeSource(identifier: "offer", shape: nil)
       style.addSource(offerSource)
       let offerLayer = MLNSymbolStyleLayer(identifier: "offer", source: offerSource)
-      offerLayer.iconImageName = NSExpression(forConstantValue: "offer-flag")
-      offerLayer.iconScale = NSExpression(forConstantValue: 1.4)
+      // A tapped place instead: filled in its kind's colour, see `map-planning` "Tapping a place on
+      // the map".
+      for kind in PlaceIcons.kinds {
+        style.setImage(PlaceIcons.image(kind), forName: kind.iconName(look: .chosen))
+      }
+      offerLayer.iconImageName = NSExpression(mglJSONObject: ["get", "icon"])
+      offerLayer.iconScale = NSExpression(
+        mglJSONObject: ["case", ["==", ["get", "icon"], "offer-flag"], 1.4, 1.0])
       offerLayer.iconAllowsOverlap = NSExpression(forConstantValue: true)
       offerLayer.iconIgnoresPlacement = NSExpression(forConstantValue: true)
       style.addLayer(offerLayer)

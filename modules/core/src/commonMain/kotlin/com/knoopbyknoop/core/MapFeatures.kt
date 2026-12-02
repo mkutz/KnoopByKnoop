@@ -244,6 +244,59 @@ object MapFeatures {
   }
 
   /**
+   * The route's courses as one GeoJSON geometry, for the map to tell which places are close to the
+   * route, see `map-planning` "Places useful on a ride"; `null` without a route. Each leg's course
+   * is simplified to within [CLOSE_LINE_TOLERANCE_METERS], which keeps it small for the map on long
+   * routes; an unreachable leg is the straight line between its waypoints.
+   */
+  fun closeLine(session: PlanningSession, geometry: NetworkGeometry): String? {
+    val legs = session.route?.legs.orEmpty()
+    if (legs.isEmpty()) return null
+    val courses = legCourses(legs.map { it.path }, geometry.withRoutePoints(session.routeGraph))
+    val lines = legs.mapIndexed { index, leg ->
+      simplified(courses[index] ?: listOf(pointOf(leg.from), pointOf(leg.to)))
+    }
+    val writer = FeatureWriter(StringBuilder())
+    writer.multiLineString(lines)
+    return writer.text.toString()
+  }
+
+  /** How far the simplified line of [closeLine] may stray from the course. */
+  internal const val CLOSE_LINE_TOLERANCE_METERS = 20.0
+
+  /**
+   * [line] with the points left out that lie within [CLOSE_LINE_TOLERANCE_METERS] of the line
+   * between the points kept (Douglas-Peucker).
+   */
+  internal fun simplified(line: List<GeoPoint>): List<GeoPoint> {
+    if (line.size < 3) return line
+    val keep = BooleanArray(line.size)
+    keep[0] = true
+    keep[line.lastIndex] = true
+    val spans = ArrayDeque<Pair<Int, Int>>()
+    spans.addLast(0 to line.lastIndex)
+    while (spans.isNotEmpty()) {
+      val (first, last) = spans.removeLast()
+      var farthest = -1
+      var farthestMeters = CLOSE_LINE_TOLERANCE_METERS
+      for (index in first + 1 until last) {
+        val point = line[index]
+        val meters = distanceToLine(point.latitude, point.longitude, line[first], line[last])
+        if (meters > farthestMeters) {
+          farthest = index
+          farthestMeters = meters
+        }
+      }
+      if (farthest >= 0) {
+        keep[farthest] = true
+        spans.addLast(first to farthest)
+        spans.addLast(farthest to last)
+      }
+    }
+    return line.filterIndexed { index, _ -> keep[index] }
+  }
+
+  /**
    * The line of each path along [geometry], chosen over the paths that follow each other, so a stop
    * at a knot is drawn like a knot passed; `null` for a missing path.
    */
@@ -549,6 +602,21 @@ object MapFeatures {
         coordinates(point.longitude, point.latitude)
       }
       text.append("]},")
+    }
+
+    /** A GeoJSON MultiLineString geometry of [lines], on its own, not as a feature's. */
+    fun multiLineString(lines: List<List<GeoPoint>>) {
+      text.append("""{"type":"MultiLineString","coordinates":[""")
+      lines.forEachIndexed { lineIndex, line ->
+        if (lineIndex > 0) text.append(',')
+        text.append('[')
+        line.forEachIndexed { index, point ->
+          if (index > 0) text.append(',')
+          coordinates(point.longitude, point.latitude)
+        }
+        text.append(']')
+      }
+      text.append("]}")
     }
 
     fun properties(block: FeatureWriter.() -> Unit) {

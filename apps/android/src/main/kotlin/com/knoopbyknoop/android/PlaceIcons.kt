@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import androidx.core.graphics.PathParser
 import com.knoopbyknoop.core.PlaceKind
+import com.knoopbyknoop.core.PlaceLook
 
 /** The disc's diameter, a little smaller than a knot badge's plate (56). */
 private const val PLACE_DISC = 42
@@ -85,3 +86,85 @@ fun placeBitmap(kind: PlaceKind): Bitmap {
   drawPlaceDisc(Canvas(bitmap), kind, size / 2f, size / 2f, PLACE_EDGE)
   return bitmap
 }
+
+/** The diameter of an outlined place, 0.8 of a knot badge's plate (56), with its ring widths. */
+private const val PLACE_OUTLINE = 44
+private const val PLACE_RING_GREY = 3f
+private const val PLACE_RING_CLOSE = 4f
+
+/** The diameter of a place's dot at zoom 14, with its edge in the map's ground. */
+private const val PLACE_DOT = 20
+private const val PLACE_DOT_EDGE = 3f
+
+/** The greys of the knots off the route, see `map-planning` "Route knots stand out". */
+private const val GREY_RING = 0xFF9AA19C.toInt()
+private const val GREY_GLYPH = 0xFF6B736D.toInt()
+private const val DARK_DISC = 0xFF2A2C2A.toInt()
+private const val DARK_RING = 0xFF8A928C.toInt()
+private const val DARK_GLYPH = 0xFFC9CEC9.toInt()
+private const val DARK_GROUND = 0xFF1E2320.toInt()
+
+/**
+ * The image of [kind] in [look] on the light or [dark] map, see `map-planning` "Places useful on a
+ * ride": a dot at zoom 14, an outlined disc from zoom 15, grey away from the route and in the
+ * kind's colour (a lighter tint on the dark map) close to it, and filled while its card shows.
+ */
+fun placeBitmap(kind: PlaceKind, look: PlaceLook, dark: Boolean): Bitmap {
+  val tint = (if (dark) kind.darkColour else kind.colour).toInt()
+  return when (look) {
+    PlaceLook.GREY_DOT,
+    PlaceLook.DOT -> {
+      val bitmap = Bitmap.createBitmap(PLACE_DOT, PLACE_DOT, Bitmap.Config.ARGB_8888)
+      val canvas = Canvas(bitmap)
+      val center = PLACE_DOT / 2f
+      canvas.drawCircle(
+        center,
+        center,
+        center,
+        paint(if (dark) DARK_GROUND else android.graphics.Color.WHITE),
+      )
+      val fill = if (look == PlaceLook.DOT) tint else if (dark) DARK_RING else GREY_RING
+      canvas.drawCircle(center, center, center - PLACE_DOT_EDGE, paint(fill))
+      bitmap
+    }
+    PlaceLook.GREY,
+    PlaceLook.CLOSE -> {
+      val bitmap = Bitmap.createBitmap(PLACE_OUTLINE, PLACE_OUTLINE, Bitmap.Config.ARGB_8888)
+      val canvas = Canvas(bitmap)
+      val center = PLACE_OUTLINE / 2f
+      val close = look == PlaceLook.CLOSE
+      val ring = if (close) tint else if (dark) DARK_RING else GREY_RING
+      val glyph = if (close) tint else if (dark) DARK_GLYPH else GREY_GLYPH
+      val width = if (close) PLACE_RING_CLOSE else PLACE_RING_GREY
+      canvas.drawCircle(
+        center,
+        center,
+        center,
+        paint(if (dark) DARK_DISC else android.graphics.Color.WHITE),
+      )
+      canvas.drawCircle(
+        center,
+        center,
+        center - width / 2,
+        paint(ring).apply {
+          style = Paint.Style.STROKE
+          strokeWidth = width
+        },
+      )
+      val side = PLACE_OUTLINE * 0.56f
+      canvas.save()
+      canvas.translate(center - side / 2, center - side / 2)
+      canvas.drawPath(placeGlyphPath(kind, side), paint(glyph))
+      canvas.restore()
+      bitmap
+    }
+    PlaceLook.CHOSEN -> {
+      val size = 56
+      val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+      drawPlaceDisc(Canvas(bitmap), kind, size / 2f, size / 2f - 3, 3f)
+      bitmap
+    }
+  }
+}
+
+private fun paint(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }

@@ -51,8 +51,11 @@ import com.knoopbyknoop.core.MapFocusKind
 import com.knoopbyknoop.core.MapPlace
 import com.knoopbyknoop.core.NetworkGeometry
 import com.knoopbyknoop.core.NetworkGraph
+import com.knoopbyknoop.core.NetworkType
 import com.knoopbyknoop.core.PlaceHit
 import com.knoopbyknoop.core.PlaceKind
+import com.knoopbyknoop.core.PlaceLayer
+import com.knoopbyknoop.core.PlaceLook
 import com.knoopbyknoop.core.RiddenTrack
 import kotlin.math.roundToInt
 import org.maplibre.android.MapLibre
@@ -310,6 +313,11 @@ fun NetworkMap(
   offerPlace: GeoPoint? = null,
   /** Whether [offerPlace] gets its flag; not for a place whose name only is shown. */
   offerFlag: Boolean = true,
+  /**
+   * The kind of the place at [offerPlace], drawn filled instead of the flag, see `map-planning`
+   * "Tapping a place on the map"; `null` for a spot.
+   */
+  offerKind: PlaceKind? = null,
   /** Called with where [offerPlace] is on the map, in pixels, while the map moves. */
   onOfferMoved: (x: Float, y: Float) -> Unit = { _, _ -> },
   /**
@@ -335,9 +343,6 @@ fun NetworkMap(
   val dark = isAppInDarkTheme()
   holder.dark = dark
   holder.online = online
-  holder.placeIcons = remember {
-    PlaceKind.entries.associate { it.iconName to placeBitmap(it) }
-  }
   val mapView = remember {
     MapLibre.getInstance(context)
     // Before any style is loaded, the map shows the offline style's background, not MapLibre's.
@@ -420,7 +425,9 @@ fun NetworkMap(
   // A chosen search hit: the map moves there, close enough to tap knots, see `place-search`.
   LaunchedEffect(marker) { holder.showMarker(marker) }
   holder.onOfferMoved = onOfferMoved
-  LaunchedEffect(offerPlace, offerFlag) { holder.showOffer(offerPlace, offerFlag) }
+  LaunchedEffect(offerPlace, offerFlag, offerKind) {
+    holder.showOffer(offerPlace, offerFlag, offerKind)
+  }
   LaunchedEffect(myPosition) {
     holder.showMyPosition(myPosition, center = myPosition != nearestKnots?.rider)
   }
@@ -786,9 +793,6 @@ private class MapHolder {
   var onOfferMoved: (Float, Float) -> Unit = { _, _ -> }
   private var offerPlace: GeoPoint? = null
 
-  /** The icons of the highlighted places by image name. */
-  var placeIcons: Map<String, android.graphics.Bitmap> = mapOf()
-
   private var placesShown = true
 
   /** The base map's own filters of its place layers, as loaded, to restore them. */
@@ -827,23 +831,27 @@ private class MapHolder {
     val roomIds = listOf("knots" to KNOT_ROOM_LAYER, "route-knots" to ROUTE_KNOT_ROOM_LAYER)
     if (!placesShown) {
       roomIds.forEach { (_, id) -> style.removeLayer(id) }
-      style.removeLayer(PlaceKind.NAMED_LAYER_ID)
-      style.removeLayer(PlaceKind.LAYER_ID)
+      PlaceKind.layerIds.forEach { style.removeLayer(it) }
       return
     }
     if (style.getLayer(PlaceKind.LAYER_ID) != null) return
-    for ((name, icon) in placeIcons) style.addImage(name, icon)
     val dark = styleDark == true
-    fun places(id: String, named: Boolean) =
-      SymbolLayer(id, BASE_MAP_SOURCE)
+    for (kind in PlaceKind.entries) {
+      for (look in PlaceLook.entries) style.addImage(
+        kind.iconName(look),
+        placeBitmap(kind, look, dark),
+      )
+    }
+    fun places(layer: PlaceLayer) =
+      SymbolLayer(layer.id, BASE_MAP_SOURCE)
         .withSourceLayer(PlaceKind.SOURCE_LAYER)
-        .withFilter(Expression.raw(PlaceKind.placesFilter))
+        .withFilter(Expression.raw(placesFilter(layer)))
         .withProperties(
-          PropertyFactory.iconImage(Expression.raw(PlaceKind.placesIcon)),
+          PropertyFactory.iconImage(Expression.raw(PlaceKind.placesIcon(layer))),
           PropertyFactory.iconSize(PLACE_ICON_SIZE),
         )
         .apply {
-          if (named) {
+          if (layer.named) {
             setProperties(
               PropertyFactory.textField(Expression.raw(PlaceKind.placesText)),
               PropertyFactory.textFont(arrayOf("Noto Sans Regular")),
@@ -856,14 +864,18 @@ private class MapHolder {
               PropertyFactory.textHaloColor(if (dark) PLACE_HALO_DARK else "#FFFFFF"),
               PropertyFactory.textHaloWidth(1.2f),
             )
-            minZoom = PlaceKind.NAME_ZOOM.toFloat()
-          } else {
-            minZoom = PlaceKind.MIN_ZOOM.toFloat()
-            maxZoom = PlaceKind.NAME_ZOOM.toFloat()
           }
+          minZoom = layer.minZoom.toFloat()
+          maxZoom = layer.maxZoom.toFloat()
         }
-    style.addLayerBelow(places(PlaceKind.LAYER_ID, named = false), "marker")
-    style.addLayerAbove(places(PlaceKind.NAMED_LAYER_ID, named = true), PlaceKind.LAYER_ID)
+    // Back to front: the close places above the grey ones, so they are placed first.
+    var below: String? = null
+    for (layer in PlaceKind.layers) {
+      val previous = below
+      if (previous == null) style.addLayerBelow(places(layer), "marker")
+      else style.addLayerAbove(places(layer), previous)
+      below = layer.id
+    }
     // Invisible copies of the badges, placed before the places and the base map's labels below, so
     // those give way to a knot, see `map-planning` "Knot next to a café".
     for ((source, id) in roomIds) {
@@ -877,16 +889,30 @@ private class MapHolder {
             PropertyFactory.iconIgnorePlacement(false),
           )
           .apply { minZoom = PlaceKind.MIN_ZOOM.toFloat() },
-        PlaceKind.NAMED_LAYER_ID,
+        PlaceKind.layerIds.last(),
       )
     }
   }
 
-  private var offerFlag = true
+  /** The filter of [layer] for the shown route, see [PlaceKind.filter]. */
+  private fun placesFilter(layer: PlaceLayer): String =
+    PlaceKind.filter(layer, layers?.closeLine, layers?.network ?: NetworkType.CYCLING)
 
-  fun showOffer(place: GeoPoint?, flag: Boolean = true) {
+  /** Splits the places into those close to the shown route and the others again. */
+  private fun updatePlaceFilters(style: Style) {
+    for (layer in PlaceKind.layers) {
+      val mapLayer = style.getLayer(layer.id) as? SymbolLayer ?: continue
+      mapLayer.setFilter(Expression.raw(placesFilter(layer)))
+    }
+  }
+
+  private var offerFlag = true
+  private var offerKind: PlaceKind? = null
+
+  fun showOffer(place: GeoPoint?, flag: Boolean = true, kind: PlaceKind? = null) {
     offerPlace = place
     offerFlag = flag
+    offerKind = kind
     style?.let { updateOffer(it) }
   }
 
@@ -898,7 +924,7 @@ private class MapHolder {
     val map = map ?: return null
     val area = RectF(x - touchTarget, y - touchTarget, x + touchTarget, y + touchTarget)
     return map
-      .queryRenderedFeatures(area, PlaceKind.LAYER_ID, PlaceKind.NAMED_LAYER_ID)
+      .queryRenderedFeatures(area, *PlaceKind.layerIds.toTypedArray())
       .mapNotNull { feature ->
         val point = feature.geometry() as? org.maplibre.geojson.Point ?: return@mapNotNull null
         val place =
@@ -930,10 +956,13 @@ private class MapHolder {
   }
 
   private fun updateOffer(style: Style) {
-    val point =
-      offerPlace
-        ?.takeIf { offerFlag }
-        ?.let { """{"type": "Point", "coordinates": [${it.longitude}, ${it.latitude}]}""" }
+    // A place is filled while its card shows, also with its name only; a spot gets the flag.
+    val icon = offerKind?.iconName(PlaceLook.CHOSEN) ?: "offer-flag".takeIf { offerFlag }
+    val point = offerPlace?.let { place ->
+      icon?.let {
+        """{"type": "Feature", "geometry": {"type": "Point", "coordinates": [${place.longitude}, ${place.latitude}]}, "properties": {"icon": "$it"}}"""
+      }
+    }
     style
       .getSourceAs<GeoJsonSource>("offer")
       ?.setGeoJson(point ?: """{"type": "FeatureCollection", "features": []}""")
@@ -1373,6 +1402,7 @@ private class MapHolder {
       style.getSourceAs<GeoJsonSource>("route")?.setGeoJson(layers.route)
       style.getSourceAs<GeoJsonSource>("route-knots")?.setGeoJson(layers.routeKnots)
       style.getSourceAs<GeoJsonSource>("route-point-ways")?.setGeoJson(layers.routePointWays)
+      updatePlaceFilters(style)
     }
     shownLayers = layers
     if (shownGraph !== graph) {
@@ -1677,11 +1707,25 @@ private class MapHolder {
     // The tapped place while its choices are shown: a flag in a white badge, above the route, so it
     // is clear where a route point would go, see `map-planning` "Choose a route point on the map".
     style.addImage("offer-flag", badgeBitmap(null, ""))
+    // A tapped place instead: filled in its kind's colour, see `map-planning` "Tapping a place on
+    // the map".
+    for (kind in PlaceKind.entries) {
+      style.addImage(
+        kind.iconName(PlaceLook.CHOSEN),
+        placeBitmap(kind, PlaceLook.CHOSEN, styleDark == true),
+      )
+    }
     style.addLayer(
       SymbolLayer("offer", "offer")
         .withProperties(
-          PropertyFactory.iconImage("offer-flag"),
-          PropertyFactory.iconSize(1.4f),
+          PropertyFactory.iconImage(Expression.get("icon")),
+          PropertyFactory.iconSize(
+            Expression.switchCase(
+              Expression.eq(Expression.get("icon"), Expression.literal("offer-flag")),
+              Expression.literal(1.4f),
+              Expression.literal(1f),
+            )
+          ),
           PropertyFactory.iconAllowOverlap(true),
           PropertyFactory.iconIgnorePlacement(true),
         )

@@ -308,6 +308,7 @@ struct PlannerView: View {
           + attributionHeight + 8,
         offerPlace: model.offer?.offer.position,
         offerFlag: model.offer?.nameOnly != true,
+        offerKind: model.offer?.offer.place?.kind,
         onOfferMoved: { point in DispatchQueue.main.async { model.offerMoved(to: point) } }
       )
       .ignoresSafeArea()
@@ -1295,7 +1296,7 @@ private struct TapNoteCard: View {
 
   private func label(_ choice: TapChoice) -> String {
     if choice.roundTrip { return String(localized: "As a round trip", bundle: AppLanguage.bundle) }
-    switch choice.role {
+    return switch choice.role {
     case .start: String(localized: "As the start", bundle: AppLanguage.bundle)
     case .end: String(localized: "As the end", bundle: AppLanguage.bundle)
     default: String(localized: "As a stop", bundle: AppLanguage.bundle)

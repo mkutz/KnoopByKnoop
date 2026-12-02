@@ -4,11 +4,15 @@ import com.knoopbyknoop.core.GeoBounds
 import com.knoopbyknoop.core.GeoPoint
 import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.MapPlace
+import com.knoopbyknoop.core.NetworkType
 import com.knoopbyknoop.core.PlaceKind
+import com.knoopbyknoop.core.PlaceLayer
+import com.knoopbyknoop.core.PlaceLook
 import com.knoopbyknoop.core.PlanningSession
 import kotlin.js.json
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.pow
 import org.w3c.dom.HTMLElement
 
@@ -94,10 +98,16 @@ class MapView(
     val route: String,
     val routePointWays: String,
     val routeKnots: String,
+    /** The route's line for the places close to it, `null` without a route. */
+    val closeLine: String?,
+    val network: NetworkType,
   )
 
   private var marker: GeoPoint? = null
   private var offer: GeoPoint? = null
+
+  /** The kind of the place [offer] is at, drawn filled instead of the flag. */
+  private var offerKind: PlaceKind? = null
 
   init {
     container.setAttribute("aria-label", label)
@@ -131,13 +141,18 @@ class MapView(
   fun setDark(newDark: Boolean) {
     if (newDark == dark) return
     dark = newDark
-    // Our images depend on the appearance: drawn again on demand.
+    // Our images depend on the appearance: drawn again on demand. Images added to the map survive
+    // a style switch, so ours go first, or the places and badges keep the old appearance.
+    val images: Array<String> = map.listImages().unsafeCast<Array<String>>()
+    images
+      .filter { name -> OUR_IMAGE_PREFIXES.any { name.startsWith(it) } }
+      .forEach { map.removeImage(it) }
     map.setStyle(styleUrl(newDark))
   }
 
   private fun clickableLayers(): Array<String> =
     arrayOf("knots", "route-knots").filter { map.getLayer(it) != undefined }.toTypedArray() +
-      arrayOf(PlaceKind.LAYER_ID, PlaceKind.NAMED_LAYER_ID).filter { map.getLayer(it) != undefined }
+      PlaceKind.layerIds.filter { map.getLayer(it) != undefined }
 
   /** Whether the knots are drawn at the map's zoom, see `web-planner` "First view". */
   val knotsShown: Boolean
@@ -159,22 +174,7 @@ class MapView(
     }
     val metersPerPixel = 40_075_016.686 * cos(latitude * PI / 180) / (512 * 2.0.pow(zoom))
     val point = event.point
-    val box = arrayOf(arrayOf(point.x - 8, point.y - 8), arrayOf(point.x + 8, point.y + 8))
-    val place =
-      if (map.getLayer(PlaceKind.LAYER_ID) == undefined) null
-      else {
-        val features: dynamic =
-          map.queryRenderedFeatures(
-            box,
-            json(
-              "layers" to
-                arrayOf(PlaceKind.LAYER_ID, PlaceKind.NAMED_LAYER_ID)
-                  .filter { map.getLayer(it) != undefined }
-                  .toTypedArray()
-            ),
-          )
-        if ((features.length as Int) == 0) null else placeOf(features[0])
-      }
+    val place = placeAt(point)
     onClick(
       latitude,
       longitude,
@@ -183,6 +183,33 @@ class MapView(
       point.x as Double,
       point.y as Double,
     )
+  }
+
+  /**
+   * The highlighted place nearest to a click at [point] within the click tolerance, however small
+   * it is drawn, see `map-planning` "Tapping a place on the map".
+   */
+  private fun placeAt(point: dynamic): MapPlace? {
+    val layers = PlaceKind.layerIds.filter { map.getLayer(it) != undefined }.toTypedArray()
+    if (layers.isEmpty()) return null
+    val x = point.x as Double
+    val y = point.y as Double
+    val box =
+      arrayOf(
+        arrayOf(x - CLICK_TOLERANCE_PIXELS, y - CLICK_TOLERANCE_PIXELS),
+        arrayOf(x + CLICK_TOLERANCE_PIXELS, y + CLICK_TOLERANCE_PIXELS),
+      )
+    val features: dynamic = map.queryRenderedFeatures(box, json("layers" to layers))
+    return (0 until (features.length as Int))
+      .mapNotNull { index -> placeOf(features[index]) }
+      .map { place ->
+        val screen: dynamic =
+          map.project(arrayOf(place.position.longitude, place.position.latitude))
+        place to hypot(screen.x as Double - x, screen.y as Double - y)
+      }
+      .filter { (_, pixels) -> pixels <= CLICK_TOLERANCE_PIXELS }
+      .minByOrNull { (_, pixels) -> pixels }
+      ?.first
   }
 
   private fun placeOf(feature: dynamic): MapPlace? {
@@ -220,6 +247,8 @@ class MapView(
         route = MapFeatures.route(session, network.geometry),
         routePointWays = MapFeatures.routePointWays(session),
         routeKnots = MapFeatures.routeKnotsLayer(session),
+        closeLine = MapFeatures.closeLine(session, network.geometry),
+        network = session.network,
       )
     sameNetwork = network.graph
     sameGeometry = network.geometry
@@ -237,7 +266,30 @@ class MapView(
     setData("route-point-ways", current.routePointWays)
     setData("route-knots", current.routeKnots)
     setData("marker", pointsOf(marker))
-    setData("offer", pointsOf(offer))
+    setData("offer", offerData())
+    updatePlaceFilters()
+  }
+
+  /** The [offer] with its image: the flag at a spot, the filled place at a place. */
+  private fun offerData(): String {
+    val point = offer ?: return EMPTY
+    val icon = offerKind?.iconName(PlaceLook.CHOSEN) ?: "offer-flag"
+    return """{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[${point.longitude},${point.latitude}]},"properties":{"icon":"$icon"}}]}"""
+  }
+
+  /** Splits the places into those close to the route and the others, see [PlaceKind.filter]. */
+  private fun updatePlaceFilters() {
+    val current = layers
+    for (layer in PlaceKind.layers) {
+      if (map.getLayer(layer.id) == undefined) continue
+      val filter =
+        PlaceKind.filter(
+          layer,
+          current?.closeLine,
+          current?.network ?: NetworkType.CYCLING,
+        )
+      map.setFilter(layer.id, JSON.parse<Any>(filter))
+    }
   }
 
   private fun pointsOf(point: GeoPoint?) =
@@ -257,10 +309,14 @@ class MapView(
     point?.let { map.flyTo(json("center" to arrayOf(it.longitude, it.latitude), "zoom" to 14)) }
   }
 
-  /** Marks the clicked spot while its choices are open. */
-  fun showOffer(point: GeoPoint?) {
+  /**
+   * Marks the clicked spot while its choices are open: with the flag, or filled as the place of
+   * [kind] at it, see `map-planning` "Tapping a place on the map".
+   */
+  fun showOffer(point: GeoPoint?, kind: PlaceKind? = null) {
     offer = point
-    setData("offer", pointsOf(point))
+    offerKind = kind
+    setData("offer", offerData())
   }
 
   private var notePopup: dynamic = null
@@ -451,8 +507,9 @@ class MapView(
       "source" to "offer",
       "layout" to
         json(
-          "icon-image" to "offer-flag",
-          "icon-size" to 1.3,
+          "icon-image" to arrayOf("get", "icon"),
+          "icon-size" to
+            arrayOf("case", arrayOf("==", arrayOf("get", "icon"), "offer-flag"), 1.3, 1.0),
           "icon-allow-overlap" to true,
           "icon-ignore-placement" to true,
         ),
@@ -481,10 +538,11 @@ class MapView(
       )
     }
     if (map.getLayer(PlaceKind.LAYER_ID) != undefined) return
-    fun places(id: String, named: Boolean): dynamic {
+    fun places(layer: PlaceLayer): dynamic {
+      val named = layer.named
       val layout =
         json(
-          "icon-image" to JSON.parse<Any>(PlaceKind.placesIcon),
+          "icon-image" to JSON.parse<Any>(PlaceKind.placesIcon(layer)),
           "icon-size" to 1.0,
         )
       if (named) {
@@ -497,13 +555,13 @@ class MapView(
         layout["text-optional"] = true
       }
       return json(
-        "id" to id,
+        "id" to layer.id,
         "type" to "symbol",
         "source" to "openmaptiles",
         "source-layer" to PlaceKind.SOURCE_LAYER,
-        "filter" to JSON.parse<Any>(PlaceKind.placesFilter),
-        "minzoom" to if (named) PlaceKind.NAME_ZOOM else PlaceKind.MIN_ZOOM,
-        "maxzoom" to if (named) 24.0 else PlaceKind.NAME_ZOOM,
+        "filter" to JSON.parse<Any>(PlaceKind.filter(layer, null, NetworkType.CYCLING)),
+        "minzoom" to layer.minZoom,
+        "maxzoom" to layer.maxZoom,
         "layout" to layout,
         "paint" to
           if (named)
@@ -515,11 +573,15 @@ class MapView(
           else json(),
       )
     }
-    map.addLayer(places(PlaceKind.LAYER_ID, named = false), "marker")
-    map.addLayer(places(PlaceKind.NAMED_LAYER_ID, named = true), "marker")
+    // Back to front, each before the marker, so the close places are above the grey ones.
+    for (layer in PlaceKind.layers) map.addLayer(places(layer), "marker")
+    updatePlaceFilters()
   }
 
   private companion object {
+    /** The names of the images [mapImage] draws, see its documentation. */
+    val OUR_IMAGE_PREFIXES = listOf("place-", "knot-", "route-", "offer-flag")
+
     const val EMPTY = """{"type":"FeatureCollection","features":[]}"""
   }
 }

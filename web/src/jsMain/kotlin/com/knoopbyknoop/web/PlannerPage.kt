@@ -406,12 +406,12 @@ class PlannerPage(private val root: HTMLElement) {
       is Clicked.Done -> closeCard()
       is Clicked.Offer -> {
         card = Card(clicked.offer, clicked.offer.place, clicked.offer.position)
-        mapView.showOffer(clicked.offer.position)
+        mapView.showOffer(clicked.offer.position, clicked.offer.place?.kind)
         render()
       }
       is Clicked.PlaceOnly -> {
         card = Card(null, clicked.place, clicked.place.position)
-        mapView.showOffer(clicked.place.position)
+        mapView.showOffer(clicked.place.position, clicked.place.kind)
         render()
       }
     }

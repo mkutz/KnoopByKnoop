@@ -2,6 +2,7 @@ package com.knoopbyknoop.web
 
 import com.knoopbyknoop.core.KnotPlate
 import com.knoopbyknoop.core.PlaceKind
+import com.knoopbyknoop.core.PlaceLook
 import kotlin.math.PI
 import kotlinx.browser.document
 import org.w3c.dom.CanvasRenderingContext2D
@@ -16,6 +17,9 @@ private const val DARK_DISC = "#2A2C2A"
 private const val DARK_RING = "#8A928C"
 private const val DARK_TEXT = "#C9CEC9"
 private const val INK = "#1B1F1C"
+
+/** The dark map's ground, for the edge of the places' dots. */
+private const val DARK_MAP = "#1E2320"
 
 /** The glyphs of Material Symbols Rounded (Apache 2.0) in their 960 × 960 box, as the apps have. */
 private val GLYPHS =
@@ -90,6 +94,76 @@ private fun CanvasRenderingContext2D.placeDisc(
   restore()
 }
 
+/**
+ * A place kind's outlined disc in [ringColour], with its glyph in [glyphColour], on [fill], see
+ * `map-planning` "Places useful on a ride".
+ */
+private fun CanvasRenderingContext2D.placeOutline(
+  kind: PlaceKind,
+  center: Double,
+  radius: Double,
+  ring: Double,
+  fill: String,
+  ringColour: String,
+  glyphColour: String,
+) {
+  disc(center, center, radius, fill)
+  ring(center, center, radius - ring / 2, ring, ringColour)
+  val side = 2 * radius * 0.56
+  save()
+  translate(center - side / 2, center - side / 2)
+  scale(side / 960, side / 960)
+  translate(0.0, 960.0)
+  fillStyle = glyphColour
+  asDynamic().fill(newPath2D(GLYPHS.getValue(kind)))
+  restore()
+}
+
+/** The image of [kind] in [look], see [PlaceLook]. */
+private fun placeImage(kind: PlaceKind, look: PlaceLook, dark: Boolean): HTMLCanvasElement {
+  val tint = cssColour(if (dark) kind.darkColour else kind.colour)
+  val ground = if (dark) DARK_DISC else "#FFFFFF"
+  return when (look) {
+    PlaceLook.GREY_DOT,
+    PlaceLook.DOT -> {
+      val size = 10.0
+      val (canvas, context) = canvasOf(size)
+      context.disc(size / 2, size / 2, size / 2, if (dark) DARK_MAP else "#FFFFFF")
+      context.disc(
+        size / 2,
+        size / 2,
+        size / 2 - 1.5,
+        if (look == PlaceLook.DOT) tint else if (dark) DARK_RING else GREY_RING,
+      )
+      canvas
+    }
+    PlaceLook.GREY,
+    PlaceLook.CLOSE -> {
+      val size = 20.0
+      val (canvas, context) = canvasOf(size)
+      if (look == PlaceLook.CLOSE)
+        context.placeOutline(kind, size / 2, size / 2, 2.0, ground, tint, tint)
+      else
+        context.placeOutline(
+          kind,
+          size / 2,
+          size / 2,
+          1.5,
+          ground,
+          if (dark) DARK_RING else GREY_RING,
+          if (dark) DARK_TEXT else GREY_TEXT,
+        )
+      canvas
+    }
+    PlaceLook.CHOSEN -> {
+      val size = 27.0
+      val (canvas, context) = canvasOf(size)
+      context.placeDisc(kind, size / 2, size / 2 - 0.5, 1.5)
+      canvas
+    }
+  }
+}
+
 private fun newPath2D(data: String): dynamic = js("new Path2D(data)")
 
 /**
@@ -102,6 +176,9 @@ private fun CanvasRenderingContext2D.cornerSymbol(
   radius: Double,
 ) {
   disc(x, y, radius, INK)
+  // A thin white edge keeps it apart from the map, as in the apps, see `map-planning` "Corner
+  // symbols with a white edge".
+  ring(x, y, radius - 0.5, 1.0, "#FFFFFF")
   fillStyle = "#FFFFFF"
   strokeStyle = "#FFFFFF"
   val r = radius * 0.5
@@ -150,11 +227,11 @@ private fun CanvasRenderingContext2D.flag(x: Double, y: Double, size: Double) {
  */
 fun mapImage(name: String, dark: Boolean): HTMLCanvasElement? {
   if (name.startsWith("place-")) {
-    val kind = PlaceKind.ofKey(name.removePrefix("place-")) ?: return null
-    val size = 24.0
-    val (canvas, context) = canvasOf(size)
-    context.placeDisc(kind, size / 2, size / 2, 1.5)
-    return canvas
+    // The longest prefix first: "place-" is a prefix of all the others.
+    val look =
+      PlaceLook.entries.sortedByDescending { it.prefix.length }.first { name.startsWith(it.prefix) }
+    val kind = PlaceKind.ofKey(name.removePrefix(look.prefix)) ?: return null
+    return placeImage(kind, look, dark)
   }
   if (name == "offer-flag") return badge(null, "", KnotPlate.NONE, null, dark, offer = true)
   if (name.startsWith("knot-"))

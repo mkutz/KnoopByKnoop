@@ -545,6 +545,7 @@ private fun MapArea(
       topControlsStart = topControlsStart,
       offerPlace = state.offer?.offer?.position,
       offerFlag = state.offer?.nameOnly != true,
+      offerKind = state.offer?.offer?.place?.kind,
       onOfferMoved = viewModel::offerMoved,
     )
     state.offer?.let { PlaceOfferMenu(it, viewModel) }

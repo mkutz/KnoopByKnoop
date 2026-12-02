@@ -19,6 +19,9 @@ struct MapLayers {
   let hasCourses: Bool
   /// The installed geometry, to split lines at bridges; `nil` without courses.
   let geometry: NetworkGeometry?
+  /// The route's line for the places close to it, `nil` without a route.
+  let closeLine: String?
+  let network: NetworkType
 }
 
 /// The installed data of one network, prepared for planning and drawing.
@@ -40,6 +43,7 @@ private struct PreparedSession: @unchecked Sendable {
   let routeKnots: String
   let routeKnotMarkers: [RouteKnot]
   let routePointWays: String
+  let closeLine: String?
 
   init(_ session: PlanningSession, geometry: NetworkGeometry) {
     self.session = session
@@ -48,6 +52,7 @@ private struct PreparedSession: @unchecked Sendable {
     routeKnots = MapFeatures.shared.routeKnotsLayer(session: session)
     routeKnotMarkers = MapFeatures.shared.routeKnotMarkers(session: session)
     routePointWays = MapFeatures.shared.routePointWays(session: session)
+    closeLine = MapFeatures.shared.closeLine(session: session, geometry: geometry)
   }
 }
 
@@ -902,7 +907,9 @@ final class AppModel: ObservableObject {
         routePointWays: prepared.routePointWays,
         refs: loaded.refs,
         hasCourses: loaded.hasGeometry,
-        geometry: loaded.hasGeometry ? loaded.geometry : nil)
+        geometry: loaded.hasGeometry ? loaded.geometry : nil,
+        closeLine: prepared.closeLine,
+        network: prepared.session.network)
     }
     loadPathData()
     loadPlaceDetails()

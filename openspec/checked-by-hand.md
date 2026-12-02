@@ -135,6 +135,11 @@ A scenario gets a test as soon as one can check it; its line goes then.
 
 ## map-planning
 
+- Place on the route filled — on the devices and in the planner: a route with a café as a stop, the café filled with the stop's corner symbol at zoom 14 to 16, the cafés beside it dots or outlined
+- Tapping a dot — on the devices and in the planner at zoom 14: a tap just beside a dot opens its card, and the place is filled while the card shows (planner checked 2026-12-02)
+- Chosen place filled — on the devices and in the planner at zoom 15: the tapped place is filled without a flag, and outlined again after Close (planner checked 2026-12-02)
+- Start on the dark map — on the devices and in the planner, dark: the corner symbols of the waypoint badges have a thin white edge
+- Corner symbol on the light map — on the devices and in the planner, light: the same thin white edge
 - Map buttons with VoiceOver — by `MapAccessibilityTest` (UI test, English and German), and with VoiceOver on the iPhone
 - Map buttons with TalkBack — on the emulator: `uiautomator dump`, which lists what TalkBack reads, has "Search places", "My position", "Zoom in" and "Zoom out"
 - Place in the waypoint list — on the emulator with the new data: "Start · Lohmar", "Stop · Siegburg" for 06 → 02 → 28
@@ -279,7 +284,6 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Screen reader in the list — on the devices with a screen reader
 - Knot next to a café — on the devices
 - Under the route — on the devices
-- Places on the dark map — on the devices in dark appearance
 - Places while navigating — on the devices while navigating
 - Places on a hiking map — on the devices
 - Without the base map — on the devices offline on first start

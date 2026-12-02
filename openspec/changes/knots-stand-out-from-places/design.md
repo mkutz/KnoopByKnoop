@@ -19,20 +19,20 @@ Mockups: https://claude.ai/artifact/SqLk4QrygksZJbGWuk6oWm, boards "Three states
 **Non-Goals:**
 - No routing to each place: "close" is a heuristic on the straight-line distance, not the real detour.
 - No use of the rider's own pace for "close"; the assumed speeds are fixed.
-- No change to the knot badges beyond the corner symbol's edge on the dark map.
+- No change to the knot badges beyond the web planner's corner symbol edge.
 
 ## Decisions
 
 **"Close" as a distance in core.** `PlaceKind.closeMeters(network)` turns five minutes there and back into a straight-line distance: speed × 5 min ÷ 2 ÷ 1.3, with 16 km/h cycling and 4.5 km/h hiking, the speeds the ferry estimates assume (`knot-navigation` "Ferry arrival estimate"). That gives 513 m and 144 m. The minutes, the speeds and the 1.3 are named constants, so the rule can be tuned in one place.
 Alternative: real detour times by routing to each place. Rejected: the places are not in our data, and the heuristic is what the request asked for.
 
-**The map measures, against a simplified course.** Core gets a function in `MapFeatures` that joins the route's courses into one GeoJSON line, simplified (Douglas-Peucker, 20 m tolerance, well under the "close" distances) to keep the style expression small on long routes. Each frontend puts it into the place layers' icon expression whenever the route changes: `["case", ["<", ["distance", <line>], <closeMeters>], "place-<kind>", "place-grey-<kind>"]` (with `place-dot-` and `place-dot-grey-` for the dots). Without a route the expression is just the grey image. The places nearer the route also get the lower `symbol-sort-key`, so where places collide the close ones are placed first.
-Alternative: two layers per zoom range, one filtered to close places and one to the rest. Kept as the fallback if `distance` turns out not to work in a layout property on one of the libraries; task 1.1 settles this before anything else is built.
+**The map measures, against a simplified course.** Core gets a function in `MapFeatures` that joins the route's courses into one GeoJSON line, simplified (Douglas-Peucker, 20 m tolerance, well under the "close" distances) to keep the style expression small on long routes. Each frontend puts it into the place layers' filters whenever the route changes: every place layer comes twice, one copy with `["<", ["distance", <line>], <closeMeters>]` added to its filter drawing the coloured images (`place-<kind>`, `place-dot-<kind>`), and one with the opposite drawing the grey ones (`place-grey-<kind>`, `place-dot-grey-<kind>`). Without a route the close copies are empty (filter `false`) and the grey copies show all places. The close copies sit above the grey ones, so where places collide the close ones are placed first.
+Alternative: one layer per zoom range with `distance` inside `icon-image`. Spike 2026-12-02: works in MapLibre GL JS 6.18 (layout, paint, filter and sort key), but MapLibre Native documents `distance` for filters only, so the filter split is used on all three frontends.
 
-**Three place layers with fixed zoom ranges.** `places-dots` from 14 to 15, `places` from 15 to 16 and `places-named` from 16, all with the same filter and source. `PlaceKind` gets `OUTLINE_ZOOM = 15.0` and `DOTS_LAYER_ID`. A layer's zoom range follows the map's zoom exactly, while a zoom step inside an icon expression is evaluated at the tile's zoom, a level late with the base map's 512-pixel tiles; that is why the names already have a layer of their own.
+**Three zoom ranges, each with a grey and a close layer.** `places-dots` from 14 to 15, `places` from 15 to 16 and `places-named` from 16, each with a `-close` copy, all with the same base filter and source. `PlaceKind` gets `OUTLINE_ZOOM = 15.0`, `DOTS_LAYER_ID` and the ids of the close copies. A layer's zoom range follows the map's zoom exactly, while a zoom step inside an icon expression is evaluated at the tile's zoom, a level late with the base map's 512-pixel tiles; that is why the names already have a layer of their own.
 Alternative: a circle layer for the dots. Rejected, as circles take no part in symbol collision, so "Knot next to a café" would break.
 
-**Colours in core.** `PlaceKind` gets `darkColour`, the light tint of each kind for coloured dots, rings and icons on the dark map: food `#E37BCB`, supermarket `#B994DB`, bicycle `#CF9C6B`, railway `#A9B6C8`, water `#4CC7B8`, campsite `#B5C46A`, lodging `#A79DF2`. `colour` stays the light map's and the filled discs' colour. The grey state uses the knots' greys (ring `#9AA19C`, icon `#6B736D` on white; ring `#8A928C`, icon `#C9CEC9` on `#2A2C2A`). A core test checks that every `colour` reaches 3:1 against white and every `darkColour` 3:1 against `#2A2C2A`, and that neither comes near a sign colour.
+**Colours in core.** `PlaceKind` gets `darkColour`, the light tint of each kind for coloured dots, rings and icons on the dark map: food `#E37BCB`, supermarket `#B994DB`, bicycle `#CF9C6B`, railway `#E0C34A`, water `#4CC7B8`, campsite `#B5C46A`, lodging `#A79DF2`. `colour` stays the light map's and the filled discs' colour. Railway stations change from slate `#3D4A5C` to ochre `#A58A00`: the slate read like the grey state away from the route (exploration 2026-12-02, S2 O3); ochre passes the same colour checks, and Dutch stations are yellow. The grey state uses the knots' greys (ring `#9AA19C`, icon `#6B736D` on white; ring `#8A928C`, icon `#C9CEC9` on `#2A2C2A`). A core test checks that every `colour` reaches 3:1 against white and every `darkColour` 3:1 against `#2A2C2A`, and that neither comes near a sign colour.
 
 **Images per frontend, sized from the knot badge.** Per kind and appearance: `place-dot-grey-<kind>` and `place-dot-<kind>` (10 px dots with a 1.5 px edge in the map's background colour), `place-grey-<kind>` and `place-<kind>` (outlined discs, 0.8 of the knot badge's plate, 1.5 px grey or 2 px coloured ring), and `place-chosen-<kind>` (today's filled disc at badge size). The route knots layer keeps drawing places on the route as filled discs.
 
@@ -40,7 +40,7 @@ Alternative: a circle layer for the dots. Rejected, as circles take no part in s
 
 **Taps by distance on the web too.** The web queries all place layers in a box of `CLICK_TOLERANCE_PIXELS` (14 px, as for knots) and takes the place whose position is nearest to the click, as the apps do. The apps add `places-dots` to the layers they query.
 
-**Corner symbols on the dark map.** The corner disc gets a 1 px white stroke when the badge is drawn for the dark map, in `Badges.kt`, `KnotBadges.kt` and `KnotBadges.swift`.
+**Corner symbols with a white edge.** The apps already stroke the corner disc white on both maps (`KnotBadges.kt`, `KnotBadges.swift`); found while applying this change. Only `Badges.kt` on the web adds the 1 px white stroke, on both maps, so the requirement matches what the apps do.
 
 ## Risks / Trade-offs
 
