@@ -375,6 +375,7 @@ object MapFeatures {
     val items =
       mutableListOf<RouteListItem>(RouteListItem.Waypoint(roles[0].knot, roles[0].role, 0, 0))
     var legStart = 0
+    var legFrom = roles[0].knot
     var meters = 0
     val passed = mutableListOf<RouteListItem.Passed>()
     legs.forEachIndexed { index, leg ->
@@ -391,7 +392,9 @@ object MapFeatures {
       if (session.isTemporaryStop(position)) {
         passed += RouteListItem.Passed(leg.to, meters)
       } else {
-        items += RouteListItem.Leg(meters - legStart, passed.toList())
+        items +=
+          RouteListItem.Leg(legFrom, roles[position].knot, meters - legStart, passed.toList())
+        legFrom = roles[position].knot
         items +=
           RouteListItem.Waypoint(roles[position].knot, roles[position].role, position, meters)
         passed.clear()
@@ -609,8 +612,12 @@ sealed interface RouteListItem {
     val metersFromStart: Int?,
   ) : RouteListItem
 
-  /** The way between two waypoints, [meters] long, passing [passed] in riding order. */
-  data class Leg(val meters: Int, val passed: List<Passed>) : RouteListItem
+  /**
+   * The way between the waypoints at [from] and [to], [meters] long, passing [passed] in riding
+   * order.
+   */
+  data class Leg(val from: Knot, val to: Knot, val meters: Int, val passed: List<Passed>) :
+    RouteListItem
 
   /** A knot passed on a leg, [metersFromStart] along the route. */
   data class Passed(val knot: Knot, val metersFromStart: Int)

@@ -800,7 +800,7 @@ class PlanningTest {
     assertEquals(
       listOf(
         RouteListItem.Waypoint(knot12, KnotRole.START, 0, 0),
-        RouteListItem.Leg(3500, listOf(RouteListItem.Passed(knot7, 1500))),
+        RouteListItem.Leg(knot12, knot45, 3500, listOf(RouteListItem.Passed(knot7, 1500))),
         RouteListItem.Waypoint(knot45, KnotRole.END, 1, 3500),
       ),
       items,
@@ -819,6 +819,16 @@ class PlanningTest {
     assertEquals(listOf(0, 2000, 5000), totals)
     val summary = assertIs<RouteSummary.Complete>(route.route!!.summary)
     assertEquals(summary.lengthMeters, totals.last())
+  }
+
+  @Test
+  fun `each leg names the waypoints at its ends`() {
+    val legs =
+      MapFeatures.routeList(session.tapAll(knot12, knot30, knot45))
+        .filterIsInstance<RouteListItem.Leg>()
+        .map { it.from to it.to }
+
+    assertEquals(listOf(knot12 to knot30, knot30 to knot45), legs)
   }
 
   @Test

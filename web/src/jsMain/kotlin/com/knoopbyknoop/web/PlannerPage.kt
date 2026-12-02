@@ -330,8 +330,8 @@ class PlannerPage(private val root: HTMLElement) {
   /** Where the focus was before Save/Share opened over the map, to go back to. */
   private var focusBeforeShare: HTMLElement? = null
 
-  /** The legs opened in the route list, by their place in it. */
-  private val openLegs = mutableSetOf<Int>()
+  /** The legs opened in the route list. */
+  private val openLegs = OpenLegs()
 
   /** Each waypoint's distance from the start when the list was last drawn, by knot. */
   private var shownTotals: Map<Long, Int> = mapOf()
@@ -929,7 +929,6 @@ class PlannerPage(private val root: HTMLElement) {
     shownTotals = totals
     val positions = items.filterIsInstance<RouteListItem.Waypoint>().map { it.position }
     val list = element("ol", "waypoints")
-    var legIndex = 0
     var row = 0
     for (item in items) {
       when (item) {
@@ -937,7 +936,7 @@ class PlannerPage(private val root: HTMLElement) {
           list.append(waypointRow(item, row, positions, list, item.knot.id in changed))
           row++
         }
-        is RouteListItem.Leg -> list.append(legRow(item, legIndex++))
+        is RouteListItem.Leg -> list.append(legRow(item))
       }
     }
     return list
@@ -1021,17 +1020,17 @@ class PlannerPage(private val root: HTMLElement) {
     }
   }
 
-  private fun legRow(leg: RouteListItem.Leg, index: Int): HTMLElement =
+  private fun legRow(leg: RouteListItem.Leg): HTMLElement =
     element("li", "leg") {
       val length = MapFeatures.formatDistance(leg.meters, language)
       if (leg.passed.isEmpty()) {
         append(element("span", "leg-line", length))
         return@element
       }
-      val open = index in openLegs
+      val open = openLegs.isOpen(leg)
       append(
         button("", "leg-line") {
-            if (!openLegs.remove(index)) openLegs.add(index)
+            openLegs.toggle(leg)
             render()
           }
           .apply {

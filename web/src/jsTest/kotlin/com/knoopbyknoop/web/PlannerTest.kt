@@ -3,9 +3,11 @@ package com.knoopbyknoop.web
 import com.knoopbyknoop.core.IndexedNetworkType
 import com.knoopbyknoop.core.Knot
 import com.knoopbyknoop.core.Language
+import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.PlanningSession
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteFile
+import com.knoopbyknoop.core.RouteListItem
 import com.knoopbyknoop.core.RouteSummary
 import com.knoopbyknoop.core.WaypointRole
 import com.knoopbyknoop.web.TestNetwork.K02
@@ -118,6 +120,26 @@ class PlannerTest {
     planner.move(2, 1)
 
     assertEquals(listOf("02", "73", "83"), planner.waypoints)
+  }
+
+  @Test
+  fun `Opened leg after a reorder - only the same two waypoints keep it open`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K73).forEach { planner.clickOn(it) }
+    val openLegs = OpenLegs()
+    fun legs() = MapFeatures.routeList(planner.session!!).filterIsInstance<RouteListItem.Leg>()
+    fun openEnds() = legs().filter { openLegs.isOpen(it) }.map { it.from.ref to it.to.ref }
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
+
+    openLegs.toggle(legs().first())
+    assertEquals(listOf("02" to "83"), openEnds())
+
+    planner.move(2, 1)
+    assertEquals(listOf("02", "73", "83"), planner.waypoints)
+    assertEquals(listOf(), openEnds())
+
+    planner.move(2, 1)
+    assertEquals(listOf("02" to "83"), openEnds())
   }
 
   @Test
