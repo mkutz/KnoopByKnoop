@@ -16,7 +16,7 @@
 ## 3. Android
 
 - [x] 3.1 In `PlaceIcons.kt`, draw the grey and coloured dots and discs and the chosen bitmap per appearance from `PlaceKind`; the corner symbol already has its white edge (`drawCornerSymbol`); verify with `./gradlew :apps:android:assembleDebug`
-- [ ] 3.2 In `NetworkMap.kt`, add the `places-dots` layer with the same room-keeping as the other place layers, limit `places` to 15–16, add the `-close` copies and update their filters on route changes, add the dot layer to `placeAt`, and draw the chosen place instead of the flag; verify on the emulator (`ANDROID_SERIAL=emulator-5554`) in light and dark at zoom 14, 15 and 16 in Troisdorf with and without a route, tapping a dot and a disc, and panning smoothly along a 150 km route
+- [x] 3.2 In `NetworkMap.kt`, add the `places-dots` layer with the same room-keeping as the other place layers, limit `places` to 15–16, add the `-close` copies and update their filters on route changes, add the dot layer to `placeAt`, and draw the chosen place instead of the flag; verify on the emulator (`ANDROID_SERIAL=emulator-5554`) in light and dark at zoom 14, 15 and 16 in Troisdorf with and without a route, tapping a dot and a disc, and panning smoothly along a 150 km route
 
 ## 4. iOS
 

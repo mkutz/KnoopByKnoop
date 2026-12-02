@@ -19,3 +19,12 @@ Screenshots: scratchpad `small-and-z15b.png`, `small-and-z16.png`, `small-and-ta
 
 ## Findings summary
 09:40–09:48. The three states, the dots and tap matching by distance work on Android as on iOS and the web. Not covered: dark mode, route edits, navigation, hiking. The emulator was left running with the app and its downloaded network.
+
+### Experiment E2 (10:01, task 3.2)
+Dark mode (`cmd uimode night yes`) and a long route: link with route points Kastanienhof → Venlo.
+
+### Observation O2 (10:02–10:07)
+- The route: 131 km, about 8 h 10 min. The map turned dark a few seconds after the panel (the known appearance lag).
+- Zoom 14 in Cologne along the Rhine: dots in the light tints near the route; west of the old town (Cäcilienviertel, Rothgerberbach) grey dots on the dark map.
+- A swipe started near the right screen edge sent the app to the background (Android's back gesture); not an app problem, the app came back with its route.
+- Six pans with the 131 km route: 11 UI frames, median 31 ms, 95th percentile 65 ms. The same pans after Undo to the 12 km route: median 32 ms, 95th 65 ms. No measurable cost of the long route's distance filter on the emulator; the emulator is slow in both cases, and gfxinfo counts the app's UI frames, not MapLibre's own surface, so this rules out only a gross slowdown.
