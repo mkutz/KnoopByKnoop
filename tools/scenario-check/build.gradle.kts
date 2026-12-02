@@ -13,8 +13,8 @@ tasks.test { useJUnitPlatform() }
 
 // Every scenario has a test or is listed as checked otherwise, see `spec-checks`; with
 // -Pchange=<name> the scenarios of that change's spec delta.
-val checkScenarios by
-  tasks.registering(JavaExec::class) {
+val checkScenarios =
+  tasks.register<JavaExec>("checkScenarios") {
     description = "Checks that every spec scenario has a test or is listed as checked otherwise"
     group = "verification"
     classpath = sourceSets.main.get().runtimeClasspath

@@ -33,8 +33,8 @@ kotlin {
 
 // What the planner pages load: the bundle, and MapLibre's worker and stylesheet, which it can't
 // bundle. The worker gets a .js name, which every host serves as JavaScript.
-val plannerFiles by
-  tasks.registering(Sync::class) {
+val plannerFiles =
+  tasks.register<Sync>("plannerFiles") {
     description = "Collects the planner's files for the website"
     group = "build"
     dependsOn("jsBrowserProductionWebpack")
