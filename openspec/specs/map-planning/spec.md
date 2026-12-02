@@ -1545,6 +1545,10 @@ Undo in the panel SHALL take back the last edit of the route being planned, and 
 - **WHEN** the waypoints are 12, 30, 45 and the user removes 30, then chooses Undo
 - **THEN** the waypoints are 12, 30, 45
 
+#### Scenario: Undo a swiped-away waypoint
+- **WHEN** the waypoints are 12, 30, 45 and the user removes 30 by swiping its row away on Android, or with its minus control on iOS, then chooses Undo
+- **THEN** the waypoints are 12, 30, 45 and stay so, and a further Undo takes back the edit before the removal
+
 #### Scenario: Undo a move
 - **WHEN** the waypoints are 12, 30, 7, 45 and the user moves 7 above 30, then chooses Undo
 - **THEN** the waypoints are 12, 30, 7, 45
