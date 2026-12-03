@@ -118,4 +118,11 @@ class FirstViewTest {
     assertEquals(null, zoomForClick(KNOT_MIN_ZOOM))
     assertTrue(CLICK_ZOOM >= KNOT_MIN_ZOOM, "the knots show after the zoom")
   }
+
+  @Test
+  fun `Zoom in from the note - zooms the centre to the click zoom`() {
+    val firstViewZoom = 6.5
+    assertEquals(CLICK_ZOOM, zoomForClick(firstViewZoom))
+    assertEquals(null, zoomForClick(CLICK_ZOOM), "no further once the knots show")
+  }
 }

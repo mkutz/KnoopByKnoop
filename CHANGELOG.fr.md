@@ -9,6 +9,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 - Toucher un point-nœud, un endroit ou un lieu déjà sur l'itinéraire ouvre maintenant la note pour en faire le départ, une étape ou l'arrivée, ou pour le retirer de l'itinéraire, dans les deux apps et le planificateur web. Pour le départ, l'arrivée en fait une boucle, p. ex. retour à la maison
 - Sur Android, « Annuler » ramène maintenant un point de l'itinéraire supprimé en balayant sa ligne dans le panneau ; avant, il était aussitôt supprimé à nouveau
 - Avec seulement un départ, « Boucle » dans le panneau propose jusqu'à trois boucles d'environ 20, 30, 40 ou 60 km à vélo, ou 5, 10, 15 ou 20 km à pied. Elles sont trouvées sur le téléphone, même sans connexion, et celle que vous choisissez se modifie comme tout autre itinéraire, dans les deux apps
+- La première vue du planificateur web commence maintenant par la planification : le panneau s'ouvre sur « Planifier une sortie » et « Chercher un lieu », avec « Ouvrir un fichier d'itinéraire » en dessous, et la note sur la carte dézoomée a les boutons « Zoomer » et « Chercher un lieu »
 
 ## 1.1.1
 

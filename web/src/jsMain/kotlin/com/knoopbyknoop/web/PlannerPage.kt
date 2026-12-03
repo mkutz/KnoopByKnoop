@@ -554,7 +554,10 @@ class PlannerPage(private val root: HTMLElement) {
     noteChanged()
     // Each part on its own, so one that fails to draw leaves the others.
     // Save/Share and Open above the route, so the menu opens over it, not off the screen.
-    val parts: List<() -> Element?> = listOf({ handOff() }, { route() })
+    // Without waypoints planning comes first, see "Panel before a route in the planner".
+    val parts: List<() -> Element?> =
+      if (planner.session?.waypoints?.isEmpty() == true) listOf({ route() }, { handOff() })
+      else listOf({ handOff() }, { route() })
     for (part in parts) {
       try {
         part()?.let { panel.append(it) }
@@ -573,7 +576,7 @@ class PlannerPage(private val root: HTMLElement) {
 
   /**
    * The notice over the map: what is loading, else a hint to zoom in while the knots aren't drawn,
-   * see `web-planner` "Loading shown" and "First view".
+   * with buttons for both, see `web-planner` "Loading shown" and "First view".
    */
   private fun showMapStatus() {
     val (status, busy) =
@@ -583,10 +586,25 @@ class PlannerPage(private val root: HTMLElement) {
         Planner.Loading.NOTHING ->
           (if (planner.loaded != null && !mapView.knotsShown) text("map.zoomIn") else null) to false
       }
+    // Called on every step of a zoom: the buttons stay while the note does, so a click on them or
+    // the keyboard focus isn't lost.
+    if (status == shownMapStatus) return
+    shownMapStatus = status
     mapStatus.textContent = status ?: ""
     mapStatus.hidden = status == null
     mapStatus.classList.toggle("busy", busy)
+    if (status != null && !busy)
+      mapStatus.append(
+        element("span", "actions") {
+          append(
+            button(text("map.zoomInButton")) { mapView.zoomToKnots() },
+            button(text("map.searchButton")) { openSearch() },
+          )
+        }
+      )
   }
+
+  private var shownMapStatus: String? = null
 
   /**
    * What redrawing the panel would lose: the control with the keyboard focus (with the place of the
@@ -881,9 +899,15 @@ class PlannerPage(private val root: HTMLElement) {
       )
       undoAndRedo().forEach { head.append(it) }
       if (session.waypoints.isEmpty()) {
-        append(element("p", "hint", text("route.empty")))
-        // A cleared route can be brought back.
-        if (planner.canUndo || planner.canRedo) append(head)
+        append(
+          element("h2", text = text("route.planARide")),
+          element("p", "hint", text("route.empty")),
+          element("div", "actions") {
+            append(button(text("route.searchButton"), "primary") { openSearch() })
+            // A cleared route can be brought back.
+            undoAndRedo().forEach { append(it) }
+          },
+        )
         return@element
       }
       append(head)
@@ -1217,7 +1241,8 @@ class PlannerPage(private val root: HTMLElement) {
           }
         )
       }
-      actions.append(shortcutButton(text("open"), ShortcutAction.OPEN) { fileInput.click() })
+      val quiet = if (planner.session?.waypoints?.isEmpty() == true) "quiet" else null
+      actions.append(shortcutButton(text("open"), ShortcutAction.OPEN, quiet) { fileInput.click() })
       append(actions, fileInput, element("p", "note", text("open.drop")))
     }
 

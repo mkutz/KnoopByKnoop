@@ -7,6 +7,7 @@
 - Tapping a knot, spot or place already on the route no longer does nothing: it opens the note to make it the start, a stop or the end, or to remove it from the route, in both apps and the web planner. For the start, the end makes a round trip, e.g. back home
 - On Android, Undo now brings back a waypoint removed by swiping its row away in the panel; before, it removed it again at once
 - With only a start set, "Round trip" in the panel suggests up to three round trips of about 20, 30, 40 or 60 km by bike, or 5, 10, 15 or 20 km on foot. They are found on the phone, also without a connection, and the one you take can be changed like any other route, in both apps
+- The web planner's first view now leads with planning: the panel opens with "Plan a ride" and "Search a place", with "Open a route file" below, and the note over the zoomed-out map has the buttons "Zoom in" and "Search a place"
 
 ## 1.1.1
 

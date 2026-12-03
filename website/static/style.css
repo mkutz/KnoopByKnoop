@@ -148,6 +148,7 @@ a:hover { color: var(--link-hover); }
 .planner button:hover { border-color: var(--line); }
 .planner button:focus-visible, .planner input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .planner button.primary { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+.planner button.quiet { background: transparent; }
 .planner button.icon { min-width: 36px; min-height: 36px; padding: 4px 8px; background: transparent; border-color: transparent; }
 .planner button.icon:hover { border-color: var(--line); }
 .planner h2 { font-size: 17px; margin: 0 0 8px; }
@@ -232,6 +233,9 @@ a:hover { color: var(--link-hover); }
 .ferries details p { margin: 4px 0 4px 16px; }
 /* Save/Share, see web-planner "Save/Share in the planner". */
 .hand-off { padding-bottom: 12px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+/* Below the planning part without waypoints, see web-planner "Panel before a route in the planner". */
+.route + .hand-off { padding: 16px 0 0; border-bottom: 0; border-top: 1px solid var(--rule); }
+.planner .route > .hint + .actions { margin-top: 12px; }
 .share { position: relative; }
 .share > button { display: flex; align-items: center; gap: 8px; }
 .share > button .key-hint { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
@@ -264,8 +268,11 @@ a:hover { color: var(--link-hover); }
 .map-status[hidden] { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .map-status::before { animation: none; } }
-.map-status:not(.busy) { padding-left: 16px; }
+/* With its buttons, the note is wide: below the network switch and beside the round map buttons. */
+.map-status:not(.busy) { padding-left: 16px; top: 68px; max-width: calc(100% - 152px); }
 .map-status:not(.busy)::before { display: none; }
+.map-status .actions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 4px 8px; vertical-align: middle; }
+.map-status .actions button { min-height: 32px; padding: 4px 12px; font-size: 14px; border-radius: 16px; }
 
 /* Keyboard shortcuts, see web-planner "Shortcut hints in the planner". */
 .planner .key-hint {

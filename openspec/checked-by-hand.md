@@ -415,9 +415,14 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Dark setting — with the system set to dark, the planner shows the dark base map and a dark panel; switching back to light while it is open switches it without moving the map or losing the route
 - First visit — in Chrome's developer tools with the cache disabled and the network throttled to 50 Mbit/s: the knots show within five seconds of opening the planner
 - Scan to the phone — plan a route on a computer, choose QR code in Save/Share and scan it with an iPhone and an Android phone that have the app: the app opens with the route
-- Hint to zoom in — on the published planner without a kept route: the map says to zoom in or search a place, and the hint goes once the knots show
+- Hint to zoom in — on the published planner without a kept route: the map says to zoom in or search a place, with the buttons "Zoom in" and "Search a place", clear of the network switch and the round buttons also at phone width, and the hint goes once the knots show
+- Search from the note — in Chrome on a local build: "Search a place" in the note opens the search over the map with the cursor in it
+- Nothing planned in the planner — in Chrome on a local build, light and dark, English and German: "Plan a ride", the instruction and "Search a place" come first, "Open a route file" below a line as a quiet button
+- Search from the empty panel — in Chrome on a local build: "Search a place" in the panel opens the search over the map with the cursor in it
+- Panel with a route — in Chrome on a local build: after the first knot "Open a route file" is at the top, without "Plan a ride"; with two, Save/Share is beside it
+- Cleared route — in Chrome on a local build: clear a route, "Plan a ride" is back with Undo, which brings the route back
 - Moving a stop with the keyboard — with Tab and the arrow keys only, on a route with three stops: the down arrow on a stop's handle moves it and keeps the focus on its handle; typing in the search field while the route's data loads keeps the text and the cursor; an opened ferry list or leg stays open
-- Undo a cleared route — in Chrome on a local build: clear a route of three stops, Undo shows below the empty-route hint and brings the route back
+- Undo a cleared route — in Chrome on a local build: clear a route of three stops, Undo shows beside "Search a place" and brings the route back
 - Kept route in view — in Chrome on a local build: keep a route whose course bends away from its knots (99 → 75 near Zutphen), reload, and the whole route line is in view once the courses are in; zoom or pan while the courses load, and the map stays where it was put
 - New publication — by the next run of Update Network Data: the Website workflow runs after it, and https://knoopbyknoop.com/data/index.json names the new publication's folder within two hours
 - Note stays while used — in Chrome: keep the keyboard focus on the note's end button for more than 6 s, then Tab away; the note stays while focused and goes 6 s later; the same with the pointer over it (checked on a local build 2026-11-30)

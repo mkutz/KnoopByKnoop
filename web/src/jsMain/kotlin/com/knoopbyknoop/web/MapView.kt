@@ -164,6 +164,15 @@ class MapView(
   /** Called when the map has zoomed. */
   var onZoom: () -> Unit = {}
 
+  /** "Zoom in" in the note over the map: on its centre until the knots show, see "First view". */
+  fun zoomToKnots() {
+    val target = zoomForClick(map.getZoom() as Double) ?: return
+    movedByVisitor = true
+    map.easeTo(json("zoom" to target))
+    // The note goes away, and the keyboard focus would with it.
+    map.getCanvas().focus(json("preventScroll" to true))
+  }
+
   private fun click(event: dynamic) {
     val latitude = event.lngLat.lat as Double
     val longitude = event.lngLat.lng as Double
