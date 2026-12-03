@@ -2,13 +2,13 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
-## Unreleased
+## 1.2.0
 
+- Met alleen een start stelt „Rondrit” in het paneel tot drie rondritten voor van ongeveer 20, 30, 40 of 60 km op de fiets, of 5, 10, 15 of 20 km te voet. Ze worden op de telefoon gevonden, ook zonder verbinding, en de gekozen rondrit is aan te passen zoals elke andere route, in beide apps
 - Plaatsen op de kaart zien er nu uit als knooppunten: grijs buiten de route, in hun kleur dicht bij de route (ongeveer vijf minuten omweg heen en terug) en gevuld als ze op de route liggen of aangetikt zijn. Op zoomniveau 14 zijn het kleine stippen, zodat de knooppunten opvallen, in beide apps en de webplanner
 - De webplanner heeft een nieuwe indeling: de zijbalk toont alleen nog de route, met de afstand van elk routepunt vanaf de start, de lengte van elk stuk en de knooppunten onderweg; zoeken, de schakelaar fietsen/wandelen en de kaart van een aangeklikte plaats staan op de kaart. Opslaan/delen bundelt link, routebestand, GPX en QR-code, en ⌘S/Ctrl+S opent het nu in plaats van het routebestand meteen te downloaden. Routepunten schuiven tijdens het slepen op hun plek
 - Tikken op een knooppunt, plek of plaats die al op de route ligt, opent nu de melding om die de start, een tussenstop of het einde te maken, of uit de route te verwijderen, in beide apps en in de webplanner. Bij de start maakt het einde er een rondrit van, bijv. terug naar huis
 - Op Android haalt „Ongedaan maken” nu een routepunt terug dat is verwijderd door de rij in het paneel weg te vegen; eerder werd het meteen weer verwijderd
-- Met alleen een start stelt „Rondrit” in het paneel tot drie rondritten voor van ongeveer 20, 30, 40 of 60 km op de fiets, of 5, 10, 15 of 20 km te voet. Ze worden op de telefoon gevonden, ook zonder verbinding, en de gekozen rondrit is aan te passen zoals elke andere route, in beide apps
 - Het eerste scherm van de webplanner begint nu met plannen: het paneel opent met „Rit plannen” en „Plaats zoeken”, met „Routebestand openen” eronder, en de melding op de uitgezoomde kaart heeft de knoppen „Inzoomen” en „Plaats zoeken”
 
 ## 1.1.1
