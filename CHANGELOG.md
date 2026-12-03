@@ -6,6 +6,7 @@
 - The web planner has a new layout: the sidebar holds only the route, with each waypoint's distance from the start, the length of each leg and the knots it passes; search, the cycling/hiking switch and a clicked place's card are on the map. Save/Share collects the link, route file, GPX and QR code, and ⌘S/Ctrl+S now opens it instead of downloading the route file at once. Waypoints slide into place while dragged
 - Tapping a knot, spot or place already on the route no longer does nothing: it opens the note to make it the start, a stop or the end, or to remove it from the route, in both apps and the web planner. For the start, the end makes a round trip, e.g. back home
 - On Android, Undo now brings back a waypoint removed by swiping its row away in the panel; before, it removed it again at once
+- With only a start set, "Round trip" in the panel suggests up to three round trips of about 20, 30, 40 or 60 km by bike, or 5, 10, 15 or 20 km on foot. They are found on the phone, also without a connection, and the one you take can be changed like any other route, in both apps
 
 ## 1.1.1
 

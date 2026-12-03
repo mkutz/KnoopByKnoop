@@ -9,6 +9,8 @@ struct EmptyRoute: View {
   let noKnotsInView: Bool
   let onSearch: (() -> Void)?
   let onNearest: () -> Void
+  /// "Round trip" with a start set, see `map-planning` "Round trip from a length".
+  let onRoundTrip: () -> Void
   let onClear: () -> Void
   /// Undo, after an edit, also with no waypoint left, see `map-planning` "Undo route edits".
   let onUndo: (() -> Void)?
@@ -64,12 +66,22 @@ struct EmptyRoute: View {
       .fixedSize(horizontal: false, vertical: true)
       ViewThatFits(in: .horizontal) {
         HStack(spacing: 8) { buttons(waypoint: waypoint) }
+        // Two rows with "Round trip", which rarely fits beside the others.
+        VStack(alignment: .leading, spacing: 8) {
+          HStack(spacing: 8) { startButtons(waypoint: waypoint) }
+          HStack(spacing: 8) { otherButtons(waypoint: waypoint) }
+        }
         VStack(alignment: .leading, spacing: 8) { buttons(waypoint: waypoint) }
       }
     }
   }
 
   @ViewBuilder private func buttons(waypoint: Knot?) -> some View {
+    startButtons(waypoint: waypoint)
+    otherButtons(waypoint: waypoint)
+  }
+
+  @ViewBuilder private func startButtons(waypoint: Knot?) -> some View {
     if let onSearch {
       Button("Search a place", systemImage: "magnifyingglass", action: onSearch)
         .buttonStyle(.bordered)
@@ -77,6 +89,16 @@ struct EmptyRoute: View {
         .fixedSize(horizontal: false, vertical: true)
         .tint(.actionIconGreen)
     }
+    if waypoint != nil, description?.endFirst != true {
+      Button("Round trip", systemImage: "arrow.triangle.2.circlepath", action: onRoundTrip)
+        .buttonStyle(.bordered)
+        .buttonBorderShape(.capsule)
+        .fixedSize(horizontal: false, vertical: true)
+        .tint(.actionIconGreen)
+    }
+  }
+
+  @ViewBuilder private func otherButtons(waypoint: Knot?) -> some View {
     if waypoint != nil {
       Button("Clear", systemImage: "trash", action: onClear)
         .buttonStyle(.bordered)

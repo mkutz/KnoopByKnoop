@@ -212,6 +212,17 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Network switch discards the edits — on the emulator and in the simulator: plan, switch to hiking and confirm, no Undo; switch back, still none
 - Undo with a screen reader — TalkBack on the emulator, VoiceOver in the simulator: Undo in the action row and in the empty panel is read as "Undo", button
 - Undo in the empty panel — on the emulator and in the simulator: plan 2 knots, Clear, "Plan a ride" shows Undo after its buttons, Undo brings the route back
+- Cycling lengths — on the emulator and in the simulator: start 02 in Siegburg, "Round trip" offers 20, 30, 40 and 60 km
+- Hiking lengths — on the emulator and in the simulator: hiking start 60 in Heverlee, "Round trip" offers 5, 10, 15 and 20 km
+- Round trip offline — on the emulator in airplane mode: the suggestions from 02 in Siegburg show for 40 km
+- Suggestions come quickly — on the Pixel and the iPhone: 60 km by bike and 20 km on foot in a dense area, timed by the "Planning" log line, the map can be moved meanwhile
+- Next suggestion — on the emulator and in the simulator: 40 km from 02 in Siegburg, the next arrow shows the other loop whole, "2 of 2" with its distance, time and knots, also at the largest text size
+- Another length — on the emulator and in the simulator: with 40 km shown, 60 km replaces the suggestions
+- Suggestions closed — on the emulator and in the simulator: the close button, a tap on the map, also zoomed out, and back on Android leave the start alone
+- App closed during suggestions — on the emulator and in the simulator: end the app with a suggestion shown, it opens with the start alone
+- Suggestions with a screen reader — on the devices with TalkBack and VoiceOver: the next suggestion is announced with its position and distance, the arrows, "Take this one" and close by name
+- Closest round trip shown — on the emulator and in the simulator: 20 km from 12 in Jülich shows 27 km, "The closest to 20 km from here."
+- No round trip found — on the emulator and in the simulator: 20 km from 89 in Herne, "No round trip of about 20 km from here." with the lengths still offered
 - Undo a swiped-away waypoint — on the emulator and in the simulator: plan 3 waypoints, remove the middle one (swipe its row away on Android, minus control and Delete on iOS), Undo, it is back and stays; a second Undo takes back the edit before
 - One look on Android — on the emulator: switch, gear, groups, note, card and loading notes look alike
 - Readable on glass — on the devices, light and dark, over bright and dark map areas

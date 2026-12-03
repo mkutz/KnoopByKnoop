@@ -133,6 +133,10 @@ struct PlannerView: View {
       .onChange(of: model.ferryDetour != nil) { _, asking in
         if !landscape { detent = asking ? .medium : planningDetent }
       }
+      // The sheet comes down, so the suggested round trips show on the map.
+      .onChange(of: model.roundTrips != nil) { _, choosing in
+        if choosing && !landscape && !searching { detent = planningDetent }
+      }
       // The keyboard covers the smallest sheet, but not a higher one, which would hide the field.
       .onChange(of: keyboardShown) { _, shown in
         if shown && !landscape && !searching { detent = planningDetent }
@@ -259,7 +263,10 @@ struct PlannerView: View {
     ZStack(alignment: .top) {
       NetworkMapView(
         places: places,
-        graph: model.session?.graph, layers: model.layers, focus: model.session.map(focus) ?? [],
+        graph: model.session?.graph,
+        // A suggested round trip is shown as the route will be, until it is taken or closed.
+        layers: model.roundTrips?.found?.layers ?? model.layers,
+        focus: model.roundTrips?.found?.suggestion?.knots ?? model.session.map(focus) ?? [],
         // A tap on the map closes the search, see `place-search` "Back above the sheet on iOS".
         onTap: { latitude, longitude, radius, point, place in
           if searching {
@@ -301,6 +308,10 @@ struct PlannerView: View {
         onIdle: model.mapIdle,
         shownKnot: model.shownKnot,
         routesOpened: model.routesOpened,
+        // Any tap closes the round trips, also zoomed out, see `map-planning` "Choosing a suggested
+        // round trip".
+        onAnyTap: model.roundTrips == nil || searching ? nil : { model.closeRoundTrips() },
+        keepWhole: model.roundTrips?.found?.layers != nil,
         detour: model.ferryDetour,
         // The question is in the panel, which is at half the whole screen while asking; the map
         // reaches behind the safe areas.
@@ -524,12 +535,15 @@ private struct WaypointSheet: View {
           // The distance and time stay in one line each, with the actions below them where they do
           // not fit next to them, see `map-planning` "Route summary at large text sizes".
           Group {
+            if let choice = model.roundTrips {
+              RoundTripPanel(choice: choice, model: model)
             // Fewer than two waypoints, see `map-planning` "Panel before a route".
-            if model.routeDescription is RouteDescriptionEmpty || model.routeDescription is RouteDescriptionStartOnly {
+            } else if model.routeDescription is RouteDescriptionEmpty || model.routeDescription is RouteDescriptionStartOnly {
               EmptyRoute(
                 description: model.routeDescription as? RouteDescriptionStartOnly,
                 noKnotsInView: model.noKnotsInView, onSearch: onSearch,
-                onNearest: { model.showNearestKnots() }, onClear: { model.clear() },
+                onNearest: { model.showNearestKnots() }, onRoundTrip: { model.openRoundTrips() },
+                onClear: { model.clear() },
                 onUndo: model.canUndo ? { model.undo() } : nil)
             } else if complete != nil {
               ViewThatFits(in: .horizontal) {
@@ -587,67 +601,73 @@ private struct WaypointSheet: View {
             typeSize: dynamicTypeSize, picture: navigator.state?.guidedWay?.junctionAhead() != nil))
         if navigator.state == nil { onSummaryHeight($0) }
       }
-      List {
-        // While navigating, the ferries are on the progress strip, see `knot-navigation` "Ferries on
-        // the strip".
-        if let complete, !complete.ferries.isEmpty, navigator.state == nil {
-          // Each ferry in its own row: a row sends taps anywhere in it to its first link, so with
-          // one row for all, a ferry without a website opened the website of another.
-          RouteFerries(ferries: complete.ferries, navigation: navigator.state?.navigation)
-            .moveDisabled(true)
-            .deleteDisabled(true)
-        }
-        // While navigating, the coming knots in place of the waypoints, as the route is fixed then,
-        // see `knot-navigation` "Coming knots" and `map-planning` "Waypoint list with badges".
-        ForEach(Array((progress?.coming ?? []).enumerated()), id: \.offset) { _, coming in
-          comingRow(coming)
-            .listRowInsets(EdgeInsets(top: 2, leading: 16, bottom: 2, trailing: 16))
-            .listRowBackground(Color.clear)
-        }
-        ForEach(Array((navigator.state == nil ? rows : []).enumerated()), id: \.element.id) { index, row in
-          HStack(spacing: 12) {
-            KnotBadge(
-              ref: row.knot.ref, role: role(index), plate: .of(row.knot.signRegion),
-              place: row.knot.routePoint?.placeKind
-            ).frame(width: 40)
-            // A route point made from a place shows its name, see `map-planning` "Route points from a
-            // place"; read with a comma, not the dot.
-            // Its own text from a route file instead, see `route-sharing` "Knot texts in a route file".
-            if let placeName = session.labelOf(knot: row.knot) ?? Self.placeName(of: row.knot) {
-              Text(verbatim: "\(Self.roleName(role(index))) · \(placeName)").font(.callout).lineLimit(1)
-                .accessibilityLabel(Text(verbatim: "\(Self.roleName(role(index))), \(placeName)"))
-            } else {
-              Text(Self.roleName(role(index))).font(.callout)
-            }
-          }
-          .deleteDisabled(!session.canRemoveWaypoints)
-          .listRowInsets(EdgeInsets(top: 2, leading: 16, bottom: 2, trailing: 16))
-          .listRowBackground(Color.clear)
-        }
-        .onMove { source, destination in
-          guard let from = source.first else { return }
-          // Show the new order at once; the route follows as soon as it is computed.
-          rows.move(fromOffsets: source, toOffset: destination)
-          // List counts the destination before removing the moved row.
-          model.moveWaypoint(from: from, to: destination > from ? destination - 1 : destination)
-        }
-        .onDelete { positions in
-          guard let position = positions.first else { return }
-          rows.remove(atOffsets: positions)
-          model.removeWaypoint(at: position)
-        }
-      }
-      .listStyle(.plain)
-      // One compact line per waypoint, as high as a touch target.
-      .environment(\.defaultMinListRowHeight, 44)
-      // Always editing while planning, so every waypoint shows the system's reorder grip and, where
-      // allowed, its remove control, see `map-planning` "Edit the waypoint list".
-      .environment(\.editMode, .constant(navigator.state == nil ? .active : .inactive))
-      // So the sheet's own background shows, Liquid Glass on iOS 26 and later.
-      .scrollContentBackground(.hidden)
+      // A suggestion can't be edited before it is taken.
+      if model.roundTrips == nil { waypoints(complete, progress) }
     }
     .onAppear { rows = WaypointRow.rows(of: session) }
     .onChange(of: WaypointRow.rows(of: session)) { _, newRows in rows = newRows }
+  }
+
+  /// The ferries and the waypoints, or the coming knots while navigating.
+  private func waypoints(_ complete: RouteDescriptionComplete?, _ progress: KnoopByKnoopCore.ProgressView?) -> some View {
+    List {
+      // While navigating, the ferries are on the progress strip, see `knot-navigation` "Ferries on
+      // the strip".
+      if let complete, !complete.ferries.isEmpty, navigator.state == nil {
+        // Each ferry in its own row: a row sends taps anywhere in it to its first link, so with
+        // one row for all, a ferry without a website opened the website of another.
+        RouteFerries(ferries: complete.ferries, navigation: navigator.state?.navigation)
+          .moveDisabled(true)
+          .deleteDisabled(true)
+      }
+      // While navigating, the coming knots in place of the waypoints, as the route is fixed then,
+      // see `knot-navigation` "Coming knots" and `map-planning` "Waypoint list with badges".
+      ForEach(Array((progress?.coming ?? []).enumerated()), id: \.offset) { _, coming in
+        comingRow(coming)
+          .listRowInsets(EdgeInsets(top: 2, leading: 16, bottom: 2, trailing: 16))
+          .listRowBackground(Color.clear)
+      }
+      ForEach(Array((navigator.state == nil ? rows : []).enumerated()), id: \.element.id) { index, row in
+        HStack(spacing: 12) {
+          KnotBadge(
+            ref: row.knot.ref, role: role(index), plate: .of(row.knot.signRegion),
+            place: row.knot.routePoint?.placeKind
+          ).frame(width: 40)
+          // A route point made from a place shows its name, see `map-planning` "Route points from a
+          // place"; read with a comma, not the dot.
+          // Its own text from a route file instead, see `route-sharing` "Knot texts in a route file".
+          if let placeName = session.labelOf(knot: row.knot) ?? Self.placeName(of: row.knot) {
+            Text(verbatim: "\(Self.roleName(role(index))) · \(placeName)").font(.callout).lineLimit(1)
+              .accessibilityLabel(Text(verbatim: "\(Self.roleName(role(index))), \(placeName)"))
+          } else {
+            Text(Self.roleName(role(index))).font(.callout)
+          }
+        }
+        .deleteDisabled(!session.canRemoveWaypoints)
+        .listRowInsets(EdgeInsets(top: 2, leading: 16, bottom: 2, trailing: 16))
+        .listRowBackground(Color.clear)
+      }
+      .onMove { source, destination in
+        guard let from = source.first else { return }
+        // Show the new order at once; the route follows as soon as it is computed.
+        rows.move(fromOffsets: source, toOffset: destination)
+        // List counts the destination before removing the moved row.
+        model.moveWaypoint(from: from, to: destination > from ? destination - 1 : destination)
+      }
+      .onDelete { positions in
+        guard let position = positions.first else { return }
+        rows.remove(atOffsets: positions)
+        model.removeWaypoint(at: position)
+      }
+    }
+    .listStyle(.plain)
+    // One compact line per waypoint, as high as a touch target.
+    .environment(\.defaultMinListRowHeight, 44)
+    // Always editing while planning, so every waypoint shows the system's reorder grip and, where
+    // allowed, its remove control, see `map-planning` "Edit the waypoint list".
+    .environment(\.editMode, .constant(navigator.state == nil ? .active : .inactive))
+    // So the sheet's own background shows, Liquid Glass on iOS 26 and later.
+    .scrollContentBackground(.hidden)
   }
 
   /// A coming knot or ferry with its distance and arrival; tapping a knot shows it on the map.
@@ -846,7 +866,7 @@ private struct WaypointSheet: View {
 
 /// The route's knots like on the map, with the chosen waypoints standing out, in one line that
 /// scrolls sideways.
-private struct RouteKnots: View {
+struct RouteKnots: View {
 
   let description: RouteDescriptionComplete
 

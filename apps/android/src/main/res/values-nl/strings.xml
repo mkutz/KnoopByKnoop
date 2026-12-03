@@ -168,4 +168,14 @@
   <string name="nearest_knots">Dichtstbijzijnde knooppunten</string>
   <string name="not_set_yet">nog niet gekozen</string>
   <string name="finding_your_position">Positie wordt gezocht</string>
+  <string name="round_trip">Rondrit</string>
+  <string name="round_trip_from">Rondrit vanaf %1$s</string>
+  <string name="round_trip_length_question">Hoe ver wil je gaan?</string>
+  <string name="round_trip_position">%1$d van %2$d</string>
+  <string name="round_trip_previous">Vorige rondrit</string>
+  <string name="round_trip_next">Volgende rondrit</string>
+  <string name="round_trip_take">Deze nemen</string>
+  <string name="round_trip_close">Rondritten sluiten</string>
+  <string name="round_trip_closest">Het dichtst bij %1$s vanaf hier.</string>
+  <string name="round_trip_none">Geen rondrit van ongeveer %1$s vanaf hier.</string>
 </resources>

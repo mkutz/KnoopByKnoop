@@ -297,8 +297,16 @@ fun NetworkMap(
   onNearestShown: () -> Unit = {},
   /** A coming knot to show while navigating, see `knot-navigation` "Showing a coming knot". */
   shownKnot: ShownKnot? = null,
-  /** Counts the routes opened from files; each shows the whole route once, see [fitToRoute]. */
+  /**
+   * Counts the routes opened from files and round trips shown; each shows the whole route once, see
+   * [fitToRoute].
+   */
   routesOpened: Int = 0,
+  /**
+   * Whether the whole route is shown again when the map's height changes, e.g. as the panel grows
+   * for a suggestion, see `map-planning` "Choosing a suggested round trip".
+   */
+  keepWhole: Boolean = false,
   /**
    * The way around a closed ferry while Navigate asks about it, shown together with the ferry, see
    * `knot-navigation` "Detour on the map".
@@ -487,6 +495,11 @@ fun NetworkMap(
   // Where the map is on the screen, so its buttons stand on [buttonsBottom].
   var mapTop by remember { mutableFloatStateOf(0f) }
   var mapHeight by remember { mutableIntStateOf(0) }
+  val currentKeepWhole by rememberUpdatedState(keepWhole)
+  LaunchedEffect(mapHeight) {
+    // Once the map itself has its new height.
+    if (currentKeepWhole) mapView.post { holder.fitToRoute() }
+  }
   Box(
     modifier =
       modifier.onGloballyPositioned {
@@ -1450,7 +1463,9 @@ private class MapHolder {
     // Clear of the map's buttons on the right, with room for a badge, see `route-sharing` "Open a
     // route link in the app".
     val density = android.content.res.Resources.getSystem().displayMetrics.density
-    val update = CameraUpdateFactory.newLatLngBounds(bounds, 160, 160, (104 * density).toInt(), 160)
+    // Below the network switch, which is higher at large text sizes.
+    val top = maxOf(160, compassTop + (24 * density).toInt())
+    val update = CameraUpdateFactory.newLatLngBounds(bounds, 160, top, (104 * density).toInt(), 160)
     if (animated) map?.animateCamera(update) else map?.moveCamera(update)
   }
 

@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.net.ConnectivityManager
 import android.net.Network
+import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
@@ -53,6 +54,7 @@ import com.knoopbyknoop.core.PlaceHit
 import com.knoopbyknoop.core.PlaceSearch
 import com.knoopbyknoop.core.PlaceSquares
 import com.knoopbyknoop.core.PlanningSession
+import com.knoopbyknoop.core.RoundTrip
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteFile
 import com.knoopbyknoop.core.RouteHistory
@@ -66,6 +68,7 @@ import com.knoopbyknoop.core.WayFinder
 import com.knoopbyknoop.core.hasStraightLines
 import com.knoopbyknoop.core.reattached
 import com.knoopbyknoop.core.routePointFor
+import com.knoopbyknoop.core.suggestRoundTrips
 import com.knoopbyknoop.core.tapAt
 import java.time.Instant
 import kotlin.coroutines.resume
@@ -140,7 +143,10 @@ data class ShownKnot(val knot: Knot, val request: Int)
 
 data class AppState(
   val network: IndexedNetworkType = IndexedNetworkType.CYCLING,
-  /** Counts the routes opened from files, so the map shows each whole, see "Open a route file". */
+  /**
+   * Counts the routes opened from files and the round trips shown, so the map shows each whole, see
+   * "Open a route file" and `map-planning` "Choosing a suggested round trip".
+   */
   val routesOpened: Int = 0,
   val catalog: NetworkCatalog = NetworkCatalog(null, listOf()),
   val needsAppUpdate: Boolean = false,
@@ -238,6 +244,8 @@ data class AppState(
   val ferryDetour: FerryDetour? = null,
   /** Whether there is an edit to take back, see `map-planning` "Undo route edits". */
   val canUndo: Boolean = false,
+  /** The choice of a round trip from the start, `null` while closed; never stored. */
+  val roundTrips: RoundTripChoice? = null,
 ) {
   val status: NetworkStatus
     get() = catalog.status(network)
@@ -251,6 +259,31 @@ data class AppState(
   val canNavigate: Boolean
     get() = !navigating && description is RouteDescription.Complete
 }
+
+/**
+ * Choosing a round trip from the start, see `map-planning` "Round trip from a length".
+ *
+ * @property session the plan with only the start, which stays until a suggestion is taken
+ * @property wantedMeters the chosen length, `null` before one is
+ * @property found what was found for a length, also while another one is searched; `null` before
+ */
+data class RoundTripChoice(
+  val session: PlanningSession,
+  val wantedMeters: Int? = null,
+  val found: FoundRoundTrips? = null,
+)
+
+/**
+ * The [suggestions] for [wantedMeters], none if there is no round trip, with the one at [shown] as
+ * the panel's [description] and the map's [layers].
+ */
+data class FoundRoundTrips(
+  val wantedMeters: Int,
+  val suggestions: List<RoundTrip>,
+  val shown: Int = 0,
+  val description: RouteDescription.Complete? = null,
+  val layers: MapLayers? = null,
+)
 
 /** What the place search shows below its field, see `place-search`. */
 sealed interface SearchResult {
@@ -736,6 +769,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       state.copy(
         description = state.session?.let { MapFeatures.describe(it, language) } ?: state.description
       )
+    state.roundTrips?.let { choice ->
+      choice.found?.let { showRoundTrip(choice, it, it.shown) }
+    }
   }
 
   fun stopNavigation() {
@@ -790,6 +826,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     if (state.navigating) return
     val (restored, earlier) = history.undo(current.graph) ?: return
     remember(earlier)
+    closeRoundTrips()
     // Closes the note and drops a spot or place still being added.
     tapNotes++
     state =
@@ -903,6 +940,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
     val restored = resolved.snapshot.restore(session.graph).session
     val opened = if (network.hasGeometry) restored.reattached(network.geometry) else restored
+    closeRoundTrips()
     if (asEdit) edit(opened) else update(opened)
     // Closes the note and drops a spot or place still being added.
     tapNotes++
@@ -1145,6 +1183,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   /** Switches to [network]; [graphFile] is its graph where it was read already. */
   fun switchNetwork(network: IndexedNetworkType, graphFile: GraphFile? = null) {
     if (state.navigating) return
+    closeRoundTrips()
     storage.saveRoute(null)
     remember(RouteHistory())
     // The map stays until the other network is loaded, so it keeps its place; without a loaded
@@ -1191,6 +1230,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     y: Float,
     place: MapPlace? = null,
   ) {
+    // A tap closes the round trips and adds nothing, see `map-planning` "Choosing a suggested round
+    // trip".
+    if (state.roundTrips != null) {
+      closeRoundTrips()
+      return
+    }
     // A tap beside the choices closes them, see `map-planning` "Offer and dismiss".
     if (state.offer != null) {
       state = state.copy(offer = null)
@@ -1391,6 +1436,112 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     state.session?.let { edit(it.clear()) }
   }
 
+  /** "Round trip" in the panel with only a start, see `map-planning` "Round trip from a length". */
+  fun openRoundTrips() {
+    val session = state.session?.takeIf { it.waypoints.size == 1 && !it.endFirst } ?: return
+    if (state.navigating) return
+    // Closes the note and drops a spot or place still being added.
+    tapNotes++
+    state =
+      state.copy(
+        tapNote = null,
+        offer = null,
+        addingAt = null,
+        roundTrips = RoundTripChoice(session),
+      )
+  }
+
+  private var roundTripSearch: Job? = null
+
+  /** Finds round trips of about [wantedMeters] off the main thread; a newer choice replaces it. */
+  fun chooseRoundTripLength(wantedMeters: Int) {
+    val session = state.roundTrips?.session ?: return
+    roundTripSearch?.cancel()
+    state = state.copy(roundTrips = state.roundTrips?.copy(wantedMeters = wantedMeters))
+    roundTripSearch = viewModelScope.launch {
+      val started = SystemClock.elapsedRealtime()
+      val suggestions = withContext(Dispatchers.Default) { session.suggestRoundTrips(wantedMeters) }
+      val took = SystemClock.elapsedRealtime() - started
+      Log.i("Planning", "${suggestions.size} round trips of $wantedMeters m in $took ms")
+      val choice = state.roundTrips?.takeIf { it.session === session } ?: return@launch
+      showRoundTrip(choice, FoundRoundTrips(wantedMeters, suggestions), 0)
+    }
+  }
+
+  /** The suggestion after or before the shown one, by [step]. */
+  fun stepRoundTrip(step: Int) {
+    val choice = state.roundTrips ?: return
+    val found = choice.found ?: return
+    if (found.shown + step in found.suggestions.indices) {
+      showRoundTrip(choice, found, found.shown + step)
+    }
+  }
+
+  private fun showRoundTrip(choice: RoundTripChoice, found: FoundRoundTrips, shown: Int) {
+    val session = found.suggestions.getOrNull(shown)?.session
+    if (loaded == null) return
+    state =
+      state.copy(
+        roundTrips =
+          choice.copy(
+            found =
+              found.copy(
+                shown = shown,
+                description =
+                  session?.let {
+                    MapFeatures.describe(it, language) as? RouteDescription.Complete
+                  },
+                layers = session?.let(::layersFor),
+              )
+          ),
+        routesOpened = state.routesOpened + if (session != null) 1 else 0,
+      )
+  }
+
+  /** The shown suggestion becomes the route, as one edit, see "Taking a suggested round trip". */
+  fun takeRoundTrip() {
+    val found = state.roundTrips?.found ?: return
+    val taken = found.suggestions.getOrNull(found.shown) ?: return
+    edit(taken.session)
+    findWays()
+  }
+
+  fun closeRoundTrips() {
+    roundTripSearch?.cancel()
+    if (state.roundTrips != null) state = state.copy(roundTrips = null)
+  }
+
+  /**
+   * The plan or its courses changed without an edit, e.g. after a data update: the suggestions are
+   * found again from the same start, or drawn along the courses, or closed without that start.
+   */
+  private fun refreshRoundTrips() {
+    val choice = state.roundTrips ?: return
+    val session = state.session
+    val start = session?.waypoints?.singleOrNull()
+    when {
+      session === choice.session ->
+        choice.found?.let { found ->
+          state =
+            state.copy(
+              roundTrips =
+                choice.copy(
+                  found =
+                    found.copy(
+                      layers = found.suggestions.getOrNull(found.shown)?.session?.let(::layersFor)
+                    )
+                )
+            )
+        }
+      session == null || session.endFirst || start?.id != choice.session.waypoints.single().id ->
+        closeRoundTrips()
+      else -> {
+        state = state.copy(roundTrips = RoundTripChoice(session))
+        choice.wantedMeters?.let(::chooseRoundTripLength)
+      }
+    }
+  }
+
   fun returnToStart() {
     state.session?.takeIf { it.canReturnToStart }?.let { edit(it.returnToStart()) }
   }
@@ -1403,6 +1554,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     if (loaded == null || state.navigating) return
     val before = plannedSession ?: state.session
     if (before != null) remember(history.record(before, session))
+    closeRoundTrips()
     update(session)
   }
 
@@ -1423,6 +1575,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         layers = layersFor(session),
         description = MapFeatures.describe(session, language),
       )
+    refreshRoundTrips()
   }
 
   private suspend fun restoreRoute() {
@@ -1527,6 +1680,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
               text(R.string.waypoint_removed, it.joinToString())
             } ?: state.message,
       )
+    refreshRoundTrips()
     openPendingRouteFile()
     addCourses(network, prepared.first, loadedNetwork)
   }
@@ -1579,6 +1733,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       } else if (reattached !== session) update(reattached)
       else state = state.copy(layers = layersFor(session))
     }
+    refreshRoundTrips()
     // A navigation started before the courses had loaded takes them now, see `knot-navigation`
     // "Courses loaded after the start".
     if (state.navigating)

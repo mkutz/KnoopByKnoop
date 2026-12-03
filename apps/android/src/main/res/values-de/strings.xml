@@ -168,4 +168,14 @@
   <string name="nearest_knots">Nächste Knotenpunkte</string>
   <string name="not_set_yet">noch nicht gesetzt</string>
   <string name="finding_your_position">Position wird gesucht</string>
+  <string name="round_trip">Rundtour</string>
+  <string name="round_trip_from">Rundtour ab %1$s</string>
+  <string name="round_trip_length_question">Wie weit soll es gehen?</string>
+  <string name="round_trip_position">%1$d von %2$d</string>
+  <string name="round_trip_previous">Vorherige Rundtour</string>
+  <string name="round_trip_next">Nächste Rundtour</string>
+  <string name="round_trip_take">Diese nehmen</string>
+  <string name="round_trip_close">Rundtouren schließen</string>
+  <string name="round_trip_closest">Von hier am nächsten an %1$s.</string>
+  <string name="round_trip_none">Keine Rundtour von etwa %1$s ab hier.</string>
 </resources>

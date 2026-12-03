@@ -188,6 +188,15 @@ private constructor(
     return withRoute(Route.plan(waypoints + waypoints.first(), router))
   }
 
+  /**
+   * The start as a round trip through [stops], a suggestion to take, see `route-planning`
+   * "Suggestion as a route".
+   */
+  internal fun roundTripThrough(stops: List<Knot>): PlanningSession {
+    val start = waypoints.first()
+    return planned(listOf(start) + stops + start)
+  }
+
   /** The route turned around: the end is the start, and the stops come in reverse order. */
   fun reversed(): PlanningSession = if (route == null) this else planned(waypoints.reversed())
 

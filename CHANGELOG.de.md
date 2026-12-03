@@ -8,6 +8,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 - Der Web-Planer hat ein neues Layout: Die Seitenleiste zeigt nur noch die Route, mit der Entfernung jedes Wegpunkts vom Start, der Länge jedes Abschnitts und den Knotenpunkten unterwegs; Suche, der Umschalter Rad/Wandern und die Karte eines angeklickten Orts liegen auf der Karte. Speichern/Teilen bündelt Link, Routendatei, GPX und QR-Code, und ⌘S/Strg+S öffnet es jetzt, statt die Routendatei sofort herunterzuladen. Wegpunkte gleiten beim Ziehen an ihren Platz
 - Ein Tipp auf einen Knotenpunkt, eine Stelle oder einen Ort, der schon auf der Route liegt, öffnet jetzt die Notiz, um ihn zum Start, Zwischenstopp oder Ende zu machen oder aus der Route zu entfernen, in beiden Apps und im Web-Planer. Beim Start macht „Ende“ eine Rundtour, z. B. zurück nach Hause
 - Unter Android holt „Rückgängig“ jetzt einen Wegpunkt zurück, der durch Wegwischen seiner Zeile im Panel entfernt wurde; bisher wurde er sofort wieder entfernt
+- Ist nur ein Start gesetzt, schlägt „Rundtour“ im Panel bis zu drei Rundtouren von etwa 20, 30, 40 oder 60 km mit dem Rad oder 5, 10, 15 oder 20 km zu Fuß vor. Sie werden auf dem Telefon gefunden, auch ohne Verbindung, und die gewählte lässt sich ändern wie jede andere Route, in beiden Apps
 
 ## 1.1.1
 

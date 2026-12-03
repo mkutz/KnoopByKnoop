@@ -174,4 +174,14 @@
   <string name="nearest_knots">Nearest knots</string>
   <string name="not_set_yet">not set yet</string>
   <string name="finding_your_position">Finding your position</string>
+  <string name="round_trip">Round trip</string>
+  <string name="round_trip_from">Round trip from %1$s</string>
+  <string name="round_trip_length_question">How far would you like to go?</string>
+  <string name="round_trip_position">%1$d of %2$d</string>
+  <string name="round_trip_previous">Previous round trip</string>
+  <string name="round_trip_next">Next round trip</string>
+  <string name="round_trip_take">Take this one</string>
+  <string name="round_trip_close">Close round trips</string>
+  <string name="round_trip_closest">The closest to %1$s from here.</string>
+  <string name="round_trip_none">No round trip of about %1$s from here.</string>
 </resources>

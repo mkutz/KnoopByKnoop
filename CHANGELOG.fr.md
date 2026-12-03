@@ -8,6 +8,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 - Le planificateur web a une nouvelle mise en page : la barre latérale ne montre plus que l'itinéraire, avec la distance de chaque point depuis le départ, la longueur de chaque tronçon et les points-nœuds traversés ; la recherche, le choix vélo/randonnée et la fiche d'un lieu cliqué sont sur la carte. Enregistrer/partager réunit le lien, le fichier d'itinéraire, le GPX et le QR code, et ⌘S/Ctrl+S l'ouvre désormais au lieu de télécharger aussitôt le fichier. Les points glissent à leur place pendant le déplacement
 - Toucher un point-nœud, un endroit ou un lieu déjà sur l'itinéraire ouvre maintenant la note pour en faire le départ, une étape ou l'arrivée, ou pour le retirer de l'itinéraire, dans les deux apps et le planificateur web. Pour le départ, l'arrivée en fait une boucle, p. ex. retour à la maison
 - Sur Android, « Annuler » ramène maintenant un point de l'itinéraire supprimé en balayant sa ligne dans le panneau ; avant, il était aussitôt supprimé à nouveau
+- Avec seulement un départ, « Boucle » dans le panneau propose jusqu'à trois boucles d'environ 20, 30, 40 ou 60 km à vélo, ou 5, 10, 15 ou 20 km à pied. Elles sont trouvées sur le téléphone, même sans connexion, et celle que vous choisissez se modifie comme tout autre itinéraire, dans les deux apps
 
 ## 1.1.1
 

@@ -168,4 +168,14 @@
   <string name="nearest_knots">Points-nœuds proches</string>
   <string name="not_set_yet">pas encore choisi</string>
   <string name="finding_your_position">Recherche de votre position</string>
+  <string name="round_trip">Boucle</string>
+  <string name="round_trip_from">Boucle depuis %1$s</string>
+  <string name="round_trip_length_question">Quelle distance souhaitez-vous faire ?</string>
+  <string name="round_trip_position">%1$d sur %2$d</string>
+  <string name="round_trip_previous">Boucle précédente</string>
+  <string name="round_trip_next">Boucle suivante</string>
+  <string name="round_trip_take">Choisir celle-ci</string>
+  <string name="round_trip_close">Fermer les boucles</string>
+  <string name="round_trip_closest">La plus proche de %1$s depuis ici.</string>
+  <string name="round_trip_none">Pas de boucle d\'environ %1$s depuis ici.</string>
 </resources>

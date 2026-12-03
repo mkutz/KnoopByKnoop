@@ -3,6 +3,7 @@ import CoreLocation
 import Foundation
 import KnoopByKnoopCore
 import Network
+import os
 
 /// The map layers of the planner: the network as GeoJSON files (large, parsed by the map off the
 /// main thread), the route and waypoints as GeoJSON text.
@@ -56,6 +57,28 @@ private struct PreparedSession: @unchecked Sendable {
   }
 }
 
+/// Choosing a round trip from the start, see `map-planning` "Round trip from a length".
+struct RoundTripChoice {
+  /// The plan with only the start, which stays until a suggestion is taken.
+  let session: PlanningSession
+  /// The chosen length, `nil` before one is.
+  var wantedMeters: Int?
+  /// What was found for a length, also while another one is searched; `nil` before.
+  var found: FoundRoundTrips?
+}
+
+/// The suggestions for a length, none if there is no round trip, with the one at `shown` as the
+/// panel's `description` and the map's `layers`.
+struct FoundRoundTrips {
+  let wantedMeters: Int
+  let suggestions: [RoundTrip]
+  var shown = 0
+  var description: RouteDescriptionComplete?
+  var layers: MapLayers?
+
+  var suggestion: RoundTrip? { suggestions.indices.contains(shown) ? suggestions[shown] : nil }
+}
+
 /// Where the nearest `knot` is and, if known, the `rider`, for the map to show, see `map-planning`
 /// "Nearest knots".
 final class NearestKnots {
@@ -88,6 +111,8 @@ struct ShownKnot {
   let request: Int
 }
 
+private let planningLog = Logger(subsystem: "com.knoopbyknoop", category: "Planning")
+
 /// Connects the planner with storage, the network sync and the core's planning logic.
 @MainActor
 final class AppModel: ObservableObject {
@@ -110,6 +135,10 @@ final class AppModel: ObservableObject {
   private var tapNotes = 0
   /// Whether there is an edit to take back, see `map-planning` "Undo route edits".
   @Published private(set) var canUndo = false
+  /// The round trips to choose from, beside the plan with only the start, see `map-planning`
+  /// "Choosing a suggested round trip".
+  @Published private(set) var roundTrips: RoundTripChoice?
+  private var roundTripSearch: Task<Void, Never>?
   /// The route before each of the last edits, see "Undo route edits".
   private var history = RouteHistory(before: [])
   /// How far the path data for the planned route is ready, `nil` if none is wanted.
@@ -553,6 +582,7 @@ final class AppModel: ObservableObject {
         message = self.noRouteMessage(link: pending.link)
         return
       }
+      closeRoundTrips()
       if pending.asEdit { remember(history.record(before: plannedSession ?? current, after: prepared.session)) }
       plannedSession = nil
       storage.saveRoute(RouteSnapshot.companion.of(session: prepared.session))
@@ -578,6 +608,7 @@ final class AppModel: ObservableObject {
   func languageChanged() {
     guard let session else { return }
     routeDescription = MapFeatures.shared.describe(session: session, language: AppLanguage.current)
+    if let choice = roundTrips, let found = choice.found { showRoundTrip(choice, found, at: found.shown) }
   }
 
   /// One of the other roles in the note, see `map-planning` "Changing what a tapped knot became".
@@ -605,6 +636,7 @@ final class AppModel: ObservableObject {
   /// the current data, so the courses that came in since stay and knots gone are left out.
   func undo() {
     guard !navigating else { return }
+    closeRoundTrips()
     // Closes the note and drops a spot or place still being added.
     tapNotes += 1
     tapNote = nil
@@ -660,6 +692,7 @@ final class AppModel: ObservableObject {
   /// Switches to `network`; `graphFile` is its graph where it was read already.
   func switchNetwork(_ network: IndexedNetworkType, graphFile: GraphFile? = nil) {
     guard !navigating else { return }
+    closeRoundTrips()
     storage.saveRoute(nil)
     remember(RouteHistory(before: []))
     self.network = network
@@ -675,6 +708,12 @@ final class AppModel: ObservableObject {
 
   /// Handles a tap on the map; `radiusMeters` is the touch target at the current zoom level.
   func tap(latitude: Double, longitude: Double, radiusMeters: Double, at point: CGPoint, place: MapPlace?) {
+    // A tap closes the round trips and adds nothing, see `map-planning` "Choosing a suggested round
+    // trip".
+    if roundTrips != nil {
+      closeRoundTrips()
+      return
+    }
     // A tap beside the choices closes them, see `map-planning` "Offer and dismiss".
     if offer != nil {
       offer = nil
@@ -859,6 +898,83 @@ final class AppModel: ObservableObject {
     change(edit: true) { $0.clear() }
   }
 
+  /// "Round trip" in the panel with only a start, see `map-planning` "Round trip from a length".
+  func openRoundTrips() {
+    guard !navigating, let session, session.waypoints.count == 1, !session.endFirst else { return }
+    // Closes the note and drops a spot or place still being added.
+    tapNotes += 1
+    tapNote = nil
+    addingAt = nil
+    offer = nil
+    roundTrips = RoundTripChoice(session: session)
+  }
+
+  /// Finds round trips of about `wantedMeters` off the main thread; a newer choice replaces it.
+  func chooseRoundTripLength(_ wantedMeters: Int) {
+    guard let session = roundTrips?.session else { return }
+    roundTripSearch?.cancel()
+    roundTrips?.wantedMeters = wantedMeters
+    roundTripSearch = Task {
+      let started = ContinuousClock.now
+      nonisolated(unsafe) let suggestions = await Task.detached {
+        session.suggestRoundTrips(wantedMeters: Int32(wantedMeters))
+      }.value
+      let took = ContinuousClock.now - started
+      planningLog.notice("\(suggestions.count) round trips of \(wantedMeters) m in \(took / .milliseconds(1)) ms")
+      guard !Task.isCancelled, let choice = roundTrips, choice.session === session else { return }
+      showRoundTrip(choice, FoundRoundTrips(wantedMeters: wantedMeters, suggestions: suggestions), at: 0)
+    }
+  }
+
+  /// The suggestion after or before the shown one, by `step`.
+  func stepRoundTrip(_ step: Int) {
+    guard let choice = roundTrips, let found = choice.found, found.suggestions.indices.contains(found.shown + step)
+    else { return }
+    showRoundTrip(choice, found, at: found.shown + step)
+  }
+
+  private func showRoundTrip(_ choice: RoundTripChoice, _ found: FoundRoundTrips, at position: Int) {
+    guard let loaded else { return }
+    var choice = choice
+    var found = found
+    found.shown = position
+    let prepared = found.suggestion.map { PreparedSession($0.session, geometry: loaded.geometry) }
+    found.description = prepared?.description as? RouteDescriptionComplete
+    found.layers = prepared.map { layers(for: $0, loaded) }
+    choice.found = found
+    roundTrips = choice
+    if prepared != nil { routesOpened += 1 }
+  }
+
+  /// The shown suggestion becomes the route, as one edit, see "Taking a suggested round trip".
+  func takeRoundTrip() {
+    guard let taken = roundTrips?.found?.suggestion?.session else { return }
+    change(edit: true) { _ in taken }
+    findWays()
+  }
+
+  func closeRoundTrips() {
+    roundTripSearch?.cancel()
+    if roundTrips != nil { roundTrips = nil }
+  }
+
+  /// The plan or its courses changed without an edit, e.g. after a data update: the suggestions are
+  /// found again from the same start, or drawn along the courses, or closed without that start.
+  private func refreshRoundTrips() {
+    guard let choice = roundTrips, let session, let loaded else { return }
+    if session === choice.session {
+      guard let suggestion = choice.found?.suggestion else { return }
+      roundTrips?.found?.layers = layers(for: PreparedSession(suggestion.session, geometry: loaded.geometry), loaded)
+    } else if session.waypoints.count != 1 || session.endFirst
+      || session.waypoints.first?.id != choice.session.waypoints.first?.id
+    {
+      closeRoundTrips()
+    } else {
+      roundTrips = RoundTripChoice(session: session)
+      if let wantedMeters = choice.wantedMeters { chooseRoundTripLength(wantedMeters) }
+    }
+  }
+
   func returnToStart() {
     change(edit: true) { $0.canReturnToStart ? $0.returnToStart() : nil }
   }
@@ -881,7 +997,10 @@ final class AppModel: ObservableObject {
       }.value
       // A network switch while preparing replaces the session; the change no longer applies.
       guard let prepared, session === current else { return }
-      if edit { remember(history.record(before: plannedSession ?? current, after: prepared.session)) }
+      if edit {
+        closeRoundTrips()
+        remember(history.record(before: plannedSession ?? current, after: prepared.session))
+      }
       // An edit makes the shown route the plan.
       plannedSession = nil
       storage.saveRoute(RouteSnapshot.companion.of(session: prepared.session))
@@ -897,23 +1016,26 @@ final class AppModel: ObservableObject {
   private func show(_ prepared: PreparedSession) {
     session = prepared.session
     routeDescription = prepared.description
-    if let loaded {
-      layers = MapLayers(
-        knots: loaded.knots,
-        connections: loaded.connections,
-        route: prepared.route,
-        routeKnots: prepared.routeKnots,
-        routeKnotList: prepared.routeKnotMarkers,
-        routePointWays: prepared.routePointWays,
-        refs: loaded.refs,
-        hasCourses: loaded.hasGeometry,
-        geometry: loaded.hasGeometry ? loaded.geometry : nil,
-        closeLine: prepared.closeLine,
-        network: prepared.session.network)
-    }
+    if let loaded { layers = layers(for: prepared, loaded) }
+    refreshRoundTrips()
     loadPathData()
     loadPlaceDetails()
     loadBaseMap()
+  }
+
+  private func layers(for prepared: PreparedSession, _ loaded: LoadedNetwork) -> MapLayers {
+    MapLayers(
+      knots: loaded.knots,
+      connections: loaded.connections,
+      route: prepared.route,
+      routeKnots: prepared.routeKnots,
+      routeKnotList: prepared.routeKnotMarkers,
+      routePointWays: prepared.routePointWays,
+      refs: loaded.refs,
+      hasCourses: loaded.hasGeometry,
+      geometry: loaded.hasGeometry ? loaded.geometry : nil,
+      closeLine: prepared.closeLine,
+      network: prepared.session.network)
   }
 
   /// Keeps the squares around the planned route on the device, see `network-sync` "Path data around

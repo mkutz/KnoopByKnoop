@@ -56,15 +56,15 @@ A taken suggestion SHALL become the planned route, a round trip like any other, 
 - **THEN** 02 is the only waypoint
 
 ### Requirement: No fitting round trip
-Where only a round trip of another length was found, the app SHALL say that it is the closest one to the wanted length. Where none was found, it SHALL say so and keep offering the lengths.
+Where only a round trip of another length was found, the app SHALL say that it is the closest one to the wanted length. Where none was found, it SHALL say that there is none of about the wanted length, as another length may have one, and keep offering the lengths.
 
 #### Scenario: Closest round trip shown
 - **WHEN** the user chooses 20 km and the closest round trip is 25 km
 - **THEN** the panel shows it with 25 km and says that it is the closest to 20 km
 
 #### Scenario: No round trip found
-- **WHEN** the user chooses a length and no round trip was found
-- **THEN** the panel says that there is no round trip from here, and the lengths can still be chosen
+- **WHEN** the user chooses 20 km and no round trip was found
+- **THEN** the panel says "No round trip of about 20 km from here.", and the lengths can still be chosen
 
 ## MODIFIED Requirements
 

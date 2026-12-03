@@ -190,6 +190,11 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
     searching = false
   }
   BackHandler(enabled = searching, onBack = closeSearch)
+  // See `map-planning` "Choosing a suggested round trip".
+  BackHandler(
+    enabled = state.roundTrips != null && !searching,
+    onBack = viewModel::closeRoundTrips,
+  )
   // No search while navigating, nor once Navigate was chosen, see "Planning tools close on
   // Navigate".
   LaunchedEffect(state.navigating, state.findingStart) {
@@ -326,7 +331,7 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
               onClose = closeSearch,
               modifier = Modifier.fillMaxHeight().windowInsetsPadding(WindowInsets.navigationBars),
             )
-          else
+          else {
             WaypointSheet(
               state,
               viewModel,
@@ -348,6 +353,11 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
               },
               onSearch = { searching = true },
             )
+            // Without the waypoints below it, the panel would be exactly as high as its smallest
+            // height. Material's sheet then has no place for that height and crashes, e.g. when the
+            // display size changes.
+            if (state.roundTrips != null) Spacer(Modifier.height(16.dp + navigationBar))
+          }
         },
       ) { padding ->
         mapArea(state, Modifier.fillMaxSize().padding(padding))
@@ -452,7 +462,9 @@ private fun MapArea(
 ) {
   // The map is shown right away; the network follows when it is loaded, see `map-planning`.
   val session = state.session
-  val layers = state.layers
+  // A suggested round trip is shown as the route will be, until it is taken or closed.
+  val suggestion = state.roundTrips?.found?.takeIf { it.layers != null }
+  val layers = suggestion?.layers ?: state.layers
   Box(modifier = modifier) {
     // The position once per tap, asking for location access first, see `map-planning` "Show my
     // position"; on the first start, asked right away.
@@ -498,7 +510,8 @@ private fun MapArea(
       layers = layers,
       // Without a saved place, the map shows the whole route if there is one.
       focus =
-        session?.let { (it.route?.summary as? RouteSummary.Complete)?.knots ?: it.waypoints }
+        suggestion?.suggestions?.get(suggestion.shown)?.knots
+          ?: session?.let { (it.route?.summary as? RouteSummary.Complete)?.knots ?: it.waypoints }
           ?: listOf(),
       // A tap on the map closes an open search rather than adding a knot, see `place-search`
       // "Search while typing".
@@ -541,6 +554,7 @@ private fun MapArea(
       onNearestShown = viewModel::nearestKnotsShown,
       shownKnot = state.shownKnot,
       routesOpened = state.routesOpened,
+      keepWhole = suggestion != null,
       detour = state.ferryDetour,
       detourBottomPadding = detourBottomPadding,
       topControlsBottom = topControlsBottom,
@@ -700,14 +714,17 @@ private fun WaypointSheet(
       // Measured for the sheet's smallest height while planning, see `PlannerScreen`.
       Column(modifier = Modifier.onSizeChanged { onSummaryHeight(it.height) }) {
         val description = state.description
+        val roundTrips = state.roundTrips
+        if (roundTrips != null) RoundTripPanel(roundTrips, viewModel)
         // Fewer than two waypoints, see `map-planning` "Panel before a route".
-        if (description == RouteDescription.Empty || description is RouteDescription.StartOnly)
+        else if (description == RouteDescription.Empty || description is RouteDescription.StartOnly)
           EmptyRoute(
             description as? RouteDescription.StartOnly,
             noKnotsInView = state.noKnotsInView,
             language = viewModel.textLanguage,
             onSearch = onSearch,
             onNearest = viewModel::showNearestKnots,
+            onRoundTrip = viewModel::openRoundTrips,
             onClear = viewModel::clear,
             onUndo = viewModel::undo.takeIf { state.canUndo },
           )
@@ -759,7 +776,7 @@ private fun WaypointSheet(
         if (description != RouteDescription.Empty && description !is RouteDescription.StartOnly)
           RouteActions(state, viewModel)
         // See `map-planning` "No path data".
-        if (session.hasStraightLines) {
+        if (session.hasStraightLines && roundTrips == null) {
           Text(
             stringResource(R.string.straight_ways),
             style = MaterialTheme.typography.bodySmall,
@@ -778,10 +795,11 @@ private fun WaypointSheet(
         onShowKnot,
         modifier = Modifier.weight(1f, fill = false),
       )
-    else
-    // Below the fixed header, the ferries and the waypoints scroll together, see `map-planning`
-    // "Long routes in the panel".
-    WaypointList(
+    // A suggestion can't be edited before it is taken.
+    else if (state.roundTrips == null)
+      // Below the fixed header, the ferries and the waypoints scroll together, see `map-planning`
+      // "Long routes in the panel".
+      WaypointList(
         session.waypoints,
         session.endFirst,
         session.canRemoveWaypoints,
@@ -1376,7 +1394,7 @@ private fun NavigationHeader(navigation: NavigationState, onStop: () -> Unit, sh
  * scrolls sideways.
  */
 @Composable
-private fun RouteKnots(description: RouteDescription.Complete) {
+internal fun RouteKnots(description: RouteDescription.Complete) {
   val ferryPositions = description.ferries.map { it.fromPosition }.toSet()
   Row(
     horizontalArrangement = Arrangement.spacedBy(4.dp),

@@ -66,6 +66,8 @@ fun EmptyRoute(
   language: com.knoopbyknoop.core.Language,
   onSearch: (() -> Unit)?,
   onNearest: () -> Unit,
+  /** "Round trip", with a start set, see `map-planning` "Round trip from a length". */
+  onRoundTrip: () -> Unit,
   onClear: () -> Unit,
   /** Undo, after an edit, also with no waypoint left, see `map-planning` "Undo route edits". */
   onUndo: (() -> Unit)?,
@@ -121,6 +123,12 @@ fun EmptyRoute(
     ) {
       if (onSearch != null)
         TonalAction(stringResource(R.string.search_a_place), R.drawable.ic_search, onSearch)
+      if (start != null)
+        TonalAction(
+          stringResource(R.string.round_trip),
+          R.drawable.ic_action_back_to_start,
+          onRoundTrip,
+        )
       when {
         waypoint != null ->
           TonalAction(stringResource(R.string.clear), R.drawable.ic_action_clear, onClear)

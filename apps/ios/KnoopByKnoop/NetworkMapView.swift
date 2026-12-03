@@ -145,6 +145,10 @@ struct NetworkMapView: UIViewRepresentable {
   /// Counts the routes opened from files; each is shown whole once, see `route-sharing` "Open a
   /// route file".
   var routesOpened = 0
+  /// Takes every tap on the map in place of `onTap`, also one zoomed out, unless `nil`.
+  var onAnyTap: (() -> Void)?
+  /// Whether the whole of `focus` stays in view when the sheet gets another height.
+  var keepWhole = false
   /// The way around a closed ferry while Navigate asks about it, shown with the ferry, see
   /// `knot-navigation` "Detour on the map".
   var detour: FerryDetour? = nil
@@ -294,6 +298,7 @@ struct NetworkMapView: UIViewRepresentable {
     context.coordinator.locateButton?.accessibilityLabel =
       String(localized: "My position", bundle: AppLanguage.bundle)
     context.coordinator.onTap = onTap
+    context.coordinator.onAnyTap = onAnyTap
     context.coordinator.showPlaces(places)
     context.coordinator.onLeave = onLeave
     context.coordinator.onMove = onMove
@@ -342,13 +347,14 @@ struct NetworkMapView: UIViewRepresentable {
     // Switched in place, the camera stays, see `map-planning` "Switching while the app is open".
     context.coordinator.reloadStyleIfAppearanceChanged(on: mapView)
     context.coordinator.show(graph: graph, layers: layers, focus: focus, on: mapView)
-    context.coordinator.fitToRoute(routesOpened)
+    context.coordinator.fitToRoute(routesOpened, above: keepWhole ? bottomInset : nil)
   }
 
   /// Keeps the style and what is shown, so updates only touch what changed.
   final class Coordinator: NSObject, MLNMapViewDelegate {
 
     var onTap: (Double, Double, Double, CGPoint, MapPlace?) -> Void = { _, _, _, _, _ in }
+    var onAnyTap: (() -> Void)?
     var onLeave: (CameraPlace) -> Void = { _ in }
     var onMove: (CameraPlace, GeoBounds?) -> Void = { _, _ in }
     var onOfferMoved: (CGPoint) -> Void = { _ in }
@@ -880,11 +886,17 @@ struct NetworkMapView: UIViewRepresentable {
 
     /// The last of `routesOpened` shown whole.
     private var routesFitted = 0
+    /// The inset a suggested round trip was shown whole above, `nil` without one.
+    private var fittedAbove: CGFloat?
 
-    /// Shows the whole route once per opened route file, as soon as the map shows the network.
-    func fitToRoute(_ request: Int) {
-      guard request != routesFitted, focus.count >= 2, shownGraph != nil else { return }
+    /// Shows the whole route once per opened route file, as soon as the map shows the network; a
+    /// suggested round trip again when the sheet it is shown `above` gets another height.
+    func fitToRoute(_ request: Int, above inset: CGFloat?) {
+      let sheetMoved = inset != nil && inset != fittedAbove
+      if inset == nil { fittedAbove = nil }
+      guard request != routesFitted || sheetMoved, focus.count >= 2, shownGraph != nil else { return }
       routesFitted = request
+      fittedAbove = inset
       hasPlace = true
       fit(to: focus, animated: true)
     }
@@ -900,6 +912,10 @@ struct NetworkMapView: UIViewRepresentable {
 
     @objc func tapped(_ recognizer: UITapGestureRecognizer) {
       guard let mapView else { return }
+      if let onAnyTap {
+        onAnyTap()
+        return
+      }
       let point = recognizer.location(in: mapView)
       if mapView.zoomLevel < knotMinimumZoom {
         // Zoomed out, knots are not shown: a tap on the route zooms to it.
@@ -1084,8 +1100,20 @@ struct NetworkMapView: UIViewRepresentable {
           latitude: coordinates.map(\.latitude).min()!, longitude: coordinates.map(\.longitude).min()!),
         ne: CLLocationCoordinate2D(
           latitude: coordinates.map(\.latitude).max()!, longitude: coordinates.map(\.longitude).max()!))
+      var padding = edgePadding(in: mapView)
+      // Above the sheet, which is taller with a suggested round trip, mostly at large text sizes.
+      if let fittedAbove {
+        // Right below the controls where a tall sheet leaves little of the map.
+        if mapView.bounds.height - fittedAbove - padding.top < 160 {
+          padding.top = mapView.safeAreaInsets.top + Coordinator.topControls
+        }
+        padding.bottom = max(padding.bottom, min(fittedAbove + 8, mapView.bounds.height - padding.top - 80))
+        // The map adds its content insets, the safe areas, to the padding.
+        padding.top = max(0, padding.top - mapView.contentInset.top)
+        padding.bottom = max(0, padding.bottom - mapView.contentInset.bottom)
+      }
       mapView.setVisibleCoordinateBounds(
-        bounds, edgePadding: edgePadding(in: mapView), animated: animated,
+        bounds, edgePadding: padding, animated: animated,
         completionHandler: nil)
     }
 

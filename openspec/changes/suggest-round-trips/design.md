@@ -26,7 +26,7 @@ On the Mac's JVM, a start took 1 to 6 ms in the median and at most 30 ms. In a s
 
 ## Decisions
 
-**Circles through the start.** For each of 8 headings, lay a circle through the start with its centre in that heading. Take the knots nearest to its three quarter points as turning knots, and join start, turning knots and start. Scale the radius by wanted / found length and try again, up to 6 times. Only turning knots reachable without a ferry count.
+**Circles through the start.** For each of 8 headings, lay a circle through the start with its centre in that heading. Take the knots nearest to its three quarter points as turning knots, and join start, turning knots and start. Scale the radius by wanted / found length and try again, up to 6 times. Only turning knots reachable without a ferry count. Turning knots farther than 0.75 × the wanted length by path are left out. Every different loop of all tries is kept for the ranking, not only the best per heading.
 - *Alternative: enumerate cycles in the graph.* Far too many at 60 km.
 - *Alternative: random walks.* Not repeatable, so harder to test.
 
@@ -40,10 +40,11 @@ On the Mac's JVM, a start took 1 to 6 ms in the median and at most 30 ms. In a s
 
 **Off the main thread.** The search runs on a background dispatcher, as the apps do for a tap's note, and a newer choice discards an older result.
 
-**Looks.** Mockups for both platforms, with real loops around Siegburg: https://claude.ai/artifact/W6UHQKugEkNKMxjckxzrtj. Not yet settled with the maintainer. The lengths stay visible above a suggestion, so another one is one tap away. Android uses filter chips for the lengths, iOS a segmented control or buttons in the sheet, as suits each platform. The suggestion uses the route's own line on the map, and the panel its normal distance, time and knots.
+**Looks.** Mockups for both platforms, with real loops around Siegburg: https://claude.ai/artifact/W6UHQKugEkNKMxjckxzrtj. The maintainer tested the iOS build on the iPhone and the Mac and wants it released (3 December 2026). The lengths stay visible above a suggestion, so another one is one tap away. Android uses filter chips for the lengths, iOS a segmented control or buttons in the sheet, as suits each platform. The suggestion uses the route's own line on the map, and the panel its normal distance, time and knots.
 
 ## Risks / Trade-offs
 
+- [Where the network is coarse, the closest loop can be far off, e.g. 87 km for 60 km at 89 in Herne] → offered as the closest; judge with testers.
 - [Two connections can share a stretch of road near a knot, so a loop may ride more twice than counted] → accepted for now. Judge it on real rides. Detecting it needs the courses.
 - [Phones are slower than the Mac] → measure on the Pixel and the iPhone (task 4.2). If it is over a second, try fewer headings or iterations.
 - [Short lengths often miss, mostly hiking 5 km] → the closest loop is offered and named as such.
