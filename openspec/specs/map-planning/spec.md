@@ -443,15 +443,15 @@ The map SHALL extend behind the system's status bar and navigation bar, while th
 - **THEN** the compass is below the search field, and the clock and the status icons, the battery among them, are not covered
 
 ### Requirement: Clear actions in the planner panel
-Navigate SHALL be the most prominent action, filled, with the navigation arrow and without a label: a round icon button in the planner panel's header on iOS, and on Android in portrait a Material floating action button, a rounded square of 56 dp, at the panel's top right edge, moving with the panel. In landscape it SHALL be a round icon button at the end of the side panel's header on both. While navigating, Stop SHALL take Navigate's place, shape and size, filled red with the stop icon: in the header on iOS and in landscape, and as the floating action button on Android in portrait, where the header then shows no Stop. Stop SHALL have the same size in every app language, and SHALL be announced as "Stop" to screen readers and show its name on a long press on Android. Back to start, with an icon and its label, Share, Clear and Undo, as icon buttons, SHALL be shown in one row in the panel below the route's knots, each only when available, with the download symbols at the row's end (see `network-sync` "Base map ready for the ride"); there SHALL be no "More actions" menu. Where the row does not fit, Back to start SHALL show its icon only, still named "Back to start" to screen readers and on a long press on Android. The header SHALL stay one row on phones 360 dp wide. Icon buttons SHALL be announced by name to screen readers. In light and in dark appearance, the labels of all these actions SHALL have a contrast of at least 4.5:1, and their icons at least 3:1, against what they are shown on.
+Navigate SHALL be the most prominent action, filled, with the navigation arrow and without a label, at the panel's top right edge over the map, below the map's buttons and moving with the panel: on iOS a round button of 56 pt, and on Android in portrait a Material floating action button, a rounded square of 56 dp. In landscape on Android it SHALL be a round icon button at the end of the side panel's header. While navigating, Stop SHALL take Navigate's place, shape and size, filled red with the stop icon. Where Stop is not in the header, the header row SHALL have the panel's whole width, so the next knot sits in its middle (see `knot-navigation` "Number to follow"). Stop SHALL have the same size in every app language, and SHALL be announced as "Stop" to screen readers and show its name on a long press on Android. Back to start, with an icon and its label, Share, Clear and Undo, as icon buttons, SHALL be shown in one row in the panel below the route's knots, each only when available, with the download symbols at the row's end (see `network-sync` "Base map ready for the ride"); there SHALL be no "More actions" menu. Where the row does not fit, Back to start SHALL show its icon only, still named "Back to start" to screen readers and on a long press on Android. The header SHALL stay one row on phones 360 dp wide. Icon buttons SHALL be announced by name to screen readers. In light and in dark appearance, the labels of all these actions SHALL have a contrast of at least 4.5:1, and their icons at least 3:1, against what they are shown on.
 
 #### Scenario: Navigate stands out
 - **WHEN** a complete route is planned
-- **THEN** Navigate shows as a filled button with the navigation arrow, without a label: round next to the distance on iOS, and on Android a floating action button, a rounded square, at the panel's top right; below the knots, the panel shows Back to start with its label, if the route is not a round trip yet, then Share, Clear and, after an edit, Undo as icon buttons, and the download symbols at the end, in one row, also 360 dp wide
+- **THEN** Navigate shows as a filled button with the navigation arrow, without a label, at the panel's top right edge over the map: round on iOS, and on Android a floating action button, a rounded square; below the knots, the panel shows Back to start with its label, if the route is not a round trip yet, then Share, Clear and, after an edit, Undo as icon buttons, and the download symbols at the end, in one row, also 360 dp wide
 
 #### Scenario: Stop stands out
 - **WHEN** the rider is navigating
-- **THEN** Stop shows as a filled red button with the stop icon, without a label, in Navigate's place: round at the end of the header on iOS, and on Android the floating action button at the panel's top right edge, in Navigate's shape and size, while the header row shows no Stop
+- **THEN** Stop shows as a filled red button with the stop icon, without a label, at the panel's top right edge over the map: round on iOS, and on Android the floating action button in Navigate's shape and size, while the header row shows no Stop
 
 #### Scenario: Stop in every language
 - **WHEN** the rider navigates with the app in English and then in German
@@ -479,7 +479,7 @@ Navigate SHALL be the most prominent action, filled, with the navigation arrow a
 
 #### Scenario: Navigate in landscape
 - **WHEN** a complete route is planned in landscape
-- **THEN** Navigate is the round icon button at the end of the side panel's header, on Android and iOS
+- **THEN** Navigate is the round icon button at the end of the side panel's header on Android, and over the map at the side panel's edge on iOS
 
 #### Scenario: Back to start on a narrow phone
 - **WHEN** a complete cycling route that is not a round trip is planned on a phone 360 dp wide, after an edit
@@ -487,7 +487,7 @@ Navigate SHALL be the most prominent action, filled, with the navigation arrow a
 
 #### Scenario: Stop in landscape on Android
 - **WHEN** the rider is navigating on Android in landscape
-- **THEN** Stop is the round red icon button at the end of the side panel's header, as on iOS
+- **THEN** Stop is the round red icon button at the end of the side panel's header
 
 ### Requirement: Light and dark appearance
 The app SHALL follow the appearance chosen in the info sheet, by default the system's light or dark appearance: the base map, the planner panel and the controls over the map SHALL all be light or all be dark. The dark base map SHALL show the same details as the light one, with water in blue and paths and roads visible against the land. Switching the appearance while the app is open SHALL switch the app without moving the map or changing the route, and without interrupting navigation. On Android, an appearance chosen in the info sheet SHALL reach the base map when the sheet closes, so the sheet's own switch stays smooth. The knots, the route and the highlighted knots SHALL stay distinguishable on the dark map.
@@ -1348,8 +1348,15 @@ The card of a tapped highlighted place with opening hours in its place details S
 - **THEN** it reads the status followed by the tagged hours
 
 ### Requirement: Changing what a tapped knot became
-After a tapped knot, a tapped spot or a place was added to an existing route, the app SHALL show a short note: one line saying what it became, three buttons in the fixed order start, stop and end, each previewing that role with badges; it SHALL have no Undo of its own, as Undo in the panel takes the tap back (see "Undo route edits"). The button of the role it got SHALL show as selected and inactive. The buttons SHALL act as "Start here", "Add stop here" and "End here" do. A choice SHALL keep the note open with the chosen role selected, so a mistap can be put right, and start its 6 seconds again; Undo in the panel SHALL close it. The note SHALL go away after 6 seconds, with the next tap, or at once when the user chooses Navigate, since planning tools are not needed while the route is ridden, but not by itself while a screen reader is on.
+After a tapped knot, a tapped spot or a place was added to an existing route, the app SHALL show a short note: one line saying what it became, three buttons in the fixed order start, stop and end, each previewing that role with badges; it SHALL have no Undo of its own, as Undo in the panel takes the tap back (see "Undo route edits"). The note SHALL show on the map just below the tapped knot, spot or place and follow it while the map moves, kept between the controls at the top and the panel, and left of the map's buttons, so Navigate, Stop and Recenter stay free. The button of the role it got SHALL show as selected and inactive. The buttons SHALL act as "Start here", "Add stop here" and "End here" do. A choice SHALL keep the note open with the chosen role selected, so a mistap can be put right, and start its 6 seconds again; Undo in the panel SHALL close it. The note SHALL go away after 6 seconds, with the next tap, or at once when the user chooses Navigate, since planning tools are not needed while the route is ridden, but not by itself while a screen reader is on.
 
+#### Scenario: Note below the tapped knot
+- **WHEN** the user taps 27 next to the map's buttons and it is added to the route
+- **THEN** the note shows just below 27, left of the map's buttons, and Navigate stays free and can be tapped
+
+#### Scenario: Note follows the knot
+- **WHEN** the note for 27 shows and the user moves the map
+- **THEN** the note moves with 27
 #### Scenario: Note after a tap
 - **WHEN** a route 12 → 14 → 15 exists and the user taps 27, which becomes a stop between 14 and 15
 - **THEN** the note says "27 added as a stop" and shows the buttons 27 before 12 for the start, 14, 27 and 15 for the stop, selected, and 15 before 27 for the end, and no Undo of its own
