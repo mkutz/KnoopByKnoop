@@ -419,7 +419,7 @@ Navigating with the screen off SHALL use at most 5 % of the battery per hour, me
 - **THEN** the battery level drops by at most 5 percentage points
 
 ### Requirement: Following the rider
-While navigating with the app open, the map SHALL follow the rider, keeping their position in view as they ride, until the user moves or zooms the map. Then the map SHALL stay where the user put it and a recenter button SHALL appear, which brings the map back to the rider at the zoom for what lies ahead (see "Zoom while following") and follows them again. The map SHALL NOT return to the rider on its own. While following, on the route and off it, the base map's labels and icons SHALL stay steady.
+While navigating with the app open, the map SHALL follow the rider, keeping their position in view as they ride, until the user moves or zooms the map. Then the map SHALL stay where the user put it and a recenter button SHALL appear, which brings the map back to the rider at the zoom for what lies ahead (see "Zoom while following") and follows them again. The map SHALL NOT return to the rider on its own. While following, on the route and off it, the base map's labels and icons SHALL stay steady. While following in portrait, the rider and what the map shows with them SHALL be in the part of the map the panel leaves free, between the controls at the top and the panel, whatever height the rider dragged the panel to; when the panel comes to rest at another height, the map SHALL move once, evenly, to keep them there.
 
 #### Scenario: Riding with the map following
 - **WHEN** the rider rides along the route and has not touched the map since navigation started
@@ -456,6 +456,26 @@ While navigating with the app open, the map SHALL follow the rider, keeping thei
 #### Scenario: Steady base map off route
 - **WHEN** the map follows a rider who is off route or on the way to the first knot, showing them and the end of the line
 - **THEN** the icons and street names stay shown while they are in view, as while following along the route
+
+#### Scenario: Panel dragged up while following
+- **WHEN** the map follows the rider and they drag the panel up to half the screen in portrait
+- **THEN** once the panel rests, the map moves so their position is in the middle of the map above the panel, and it stays there as they ride on
+
+#### Scenario: Panel dragged down again
+- **WHEN** the panel is at half the screen while following and the rider drags it down to the height of the number to follow and the strip
+- **THEN** the map moves so their position is in the middle of the map above the lower panel
+
+#### Scenario: Next knot above a high panel
+- **WHEN** the panel is at half the screen while following and the rider comes within 200 m of the next knot
+- **THEN** the map shows the rider and the knot together above the panel, as described in "Zoom at a knot"
+
+#### Scenario: Off route above a high panel
+- **WHEN** the panel is at half the screen while the rider is off route and the map follows them
+- **THEN** the rider and the end of the line to the route are both above the panel
+
+#### Scenario: Panel dragged after looking around
+- **WHEN** the rider moved the map by hand and then drags the panel up
+- **THEN** the map stays where they put it
 
 ### Requirement: Riding direction on the map
 While navigating, the rider's position SHALL be shown as an arrow pointing in the direction they are riding, taken from their most recent movement on the ridden track, not from the compass, while the map stays north-up. When the rider has not moved recently, the position SHALL be shown as a dot without a direction. The arrow SHALL be about 44 points long and the dot about 30 points across with its outline, so the position stands out at a glance.
