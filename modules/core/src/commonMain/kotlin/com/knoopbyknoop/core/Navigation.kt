@@ -463,14 +463,21 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         spoken = texts.guidance(next, guided?.description ?: way),
       )
     }
-    val distance = progress(fix, guidedWay).nextKnotDistance
+    val progress = progress(fix, guidedWay)
+    val distance = progress.nextKnotDistance
+    val time = progress.nextKnotTime
     val after = knots.getOrNull(nextIndex + 1)?.let { spotAt(nextIndex + 1) }
     val display = display
     return when {
       wrongWay ->
         HeaderRow.WrongWay(badge(nextIndex), distance, "${texts.wrongWayNext(next)}, $distance")
       after == null || arrived ->
-        HeaderRow.End(badge(nextIndex), distance, "${texts.isTheEnd(next)}, $distance")
+        HeaderRow.End(
+          badge(nextIndex),
+          distance,
+          "${texts.isTheEnd(next)}, $distance, ${texts.about(time)}",
+          time,
+        )
       // A route point has no signs to follow, so it is shown as before the reminder.
       display.close && next.role == null && after.role == null -> {
         val turn = turnAt(nextIndex)
@@ -488,7 +495,8 @@ class Navigation private constructor(private val setup: RideSetup, private val s
           badge(nextIndex),
           distance,
           badge(nextIndex + 1, sign = true),
-          texts.nextAt(next, distance, after),
+          texts.nextAt(next, distance, time),
+          time,
         )
     }
   }

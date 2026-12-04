@@ -131,7 +131,18 @@ final class AppModel: ObservableObject {
   @Published private(set) var loading = false
   /// What the last tapped knot became, while the note about it shows, see `map-planning` "Changing
   /// what a tapped knot became".
-  @Published private(set) var tapNote: TapNote?
+  @Published private(set) var tapNote: TapNote? {
+    didSet { if tapNote?.options.knot.id != oldValue?.options.knot.id { tapNotePoint = nil } }
+  }
+  /// Where the tap note's knot is on the screen, so the note shows below it, see `map-planning`
+  /// "Changing what a tapped knot became"; `nil` until the map has told.
+  @Published private(set) var tapNotePoint: CGPoint?
+
+  /// Keeps the tap note below its knot while the map moves.
+  func tapNoteMoved(to point: CGPoint) {
+    guard tapNote != nil, tapNotePoint != point else { return }
+    tapNotePoint = point
+  }
   private var tapNotes = 0
   /// Whether there is an edit to take back, see `map-planning` "Undo route edits".
   @Published private(set) var canUndo = false

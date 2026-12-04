@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- While navigating, the next knot now stays in the middle of the header, with the distance on its left and the estimated time below it. The knot after next shows only once you are close, on its sign plate; the progress strip still shows the whole route, in both apps
+
 ## 1.2.0
 
 - With only a start set, "Round trip" in the panel suggests up to three round trips of about 20, 30, 40 or 60 km by bike, or 5, 10, 15 or 20 km on foot. They are found on the phone, also without a connection, and the one you take can be changed like any other route, in both apps

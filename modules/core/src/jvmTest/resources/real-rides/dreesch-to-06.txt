@@ -477,7 +477,7 @@
 476 50.84017,7.20294 ±5 | LIVE | At 06 follow 02, 60 m | 60 m to 06
 477 50.84022,7.20282 ±5 | LIVE | At 06 follow 02, 50 m | 50 m to 06
 478 50.84026,7.20270 ±5 | LIVE | At 06 follow 02, 40 m | 40 m to 06
-479 50.84031,7.20257 ±5 | NEXT Next 02, then 28 | LIVE | Next 02, 7.7 km, then 28 | 7.7 km to 02
-480 50.84035,7.20245 ±5 | LIVE | Next 02, 7.7 km, then 28 | 7.7 km to 02
-481 50.84040,7.20233 ±5 | LIVE | Next 02, 7.7 km, then 28 | 7.7 km to 02
-482 50.84045,7.20221 ±5 | LIVE | Next 02, 7.7 km, then 28 | 7.7 km to 02
+479 50.84031,7.20257 ±5 | NEXT Next 02, then 28 | LIVE | Next 02, 7.7 km, about 29 min | 7.7 km to 02
+480 50.84035,7.20245 ±5 | LIVE | Next 02, 7.7 km, about 29 min | 7.7 km to 02
+481 50.84040,7.20233 ±5 | LIVE | Next 02, 7.7 km, about 29 min | 7.7 km to 02
+482 50.84045,7.20221 ±5 | LIVE | Next 02, 7.7 km, about 29 min | 7.7 km to 02

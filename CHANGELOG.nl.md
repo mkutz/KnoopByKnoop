@@ -2,6 +2,10 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
+## Unreleased
+
+- Tijdens het navigeren blijft het volgende knooppunt nu in het midden van de kopregel, met links de afstand en daaronder de geschatte tijd. Het knooppunt daarna verschijnt pas dichtbij, op zijn bordje; de voortgangsbalk toont nog steeds de hele route, in beide apps
+
 ## 1.2.0
 
 - Met alleen een start stelt „Rondrit” in het paneel tot drie rondritten voor van ongeveer 20, 30, 40 of 60 km op de fiets, of 5, 10, 15 of 20 km te voet. Ze worden op de telefoon gevonden, ook zonder verbinding, en de gekozen rondrit is aan te passen zoals elke andere route, in beide apps

@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
+## Unreleased
+
+- Beim Navigieren bleibt der nächste Knoten jetzt in der Mitte der Kopfzeile, links davon die Entfernung und darunter die geschätzte Zeit. Den übernächsten Knoten zeigt sie erst in der Nähe, auf seinem Schild; die Fortschrittsleiste zeigt weiter die ganze Route, in beiden Apps
+
 ## 1.2.0
 
 - Ist nur ein Start gesetzt, schlägt „Rundtour“ im Panel bis zu drei Rundtouren von etwa 20, 30, 40 oder 60 km mit dem Rad oder 5, 10, 15 oder 20 km zu Fuß vor. Sie werden auf dem Telefon gefunden, auch ohne Verbindung, und die gewählte lässt sich ändern wie jede andere Route, in beiden Apps

@@ -1,52 +1,52 @@
-0 50.76328,7.11162 ±5 | NEXT Next 83, then 15 | LIVE | Next 83, 809 m, then 15 | 819 m to 83
-1 50.76335,7.11152 ±5 | LIVE | Next 83, 799 m, then 15 | 819 m to 83
-2 50.76342,7.11143 ±5 | LIVE | Next 83, 789 m, then 15 | 819 m to 83
-3 50.76348,7.11133 ±5 | LIVE | Next 83, 779 m, then 15 | 819 m to 83
-4 50.76355,7.11123 ±5 | LIVE | Next 83, 768 m, then 15 | 819 m to 83
-5 50.76362,7.11113 ±5 | LIVE | Next 83, 758 m, then 15 | 819 m to 83
-6 50.76368,7.11103 ±5 | LIVE | Next 83, 748 m, then 15 | 819 m to 83
-7 50.76375,7.11093 ±5 | LIVE | Next 83, 738 m, then 15 | 819 m to 83
-8 50.76381,7.11083 ±5 | LIVE | Next 83, 728 m, then 15 | 819 m to 83
-9 50.76388,7.11073 ±5 | LIVE | Next 83, 718 m, then 15 | 718 m to 83
-10 50.76394,7.11063 ±5 | LIVE | Next 83, 708 m, then 15 | 718 m to 83
-11 50.76401,7.11053 ±5 | LIVE | Next 83, 698 m, then 15 | 718 m to 83
-12 50.76407,7.11043 ±5 | LIVE | Next 83, 688 m, then 15 | 718 m to 83
-13 50.76414,7.11033 ±5 | LIVE | Next 83, 677 m, then 15 | 718 m to 83
-14 50.76420,7.11023 ±5 | LIVE | Next 83, 667 m, then 15 | 718 m to 83
-15 50.76427,7.11013 ±5 | LIVE | Next 83, 657 m, then 15 | 718 m to 83
-16 50.76434,7.11003 ±5 | LIVE | Next 83, 647 m, then 15 | 718 m to 83
-17 50.76440,7.10993 ±5 | LIVE | Next 83, 637 m, then 15 | 718 m to 83
-18 50.76447,7.10984 ±5 | LIVE | Next 83, 627 m, then 15 | 718 m to 83
-19 50.76453,7.10973 ±5 | LIVE | Next 83, 617 m, then 15 | 617 m to 83
-20 50.76459,7.10963 ±5 | LIVE | Next 83, 607 m, then 15 | 617 m to 83
-21 50.76465,7.10952 ±5 | LIVE | Next 83, 597 m, then 15 | 617 m to 83
-22 50.76471,7.10942 ±5 | LIVE | Next 83, 586 m, then 15 | 617 m to 83
-23 50.76478,7.10931 ±5 | LIVE | Next 83, 576 m, then 15 | 617 m to 83
-24 50.76484,7.10920 ±5 | LIVE | Next 83, 566 m, then 15 | 617 m to 83
-25 50.76490,7.10910 ±5 | LIVE | Next 83, 556 m, then 15 | 617 m to 83
-26 50.76496,7.10899 ±5 | LIVE | Next 83, 546 m, then 15 | 617 m to 83
-27 50.76502,7.10889 ±5 | LIVE | Next 83, 536 m, then 15 | 617 m to 83
-28 50.76508,7.10878 ±5 | LIVE | Next 83, 526 m, then 15 | 617 m to 83
-29 50.76515,7.10868 ±5 | LIVE | Next 83, 516 m, then 15 | 516 m to 83
-30 50.76521,7.10857 ±5 | LIVE | Next 83, 506 m, then 15 | 516 m to 83
-31 50.76527,7.10846 ±5 | LIVE | Next 83, 495 m, then 15 | 516 m to 83
-32 50.76533,7.10836 ±5 | LIVE | Next 83, 485 m, then 15 | 516 m to 83
-33 50.76539,7.10825 ±5 | LIVE | Next 83, 475 m, then 15 | 516 m to 83
-34 50.76545,7.10815 ±5 | LIVE | Next 83, 465 m, then 15 | 516 m to 83
-35 50.76551,7.10804 ±5 | LIVE | Next 83, 455 m, then 15 | 516 m to 83
-36 50.76558,7.10793 ±5 | LIVE | Next 83, 445 m, then 15 | 516 m to 83
-37 50.76563,7.10782 ±5 | LIVE | Next 83, 435 m, then 15 | 516 m to 83
-38 50.76569,7.10771 ±5 | LIVE | Next 83, 425 m, then 15 | 516 m to 83
-39 50.76574,7.10760 ±5 | LIVE | Next 83, 415 m, then 15 | 415 m to 83
-40 50.76580,7.10748 ±5 | LIVE | Next 83, 404 m, then 15 | 415 m to 83
-41 50.76586,7.10737 ±5 | LIVE | Next 83, 394 m, then 15 | 415 m to 83
-42 50.76591,7.10726 ±5 | LIVE | Next 83, 384 m, then 15 | 415 m to 83
-43 50.76597,7.10714 ±5 | LIVE | Next 83, 374 m, then 15 | 415 m to 83
-44 50.76602,7.10703 ±5 | LIVE | Next 83, 364 m, then 15 | 415 m to 83
-45 50.76608,7.10691 ±5 | LIVE | Next 83, 354 m, then 15 | 415 m to 83
-46 50.76613,7.10680 ±5 | LIVE | Next 83, 344 m, then 15 | 415 m to 83
-47 50.76619,7.10669 ±5 | LIVE | Next 83, 334 m, then 15 | 415 m to 83
-48 50.76624,7.10657 ±5 | LIVE | Next 83, 324 m, then 15 | 415 m to 83
+0 50.76328,7.11162 ±5 | NEXT Next 83, then 15 | LIVE | Next 83, 809 m, about 3 min | 819 m to 83
+1 50.76335,7.11152 ±5 | LIVE | Next 83, 799 m, about 3 min | 819 m to 83
+2 50.76342,7.11143 ±5 | LIVE | Next 83, 789 m, about 3 min | 819 m to 83
+3 50.76348,7.11133 ±5 | LIVE | Next 83, 779 m, about 3 min | 819 m to 83
+4 50.76355,7.11123 ±5 | LIVE | Next 83, 768 m, about 3 min | 819 m to 83
+5 50.76362,7.11113 ±5 | LIVE | Next 83, 758 m, about 3 min | 819 m to 83
+6 50.76368,7.11103 ±5 | LIVE | Next 83, 748 m, about 3 min | 819 m to 83
+7 50.76375,7.11093 ±5 | LIVE | Next 83, 738 m, about 3 min | 819 m to 83
+8 50.76381,7.11083 ±5 | LIVE | Next 83, 728 m, about 3 min | 819 m to 83
+9 50.76388,7.11073 ±5 | LIVE | Next 83, 718 m, about 3 min | 718 m to 83
+10 50.76394,7.11063 ±5 | LIVE | Next 83, 708 m, about 3 min | 718 m to 83
+11 50.76401,7.11053 ±5 | LIVE | Next 83, 698 m, about 3 min | 718 m to 83
+12 50.76407,7.11043 ±5 | LIVE | Next 83, 688 m, about 3 min | 718 m to 83
+13 50.76414,7.11033 ±5 | LIVE | Next 83, 677 m, about 3 min | 718 m to 83
+14 50.76420,7.11023 ±5 | LIVE | Next 83, 667 m, about 3 min | 718 m to 83
+15 50.76427,7.11013 ±5 | LIVE | Next 83, 657 m, about 2 min | 718 m to 83
+16 50.76434,7.11003 ±5 | LIVE | Next 83, 647 m, about 2 min | 718 m to 83
+17 50.76440,7.10993 ±5 | LIVE | Next 83, 637 m, about 2 min | 718 m to 83
+18 50.76447,7.10984 ±5 | LIVE | Next 83, 627 m, about 2 min | 718 m to 83
+19 50.76453,7.10973 ±5 | LIVE | Next 83, 617 m, about 2 min | 617 m to 83
+20 50.76459,7.10963 ±5 | LIVE | Next 83, 607 m, about 2 min | 617 m to 83
+21 50.76465,7.10952 ±5 | LIVE | Next 83, 597 m, about 2 min | 617 m to 83
+22 50.76471,7.10942 ±5 | LIVE | Next 83, 586 m, about 2 min | 617 m to 83
+23 50.76478,7.10931 ±5 | LIVE | Next 83, 576 m, about 2 min | 617 m to 83
+24 50.76484,7.10920 ±5 | LIVE | Next 83, 566 m, about 2 min | 617 m to 83
+25 50.76490,7.10910 ±5 | LIVE | Next 83, 556 m, about 2 min | 617 m to 83
+26 50.76496,7.10899 ±5 | LIVE | Next 83, 546 m, about 2 min | 617 m to 83
+27 50.76502,7.10889 ±5 | LIVE | Next 83, 536 m, about 2 min | 617 m to 83
+28 50.76508,7.10878 ±5 | LIVE | Next 83, 526 m, about 2 min | 617 m to 83
+29 50.76515,7.10868 ±5 | LIVE | Next 83, 516 m, about 2 min | 516 m to 83
+30 50.76521,7.10857 ±5 | LIVE | Next 83, 506 m, about 2 min | 516 m to 83
+31 50.76527,7.10846 ±5 | LIVE | Next 83, 495 m, about 2 min | 516 m to 83
+32 50.76533,7.10836 ±5 | LIVE | Next 83, 485 m, about 2 min | 516 m to 83
+33 50.76539,7.10825 ±5 | LIVE | Next 83, 475 m, about 2 min | 516 m to 83
+34 50.76545,7.10815 ±5 | LIVE | Next 83, 465 m, about 2 min | 516 m to 83
+35 50.76551,7.10804 ±5 | LIVE | Next 83, 455 m, about 2 min | 516 m to 83
+36 50.76558,7.10793 ±5 | LIVE | Next 83, 445 m, about 2 min | 516 m to 83
+37 50.76563,7.10782 ±5 | LIVE | Next 83, 435 m, about 2 min | 516 m to 83
+38 50.76569,7.10771 ±5 | LIVE | Next 83, 425 m, about 2 min | 516 m to 83
+39 50.76574,7.10760 ±5 | LIVE | Next 83, 415 m, about 2 min | 415 m to 83
+40 50.76580,7.10748 ±5 | LIVE | Next 83, 404 m, about 2 min | 415 m to 83
+41 50.76586,7.10737 ±5 | LIVE | Next 83, 394 m, about 1 min | 415 m to 83
+42 50.76591,7.10726 ±5 | LIVE | Next 83, 384 m, about 1 min | 415 m to 83
+43 50.76597,7.10714 ±5 | LIVE | Next 83, 374 m, about 1 min | 415 m to 83
+44 50.76602,7.10703 ±5 | LIVE | Next 83, 364 m, about 1 min | 415 m to 83
+45 50.76608,7.10691 ±5 | LIVE | Next 83, 354 m, about 1 min | 415 m to 83
+46 50.76613,7.10680 ±5 | LIVE | Next 83, 344 m, about 1 min | 415 m to 83
+47 50.76619,7.10669 ±5 | LIVE | Next 83, 334 m, about 1 min | 415 m to 83
+48 50.76624,7.10657 ±5 | LIVE | Next 83, 324 m, about 1 min | 415 m to 83
 49 50.76630,7.10646 ±5 | REMINDER 83 ahead, then 15 | LIVE | At 83 follow 15 sharply to the left, 313 m | 313 m to 83
 50 50.76636,7.10635 ±5 | LIVE | At 83 follow 15 sharply to the left, 303 m | 313 m to 83
 51 50.76641,7.10623 ±5 | LIVE | At 83 follow 15 sharply to the left, 293 m | 313 m to 83
@@ -76,36 +76,36 @@
 75 50.76749,7.10413 ±5 | LIVE | At 83 follow 15 sharply to the left, 51 m | 111 m to 83
 76 50.76746,7.10426 ±5 | LIVE | At 83 follow 15 sharply to the left, 40 m | 111 m to 83
 77 50.76742,7.10439 ±5 | LIVE | At 83 follow 15 sharply to the left, 30 m | 111 m to 83
-78 50.76739,7.10453 ±5 | NEXT Next 15 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-79 50.76741,7.10458 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-80 50.76749,7.10452 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-81 50.76754,7.10440 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-82 50.76759,7.10428 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-83 50.76764,7.10416 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-84 50.76769,7.10404 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-85 50.76775,7.10394 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-86 50.76782,7.10385 ±5 | LIVE | 15 is the end, 2.8 km | 2.8 km to the end
-87 50.76788,7.10375 ±5 | LIVE | 15 is the end, 2.7 km | 2.8 km to the end
-88 50.76795,7.10365 ±5 | LIVE | 15 is the end, 2.7 km | 2.8 km to the end
-89 50.76801,7.10355 ±5 | LIVE | 15 is the end, 2.7 km | 2.8 km to the end
-90 50.76808,7.10346 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-91 50.76814,7.10336 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-92 50.76821,7.10326 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-93 50.76827,7.10316 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-94 50.76834,7.10307 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-95 50.76841,7.10297 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-96 50.76847,7.10287 ±5 | LIVE | 15 is the end, 2.7 km | 2.7 km to the end
-97 50.76854,7.10277 ±5 | LIVE | 15 is the end, 2.6 km | 2.7 km to the end
-98 50.76860,7.10267 ±5 | LIVE | 15 is the end, 2.6 km | 2.7 km to the end
-99 50.76866,7.10257 ±5 | LIVE | 15 is the end, 2.6 km | 2.7 km to the end
-100 50.76873,7.10247 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-101 50.76879,7.10237 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-102 50.76885,7.10227 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-103 50.76891,7.10216 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-104 50.76898,7.10206 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-105 50.76904,7.10196 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-106 50.76910,7.10186 ±5 | LIVE | 15 is the end, 2.6 km | 2.6 km to the end
-107 50.76916,7.10175 ±5 | LIVE | 15 is the end, 2.5 km | 2.6 km to the end
-108 50.76923,7.10165 ±5 | LIVE | 15 is the end, 2.5 km | 2.6 km to the end
-109 50.76929,7.10155 ±5 | LIVE | 15 is the end, 2.5 km | 2.6 km to the end
-110 50.76935,7.10145 ±5 | LIVE | 15 is the end, 2.5 km | 2.5 km to the end
+78 50.76739,7.10453 ±5 | NEXT Next 15 | LIVE | 15 is the end, 2.8 km, about 11 min | 2.8 km to the end
+79 50.76741,7.10458 ±5 | LIVE | 15 is the end, 2.8 km, about 11 min | 2.8 km to the end
+80 50.76749,7.10452 ±5 | LIVE | 15 is the end, 2.8 km, about 11 min | 2.8 km to the end
+81 50.76754,7.10440 ±5 | LIVE | 15 is the end, 2.8 km, about 11 min | 2.8 km to the end
+82 50.76759,7.10428 ±5 | LIVE | 15 is the end, 2.8 km, about 10 min | 2.8 km to the end
+83 50.76764,7.10416 ±5 | LIVE | 15 is the end, 2.8 km, about 10 min | 2.8 km to the end
+84 50.76769,7.10404 ±5 | LIVE | 15 is the end, 2.8 km, about 10 min | 2.8 km to the end
+85 50.76775,7.10394 ±5 | LIVE | 15 is the end, 2.8 km, about 10 min | 2.8 km to the end
+86 50.76782,7.10385 ±5 | LIVE | 15 is the end, 2.8 km, about 10 min | 2.8 km to the end
+87 50.76788,7.10375 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.8 km to the end
+88 50.76795,7.10365 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.8 km to the end
+89 50.76801,7.10355 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.8 km to the end
+90 50.76808,7.10346 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+91 50.76814,7.10336 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+92 50.76821,7.10326 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+93 50.76827,7.10316 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+94 50.76834,7.10307 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+95 50.76841,7.10297 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+96 50.76847,7.10287 ±5 | LIVE | 15 is the end, 2.7 km, about 10 min | 2.7 km to the end
+97 50.76854,7.10277 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.7 km to the end
+98 50.76860,7.10267 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.7 km to the end
+99 50.76866,7.10257 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.7 km to the end
+100 50.76873,7.10247 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+101 50.76879,7.10237 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+102 50.76885,7.10227 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+103 50.76891,7.10216 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+104 50.76898,7.10206 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+105 50.76904,7.10196 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+106 50.76910,7.10186 ±5 | LIVE | 15 is the end, 2.6 km, about 10 min | 2.6 km to the end
+107 50.76916,7.10175 ±5 | LIVE | 15 is the end, 2.5 km, about 10 min | 2.6 km to the end
+108 50.76923,7.10165 ±5 | LIVE | 15 is the end, 2.5 km, about 9 min | 2.6 km to the end
+109 50.76929,7.10155 ±5 | LIVE | 15 is the end, 2.5 km, about 9 min | 2.6 km to the end
+110 50.76935,7.10145 ±5 | LIVE | 15 is the end, 2.5 km, about 9 min | 2.5 km to the end

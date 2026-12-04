@@ -802,7 +802,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   fun chooseTap(choice: TapChoice) {
     val note = state.tapNote ?: return
     // Stays with the choice selected and its time started again, so a mistap can be put right.
-    state = state.copy(tapNote = TapNote(note.options.chosen(choice), note.before, ++tapNotes))
+    state =
+      state.copy(
+        tapNote = TapNote(note.options.chosen(choice), note.before, ++tapNotes, note.x, note.y)
+      )
     // After a tap the choices belong to the tap, which Undo takes back; for a tapped waypoint each
     // is an edit of its own, see "Note for a tapped waypoint".
     if (note.options.fromWaypoint) edit(choice.session) else update(choice.session)
@@ -1293,6 +1296,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   fun offerMoved(x: Float, y: Float) {
     val offer = state.offer ?: return
     if (offer.x != x || offer.y != y) state = state.copy(offer = offer.copy(x = x, y = y))
+  }
+
+  /** Keeps the tap note below its knot while the map moves. */
+  fun tapNoteMoved(x: Float, y: Float) {
+    val note = state.tapNote ?: return
+    if (note.x != x || note.y != y) state = state.copy(tapNote = note.copy(x = x, y = y))
   }
 
   fun dismissOffer() {
@@ -1819,4 +1828,13 @@ private const val PATH_DATA_DELAY_MILLIS = 2000L
  * The note after a tap: what the knot became and what else it can be, with the session [before] the
  * tap for Undo, see `map-planning` "Changing what a tapped knot became".
  */
-data class TapNote(val options: TapOptions, val before: PlanningSession, val id: Long)
+data class TapNote(
+  val options: TapOptions,
+  val before: PlanningSession,
+  val id: Long,
+  /**
+   * Where the note's knot is on the map, in pixels, so the note shows below it; `null` until known.
+   */
+  val x: Float? = null,
+  val y: Float? = null,
+)

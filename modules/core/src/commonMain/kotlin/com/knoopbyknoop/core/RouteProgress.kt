@@ -123,11 +123,14 @@ data class ComingKnot(
  * @property nextKnotDistance the distance to the next knot, along the route or straight while off
  *   route, e.g. `800 m`, see `knot-navigation` "Number to follow"
  * @property coming the knots and ferries ahead in riding order, from the next knot to the end
+ * @property nextKnotTime the time to the next knot at the rider's pace, e.g. `6 min`, see
+ *   `knot-navigation` "Number to follow"
  */
 data class ProgressView(
   val strip: ProgressStrip,
   val nextKnotDistance: String,
   val coming: List<ComingKnot> = listOf(),
+  val nextKnotTime: String = "",
 )
 
 /**
@@ -356,6 +359,7 @@ private constructor(
       ),
       MapFeatures.formatDistance(toNext.roundToInt(), language),
       coming,
+      formatDuration(toNext / metersPerSecond),
     )
   }
 

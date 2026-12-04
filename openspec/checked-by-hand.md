@@ -21,6 +21,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 ## knot-navigation
 
 - Same layout in every language — on the emulator and in the simulator: the header in English and German side by side, the same apart from the decimal comma
+- Next knot stays in place — replayed rides on the emulator and in the simulator (veluwe-43): screenshots from 3 km to close to 43, the badge in the same place
 - Recentering near a knot — on the emulator and in the simulator: dragged away before a knot, then Recenter zooms in on it and the route after it
 - No automatic zoom after looking around — on the emulator and in the simulator: dragged before a knot, no zoom at it, the recenter button stays
 - Smooth zoom changes / Zooming in at a knot — screen recordings of a mocked ride on the emulator: one even move per change
@@ -319,6 +320,8 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Opening hours with a screen reader — on the devices with TalkBack and VoiceOver
 - Closing the card — on the devices
 - Opened route on the other network — on the devices: a hiking file opened while cycling is shown, then no Undo
+- Note below the tapped knot — tap a knot beside the map's buttons in the simulator and on the emulator: the note shows below it, left of the buttons, and Navigate stays free (centre-next-knot-in-header, 2026-12-04).
+- Note follows the knot — move the map while the note shows: it moves with the knot (centre-next-knot-in-header, 2026-12-04).
 
 ## network-data
 

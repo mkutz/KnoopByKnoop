@@ -329,6 +329,15 @@ fun NetworkMap(
   /** Called with where [offerPlace] is on the map, in pixels, while the map moves. */
   onOfferMoved: (x: Float, y: Float) -> Unit = { _, _ -> },
   /**
+   * The knot, spot or place the tap note is about, see `map-planning` "Changing what a tapped knot
+   * became"; `null` without a note.
+   */
+  noteAt: GeoPoint? = null,
+  /**
+   * Called with where [noteAt] is on the map, in pixels, when it is set and while the map moves.
+   */
+  onNoteMoved: (x: Float, y: Float) -> Unit = { _, _ -> },
+  /**
    * Where the controls at the top of the map end, in pixels from its top, and where they start,
    * from its start, so the compass shows below them, see `map-planning` "Clear of the system bars".
    */
@@ -365,7 +374,10 @@ fun NetworkMap(
         holder.placeCompass()
         map.addOnCameraIdleListener { holder.place()?.let { holder.onMove(it, holder.knotArea()) } }
         // The offered place's choices stay at its flag while the map moves.
-        map.addOnCameraMoveListener { holder.reportOffer() }
+        map.addOnCameraMoveListener {
+          holder.reportOffer()
+          holder.reportNote()
+        }
         // Moving or zooming the map by hand stops following the rider; the app's own camera moves
         // don't.
         map.addOnCameraMoveStartedListener { reason ->
@@ -433,6 +445,11 @@ fun NetworkMap(
   // A chosen search hit: the map moves there, close enough to tap knots, see `place-search`.
   LaunchedEffect(marker) { holder.showMarker(marker) }
   holder.onOfferMoved = onOfferMoved
+  holder.onNoteMoved = onNoteMoved
+  LaunchedEffect(noteAt) {
+    holder.noteAt = noteAt
+    holder.reportNote()
+  }
   LaunchedEffect(offerPlace, offerFlag, offerKind) {
     holder.showOffer(offerPlace, offerFlag, offerKind)
   }
@@ -962,6 +979,16 @@ private class MapHolder {
     if (hasNonNullValueForProperty(name)) getStringProperty(name) else null
 
   /** Where the offered place is on the map now, for its choices. */
+  var onNoteMoved: (Float, Float) -> Unit = { _, _ -> }
+  var noteAt: GeoPoint? = null
+
+  /** Keeps the tap note below its knot while the map moves. */
+  fun reportNote() {
+    val place = noteAt ?: return
+    val point = map?.projection?.toScreenLocation(LatLng(place.latitude, place.longitude)) ?: return
+    onNoteMoved(point.x, point.y)
+  }
+
   fun reportOffer() {
     val place = offerPlace ?: return
     val point = map?.projection?.toScreenLocation(LatLng(place.latitude, place.longitude)) ?: return

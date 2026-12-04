@@ -60,17 +60,25 @@ sealed class HeaderRow {
     val turn: TurnDirection? = null,
   ) : HeaderRow()
 
-  /** Farther from [next], with [follow] small after it. */
+  /**
+   * Farther from [next], with the [time] to it at the rider's pace. The app shows no [follow]; it
+   * is shown outside the app.
+   */
   data class Far(
     val next: HeaderBadge,
     val distance: String,
     val follow: HeaderBadge,
     override val spoken: String,
+    val time: String = "",
   ) : HeaderRow()
 
-  /** The next knot is the end. */
-  data class End(val next: HeaderBadge, val distance: String, override val spoken: String) :
-    HeaderRow()
+  /** The next knot is the end, [time] away at the rider's pace. */
+  data class End(
+    val next: HeaderBadge,
+    val distance: String,
+    override val spoken: String,
+    val time: String = "",
+  ) : HeaderRow()
 
   /** Riding back along the route, see `knot-navigation` "Riding the wrong way". */
   data class WrongWay(val next: HeaderBadge, val distance: String, override val spoken: String) :

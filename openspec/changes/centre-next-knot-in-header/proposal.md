@@ -12,6 +12,8 @@ The navigation header reads from left to right as "83, 1.2 km, › 30": the dist
 - **Nothing on the right while far:** the knot after next is no longer shown in the header far from a knot. Close to the knot, the arrow and the number to follow on its sign plate appear on the right, as now.
 - **The end:** the end's badge in the centre, with distance and time on its left.
 - **Screen readers** hear the new order with the time.
+- **Navigate and Stop over the map on iOS:** both move from the panel to one round button on the panel's edge over the map, green Navigate while planning and red Stop while navigating, as on Android, so the header has the whole width.
+- **The tap note below its knot:** the note after tapping a knot shows below that knot on the map, left of the map's buttons, in both apps, instead of right above the panel.
 
 ## Out of scope
 
@@ -29,6 +31,7 @@ None.
 
 ### Modified Capabilities
 
+- `map-planning`: "Clear actions in the planner panel" puts Navigate and Stop over the map on iOS too; "Changing what a tapped knot became" puts its note below the knot.
 - `knot-navigation`: "Number to follow" gets the centred layout, the time estimate and no knot after next while far; "Number to follow at large text sizes" follows the new layout.
 
 ## Impact

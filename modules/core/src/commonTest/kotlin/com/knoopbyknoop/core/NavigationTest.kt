@@ -1682,7 +1682,8 @@ class NavigationTest {
 
     assertEquals("45", header.next.ref)
     assertEquals("900 m", header.distance)
-    assertEquals("12", header.follow.ref)
+    assertEquals("3 min", header.time, "900 m at the assumed 16 km/h")
+    assertEquals("12", header.follow.ref, "kept for outside the app")
     assertFalse(header.follow.onPlate, "no sign plate between knots")
   }
 
@@ -1693,6 +1694,7 @@ class NavigationTest {
     val (close, _) = far.ride(fix(800.0))
 
     assertTrue(far.header(fix(760.0)) is HeaderRow.Far)
+    // A close row has no time, see "Coming close".
     assertTrue(close.header(fix(800.0)) is HeaderRow.Close)
   }
 
@@ -1727,6 +1729,18 @@ class NavigationTest {
     assertEquals("31", header.next.ref)
     assertEquals(KnotRole.END, header.next.role)
     assertEquals("900 m", header.distance)
+    assertEquals(TIME_TO_END, header.time)
+  }
+
+  @Test
+  fun `end with a screen reader`() {
+    val (navigation, _) = ride(start(east = 0.0).navigation, from = 40.0, to = 2080.0)
+    val fix = fix(2100.0)
+
+    assertEquals(
+      "31 is the end, 900 m, about $TIME_TO_END",
+      navigation.update(fix).navigation.header(fix).spoken,
+    )
   }
 
   @Test
@@ -1924,7 +1938,10 @@ class NavigationTest {
     val navigation = start(east = 0.0).navigation
     val fix = fix(100.0)
 
-    assertEquals("Next 45, 900 m, then 12", navigation.update(fix).navigation.header(fix).spoken)
+    assertEquals(
+      "Next 45, 900 m, about 3 min",
+      navigation.update(fix).navigation.header(fix).spoken,
+    )
   }
 
   @Test
@@ -2144,6 +2161,9 @@ class NavigationTest {
   }
 
   private companion object {
+    /** The time to the end 900 m ahead at the pace of [ride], 40 m in 5 s. */
+    const val TIME_TO_END = "2 min"
+
     const val ORIGIN_LATITUDE = 52.0
     const val ORIGIN_LONGITUDE = 5.0
     const val METERS_PER_DEGREE = 6_371_008.8 * PI / 180

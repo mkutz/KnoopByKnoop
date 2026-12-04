@@ -20,10 +20,14 @@ The core builds the header as `HeaderRow` (`Header.kt`, built in `Navigation.kt`
 
 **`Far.follow` stays in the model.** The notification and the Live Activity keep showing the knot after next, so only the in-app header stops drawing it. The far screen-reader text drops "then 30", since the header no longer shows it.
 
-**The centre is the row's centre, not the sheet's.** Stop sits right of the row. Centred on the sheet, the right side would be about 90 pt wide, too narrow for the arrow and the sign plate (about 115 pt). So the badge is centred in the room left of Stop. It is a little left of the sheet's middle, but it still doesn't move.
-- *Alternative: move Stop elsewhere.* Out of scope; Stop's place was settled with the lock screen hold.
+**Stop on the map on iOS too.** With Stop at the end of the iOS header, the knot sat left of the middle and the sign plate barely fit beside Stop (the maintainer on the iPhone, 2026-12-04). Corner and row mockups did not convince; the maintainer likes Android's Stop over the map. So on iOS, while navigating, Stop is a round, filled red button of Navigate's size at the foot of the map's button column, on the sheet's edge, and the header has the whole width. Navigate moved there too, so the two sit in the same place as on Android (the maintainer, for symmetry). This makes Navigate and Stop an exception to "iOS actions stay in the sheet"; the other actions stay in it.
+- *Alternatives (mockups):* a small Stop in the sheet's corner at the grabber's height; a wide Stop row below the strip, as Apple Maps ends a route.
 
-**Three equal-width slots.** The left and right slots share the room beside a fixed centre slot, the badge's width. The left slot aligns its content to the right, the right one to the left (Compose: a `Row` with two `weight(1f)` boxes; SwiftUI: two flexible frames around a fixed one). Distances are at most 6 characters ("950 m", "9.9 km", "120 km"), with digits of equal width so the countdown doesn't wobble.
+**The tap note below its knot.** The note after a tap sat full width right above the panel, where Navigate now is on iOS; Android lifted its floating button above it. The maintainer wanted the note closer to the tapped knot anyway. So in both apps it shows below the knot like the place card, following it while the map moves, and both cards keep left of the map's buttons.
+
+**Room for the plate kept from afar.** The right side keeps the room of the arrow and the plate also while far, invisible, and the knot moves left of the middle only where the row is too narrow for that room. As the room is the same far and close, the knot stays in one place.
+
+**A layout of three parts.** A small custom layout on each platform places the knot, then the distance ending left of it and the right side starting right of it (Compose: `SubcomposeLayout`; SwiftUI: a `Layout` inside `ViewThatFits`). Equal-width boxes would not let the knot move left when the plate needs room. Distances are at most 6 characters ("950 m", "9.9 km", "120 km"), with digits of equal width so the countdown doesn't wobble.
 
 **One badge size.** The next knot uses today's far size in both states. Close by, the sign plate stays the most prominent element because of its plate and size.
 

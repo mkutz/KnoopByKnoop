@@ -98,9 +98,10 @@ internal interface Texts {
   fun nextOutside(next: String, after: String): String
 
   /**
-   * For screen readers, e.g. `Next 83, 1.2 km, then 30`, see `knot-navigation` "Number to follow".
+   * For screen readers, e.g. `Next 83, 1.6 km, about 6 min`, see `knot-navigation` "Number to
+   * follow".
    */
-  fun nextAt(next: String, distance: String, after: String): String
+  fun nextAt(next: String, distance: String, time: String): String
 
   /** For screen readers, which way the route turns at a knot, e.g. `to the right`. */
   fun towards(turn: TurnDirection): String
@@ -340,8 +341,8 @@ internal object EnglishTexts : Texts {
 
   override fun nextOutside(next: String, after: String) = "Next $next, then $after"
 
-  override fun nextAt(next: String, distance: String, after: String) =
-    "Next $next, $distance, then $after"
+  override fun nextAt(next: String, distance: String, time: String) =
+    "Next $next, $distance, ${about(time)}"
 
   override fun towards(turn: TurnDirection) =
     when (turn) {
@@ -624,8 +625,8 @@ internal object GermanTexts : Texts {
 
   override fun nextOutside(next: String, after: String) = "Nächster $next, dann $after"
 
-  override fun nextAt(next: String, distance: String, after: String) =
-    "Nächster $next, $distance, dann $after"
+  override fun nextAt(next: String, distance: String, time: String) =
+    "Nächster $next, $distance, ${about(time)}"
 
   override fun towards(turn: TurnDirection) =
     when (turn) {
@@ -927,8 +928,8 @@ internal object DutchTexts : Texts {
 
   override fun nextOutside(next: String, after: String) = "Volgende $next, dan $after"
 
-  override fun nextAt(next: String, distance: String, after: String) =
-    "Volgende $next, $distance, dan $after"
+  override fun nextAt(next: String, distance: String, time: String) =
+    "Volgende $next, $distance, ${about(time)}"
 
   override fun towards(turn: TurnDirection) =
     when (turn) {
@@ -1226,8 +1227,8 @@ internal object FrenchTexts : Texts {
 
   override fun nextOutside(next: String, after: String) = "Prochain $next, puis $after"
 
-  override fun nextAt(next: String, distance: String, after: String) =
-    "Prochain $next, $distance, puis $after"
+  override fun nextAt(next: String, distance: String, time: String) =
+    "Prochain $next, $distance, ${about(time)}"
 
   override fun towards(turn: TurnDirection) =
     when (turn) {

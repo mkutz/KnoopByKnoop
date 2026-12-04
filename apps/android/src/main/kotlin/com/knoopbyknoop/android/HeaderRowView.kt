@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -64,6 +65,45 @@ fun HeaderRowView(row: HeaderRow, modifier: Modifier = Modifier) {
     GuidedRow(row, guided, modifier.clearAndSetSemantics { contentDescription = row.spoken })
     return
   }
+  if (row is HeaderRow.Close || row is HeaderRow.Far || row is HeaderRow.End) {
+    // The next knot in the centre, the distance on its left and what to follow on its right, see
+    // `knot-navigation` "Number to follow"; where that does not fit, as below.
+    CentredOrStacked(
+      left = { DistanceAndTime(row) },
+      centre = { Symbols(row, centreOnly = true) },
+      right = {
+        // Far away the room of the arrow and the plate is kept empty, so the knot stays where it is
+        // when they appear.
+        val (badge, turn, shown) =
+          when (row) {
+            is HeaderRow.Close -> Triple(row.follow, row.turn, true)
+            is HeaderRow.Far -> Triple(row.follow, null, false)
+            else -> Triple((row as HeaderRow.End).next, null, false)
+          }
+        Row(
+          modifier = Modifier.alpha(if (shown) 1f else 0f),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          Arrow(28.dp)
+          SignPlate(badge, turn)
+        }
+      },
+      stacked = {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          FlowRow(
+            itemVerticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Symbols(row)
+          }
+          DistanceAndTime(row, inLine = true)
+        }
+      },
+      modifier = modifier.clearAndSetSemantics { contentDescription = row.spoken },
+    )
+    return
+  }
   // The whole row where it fits; else the badges and arrows in a row with the distance below it,
   // see
   // `knot-navigation` "Number to follow at the largest text size".
@@ -74,24 +114,8 @@ fun HeaderRowView(row: HeaderRow, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        when (row) {
-          // The distance between the knot and the arrow, as a sign gives it.
-          is HeaderRow.Close -> {
-            HeaderKnot(row.next, scale = 1.4f)
-            Distance(row)
-            Arrow(28.dp)
-            SignPlate(row.follow, row.turn)
-          }
-          is HeaderRow.Far -> {
-            HeaderKnot(row.next, scale = 2f)
-            Distance(row)
-            FollowKnot(row.follow)
-          }
-          else -> {
-            Symbols(row)
-            Distance(row)
-          }
-        }
+        Symbols(row)
+        Distance(row)
       }
     },
     stacked = {
@@ -108,19 +132,23 @@ fun HeaderRowView(row: HeaderRow, modifier: Modifier = Modifier) {
   )
 }
 
-/** The row's badges, arrows and symbols, without its distance. */
+/**
+ * The row's badges, arrows and symbols, without its distance; with [centreOnly], only the next knot
+ * of a centred row. The next knot has one size far and close, so it stays in place.
+ */
 @Composable
-private fun Symbols(row: HeaderRow) {
+private fun Symbols(row: HeaderRow, centreOnly: Boolean = false) {
   when (row) {
     is HeaderRow.Close -> {
-      HeaderKnot(row.next, scale = 1.4f)
-      Arrow(28.dp)
-      SignPlate(row.follow, row.turn)
-    }
-    is HeaderRow.Far -> {
       HeaderKnot(row.next, scale = 2f)
-      FollowKnot(row.follow)
+      if (!centreOnly) {
+        Arrow(28.dp)
+        SignPlate(row.follow, row.turn)
+      }
     }
+    // The knot after next is left out far from the next knot, see `knot-navigation` "Number to
+    // follow"; outside the app still shows it.
+    is HeaderRow.Far -> HeaderKnot(row.next, scale = 2f)
     is HeaderRow.End -> HeaderKnot(row.next, scale = 2f)
     is HeaderRow.WrongWay -> {
       UTurn(36.dp)
@@ -161,7 +189,96 @@ private fun Distance(row: HeaderRow) {
       is HeaderRow.WrongWay -> row.distance
       is HeaderRow.ToRoute -> row.distance
     }
-  Text(distance, style = style, maxLines = 1)
+  // Digits of equal width, so the countdown does not wobble.
+  Text(distance, style = style.copy(fontFeatureSettings = "tnum"), maxLines = 1)
+}
+
+/**
+ * The distance with the time below it, smaller, as it is an estimate; close to a knot without the
+ * time. [inLine] puts the time after the distance, for the stacked row.
+ */
+@Composable
+private fun DistanceAndTime(row: HeaderRow, inLine: Boolean = false) {
+  val time =
+    when (row) {
+      is HeaderRow.Far -> row.time
+      is HeaderRow.End -> row.time
+      else -> ""
+    }
+  val estimate: @Composable () -> Unit = {
+    if (time.isNotEmpty())
+      Text(
+        "≈ $time",
+        style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+      )
+  }
+  if (inLine)
+    Row(
+      verticalAlignment = Alignment.Bottom,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Distance(row)
+      estimate()
+    }
+  else
+    Column(horizontalAlignment = Alignment.End) {
+      Distance(row)
+      estimate()
+    }
+}
+
+/**
+ * [centre] in the middle of the width, or as far left of it as [right] needs, [left] aligned to it
+ * on its left and [right] on its right, where all fit; else [stacked].
+ */
+@Composable
+private fun CentredOrStacked(
+  left: @Composable () -> Unit,
+  centre: @Composable () -> Unit,
+  right: @Composable () -> Unit,
+  stacked: @Composable () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  SubcomposeLayout(modifier) { constraints ->
+    val free = constraints.copy(minWidth = 0, maxWidth = Constraints.Infinity, minHeight = 0)
+    val gap = 10.dp.roundToPx()
+    val leftParts = subcompose("left", left).map { it.measure(free) }
+    val centreParts = subcompose("centre", centre).map { it.measure(free) }
+    val rightParts = subcompose("right", right).map { it.measure(free) }
+    val leftWidth = leftParts.maxOfOrNull { it.width } ?: 0
+    val centreWidth = centreParts.maxOfOrNull { it.width } ?: 0
+    val rightWidth = rightParts.maxOfOrNull { it.width } ?: 0
+    val width = constraints.maxWidth
+    if (width != Constraints.Infinity && leftWidth + centreWidth + rightWidth + 2 * gap <= width) {
+      val height = (leftParts + centreParts + rightParts).maxOfOrNull { it.height } ?: 0
+      // In the middle, unless the right side needs more than half: then left of it, the same for
+      // every state, as the right side keeps its room.
+      val centreStart = minOf((width - centreWidth) / 2, width - rightWidth - gap - centreWidth)
+      layout(width, height) {
+        leftParts.forEach {
+          it.placeRelative(centreStart - gap - it.width, (height - it.height) / 2)
+        }
+        centreParts.forEach { it.placeRelative(centreStart, (height - it.height) / 2) }
+        rightParts.forEach {
+          it.placeRelative(centreStart + centreWidth + gap, (height - it.height) / 2)
+        }
+      }
+    } else {
+      val placeables =
+        subcompose("stacked", stacked).map { it.measure(constraints.copy(minWidth = 0)) }
+      val stackedWidth = placeables.maxOfOrNull { it.width } ?: 0
+      val height = placeables.sumOf { it.height }
+      layout(stackedWidth.coerceIn(constraints.minWidth, constraints.maxWidth), height) {
+        var y = 0
+        placeables.forEach {
+          it.placeRelative(0, y)
+          y += it.height
+        }
+      }
+    }
+  }
 }
 
 /** [oneRow] where it fits the width, else [stacked]. */

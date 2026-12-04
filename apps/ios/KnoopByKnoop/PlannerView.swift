@@ -36,7 +36,6 @@ struct PlannerView: View {
   @State private var attributionHeight: CGFloat = 0
   /// The tap note's height, so the map's buttons stand on it, see `map-planning` "Map buttons in
   /// groups".
-  @State private var tapNoteHeight: CGFloat = 0
   /// Whether the place search is open in the panel, see `place-search` "Search while typing".
   @State private var searching = false
   /// The sheet's height before the search opened, to go back to when it closes.
@@ -283,6 +282,10 @@ struct PlannerView: View {
         position: navigator.state?.position,
         nextKnot: navigator.state?.navigation?.nextKnot,
         navigating: navigator.state?.navigation != nil,
+        mainAction: navigator.state?.navigation != nil
+          ? .stop { model.stopNavigation() }
+          : model.canNavigate
+            ? .navigate(finding: model.findingStart) { model.startNavigation() } : nil,
         courseAhead: navigator.state?.navigation?.courseAhead,
         wayToRoute: navigator.state.flatMap { state in
           state.position.flatMap { state.navigation?.wayToRoute(fix: $0) }
@@ -303,8 +306,7 @@ struct PlannerView: View {
         nearestKnots: model.nearestKnots,
         onSearch: navigator.state == nil && !searching ? openSearch : nil,
         // Above the sheet, or the bottom safe area in landscape, and the attribution right above it.
-        bottomInset: (landscape ? screen.safeAreaInsets.bottom + 8 : restingSheetHeight) + attributionHeight + 8
-          + (model.tapNote == nil ? 0 : tapNoteHeight),
+        bottomInset: (landscape ? screen.safeAreaInsets.bottom + 8 : restingSheetHeight) + attributionHeight + 8,
         onIdle: model.mapIdle,
         shownKnot: model.shownKnot,
         routesOpened: model.routesOpened,
@@ -320,7 +322,9 @@ struct PlannerView: View {
         offerPlace: model.offer?.offer.position,
         offerFlag: model.offer?.nameOnly != true,
         offerKind: model.offer?.offer.place?.kind,
-        onOfferMoved: { point in DispatchQueue.main.async { model.offerMoved(to: point) } }
+        onOfferMoved: { point in DispatchQueue.main.async { model.offerMoved(to: point) } },
+        noteAt: model.tapNote.map { GeoPoint(latitude: $0.options.knot.latitude, longitude: $0.options.knot.longitude) },
+        onNoteMoved: { point in model.tapNoteMoved(to: point) }
       )
       .ignoresSafeArea()
       // Also while typing in landscape: the hits are in the side panel, see `map-planning`
@@ -359,14 +363,17 @@ struct PlannerView: View {
           .position(x: adding.x, y: adding.y - 30)
           .ignoresSafeArea()
       }
-      // Right above the sheet, see `map-planning` "Changing what a tapped knot became".
-      if let note = model.tapNote {
-        TapNoteCard(note: note, model: model)
-          .padding(.horizontal, 12)
-          .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tapNoteHeight = $0 }
-          .padding(.bottom, (landscape ? screen.safeAreaInsets.bottom + 8 : restingSheetHeight) + attributionHeight + 8)
-          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-          .ignoresSafeArea()
+      // Below the tapped knot, following it like the place card, see `map-planning` "Changing what
+      // a tapped knot became".
+      if let note = model.tapNote, let point = model.tapNotePoint {
+        OfferPlacement(
+          anchor: point,
+          top: screen.safeAreaInsets.top + notesTop,
+          bottom: (landscape ? screen.safeAreaInsets.bottom + 8 : restingSheetHeight) + attributionHeight + 8
+        ) {
+          TapNoteCard(note: note, model: model)
+        }
+        .ignoresSafeArea()
       }
       if let offer = model.offer {
         // Below the place, kept between the controls at the top and the sheet, and scrolled when
@@ -530,7 +537,7 @@ private struct WaypointSheet: View {
       // `map-planning` "Long routes in the panel".
       VStack(alignment: .leading, spacing: 8) {
         if let navigation = navigator.state {
-          NavigationHeader(state: navigation, geometry: navigator.geometry) { model.stopNavigation() }
+          NavigationHeader(state: navigation, geometry: navigator.geometry)
         } else {
           // The distance and time stay in one line each, with the actions below them where they do
           // not fit next to them, see `map-planning` "Route summary at large text sizes".
@@ -545,27 +552,10 @@ private struct WaypointSheet: View {
                 onNearest: { model.showNearestKnots() }, onRoundTrip: { model.openRoundTrips() },
                 onClear: { model.clear() },
                 onUndo: model.canUndo ? { model.undo() } : nil)
-            } else if complete != nil {
-              ViewThatFits(in: .horizontal) {
-                HStack(alignment: .center) {
-                  summary
-                  Spacer()
-                  actions
-                }
-                VStack(alignment: .trailing, spacing: 8) {
-                  summary.frame(maxWidth: .infinity, alignment: .leading)
-                  actions
-                }
-                summaryAboveStackedActions
-              }
-            } else if dynamicTypeSize.isAccessibilitySize {
-              summaryAboveStackedActions
             } else {
-              HStack(alignment: .center) {
-                summary
-                Spacer()
-                actions
-              }
+              // Navigate is over the map on the sheet's edge, where Stop is while navigating, see
+              // `map-planning` "Clear actions in the planner panel".
+              summary.frame(maxWidth: .infinity, alignment: .leading)
             }
           }
           // Presented from the planner sheet itself: presented from the map behind it, it would
@@ -752,27 +742,6 @@ private struct WaypointSheet: View {
     }
   }
 
-  /// Side by side with the summary where they fit, so the header stays one row and the badges fit
-  /// into the smallest sheet; the less frequent actions in a menu, see `map-planning` "Clear actions
-  /// in the planner panel".
-  private var actions: some View {
-    HStack(alignment: .center) {
-      mainAction
-    }
-    // Never squeezed: the summary and the spacer give way, or the actions move below them.
-    .fixedSize(horizontal: true, vertical: false)
-  }
-
-  /// Where even the actions alone are wider than the panel, the main action gets its own line, and
-  /// wraps its words if it has to, so nothing widens the panel beyond the screen, see `map-planning`
-  /// "Route summary at large text sizes".
-  private var summaryAboveStackedActions: some View {
-    VStack(alignment: .trailing, spacing: 8) {
-      summary.frame(maxWidth: .infinity, alignment: .leading)
-      mainAction
-    }
-  }
-
   /// Back to start with its label, Share, Clear and Undo, each when available, in one row below
   /// the route's knots, with the download symbols at its end, see `map-planning` "Clear actions in
   /// the planner panel" and `network-sync` "Base map ready for the ride". Where the row does not fit,
@@ -827,14 +796,6 @@ private struct WaypointSheet: View {
         Spacer(minLength: 0)
         DownloadSymbols(baseMap: model.baseMap, pathData: model.pathData)
       }
-    }
-  }
-
-  @ViewBuilder private var mainAction: some View {
-    // Round, with only the icon, the same size in every language, see `map-planning` "Clear
-    // actions in the planner panel".
-    if model.canNavigate {
-      NavigateIconAction(finding: model.findingStart) { model.startNavigation() }
     }
   }
 
@@ -897,7 +858,6 @@ private struct NavigationHeader: View {
   let state: NavigationState
   /// The network's courses, to tell whether the rider is on a path of the knot network off route.
   let geometry: NetworkGeometry?
-  let onStop: () -> Void
   @Environment(\.colorScheme) private var colorScheme
 
   /// What to look for on the signs, see `knot-navigation` "Number to follow".
@@ -919,9 +879,10 @@ private struct NavigationHeader: View {
       } else {
         Text("Waiting for your position…").font(.headline)
       }
-      Spacer(minLength: 8)
-      StopIconAction(action: onStop)
+      // Stop is on the sheet's edge over the map, so the row has the sheet's whole width and the
+      // next knot sits in its middle, see `map-planning` "Clear actions in the planner panel".
     }
+    .frame(maxWidth: .infinity, alignment: .leading)
     VStack(alignment: .leading, spacing: 8) {
       header(content, inverted: inverted)
       // The picture of a doubtful junction close ahead, below the row, so the row keeps its height,
@@ -980,6 +941,8 @@ private struct WaypointRow: Equatable {
 /// its flag), moved up when it would reach `bottom`, never above `top`, and kept 10 points inside
 /// the sides, at most as wide as the map. A card taller than the space scrolls.
 private struct OfferPlacement<Card: View>: View {
+  /// The map's button column with its margins: 12 to the edge, Navigate's 56 and 8 to the card.
+  static var buttonColumn: CGFloat { 76 }
   let anchor: CGPoint
   let top: CGFloat
   let bottom: CGFloat
@@ -1009,9 +972,12 @@ private struct OfferPlacement<Card: View>: View {
       guard let card = subviews.first else { return }
       let lowest = bounds.maxY - bottom
       let highest = bounds.minY + top
+      // Left of the map's buttons, so Navigate, Stop and Recenter stay free, see `map-planning`
+      // "Clear actions in the planner panel".
+      let right = bounds.maxX - OfferPlacement.buttonColumn
       let size = card.sizeThatFits(
-        ProposedViewSize(width: bounds.width - 20, height: max(lowest - highest, 88)))
-      let x = min(max(anchor.x - size.width / 2, bounds.minX + 10), bounds.maxX - size.width - 10)
+        ProposedViewSize(width: right - bounds.minX - 10, height: max(lowest - highest, 88)))
+      let x = min(max(anchor.x - size.width / 2, bounds.minX + 10), right - size.width)
       let y = max(min(bounds.minY + anchor.y + 40, lowest - size.height), highest)
       card.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(size))
     }

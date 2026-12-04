@@ -14,6 +14,25 @@ struct HeaderRowView: View {
         // On a guided way always one row, so the header keeps its height as the way is found or
         // lost, see `knot-navigation` "Header of steady height on a guided way".
         GuidedRow(toRoute: toRoute, guided: guided)
+      } else if row is HeaderRow.Close || row is HeaderRow.Far || row is HeaderRow.End {
+        // The next knot in the centre, the distance on its left and what to follow on its right,
+        // see `knot-navigation` "Number to follow"; where that does not fit, the distance and the
+        // time below the badges, as at large text sizes.
+        ViewThatFits(in: .horizontal) {
+          CentredRow(spacing: 10) {
+            distanceAndTime
+            centreKnot
+            rightOfKnot
+          }
+          VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .center, spacing: 8) { symbols }
+            distanceAndTimeInLine
+          }
+          VStack(alignment: .leading, spacing: 4) {
+            symbols
+            distanceAndTimeInLine
+          }
+        }
       } else {
         // The distance moves below the badges where it does not fit next to them, see
         // `knot-navigation` "Number to follow at large text sizes".
@@ -36,15 +55,13 @@ struct HeaderRowView: View {
   /// The row's badges, arrows and symbols, without its distance.
   @ViewBuilder private var symbols: some View {
     if let close = row as? HeaderRow.Close {
-      HeaderKnot(badge: close.next, scale: 1.4)
+      HeaderKnot(badge: close.next, scale: 2)
       PlainArrow(size: 26)
       SignPlate(badge: close.follow, turn: close.turn)
     } else if let far = row as? HeaderRow.Far {
+      // The knot after next is left out far from the next knot, see `knot-navigation` "Number to
+      // follow"; outside the app still shows it.
       HeaderKnot(badge: far.next, scale: 2)
-      HStack(spacing: 2) {
-        Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
-        HeaderKnot(badge: far.follow, scale: 1.2)
-      }
     } else if let end = row as? HeaderRow.End {
       HeaderKnot(badge: end.next, scale: 2)
     } else if let wrongWay = row as? HeaderRow.WrongWay {
@@ -60,6 +77,64 @@ struct HeaderRowView: View {
           Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
           HeaderKnot(badge: next, scale: 1.2)
         }
+      }
+    }
+  }
+
+  /// The next knot of a centred row, at one size far and close, so it stays in place.
+  @ViewBuilder private var centreKnot: some View {
+    if let close = row as? HeaderRow.Close {
+      HeaderKnot(badge: close.next, scale: 2)
+    } else if let far = row as? HeaderRow.Far {
+      HeaderKnot(badge: far.next, scale: 2)
+    } else if let end = row as? HeaderRow.End {
+      HeaderKnot(badge: end.next, scale: 2)
+    }
+  }
+
+  /// What a centred row shows right of the next knot: the arrow and the sign plate when close.
+  /// Far away their room is kept empty, so the knot stays where it is when they appear.
+  @ViewBuilder private var rightOfKnot: some View {
+    if let close = row as? HeaderRow.Close {
+      arrowAndPlate(close.follow, turn: close.turn)
+    } else if let far = row as? HeaderRow.Far {
+      arrowAndPlate(far.follow, turn: nil).hidden()
+    } else if let end = row as? HeaderRow.End {
+      arrowAndPlate(end.next, turn: nil).hidden()
+    }
+  }
+
+  private func arrowAndPlate(_ badge: HeaderBadge, turn: TurnDirection?) -> some View {
+    HStack(spacing: 4) {
+      PlainArrow(size: 26)
+      SignPlate(badge: badge, turn: turn)
+    }
+  }
+
+  /// The time to the next knot, an estimate, or nil close to it.
+  private var time: String? {
+    let time = (row as? HeaderRow.Far)?.time ?? (row as? HeaderRow.End)?.time
+    return time?.isEmpty == false ? time : nil
+  }
+
+  /// The distance with the time smaller below it, aligned to the knot on its right.
+  private var distanceAndTime: some View {
+    VStack(alignment: .trailing, spacing: 0) {
+      distance.monospacedDigit()
+      if let time {
+        Text("≈ \(time)").font(.subheadline).monospacedDigit().foregroundStyle(.secondary)
+          .lineLimit(1)
+      }
+    }
+  }
+
+  /// The distance with the time after it, for the row below the badges.
+  private var distanceAndTimeInLine: some View {
+    HStack(alignment: .firstTextBaseline, spacing: 8) {
+      distance.monospacedDigit()
+      if let time {
+        Text("≈ \(time)").font(.subheadline).monospacedDigit().foregroundStyle(.secondary)
+          .lineLimit(1)
       }
     }
   }
@@ -81,17 +156,13 @@ struct HeaderRowView: View {
 
   @ViewBuilder private var content: some View {
     if let close = row as? HeaderRow.Close {
-      HeaderKnot(badge: close.next, scale: 1.4)
+      HeaderKnot(badge: close.next, scale: 2)
       Text(close.distance).font(.title3.weight(.semibold)).lineLimit(1)
       PlainArrow(size: 26)
       SignPlate(badge: close.follow, turn: close.turn)
     } else if let far = row as? HeaderRow.Far {
       HeaderKnot(badge: far.next, scale: 2)
       Text(far.distance).font(.title.weight(.bold)).lineLimit(1)
-      HStack(spacing: 2) {
-        Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
-        HeaderKnot(badge: far.follow, scale: 1.2)
-      }
     } else if let end = row as? HeaderRow.End {
       HeaderKnot(badge: end.next, scale: 2)
       Text(end.distance).font(.title.weight(.bold)).lineLimit(1)
@@ -251,5 +322,39 @@ struct ToRouteSymbol: View {
       if tile { RoundedRectangle(cornerRadius: 12).fill(Color(uiColor: .secondarySystemFill)) }
     }
     .accessibilityHidden(true)
+  }
+}
+
+/// Three views: the second in the middle of the width, or as far left of it as the third needs,
+/// the first on its left aligned to it and the third on its right, see `knot-navigation` "Number
+/// to follow". Its ideal width is what all three need, so `ViewThatFits` falls back where they do
+/// not fit.
+private struct CentredRow: Layout {
+  var spacing: CGFloat
+
+  func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+    let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+    guard sizes.count == 3 else { return .zero }
+    let needed = sizes[0].width + sizes[1].width + sizes[2].width + 2 * spacing
+    let height = sizes.map(\.height).max() ?? 0
+    return CGSize(width: max(proposal.width ?? needed, needed), height: height)
+  }
+
+  func placeSubviews(
+    in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()
+  ) {
+    let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+    guard sizes.count == 3 else { return }
+    // In the middle, unless the right side needs more than half: then left of it, the same for
+    // every state, as the right side keeps its room.
+    let centreX = min(bounds.midX, bounds.maxX - sizes[2].width - spacing - sizes[1].width / 2)
+    let y = bounds.midY
+    subviews[0].place(
+      at: CGPoint(x: centreX - sizes[1].width / 2 - spacing, y: y), anchor: .trailing,
+      proposal: .unspecified)
+    subviews[1].place(at: CGPoint(x: centreX, y: y), anchor: .center, proposal: .unspecified)
+    subviews[2].place(
+      at: CGPoint(x: centreX + sizes[1].width / 2 + spacing, y: y), anchor: .leading,
+      proposal: .unspecified)
   }
 }

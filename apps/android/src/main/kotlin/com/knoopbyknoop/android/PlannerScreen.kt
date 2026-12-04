@@ -134,6 +134,7 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.zIndex
 import com.knoopbyknoop.core.FerryDetour
+import com.knoopbyknoop.core.GeoPoint
 import com.knoopbyknoop.core.HeaderRow
 import com.knoopbyknoop.core.IndexedNetworkType
 import com.knoopbyknoop.core.Knot
@@ -259,17 +260,13 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
           }
         }
       }
-      Column(modifier = Modifier.align(Alignment.BottomCenter)) {
-        state.tapNote?.let { TapNoteCard(it, viewModel) }
-        SnackbarHost(snackbarHostState)
-      }
+      Column(modifier = Modifier.align(Alignment.BottomCenter)) { SnackbarHost(snackbarHostState) }
     }
   } else {
     // While navigating, the sheet is at least as high as the number to follow and the whole strip,
     // with the coming knots above, and starting or ending navigation brings it down to its smallest
     // height, see `knot-navigation` "Panel height while navigating".
     val scaffoldState = rememberBottomSheetScaffoldState()
-    var noteHeight by remember { mutableIntStateOf(0) }
     var navigationHeight by remember { mutableIntStateOf(0) }
     // Whether a junction picture showed when it was measured: it makes the navigation part taller
     // only while it shows, see `knot-navigation` "Picture in the app".
@@ -376,9 +373,7 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
       val fabRoom = with(density) { (FAB_SIZE + 12.dp).toPx() }
       // Clear of the attribution at the map's bottom, which must stay visible.
       val attribution = with(density) { 24.dp.toPx() }
-      val noteTop = {
-        sheetTop() - if (current.tapNote != null) noteHeight.toFloat() else attribution
-      }
+      val noteTop = { sheetTop() - attribution }
       SideEffect {
         buttonsBottom.value = { noteTop() - if (currentShowFab) fabRoom else 0f }
       }
@@ -388,21 +383,6 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
         }
       if (state.navigating) StopFab(viewModel, fabModifier)
       else if (showNavigate) NavigateFab(viewModel, fabModifier)
-      state.tapNote?.let { note ->
-        // Right above the panel, wherever it is.
-        TapNoteCard(
-          note,
-          viewModel,
-          Modifier.offset {
-              val sheetTop = runCatching {
-                scaffoldState.bottomSheetState.requireOffset()
-              }
-                .getOrDefault(0f)
-              IntOffset(0, sheetTop.roundToInt() - noteHeight)
-            }
-            .onSizeChanged { noteHeight = it.height },
-        )
-      }
     }
   }
 
@@ -563,8 +543,21 @@ private fun MapArea(
       offerFlag = state.offer?.nameOnly != true,
       offerKind = state.offer?.offer?.place?.kind,
       onOfferMoved = viewModel::offerMoved,
+      noteAt = state.tapNote?.options?.knot?.let { GeoPoint(it.latitude, it.longitude) },
+      onNoteMoved = viewModel::tapNoteMoved,
     )
     state.offer?.let { PlaceOfferMenu(it, viewModel) }
+    // Below the tapped knot, following it, left of the map's buttons, see `map-planning` "Changing
+    // what a tapped knot became".
+    state.tapNote?.let { note ->
+      val x = note.x
+      val y = note.y
+      if (x != null && y != null) {
+        BelowOnMap(y = y, top = topControlsBottom, bottom = buttonsBottom) {
+          TapNoteCard(note, viewModel)
+        }
+      }
+    }
     // A tapped spot or place being added, see "Choose a route point on the map".
     state.addingAt?.let { at ->
       CircularProgressIndicator(
@@ -1640,6 +1633,33 @@ private fun placeKindLabel(kindKey: String) =
     "lodging" -> R.string.place_lodging
     else -> R.string.place_drinking_water
   }
+
+/**
+ * Places [content] 40 dp below [y] on the map, moved up when it would reach [bottom] (the map's
+ * buttons' foot, or the map's bottom less the attribution), never above [top], as wide as the map
+ * left of the map's buttons, so Navigate, Stop and Recenter stay free.
+ */
+@Composable
+private fun BelowOnMap(
+  y: Float,
+  top: Int,
+  bottom: (() -> Float)?,
+  content: @Composable () -> Unit,
+) {
+  Layout(content, Modifier.fillMaxSize()) { measurables, constraints ->
+    // The card's own padding of 12 dp keeps it 8 dp from the column of 12 + 56 dp.
+    val width = (constraints.maxWidth - 64.dp.roundToPx()).coerceAtLeast(0)
+    val card =
+      measurables.first().measure(Constraints(maxWidth = width, maxHeight = constraints.maxHeight))
+    layout(constraints.maxWidth, constraints.maxHeight) {
+      val lowest = bottom?.invoke()?.roundToInt() ?: (constraints.maxHeight - 24.dp.roundToPx())
+      // The card's own padding of 8 dp above it is part of the 40 dp.
+      val placedY =
+        minOf(y.roundToInt() + 32.dp.roundToPx(), lowest - card.height).coerceAtLeast(top)
+      card.place(0, placedY)
+    }
+  }
+}
 
 /**
  * The choices for a tapped place, at the place, see `map-planning` "Choose a route point on the

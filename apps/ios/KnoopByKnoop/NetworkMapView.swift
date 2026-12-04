@@ -106,6 +106,9 @@ struct NetworkMapView: UIViewRepresentable {
   /// Whether navigation has begun, so the route is calm, see `knot-navigation` "Leg ahead on the
   /// map".
   var navigating = false
+  /// Navigate or Stop on the sheet's edge, `nil` hides it, see `map-planning` "Clear actions in the
+  /// planner panel".
+  var mainAction: MapMainAction? = nil
   /// The course to the next knot, see `knot-navigation` "Leg ahead on the map".
   var courseAhead: [GeoPoint]? = nil
   /// Off route, where the line back to the route ends, see `knot-navigation` "Way to the route on
@@ -164,6 +167,12 @@ struct NetworkMapView: UIViewRepresentable {
   var offerKind: PlaceKind? = nil
   /// Called with where `offerPlace` is on the screen while the map moves, so its choices follow.
   var onOfferMoved: (CGPoint) -> Void = { _ in }
+  /// The knot, spot or place the tap note is about, see `map-planning` "Changing what a tapped knot
+  /// became"; `nil` without a note.
+  var noteAt: GeoPoint? = nil
+  /// Called with where `noteAt` is on the screen when it is set and while the map moves, so the note
+  /// follows it.
+  var onNoteMoved: (CGPoint) -> Void = { _ in }
 
   func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -265,7 +274,26 @@ struct NetworkMapView: UIViewRepresentable {
       MapButtonGroup(buttons: [search]), MapButtonGroup(buttons: [locate, nearest]),
       MapButtonGroup(buttons: [zoomIn, zoomOut]),
     ]
-    let column = UIStackView(arrangedSubviews: groups + [recenter])
+    // Navigate, and Stop while navigating: filled and round, at the foot of the column on the
+    // sheet's edge, as Android's floating action button, so the panel's header has its whole width,
+    // see `map-planning` "Clear actions in the planner panel".
+    let main = UIButton(type: .system)
+    main.layer.cornerRadius = Coordinator.mainSize / 2
+    main.translatesAutoresizingMaskIntoConstraints = false
+    main.widthAnchor.constraint(equalToConstant: Coordinator.mainSize).isActive = true
+    main.heightAnchor.constraint(equalToConstant: Coordinator.mainSize).isActive = true
+    main.addTarget(coordinator, action: #selector(Coordinator.mainTapped), for: .touchUpInside)
+    main.isHidden = true
+    let mainSpinner = UIActivityIndicatorView(style: .medium)
+    mainSpinner.color = .white
+    mainSpinner.translatesAutoresizingMaskIntoConstraints = false
+    mainSpinner.isUserInteractionEnabled = false
+    main.addSubview(mainSpinner)
+    NSLayoutConstraint.activate([
+      mainSpinner.centerXAnchor.constraint(equalTo: main.centerXAnchor),
+      mainSpinner.centerYAnchor.constraint(equalTo: main.centerYAnchor),
+    ])
+    let column = UIStackView(arrangedSubviews: groups + [recenter, main])
     column.axis = .vertical
     column.alignment = .trailing
     column.spacing = 12
@@ -277,6 +305,8 @@ struct NetworkMapView: UIViewRepresentable {
     coordinator.nearestButton = nearest
     coordinator.nearestSpinner = spinner(in: nearest)
     coordinator.recenterButton = recenter
+    coordinator.mainButton = main
+    coordinator.mainSpinner = mainSpinner
     coordinator.buttonGroups = groups
     let aboveSheet = column.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -12)
     // Gives way to the top limit when the groups that are left still do not fit.
@@ -298,12 +328,18 @@ struct NetworkMapView: UIViewRepresentable {
     context.coordinator.locateButton?.accessibilityLabel =
       String(localized: "My position", bundle: AppLanguage.bundle)
     context.coordinator.onTap = onTap
+    context.coordinator.show(mainAction)
     context.coordinator.onAnyTap = onAnyTap
     context.coordinator.showPlaces(places)
     context.coordinator.onLeave = onLeave
     context.coordinator.onMove = onMove
     context.coordinator.showMarker(marker, on: mapView)
     context.coordinator.onOfferMoved = onOfferMoved
+    context.coordinator.onNoteMoved = onNoteMoved
+    if context.coordinator.noteAt != noteAt {
+      context.coordinator.noteAt = noteAt
+      context.coordinator.reportNote(on: mapView)
+    }
     context.coordinator.showOffer(offerPlace, flag: offerFlag, kind: offerKind)
     context.coordinator.showNavigation(
       position: position, nextKnot: nextKnot, wayToRoute: wayToRoute, guidedWay: guidedWay, direction: direction,
@@ -358,6 +394,8 @@ struct NetworkMapView: UIViewRepresentable {
     var onLeave: (CameraPlace) -> Void = { _ in }
     var onMove: (CameraPlace, GeoBounds?) -> Void = { _, _ in }
     var onOfferMoved: (CGPoint) -> Void = { _ in }
+    var onNoteMoved: (CGPoint) -> Void = { _ in }
+    var noteAt: GeoPoint?
     private var offerPlace: GeoPoint?
     var onLocate: (() -> Void)?
     weak var locateButton: UIButton?
@@ -498,6 +536,59 @@ struct NetworkMapView: UIViewRepresentable {
     private var direction: Double?
     private var track: RiddenTrack?
     weak var recenterButton: UIButton?
+    weak var mainButton: UIButton?
+    weak var mainSpinner: UIActivityIndicatorView?
+    private var mainAction: MapMainAction?
+    /// Navigate and Stop are larger than the other map buttons, so they are easy to hit on a ride.
+    static let mainSize: CGFloat = 56
+
+    @objc func mainTapped() {
+      switch mainAction {
+      case .navigate(let finding, let action): if !finding { action() }
+      case .stop(let action): action()
+      case nil: break
+      }
+    }
+
+    /// Shows [action] on the main button, or hides it.
+    func show(_ action: MapMainAction?) {
+      mainAction = action
+      guard let button = mainButton else { return }
+      let symbol: String
+      let color: Color
+      let label: String
+      var finding = false
+      switch action {
+      case nil:
+        if !button.isHidden { button.isHidden = true }
+        mainSpinner?.stopAnimating()
+        return
+      case .navigate(let busy, _):
+        finding = busy
+        symbol = "location.north.fill"
+        color = .actionGreen
+        label = busy ? "Finding your position" : "Navigate"
+        // For the screenshot test, see `store-screenshots`.
+        button.accessibilityIdentifier = "navigate"
+      case .stop:
+        symbol = "stop.fill"
+        color = .actionRed
+        label = "Stop"
+        button.accessibilityIdentifier = "stop"
+      }
+      button.setImage(
+        finding
+          ? nil
+          : UIImage(
+            systemName: symbol,
+            withConfiguration: UIImage.SymbolConfiguration(paletteColors: [.white])
+              .applying(UIImage.SymbolConfiguration(pointSize: 20, weight: .bold))),
+        for: .normal)
+      button.backgroundColor = UIColor(color)
+      button.accessibilityLabel = String(localized: String.LocalizationValue(label), bundle: AppLanguage.bundle)
+      if finding { mainSpinner?.startAnimating() } else { mainSpinner?.stopAnimating() }
+      if button.isHidden { button.isHidden = false }
+    }
 
     /// Whether the map follows the rider while navigating, see `knot-navigation` "Following the
     /// rider": from the start of navigation until the user moves the map, and again after
@@ -817,8 +908,17 @@ struct NetworkMapView: UIViewRepresentable {
           CLLocationCoordinate2D(latitude: offerPlace.latitude, longitude: offerPlace.longitude), toPointTo: mapView))
     }
 
+    /// Keeps the tap note next to its knot while the map moves.
+    func reportNote(on mapView: MLNMapView) {
+      guard let noteAt else { return }
+      let point = mapView.convert(
+        CLLocationCoordinate2D(latitude: noteAt.latitude, longitude: noteAt.longitude), toPointTo: mapView)
+      DispatchQueue.main.async { [onNoteMoved] in onNoteMoved(point) }
+    }
+
     func mapViewRegionIsChanging(_ mapView: MLNMapView) {
       reportOffer(on: mapView)
+      reportNote(on: mapView)
     }
 
     private func updateMarker() {
@@ -834,6 +934,7 @@ struct NetworkMapView: UIViewRepresentable {
 
     func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
       reportOffer(on: mapView)
+      reportNote(on: mapView)
       onMove(
         CameraPlace(
           latitude: mapView.centerCoordinate.latitude, longitude: mapView.centerCoordinate.longitude,
@@ -1642,4 +1743,11 @@ final class MapContainer: UIView {
 
   @available(*, unavailable)
   required init?(coder: NSCoder) { fatalError("not used") }
+}
+
+/// The main action on the sheet's edge, see `map-planning` "Clear actions in the planner panel".
+enum MapMainAction {
+  /// Navigate; [finding] while the position is found, showing a spinner and ignoring taps.
+  case navigate(finding: Bool, action: () -> Void)
+  case stop(action: () -> Void)
 }

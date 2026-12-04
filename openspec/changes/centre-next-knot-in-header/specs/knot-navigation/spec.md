@@ -3,7 +3,7 @@
 ### Requirement: Number to follow
 While navigating, the panel's header SHALL show what to look for on the signs, as one row of badges, arrows and distances, without words. It SHALL show only what the rider needs for what to do next; the position on the route and the arrival at the end are on the progress strip.
 
-**The next knot's badge** SHALL stand at the horizontal centre of the row, the room beside Stop where the header holds it, at the same size far from it and close to it, so it does not move while the rider rides towards it. The distance to it SHALL stand on its left, aligned to the badge, so the badge does not move when the distance gets shorter.
+**The next knot's badge** SHALL stand at the horizontal centre of the row, or as far left of it as the arrow and the sign plate need on its right, at the same size far from it and close to it, so it does not move while the rider rides towards it. The distance to it SHALL stand on its left, aligned to the badge, so the badge does not move when the distance gets shorter.
 
 **Farther away**, the row SHALL show the distance as the most prominent element, with the time to the next knot below it, smaller and marked "≈", then the next knot's badge, plain, and nothing on its right.
 

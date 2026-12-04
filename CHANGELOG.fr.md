@@ -2,6 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
+## Unreleased
+
+- Pendant la navigation, le prochain point-nœud reste désormais au milieu de l'en-tête, avec la distance à sa gauche et le temps estimé en dessous. Le point-nœud suivant n'apparaît qu'à l'approche, sur son panneau ; la barre de progression montre toujours tout l'itinéraire, dans les deux apps
+
 ## 1.2.0
 
 - Avec seulement un départ, « Boucle » dans le panneau propose jusqu'à trois boucles d'environ 20, 30, 40 ou 60 km à vélo, ou 5, 10, 15 ou 20 km à pied. Elles sont trouvées sur le téléphone, même sans connexion, et celle que vous choisissez se modifie comme tout autre itinéraire, dans les deux apps
