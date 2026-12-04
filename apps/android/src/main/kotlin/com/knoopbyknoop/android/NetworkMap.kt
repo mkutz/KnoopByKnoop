@@ -1099,29 +1099,7 @@ private class MapHolder {
     // Off route, close before a doubtful junction on the guided way, the zoom on it wins over the
     // end of the way back, see `knot-navigation` "Doubtful junction off route".
     if (newWayToRoute != null && newFocus?.kind != MapFocusKind.TRICKY_SPOT) {
-      // Off route, the rider and the end of the way back, so they see where the route is.
-      val bounds =
-        LatLngBounds.Builder()
-          .include(rider)
-          .include(LatLng(newWayToRoute.latitude, newWayToRoute.longitude))
-          .build()
-      // Below the controls at the top, and no closer than following, as the way back can be short.
-      val camera =
-        map.getCameraForLatLngBounds(
-          bounds,
-          intArrayOf(160, compassTop + 160, 160, maxOf(160, panelBottom.roundToInt() + 96)),
-        )
-      if (camera != null) {
-        // One even move per fix too, or the labels flicker as they do while following, see below.
-        followZoom = null
-        map.easeCamera(
-          CameraUpdateFactory.newCameraPosition(
-            CameraPosition.Builder(camera).zoom(minOf(camera.zoom, NAVIGATION_ZOOM)).build()
-          ),
-          FOLLOW_MOVE_MILLIS,
-          false,
-        )
-      }
+      fitWayBack(map, rider, newWayToRoute)
       appliedFocus = focusKey
     } else if (begins) {
       val zoom =
@@ -1283,12 +1261,40 @@ private class MapHolder {
     panelBottom = bottom
     val rider = position ?: return
     val map = map ?: return
-    // Off route, the next position fits the rider and the way back above the new panel.
-    if (!navigating || !following || wayToRoute != null) return
+    if (!navigating || !following) return
+    // Off route, the rider and the way back above the new panel right away, not with the next
+    // position, which can take seconds with a weak signal.
+    val way = wayToRoute
+    if (way != null && mapFocus?.kind != MapFocusKind.TRICKY_SPOT) {
+      fitWayBack(map, LatLng(rider.latitude, rider.longitude), way)
+      return
+    }
     // At the zoom following moved to last, which an ongoing move may not have reached yet.
     val zoom = followZoom ?: map.cameraPosition.zoom
     map.easeCamera(
       CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, rider, zoom), zoom),
+      FOLLOW_MOVE_MILLIS,
+      false,
+    )
+  }
+
+  /** Off route, the rider and the end of the way back, so they see where the route is. */
+  private fun fitWayBack(map: MapLibreMap, rider: LatLng, end: GeoPoint) {
+    val bounds =
+      LatLngBounds.Builder().include(rider).include(LatLng(end.latitude, end.longitude)).build()
+    // Below the controls at the top, above the panel, and no closer than following, as the way back
+    // can be short.
+    val camera =
+      map.getCameraForLatLngBounds(
+        bounds,
+        intArrayOf(160, compassTop + 160, 160, maxOf(160, panelBottom.roundToInt() + 96)),
+      ) ?: return
+    // One even move per fix too, or the labels flicker as they do while following.
+    followZoom = null
+    map.easeCamera(
+      CameraUpdateFactory.newCameraPosition(
+        CameraPosition.Builder(camera).zoom(minOf(camera.zoom, NAVIGATION_ZOOM)).build()
+      ),
       FOLLOW_MOVE_MILLIS,
       false,
     )

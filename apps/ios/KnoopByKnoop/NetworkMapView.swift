@@ -678,11 +678,34 @@ struct NetworkMapView: UIViewRepresentable {
     func panelRests(at bottom: CGFloat, on mapView: MLNMapView) {
       guard bottom != panelBottom else { return }
       panelBottom = bottom
-      // Off route, the next position fits the rider and the way back above the new panel.
-      guard navigating, following, wayToRoute == nil, let position else { return }
+      guard navigating, following, let position else { return }
+      // Off route, the rider and the way back above the new panel right away, not with the next
+      // position, which can take seconds with a weak signal.
+      if let wayToRoute, mapFocus?.kind != .trickySpot {
+        fitWayBack(rider: position, end: wayToRoute, on: mapView)
+        return
+      }
       // At the zoom following last moved to, which an ongoing move may not have reached yet.
       let zoom = followZoom ?? mapView.zoomLevel
       mapView.setCenter(aboveThePanel(position, zoom: zoom, in: mapView), zoomLevel: zoom, animated: true)
+    }
+
+    /// Off route, the rider and the end of the way back, so they see where the route is, no closer
+    /// than following, as the way back can be short.
+    private func fitWayBack(rider fix: Fix, end way: GeoPoint, on mapView: MLNMapView) {
+      let rider = CLLocationCoordinate2D(latitude: fix.latitude, longitude: fix.longitude)
+      let end = CLLocationCoordinate2D(latitude: way.latitude, longitude: way.longitude)
+      let bounds = MLNCoordinateBounds(
+        sw: CLLocationCoordinate2D(latitude: min(rider.latitude, end.latitude), longitude: min(rider.longitude, end.longitude)),
+        ne: CLLocationCoordinate2D(latitude: max(rider.latitude, end.latitude), longitude: max(rider.longitude, end.longitude)))
+      let padding = clearPadding(in: mapView)
+      let camera = mapView.cameraThatFitsCoordinateBounds(bounds, edgePadding: padding)
+      camera.altitude = max(
+        camera.altitude,
+        MLNAltitudeForZoomLevel(navigationZoom, camera.pitch, camera.centerCoordinate.latitude, mapView.frame.size))
+      center(camera, on: bounds, padding: padding, in: mapView)
+      followZoom = nil
+      mapView.setCamera(camera, animated: true)
     }
 
     /// Where to put the map's centre so [rider] is in the middle of the part of the map between the
@@ -806,21 +829,7 @@ struct NetworkMapView: UIViewRepresentable {
       // Off route, close before a doubtful junction on the guided way, the zoom on it wins over the
       // end of the way back, see `knot-navigation` "Doubtful junction off route".
       if let newWayToRoute, newFocus?.kind != .trickySpot {
-        // Off route, the rider and the end of the way back, so they see where the route is, no
-        // closer than following, as the way back can be short.
-        let rider = CLLocationCoordinate2D(latitude: newPosition.latitude, longitude: newPosition.longitude)
-        let end = CLLocationCoordinate2D(latitude: newWayToRoute.latitude, longitude: newWayToRoute.longitude)
-        let bounds = MLNCoordinateBounds(
-          sw: CLLocationCoordinate2D(latitude: min(rider.latitude, end.latitude), longitude: min(rider.longitude, end.longitude)),
-          ne: CLLocationCoordinate2D(latitude: max(rider.latitude, end.latitude), longitude: max(rider.longitude, end.longitude)))
-        let padding = clearPadding(in: mapView)
-        let camera = mapView.cameraThatFitsCoordinateBounds(bounds, edgePadding: padding)
-        camera.altitude = max(
-          camera.altitude,
-          MLNAltitudeForZoomLevel(navigationZoom, camera.pitch, camera.centerCoordinate.latitude, mapView.frame.size))
-        center(camera, on: bounds, padding: padding, in: mapView)
-        followZoom = nil
-        mapView.setCamera(camera, animated: true)
+        fitWayBack(rider: newPosition, end: newWayToRoute, on: mapView)
         appliedFocus = focusKey
       } else if begins {
         let zoom =
