@@ -22,7 +22,8 @@
 - [x] 3.4 Navigate (green) and Stop (red) as one round button at the foot of the map's button column, the panel without them (`NetworkMapView.swift`, `PlannerView.swift`, `PlannerActions.swift`)
 - [x] 3.5 Check in the simulator: the knot in the middle, the plate with room, Navigate and Stop working, VoiceOver says "Navigate" and "Stop", the store screenshot test still finds `navigate` and `stop`
 - [x] 3.6 The tap note below its knot, following it, left of the map's buttons, in both apps; the place card also left of them on iOS (`PlannerView.swift`, `NetworkMapView.swift`, `AppModel.swift`, `PlannerScreen.kt`, `NetworkMap.kt`, `AppViewModel.kt`)
-- [ ] 3.7 The same on the iPhone, on the maintainer's next ride
+- [x] 3.7 The same on the iPhone, on the maintainer's next ride
+- [x] 3.8 Recenter's hidden state set only when it changes, after Recenter was seen drawn under Stop now and then (`NetworkMapView.swift`)
 
 ## 4. Scenarios, changelog and finish
 

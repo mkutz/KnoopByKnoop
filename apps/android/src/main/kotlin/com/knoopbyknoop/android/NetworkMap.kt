@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -58,6 +59,8 @@ import com.knoopbyknoop.core.PlaceLayer
 import com.knoopbyknoop.core.PlaceLook
 import com.knoopbyknoop.core.RiddenTrack
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -162,6 +165,9 @@ private val ARROW_OFFSET = arrayOf(0f, ROUTE_OFFSET / ARROW_SIZE)
 /** How long the map takes to move to the rider's next position: the live fix interval. */
 private const val FOLLOW_MOVE_MILLIS = 1_000
 
+/** Meters along a meridian per degree of latitude, near enough for moving the map's centre. */
+private const val METERS_PER_DEGREE_LATITUDE = 111_320.0
+
 /** The zoom the map goes to at least for the position on request, with the knots shown. */
 private const val MY_POSITION_ZOOM = 14.0
 
@@ -255,6 +261,11 @@ fun NetworkMap(
    * drawing, so they follow a drag. `null` for the map's bottom.
    */
   buttonsBottom: (() -> Float)? = null,
+  /**
+   * Where the panel covers the map, as a y in the window, read while drawing; `null` without a
+   * panel over the map. While following, the rider stays above it.
+   */
+  panelTop: (() -> Float)? = null,
   /** The track ridden while navigating, see `knot-navigation` "Ridden track". */
   track: RiddenTrack? = null,
   /** The riding direction, see `knot-navigation` "Riding direction on the map". */
@@ -531,6 +542,18 @@ fun NetworkMap(
     val margin = with(density) { 12.dp.toPx() }
     val button = with(density) { MAP_BUTTON_SIZE.toPx() }
     val currentButtonsBottom by rememberUpdatedState(buttonsBottom)
+    // Once the panel rests, the map keeps the rider above it, see `knot-navigation` "Following the
+    // rider"; not with every step of a drag.
+    val currentPanelTop by rememberUpdatedState(panelTop)
+    LaunchedEffect(holder) {
+      snapshotFlow {
+        currentPanelTop?.invoke()?.let { (mapHeight - (it - mapTop)).coerceAtLeast(0f) } ?: 0f
+      }
+        .collectLatest {
+          delay(150)
+          holder.panelRests(it)
+        }
+    }
     // Without a panel below, clear of the attribution and the system's navigation bar.
     val ownBottom = with(density) { WindowInsets.safeDrawing.getBottom(this) + 28.dp.toPx() }
     val currentOwnBottom by rememberUpdatedState(ownBottom)
@@ -1083,9 +1106,14 @@ private class MapHolder {
           .include(LatLng(newWayToRoute.latitude, newWayToRoute.longitude))
           .build()
       // Below the controls at the top, and no closer than following, as the way back can be short.
-      val camera = map.getCameraForLatLngBounds(bounds, intArrayOf(160, compassTop + 160, 160, 160))
+      val camera =
+        map.getCameraForLatLngBounds(
+          bounds,
+          intArrayOf(160, compassTop + 160, 160, maxOf(160, panelBottom.roundToInt() + 96)),
+        )
       if (camera != null) {
         // One even move per fix too, or the labels flicker as they do while following, see below.
+        followZoom = null
         map.easeCamera(
           CameraUpdateFactory.newCameraPosition(
             CameraPosition.Builder(camera).zoom(minOf(camera.zoom, NAVIGATION_ZOOM)).build()
@@ -1100,14 +1128,19 @@ private class MapHolder {
         if (newFocus == null || newFocus.kind == MapFocusKind.BASE)
           maxOf(map.cameraPosition.zoom, NAVIGATION_ZOOM)
         else zoomFor(map, newFocus, newPosition)
-      map.animateCamera(CameraUpdateFactory.newLatLngZoom(rider, zoom))
+      followZoom = zoom
+      map.animateCamera(
+        CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, newPosition, zoom), zoom)
+      )
       appliedFocus = focusKey
     } else if (focusKey != appliedFocus) {
       // The zoom is set once, in one even move, when what lies ahead changes, see `knot-navigation`
       // "Smooth zoom changes"; until it changes again, the map only pans.
       Log.i("Navigation", "map focus: ${newFocus?.kind}, ${newFocus?.acrossMeters(newPosition)} m")
+      val zoom = zoomFor(map, newFocus, newPosition)
+      followZoom = zoom
       map.easeCamera(
-        CameraUpdateFactory.newLatLngZoom(rider, zoomFor(map, newFocus, newPosition)),
+        CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, newPosition, zoom), zoom),
         FOLLOW_MOVE_MILLIS,
         false,
       )
@@ -1116,7 +1149,12 @@ private class MapHolder {
       // One even move per fix, as long as the time to the next one: an animation restarted with
       // every fix makes the base map place its labels anew all the time, so they flicker, see
       // `knot-navigation` "Following the rider".
-      map.easeCamera(CameraUpdateFactory.newLatLng(rider), FOLLOW_MOVE_MILLIS, false)
+      val zoom = followZoom ?: map.cameraPosition.zoom
+      map.easeCamera(
+        CameraUpdateFactory.newLatLng(aboveThePanel(map, newPosition, zoom)),
+        FOLLOW_MOVE_MILLIS,
+        false,
+      )
     }
   }
 
@@ -1230,18 +1268,54 @@ private class MapHolder {
     )
   }
 
+  /** How much of the map's bottom the panel and the attribution cover, in pixels. */
+  private var panelBottom = 0f
+
+  /** The zoom following moved to last. */
+  private var followZoom: Double? = null
+
+  /**
+   * Keeps the rider above the panel when it comes to rest at another height while the map follows
+   * them, see `knot-navigation` "Following the rider".
+   */
+  fun panelRests(bottom: Float) {
+    if (bottom == panelBottom) return
+    panelBottom = bottom
+    val rider = position ?: return
+    val map = map ?: return
+    // Off route, the next position fits the rider and the way back above the new panel.
+    if (!navigating || !following || wayToRoute != null) return
+    // At the zoom following moved to last, which an ongoing move may not have reached yet.
+    val zoom = followZoom ?: map.cameraPosition.zoom
+    map.easeCamera(
+      CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, rider, zoom), zoom),
+      FOLLOW_MOVE_MILLIS,
+      false,
+    )
+  }
+
+  /**
+   * Where to put the map's centre at [zoom] so [rider] is in the middle of the part of the map
+   * between the controls at the top and the panel, see `knot-navigation` "Following the rider".
+   * Without a rotated map, as moving the map by hand stops following.
+   */
+  private fun aboveThePanel(map: MapLibreMap, rider: Fix, zoom: Double): LatLng {
+    val metersPerPixel =
+      map.projection.getMetersPerPixelAtLatitude(rider.latitude) *
+        Math.pow(2.0, map.cameraPosition.zoom - zoom)
+    val shift = (panelBottom - compassTop) / 2 * metersPerPixel
+    return LatLng(rider.latitude - shift / METERS_PER_DEGREE_LATITUDE, rider.longitude)
+  }
+
   /** Back to the rider at the navigation zoom, following them again. */
   fun recenter() {
     val rider = position ?: return
     val map = map ?: return
     following = true
     // At the zoom for what lies ahead, see `knot-navigation` "Recentering near a knot".
-    map.animateCamera(
-      CameraUpdateFactory.newLatLngZoom(
-        LatLng(rider.latitude, rider.longitude),
-        zoomFor(map, mapFocus, rider),
-      )
-    )
+    val zoom = zoomFor(map, mapFocus, rider)
+    followZoom = zoom
+    map.animateCamera(CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, rider, zoom), zoom))
     appliedFocus = mapFocus?.let { it.kind to it.key }
   }
 
@@ -1259,7 +1333,12 @@ private class MapHolder {
       map
         .getCameraForLatLngBounds(
           bounds,
-          intArrayOf(FOCUS_PADDING, compassTop + FOCUS_PADDING, FOCUS_PADDING, FOCUS_PADDING),
+          intArrayOf(
+            FOCUS_PADDING,
+            compassTop + FOCUS_PADDING,
+            FOCUS_PADDING,
+            maxOf(FOCUS_PADDING, panelBottom.roundToInt()),
+          ),
         )
         ?.zoom ?: return NAVIGATION_ZOOM
     return if (focus.kind == MapFocusKind.AFTER_KNOT) minOf(zoom, NAVIGATION_ZOOM) else zoom

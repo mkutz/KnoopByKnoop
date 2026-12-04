@@ -15,16 +15,16 @@ Both apps follow the rider by centring the camera on their position (`setCenter`
 
 ## Decisions
 
-**Camera padding from the resting panel.** While navigating and following in portrait, the map gets a camera padding: the top controls on top, the resting panel's height plus the attribution at the bottom. MapLibre then centres `setCenter`/`newLatLngZoom` in the free area, and the existing fits count it in (iOS already subtracts `contentInset` in its fits). iOS: `mapView.contentInset`; Android: the camera's padding (`CameraUpdateFactory.paddingTo`) in the same move as the next camera update.
-- *Alternative: shift the centre coordinate by hand on each update.* Every fit and zoom rule would need it; the padding covers them all.
+**The centre shifted by the panel.** While navigating and following, the camera's centre is put south of the rider by half the difference between the panel at the bottom and the controls at the top, so the rider is in the middle of the free part; the fits of the zoom rules and the way back to the route take the panel's resting height as their bottom padding. This is what `center(_:on:padding:)` already does for fits on iOS.
+- *Alternative: MapLibre's content inset or camera padding.* On iOS the map adjusts its content inset to the safe areas by itself (`automaticallyAdjustsContentInset`), and the inset also moves MapLibre's attribution button up over the map; a shifted centre touches nothing else.
 
 **Only the resting height.** The padding follows the panel's resting height (iOS `restingSheetHeight`; Android the sheet's top once its drag and settle animation ended), so the map moves once per drag, in the zoom rules' even move of about 1 s.
 
-**Padding off when not following.** Without following (looked around, planning) the padding is cleared without moving the camera, so the map stays where the user put it; Recenter brings it back with the padding.
+**Nothing moves when not following.** After looking around, a resting panel does not move the map; Recenter centres the rider above the panel again.
 
 **The edge padding stays for the sides and the top.** Its bottom part becomes the panel's resting height plus the room for a badge, so a high panel no longer hides the knot or the end of the way back.
 
 ## Risks / Trade-offs
 
 - [With the panel near the top, little map is left] → The rider is still in the middle of that strip; the zoom stays as it is, the fits zoom out to fit. Accepted: the rider chose to look at the list.
-- [MapLibre's padding also moves the compass and the attribution on some versions] → Check both after the change; the attribution must stay visible.
+- [A shift by latitude assumes a north-up map] → Rotating the map by hand stops following, and Recenter keeps the rotation; check Recenter on a rotated map.

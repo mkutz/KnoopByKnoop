@@ -361,6 +361,7 @@ struct NetworkMapView: UIViewRepresentable {
     context.coordinator.searchButton?.accessibilityLabel =
       String(localized: "Search places", bundle: AppLanguage.bundle)
     context.coordinator.fitButtons(bottomInset: bottomInset, in: mapView)
+    context.coordinator.panelRests(at: bottomInset, on: mapView)
     if let aboveSheet = context.coordinator.aboveSheet, aboveSheet.constant != -(bottomInset + 12) {
       aboveSheet.constant = -(bottomInset + 12)
       // The buttons follow the sheet once it rests; they glide there rather than jump, as the
@@ -598,7 +599,10 @@ struct NetworkMapView: UIViewRepresentable {
     }
 
     private func updateRecenterButton() {
-      recenterButton?.isHidden = position == nil || following
+      // Only when it changes: setting it again on every position while the column glides with the
+      // panel could leave Recenter drawn under Stop, as UIStackView does with repeated hiding.
+      let hidden = position == nil || following
+      if let recenterButton, recenterButton.isHidden != hidden { recenterButton.isHidden = hidden }
     }
 
     /// The request of the knot shown last, so each tap shows it once.
@@ -664,14 +668,42 @@ struct NetworkMapView: UIViewRepresentable {
         zoomLevel: navigationZoom, animated: true)
     }
 
+    /// How much of the map's bottom the panel and the attribution take, see `NetworkMapView.bottomInset`.
+    private var panelBottom: CGFloat = 0
+    /// The zoom following moved to last.
+    private var followZoom: Double?
+
+    /// Keeps the rider above the panel when it comes to rest at another height while the map follows
+    /// them, see `knot-navigation` "Following the rider".
+    func panelRests(at bottom: CGFloat, on mapView: MLNMapView) {
+      guard bottom != panelBottom else { return }
+      panelBottom = bottom
+      // Off route, the next position fits the rider and the way back above the new panel.
+      guard navigating, following, wayToRoute == nil, let position else { return }
+      // At the zoom following last moved to, which an ongoing move may not have reached yet.
+      let zoom = followZoom ?? mapView.zoomLevel
+      mapView.setCenter(aboveThePanel(position, zoom: zoom, in: mapView), zoomLevel: zoom, animated: true)
+    }
+
+    /// Where to put the map's centre so [rider] is in the middle of the part of the map between the
+    /// controls at the top and the panel, see `knot-navigation` "Following the rider". Without a
+    /// rotated map, as moving the map by hand stops following.
+    private func aboveThePanel(_ rider: Fix, zoom: Double, in mapView: MLNMapView) -> CLLocationCoordinate2D {
+      let top = mapView.safeAreaInsets.top + Coordinator.topControls
+      let pointsPerDegree = 512 * pow(2, zoom) / 360
+      return CLLocationCoordinate2D(
+        latitude: rider.latitude - (panelBottom - top) / 2 * cos(rider.latitude * .pi / 180) / pointsPerDegree,
+        longitude: rider.longitude)
+    }
+
     /// Back to the rider at the zoom for what lies ahead, following them again, see
     /// `knot-navigation` "Recentering near a knot".
     @objc func recenter() {
       guard let mapView, let position else { return }
       following = true
-      mapView.setCenter(
-        CLLocationCoordinate2D(latitude: position.latitude, longitude: position.longitude),
-        zoomLevel: zoom(for: mapFocus, rider: position, in: mapView), animated: true)
+      let zoom = zoom(for: mapFocus, rider: position, in: mapView)
+      followZoom = zoom
+      mapView.setCenter(aboveThePanel(position, zoom: zoom, in: mapView), zoomLevel: zoom, animated: true)
       appliedFocus = mapFocus.map { FocusKey(kind: $0.kind, key: $0.key) }
     }
 
@@ -787,26 +819,25 @@ struct NetworkMapView: UIViewRepresentable {
           camera.altitude,
           MLNAltitudeForZoomLevel(navigationZoom, camera.pitch, camera.centerCoordinate.latitude, mapView.frame.size))
         center(camera, on: bounds, padding: padding, in: mapView)
+        followZoom = nil
         mapView.setCamera(camera, animated: true)
         appliedFocus = focusKey
       } else if begins {
         let zoom =
           newFocus == nil || newFocus?.kind == .base
           ? max(mapView.zoomLevel, navigationZoom) : zoom(for: newFocus, rider: newPosition, in: mapView)
-        mapView.setCenter(
-          CLLocationCoordinate2D(latitude: newPosition.latitude, longitude: newPosition.longitude),
-          zoomLevel: zoom, animated: true)
+        followZoom = zoom
+        mapView.setCenter(aboveThePanel(newPosition, zoom: zoom, in: mapView), zoomLevel: zoom, animated: true)
         appliedFocus = focusKey
       } else if focusKey != appliedFocus {
         // The zoom is set once, in one even move, when what lies ahead changes, see
         // `knot-navigation` "Smooth zoom changes"; until it changes again, the map only pans.
-        mapView.setCenter(
-          CLLocationCoordinate2D(latitude: newPosition.latitude, longitude: newPosition.longitude),
-          zoomLevel: zoom(for: newFocus, rider: newPosition, in: mapView), animated: true)
+        let zoom = zoom(for: newFocus, rider: newPosition, in: mapView)
+        followZoom = zoom
+        mapView.setCenter(aboveThePanel(newPosition, zoom: zoom, in: mapView), zoomLevel: zoom, animated: true)
         appliedFocus = focusKey
       } else {
-        mapView.setCenter(
-          CLLocationCoordinate2D(latitude: newPosition.latitude, longitude: newPosition.longitude), animated: true)
+        mapView.setCenter(aboveThePanel(newPosition, zoom: followZoom ?? mapView.zoomLevel, in: mapView), animated: true)
       }
     }
 
@@ -1165,10 +1196,15 @@ struct NetworkMapView: UIViewRepresentable {
     /// the search at its bottom, and the map is too low for the portrait room, which zoomed out to
     /// the whole region.
     private func edgePadding(in mapView: MLNMapView) -> UIEdgeInsets {
-      mapView.bounds.width > mapView.bounds.height
+      var padding =
+        mapView.bounds.width > mapView.bounds.height
         // Right: clear of the map's buttons, with room for a badge.
         ? UIEdgeInsets(top: 72, left: 40, bottom: 96, right: 96)
         : UIEdgeInsets(top: 140, left: 40, bottom: 260, right: 96)
+      // While navigating, above the panel at whatever height it rests, see `knot-navigation`
+      // "Following the rider".
+      if navigating { padding.bottom = max(padding.bottom, panelBottom) }
+      return padding
     }
 
     /// [edgePadding] with room for a badge and its ring at the edge of the area.

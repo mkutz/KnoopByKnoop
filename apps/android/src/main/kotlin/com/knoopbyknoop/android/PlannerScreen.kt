@@ -209,6 +209,9 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
   // Where the map's buttons stand: on the panel and what is on it in portrait, see `map-planning`
   // "Map buttons in groups"; the map's bottom in landscape.
   val buttonsBottom = remember { mutableStateOf<(() -> Float)?>(null) }
+  // Where the panel covers the map in portrait, with the attribution above it, so the map keeps
+  // the rider above it, see `knot-navigation` "Following the rider"; `null` in landscape.
+  val panelTop = remember { mutableStateOf<(() -> Float)?>(null) }
   val mapArea = remember {
     movableContentOf { currentState: AppState, modifier: Modifier ->
       MapArea(
@@ -222,13 +225,17 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
         onInfo = { showInfo = true },
         infoShown = showInfo,
         buttonsBottom = buttonsBottom.value,
+        panelTop = panelTop.value,
         modifier = modifier,
       )
     }
   }
 
   if (landscape) {
-    SideEffect { buttonsBottom.value = null }
+    SideEffect {
+      buttonsBottom.value = null
+      panelTop.value = null
+    }
     Box(modifier = Modifier.fillMaxSize()) {
       Row(modifier = Modifier.fillMaxSize()) {
         mapArea(state, Modifier.weight(1f).fillMaxHeight())
@@ -376,6 +383,7 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
       val noteTop = { sheetTop() - attribution }
       SideEffect {
         buttonsBottom.value = { noteTop() - if (currentShowFab) fabRoom else 0f }
+        panelTop.value = noteTop
       }
       val fabModifier =
         Modifier.align(Alignment.TopEnd).padding(end = 12.dp).offset {
@@ -438,6 +446,7 @@ private fun MapArea(
   onInfo: () -> Unit,
   infoShown: Boolean,
   buttonsBottom: (() -> Float)?,
+  panelTop: (() -> Float)?,
   modifier: Modifier,
 ) {
   // The map is shown right away; the network follows when it is loaded, see `map-planning`.
@@ -506,6 +515,7 @@ private fun MapArea(
       modifier = Modifier.fillMaxSize(),
       position = state.navigation?.position,
       buttonsBottom = buttonsBottom,
+      panelTop = panelTop,
       track = state.navigation?.track,
       direction = state.navigation?.direction,
       nextKnot = state.navigation?.navigation?.nextKnot,

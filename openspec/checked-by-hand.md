@@ -133,6 +133,11 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Map after the answer — on the emulator and in the simulator: after the answer the dashed line is gone and the map shows the chosen route
 - Map after the ride — on the emulator: after riding around and Stop, the map shows the planned route over the ferry again
 - Question dismissed for one of several ferries — on the devices: on a route over two closed ferries, ride around the first, cancel the question about the second; nothing starts and the plan is as it was
+- Panel dragged up while following — replayed ride in the simulator (veluwe 42 → 43): panel dragged to half while standing and while riding, the rider stays in the middle of the map above it; on the emulator as high as the panel goes (keep-rider-above-panel, 2026-12-04).
+- Panel dragged down again — same ride: panel dragged back down, the rider in the middle above the lower panel (keep-rider-above-panel, 2026-12-04).
+- Next knot above a high panel — same ride in the simulator with the panel at half: within 200 m of 43, the rider and 43 show above the panel (keep-rider-above-panel, 2026-12-04).
+- Off route above a high panel — on the emulator, guided to the first knot with the panel high: the rider and the knot show above the panel (keep-rider-above-panel, 2026-12-04).
+- Panel dragged after looking around — in the simulator, map moved by hand, then the panel dragged: the map stays where it was (keep-rider-above-panel, 2026-12-04).
 
 ## map-planning
 

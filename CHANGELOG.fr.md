@@ -5,6 +5,9 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 ## Unreleased
 
 - Pendant la navigation, le prochain point-nœud reste désormais au milieu de l'en-tête, avec la distance à sa gauche et le temps estimé en dessous. Le point-nœud suivant n'apparaît qu'à l'approche, sur son panneau ; la barre de progression montre toujours tout l'itinéraire, dans les deux apps
+- Sur iPhone, Naviguer et Arrêter sont désormais un seul bouton rond au-dessus de la carte, juste au-dessus du panneau, comme sur Android, pour que l'en-tête ait toute la largeur
+- La note après avoir touché un point-nœud s'affiche désormais juste sous ce point-nœud sur la carte au lieu d'au-dessus du panneau, dans les deux apps
+- Pendant la navigation, la carte vous garde au-dessus du panneau quand vous le tirez vers le haut pour voir les prochains points-nœuds, dans les deux apps
 
 ## 1.2.0
 

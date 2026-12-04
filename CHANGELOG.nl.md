@@ -5,6 +5,9 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 ## Unreleased
 
 - Tijdens het navigeren blijft het volgende knooppunt nu in het midden van de kopregel, met links de afstand en daaronder de geschatte tijd. Het knooppunt daarna verschijnt pas dichtbij, op zijn bordje; de voortgangsbalk toont nog steeds de hele route, in beide apps
+- Op de iPhone zijn Navigeren en Stoppen nu één ronde knop boven de kaart, net boven het paneel, zoals op Android, zodat de kopregel de hele breedte heeft
+- De melding na het tikken op een knooppunt verschijnt nu direct onder dat knooppunt op de kaart in plaats van boven het paneel, in beide apps
+- Tijdens het navigeren houdt de kaart je boven het paneel als je het omhoog trekt om de komende knooppunten te zien, in beide apps
 
 ## 1.2.0
 
