@@ -8,6 +8,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 - Auf dem iPhone sind Navigieren und Stopp jetzt ein runder Knopf über der Karte, direkt über dem Panel, wie unter Android, sodass die Kopfzeile die ganze Breite hat
 - Der Hinweis nach dem Tippen auf einen Knoten erscheint jetzt direkt unter diesem Knoten auf der Karte statt über dem Panel, in beiden Apps
 - Beim Navigieren hält die Karte dich über dem Panel, wenn du es hochziehst, um die kommenden Knoten zu sehen, in beiden Apps
+- Eine Route mit demselben Knoten zweimal hintereinander, aus einem Routenlink, einer Routendatei oder weil das Ende einer Rundtour nach oben gezogen wurde, lässt die App nicht mehr bei jedem Start abstürzen; der Knoten bleibt einmal drin, in beiden Apps und im Web-Planer
 
 ## 1.2.0
 

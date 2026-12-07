@@ -249,13 +249,26 @@ object MapFeatures {
    * is simplified to within [CLOSE_LINE_TOLERANCE_METERS], which keeps it small for the map on long
    * routes; an unreachable leg is the straight line between its waypoints.
    */
-  fun closeLine(session: PlanningSession, geometry: NetworkGeometry): String? {
-    val legs = session.route?.legs.orEmpty()
+  fun closeLine(session: PlanningSession, geometry: NetworkGeometry): String? =
+    closeLine(session.route?.legs.orEmpty(), session.routeGraph, geometry)
+
+  /** The line of [closeLine] for [legs] on [routeGraph]. */
+  internal fun closeLine(
+    legs: List<com.knoopbyknoop.core.Leg>,
+    routeGraph: NetworkGraph,
+    geometry: NetworkGeometry,
+  ): String? {
     if (legs.isEmpty()) return null
-    val courses = legCourses(legs.map { it.path }, geometry.withRoutePoints(session.routeGraph))
-    val lines = legs.mapIndexed { index, leg ->
-      simplified(courses[index] ?: listOf(pointOf(leg.from), pointOf(leg.to)))
-    }
+    val courses = legCourses(legs.map { it.path }, geometry.withRoutePoints(routeGraph))
+    // A leg without length has no line, and MapLibre cannot read a line of one point, see
+    // `map-planning` "No waypoint twice in a row".
+    val lines =
+      legs
+        .mapIndexed { index, leg ->
+          simplified(courses[index] ?: listOf(pointOf(leg.from), pointOf(leg.to)))
+        }
+        .filter { line -> line.distinct().size >= 2 }
+    if (lines.isEmpty()) return null
     val writer = FeatureWriter(StringBuilder())
     writer.multiLineString(lines)
     return writer.text.toString()

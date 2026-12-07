@@ -47,6 +47,24 @@ class CloseLineTest {
     assertEquals(1, json.getValue("coordinates").jsonArray.size)
   }
 
+  // Requirement: No waypoint twice in a row
+  @Test
+  fun `a leg from a knot to itself gets no line`() {
+    val route = Route.plan(listOf(knot12, knot12, knot45), ShortestPathRouter(graph))
+    val line = MapFeatures.closeLine(route.legs, graph, geometry)!!
+    val lines = Json.parseToJsonElement(line).jsonObject.getValue("coordinates").jsonArray
+
+    assertEquals(1, lines.size)
+    assertTrue(lines.all { it.jsonArray.size >= 2 })
+  }
+
+  @Test
+  fun `only legs without length give no line at all`() {
+    val route = Route.plan(listOf(knot12, knot12), ShortestPathRouter(graph))
+
+    assertNull(MapFeatures.closeLine(route.legs, graph, geometry))
+  }
+
   // Scenario: Colours follow the route
   @Test
   fun `Colours follow the route - another route gives another line`() {

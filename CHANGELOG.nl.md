@@ -8,6 +8,7 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 - Op de iPhone zijn Navigeren en Stoppen nu één ronde knop boven de kaart, net boven het paneel, zoals op Android, zodat de kopregel de hele breedte heeft
 - De melding na het tikken op een knooppunt verschijnt nu direct onder dat knooppunt op de kaart in plaats van boven het paneel, in beide apps
 - Tijdens het navigeren houdt de kaart je boven het paneel als je het omhoog trekt om de komende knooppunten te zien, in beide apps
+- Een route met hetzelfde knooppunt twee keer achter elkaar, uit een routelink of routebestand of doordat het einde van een rondrit naar boven is gesleept, laat de app niet meer bij elke start crashen; het knooppunt blijft één keer staan, in beide apps en de webplanner
 
 ## 1.2.0
 

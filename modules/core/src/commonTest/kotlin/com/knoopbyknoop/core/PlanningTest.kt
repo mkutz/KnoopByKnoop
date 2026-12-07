@@ -697,6 +697,104 @@ class PlanningTest {
     )
   }
 
+  // Requirement: No waypoint twice in a row, with 12 for 07, 30 for 92, 45 for 69 and 7 for 98
+
+  private fun assertNoRepeats(waypoints: List<Knot>) =
+    assertTrue(waypoints.zipWithNext().none { (before, after) -> before == after }, "$waypoints")
+
+  @Test
+  fun `End of a round trip moved to the top - the end is merged into the start`() {
+    val roundTrip = session.tapAll(knot12, knot30, knot45).returnToStart()
+
+    val moved = roundTrip.moveWaypoint(3, 0)
+
+    assertEquals(listOf(knot12, knot30, knot45), moved.waypoints)
+    assertNotNull(moved.route)
+  }
+
+  @Test
+  fun `Only stop of a round trip removed - the start is left alone`() {
+    val roundTrip = session.tapAll(knot12, knot30).returnToStart()
+
+    val removed = roundTrip.removeWaypoint(1)
+
+    assertEquals(listOf(knot12), removed.waypoints)
+    assertNull(removed.route)
+    assertEquals(WaypointRole.START, removed.roleOf(0))
+  }
+
+  @Test
+  fun `Stop between equal waypoints removed - the two are merged`() {
+    val planned = PlanningSession.start(graph, listOf(knot12, knot7, knot12, knot45))
+
+    val removed = planned.removeWaypoint(1)
+
+    assertEquals(listOf(knot12, knot45), removed.waypoints)
+  }
+
+  @Test
+  fun `Stored route with a knot twice in a row - restored with the knot once`() {
+    // As saved by the iOS app in the exploration on 2026-12-06: 07, 07, 92, 69.
+    val stored =
+      """{"network":"cycling","waypoints":[{"id":12,"ref":"12"},{"id":12,"ref":"12"},""" +
+        """{"id":30,"ref":"30"},{"id":45,"ref":"45"}]}"""
+
+    val restored = RouteSnapshot.parse(stored).restore(graph)
+
+    assertEquals(listOf(knot12, knot30, knot45), restored.session.waypoints)
+    assertNotNull(restored.session.route)
+  }
+
+  @Test
+  fun `Knot gone between two equal waypoints - its neighbours are merged`() {
+    val snapshot =
+      RouteSnapshot.of(PlanningSession.start(graph, listOf(knot12, knot30, knot12, knot45)))
+    val updatedGraph =
+      NetworkGraph(
+        graph.knots.values.filter { it != knot30 },
+        graph.connections.filter { knot30.id !in listOf(it.fromId, it.toId) },
+      )
+
+    val restored = snapshot.restore(updatedGraph)
+
+    assertEquals(listOf(knot12, knot45), restored.session.waypoints)
+    assertEquals(listOf("30"), restored.removedWaypoints)
+  }
+
+  @Test
+  fun `Round trip stays - a knot coming back later is kept`() {
+    val roundTrip = session.tapAll(knot12, knot30).returnToStart()
+
+    assertEquals(listOf(knot12, knot30, knot12), roundTrip.waypoints)
+    assertEquals(
+      roundTrip.waypoints,
+      RouteSnapshot.parse(RouteSnapshot.of(roundTrip).toJson()).restore(graph).session.waypoints,
+    )
+  }
+
+  @Test
+  fun `no edit puts a waypoint twice in a row`() {
+    val random = Random(20261207)
+    val knots = listOf(knot12, knot30, knot45, knot7)
+    repeat(200) {
+      var planned = session
+      repeat(12) {
+        val count = planned.waypoints.size
+        planned =
+          when (random.nextInt(5)) {
+            0 -> planned.tap(knots.random(random))
+            1 ->
+              if (count >= 2) planned.moveWaypoint(random.nextInt(count), random.nextInt(count))
+              else planned
+            2 -> if (count > 0) planned.removeWaypoint(random.nextInt(count)) else planned
+            3 -> if (planned.canReturnToStart) planned.returnToStart() else planned
+            else -> planned.reversed()
+          }
+        assertNoRepeats(planned.waypoints)
+      }
+    }
+  }
+
   // Requirement: Keep the current route
 
   @Test

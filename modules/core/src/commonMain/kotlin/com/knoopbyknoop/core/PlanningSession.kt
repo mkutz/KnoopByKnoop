@@ -200,12 +200,17 @@ private constructor(
   /** The route turned around: the end is the start, and the stops come in reverse order. */
   fun reversed(): PlanningSession = if (route == null) this else planned(waypoints.reversed())
 
-  fun moveWaypoint(from: Int, to: Int): PlanningSession =
-    if (route == null) this else withRoute(route.moveWaypoint(from, to))
+  fun moveWaypoint(from: Int, to: Int): PlanningSession {
+    if (route == null) return this
+    require(from in waypoints.indices && to in waypoints.indices) {
+      "Positions must be within ${waypoints.indices}, were $from and $to"
+    }
+    return planned(waypoints.toMutableList().apply { add(to, removeAt(from)) })
+  }
 
   fun removeWaypoint(position: Int): PlanningSession {
     require(position in waypoints.indices) { "No waypoint at $position" }
-    val remaining = waypoints.filterIndexed { index, _ -> index != position }
+    val remaining = withoutRepeats(waypoints.filterIndexed { index, _ -> index != position })
     return if (route == null || remaining.size < 2) copy(remaining, route = null)
     else planned(remaining)
   }
@@ -229,10 +234,11 @@ private constructor(
    * waypoints that stay the same are reused.
    */
   private fun planned(
-    newWaypoints: List<Knot>,
+    wantedWaypoints: List<Knot>,
     newTemporary: Set<Long> = temporary,
     newAvoiding: Set<Pair<Long, Long>> = avoiding,
   ): PlanningSession {
+    val newWaypoints = withoutRepeats(wantedWaypoints)
     val newPoints = newWaypoints.filter { it.isRoutePoint }.distinct()
     val sameGraph = newPoints.toSet() == routePoints.toSet()
     val newGraph = if (sameGraph) routeGraph else graph.withRoutePoints(newPoints)
@@ -313,6 +319,15 @@ private constructor(
   companion object {
 
     /**
+     * [waypoints] without a waypoint that repeats the one before, see `map-planning` "No waypoint
+     * twice in a row": a leg from a knot to itself has no length and no line to draw.
+     */
+    internal fun withoutRepeats(waypoints: List<Knot>): List<Knot> =
+      waypoints.filterIndexed { index, knot ->
+        index == 0 || knot != waypoints[index - 1]
+      }
+
+    /**
      * A session on [graph], optionally continuing with [waypoints], e.g. a restored route, and the
      * [labels] of its waypoints.
      */
@@ -322,6 +337,7 @@ private constructor(
       labels: Map<Long, String> = mapOf(),
     ): PlanningSession {
       val installed = graph.installed
+      val waypoints = withoutRepeats(waypoints)
       val routeGraph = installed.withRoutePoints(waypoints)
       val router = ShortestPathRouter(routeGraph)
       val route = if (waypoints.size >= 2) Route.plan(waypoints, router) else null

@@ -6,6 +6,7 @@
 - On iPhone, Navigate and Stop are now one round button over the map, just above the panel, as on Android, so the header has the whole width
 - The note after tapping a knot now shows right below that knot on the map instead of above the panel, in both apps
 - While navigating, the map keeps you above the panel when you drag it up to see the coming knots, in both apps
+- A route with the same knot twice in a row, from a route link or file or from dragging the end of a round trip to the top, no longer makes the app crash on every start; the knot is kept once, in both apps and the web planner
 
 ## 1.2.0
 

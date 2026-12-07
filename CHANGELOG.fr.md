@@ -8,6 +8,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 - Sur iPhone, Naviguer et Arrêter sont désormais un seul bouton rond au-dessus de la carte, juste au-dessus du panneau, comme sur Android, pour que l'en-tête ait toute la largeur
 - La note après avoir touché un point-nœud s'affiche désormais juste sous ce point-nœud sur la carte au lieu d'au-dessus du panneau, dans les deux apps
 - Pendant la navigation, la carte vous garde au-dessus du panneau quand vous le tirez vers le haut pour voir les prochains points-nœuds, dans les deux apps
+- Un itinéraire avec le même point-nœud deux fois de suite, venant d'un lien ou d'un fichier d'itinéraire ou de la fin d'une boucle glissée en haut, ne fait plus planter l'app à chaque démarrage ; le point-nœud n'est gardé qu'une fois, dans les deux apps et le planificateur web
 
 ## 1.2.0
 

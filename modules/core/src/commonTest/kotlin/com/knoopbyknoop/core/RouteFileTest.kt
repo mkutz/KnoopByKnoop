@@ -198,6 +198,16 @@ class RouteFileTest {
     assertEquals("- 02", items.last())
   }
 
+  @Test
+  fun `Route link with a knot twice in a row - the knot is kept once`() {
+    // The link of the exploration on 2026-12-06 that put the iOS app in a crash loop.
+    val text = assertNotNull(RouteLink.textOf(RouteLink.of("# Test\n- 02 6364701\n- 02\n- 28\n")))
+    val (_, opened) = open(text)
+
+    assertEquals(listOf(k02, k28), opened.waypoints)
+    assertNotNull(opened.route)
+  }
+
   // Scenario: Own text for a stop
   @Test
   fun `a stop's own text is shown instead of its town and kept`() {
