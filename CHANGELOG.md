@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 - While navigating, the next knot now stays in the middle of the header, with the distance on its left and the estimated time below it. The knot after next shows only once you are close, on its sign plate; the progress strip still shows the whole route, in both apps
 - On iPhone, Navigate and Stop are now one round button over the map, just above the panel, as on Android, so the header has the whole width

@@ -2,7 +2,7 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
-## Unreleased
+## 1.3.0
 
 - Beim Navigieren bleibt der nächste Knoten jetzt in der Mitte der Kopfzeile, links davon die Entfernung und darunter die geschätzte Zeit. Den übernächsten Knoten zeigt sie erst in der Nähe, auf seinem Schild; die Fortschrittsleiste zeigt weiter die ganze Route, in beiden Apps
 - Auf dem iPhone sind Navigieren und Stopp jetzt ein runder Knopf über der Karte, direkt über dem Panel, wie unter Android, sodass die Kopfzeile die ganze Breite hat
