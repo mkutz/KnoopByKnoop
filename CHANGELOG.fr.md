@@ -2,6 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
+## Unreleased
+
+- Les schémas de carrefour pendant la navigation montrent désormais aussi une route principale près du carrefour qui file tout droit sur une longue distance sans point à elle à proximité ; auparavant, une telle route, souvent une autoroute, manquait sur le schéma, dans les deux apps
+
 ## 1.3.0
 
 - Pendant la navigation, le prochain point-nœud reste désormais au milieu de l'en-tête, avec la distance à sa gauche et le temps estimé en dessous. Le point-nœud suivant n'apparaît qu'à l'approche, sur son panneau ; la barre de progression montre toujours tout l'itinéraire, dans les deux apps

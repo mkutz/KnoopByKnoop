@@ -1,6 +1,7 @@
 package com.knoopbyknoop.core
 
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -121,6 +122,40 @@ class JunctionPictureTest {
 
     val street = picture.of(PictureLineKind.STREET).flatMap { it.points }
     assertTrue(street.all { abs(it.x) <= 50 && abs(it.y) <= 50 })
+  }
+
+  @Test
+  fun `Road crossed between far points`() {
+    // A motorway passing 30 m north of the junction, its points 1 km away on either side.
+    val near = segment(40, 41, at(-1000.0, 530.0), at(1000.0, 530.0), kind = PathKind.MAJOR)
+    // Another one 300 m north is too far away.
+    val far = segment(42, 43, at(-1000.0, 800.0), at(1000.0, 800.0), kind = PathKind.MAJOR)
+
+    val roads = pictureWith(near, far).of(PictureLineKind.MAIN_ROAD)
+
+    assertEquals(1, roads.size, "$roads")
+    assertTrue(roads.single().points.all { it.y > 0 }, "ahead of the rider: ${roads.single()}")
+    // Across the whole 70 m picture, as with a point of its own at the junction.
+    assertEquals(
+      listOf(-63, 63),
+      roads.single().points.map { it.x }.let { listOf(it.min(), it.max()) },
+    )
+  }
+
+  @Test
+  fun `a road crossed at an angle between far points is drawn where it crosses`() {
+    // From 420 m south-west to 420 m north-east, right through the junction.
+    val diagonal = segment(44, 45, at(-300.0, 200.0), at(300.0, 800.0), kind = PathKind.MAJOR)
+
+    val road = pictureWith(diagonal).of(PictureLineKind.MAIN_ROAD).single()
+
+    // Entering and leaving the 70 m picture, south-west and north-east of the junction.
+    val (enter, leave) = road.points
+    for (point in road.points) {
+      assertEquals(70.0, hypot(point.x.toDouble(), point.y.toDouble()), 1.0, "$point on the edge")
+      assertTrue(abs(point.x - point.y) <= 2, "$point on the diagonal")
+    }
+    assertTrue(enter.x < 0 && enter.y < 0 && leave.x > 0 && leave.y > 0, "${road.points}")
   }
 
   @Test

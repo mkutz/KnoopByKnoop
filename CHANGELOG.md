@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Junction pictures while navigating now show a main road next to the junction that runs straight for a long way without a point of its own nearby; before, such a road, often a motorway, was missing from the picture, in both apps
+
 ## 1.3.0
 
 - While navigating, the next knot now stays in the middle of the header, with the distance on its left and the estimated time below it. The knot after next shows only once you are close, on its sign plate; the progress strip still shows the whole route, in both apps

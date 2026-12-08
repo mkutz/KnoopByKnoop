@@ -5,6 +5,7 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 /** What a line of a [JunctionPicture] is, for its width and colour. */
 enum class PictureLineKind(internal val code: Char) {
@@ -120,10 +121,45 @@ internal class PictureFrame(private val center: GeoPoint, heading: Double) {
           current = mutableListOf()
         }
       }
+      // Both outside, but passing through, e.g. a motorway crossed between two far points.
+      if (previous != null && !inside(previous) && !inside(point)) {
+        crossing(previous, point, radius)?.let { (entry, exit) ->
+          add(entry)
+          add(exit)
+          if (current.size >= 2) result += current
+          current = mutableListOf()
+        }
+      }
       if (inside(point)) add(point)
     }
     if (current.size >= 2) result += current
     return result
+  }
+
+  /**
+   * Where the straight line from [from] to [to], both outside the circle of [radius], enters and
+   * leaves it, or `null` if it passes outside.
+   */
+  private fun crossing(
+    from: Pair<Double, Double>,
+    to: Pair<Double, Double>,
+    radius: Double,
+  ): Pair<Pair<Double, Double>, Pair<Double, Double>>? {
+    val dx = to.first - from.first
+    val dy = to.second - from.second
+    // Points from + t (to - from) at the radius: a t² + b t + c = 0.
+    val a = dx * dx + dy * dy
+    if (a == 0.0) return null
+    val b = 2 * (from.first * dx + from.second * dy)
+    val c = from.first * from.first + from.second * from.second - radius * radius
+    val discriminant = b * b - 4 * a * c
+    if (discriminant <= 0) return null
+    val root = sqrt(discriminant)
+    val enter = (-b - root) / (2 * a)
+    val leave = (-b + root) / (2 * a)
+    if (enter < 0 || leave > 1) return null
+    fun at(t: Double) = from.first + dx * t to from.second + dy * t
+    return at(enter) to at(leave)
   }
 
   /** Where the line from [from] to [to] crosses the circle of [radius]. */

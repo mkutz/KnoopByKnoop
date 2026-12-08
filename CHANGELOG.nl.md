@@ -2,6 +2,10 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
+## Unreleased
+
+- Kruisingsafbeeldingen tijdens het navigeren tonen nu ook een hoofdweg bij de kruising die lang rechtdoor loopt zonder een eigen punt in de buurt; voorheen ontbrak zo'n weg, vaak een snelweg, op de afbeelding, in beide apps
+
 ## 1.3.0
 
 - Tijdens het navigeren blijft het volgende knooppunt nu in het midden van de kopregel, met links de afstand en daaronder de geschatte tijd. Het knooppunt daarna verschijnt pas dichtbij, op zijn bordje; de voortgangsbalk toont nog steeds de hele route, in beide apps

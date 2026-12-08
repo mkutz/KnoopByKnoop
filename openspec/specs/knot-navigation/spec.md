@@ -1866,6 +1866,10 @@ A junction picture SHALL show the junction with the riding direction up: the way
 - **WHEN** a screen reader reaches the picture
 - **THEN** it announces the sentence of "Wording for doubtful junctions"
 
+#### Scenario: Road crossed between far points
+- **WHEN** a main road passes 30 m from a doubtful junction on a straight stretch whose mapped points are 1 km away on either side
+- **THEN** the picture shows that road wide across the picture, and leaves out a road that passes 300 m away
+
 ### Requirement: Picture in the app
 While navigating with the app on screen, the app SHALL show the picture from about 150 m before a doubtful junction until it has been passed.
 
