@@ -4,6 +4,7 @@ import com.knoopbyknoop.core.TestNetwork.graph
 import com.knoopbyknoop.core.TestNetwork.knot12
 import com.knoopbyknoop.core.TestNetwork.knot30
 import com.knoopbyknoop.core.TestNetwork.knot7
+import kotlin.math.roundToLong
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.serialization.json.Json
@@ -53,7 +54,17 @@ class BridgeLinesTest {
 
     assertEquals(listOf(false, true, false), bridgeFlags(route))
     val bridge = features(route)[1].getValue("geometry").jsonObject.getValue("coordinates")
-    assertEquals(2, bridge.jsonArray.size, "the bridge piece runs from its start to its end")
+    val ends =
+      bridge.jsonArray.map { point ->
+        point.jsonArray.map { (it.jsonPrimitive.content.toDouble() * 1e6).roundToLong() }
+      }
+    assertEquals(
+      listOf(courses[0][2], courses[0][3]).map { point ->
+        listOf(point.longitude, point.latitude).map { (it * 1e6).roundToLong() }
+      },
+      ends,
+      "the bridge piece runs from its start to its end",
+    )
   }
 
   @Test
