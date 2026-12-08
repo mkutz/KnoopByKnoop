@@ -174,4 +174,26 @@ class DoubtfulJunctionsTest {
     assertEquals(500.0, junction.startMeters, 2.0)
     assertEquals(530.0, junction.endMeters, 2.0)
   }
+
+  @Test
+  fun `one junction of parts keeps the side to keep to and the switch of its parts`() {
+    // A main road crossed at 500 m, then 30 m on a fork onto a cycle path, the other exit left.
+    val second = at(530.0, 0.0)
+    val way =
+      assertNotNull(
+        routerOf(
+            segment(1, 2, start, junction),
+            segment(2, 3, junction, second),
+            segment(3, 6, second, end, kind = PathKind.CYCLE),
+            segment(4, 2, at(500.0, 300.0), junction, kind = PathKind.MAIN),
+            segment(2, 5, junction, at(500.0, -300.0), kind = PathKind.MAIN),
+            segment(3, 7, second, at(930.0, 231.0)),
+          )
+          .way(start, end)
+      )
+
+    val junction = way.doubtful.single()
+    assertEquals(TurnDirection.RIGHT, junction.keep)
+    assertEquals(PathSwitch.of(PathKind.STREET, PathKind.CYCLE), junction.offRoad)
+  }
 }

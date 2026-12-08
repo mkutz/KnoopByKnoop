@@ -426,6 +426,32 @@ class PathRouterTest {
   }
 
   @Test
+  fun `the way knows the name of the way it starts on`() {
+    val router =
+      routerOf(
+        segment(1, 2, start, at(500.0, 0.0), name = "Weierstraße"),
+        segment(2, 3, at(500.0, 0.0), end, name = "Ringstraße"),
+      )
+
+    assertEquals("Weierstraße", assertNotNull(router.way(start, end)).firstName)
+    assertNull(assertNotNull(routerOf(segment(1, 2, start, end)).way(start, end)).firstName)
+  }
+
+  @Test
+  fun `turns by their angle to either side`() {
+    assertEquals(TurnDirection.STRAIGHT, turnOf(-10.0))
+    assertEquals(TurnDirection.STRAIGHT, turnOf(10.0))
+    assertEquals(TurnDirection.SLIGHT_LEFT, turnOf(-40.0))
+    assertEquals(TurnDirection.SLIGHT_RIGHT, turnOf(40.0))
+    assertEquals(TurnDirection.LEFT, turnOf(-90.0))
+    assertEquals(TurnDirection.RIGHT, turnOf(90.0))
+    assertEquals(TurnDirection.SHARP_LEFT, turnOf(-140.0))
+    assertEquals(TurnDirection.SHARP_RIGHT, turnOf(140.0))
+    assertEquals(TurnDirection.BACK, turnOf(-170.0))
+    assertEquals(TurnDirection.BACK, turnOf(170.0))
+  }
+
+  @Test
   fun `A written file reads back the same`() {
     val square = PathSquare.of(start.latitude, start.longitude)
     val written = segment(1, 2, start, at(500.0, 100.0), end, name = "Weierstraße", cost = 1.25)
@@ -510,6 +536,8 @@ class PathRouterTest {
 
     assertNull(router.way(start, end))
     assertEquals(0, router.loadedSquares)
+    assertNull(router.way(start, CourseStretch(listOf(at(900.0, 0.0), end), 0.0, end)))
+    assertEquals(0, router.loadedSquares, "also for a way to the course")
 
     broken = false
     assertNotNull(router.way(start, end))
