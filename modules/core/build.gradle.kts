@@ -31,3 +31,54 @@ kotlin {
     jsMain.dependencies { implementation(npm("pako", libs.versions.pako.get())) }
   }
 }
+
+// Mutation testing with PIT on the JVM target, on demand only (not part of `check`):
+// ./gradlew :modules:core:mutationTest, report in build/reports/pitest/index.html.
+// It takes about three minutes; narrow it with -PmutateClasses=com.knoopbyknoop.core.Navigation*
+// (a PIT class glob), or widen it to the recorded real rides with -PwithRealRides (ten minutes).
+// The Gradle PIT plugin needs `java` source sets, which a multiplatform JVM target lacks, so
+// this runs PIT's command line.
+val pitest by configurations.creating
+
+dependencies {
+  pitest(libs.pitest.command.line)
+  pitest(libs.pitest.junit5.plugin) { isTransitive = false }
+}
+
+tasks.register<JavaExec>("mutationTest") {
+  description = "Mutates the core's JVM classes and reports which mutations no test notices"
+  group = "verification"
+  val jvmCompilations = kotlin.jvm().compilations
+  val mainClasses = jvmCompilations["main"].output.classesDirs
+  val testCompilation = jvmCompilations["test"]
+  dependsOn(testCompilation.compileTaskProvider, jvmCompilations["test"].processResourcesTaskName)
+  val reportDir = layout.buildDirectory.dir("reports/pitest")
+  outputs.dir(reportDir)
+  outputs.upToDateWhen { false }
+  classpath = pitest + testCompilation.runtimeDependencyFiles!! + testCompilation.output.allOutputs
+  mainClass = "org.pitest.mutationtest.commandline.MutationCoverageReport"
+  val targetClasses = providers.gradleProperty("mutateClasses").orElse("com.knoopbyknoop.*")
+  // The recorded real rides take over a second each and triple the run for about 2% more kills.
+  val excludedTests =
+    providers.gradleProperty("withRealRides").map { "none" }.orElse("*RealRideTest")
+  val sourceDirs =
+    listOf("commonMain", "jvmMain").map { kotlin.sourceSets[it].kotlin.srcDirs }.flatten()
+  argumentProviders.add(
+    CommandLineArgumentProvider {
+      listOf(
+        "--targetClasses=${targetClasses.get()}",
+        "--targetTests=com.knoopbyknoop.*",
+        "--mutableCodePaths=${mainClasses.files.joinToString(",")}",
+        "--sourceDirs=${sourceDirs.joinToString(",")}",
+        "--reportDir=${reportDir.get().asFile}",
+        "--outputFormats=HTML,XML",
+        "--timestampedReports=false",
+        "--threads=${Runtime.getRuntime().availableProcessors()}",
+        // Code the Kotlin compiler writes: serializers, data class members, default arguments.
+        "--excludedClasses=*\$\$serializer",
+        "--excludedMethods=equals,hashCode,toString,copy,component*,*\$default,write\$Self*",
+        "--excludedTestClasses=${excludedTests.get()}",
+      )
+    }
+  )
+}
