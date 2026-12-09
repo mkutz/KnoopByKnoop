@@ -119,7 +119,7 @@ class MapFeaturesTest {
     val features = features(MapFeatures.legArrows(arrows))
 
     assertEquals(listOf("Point", "Point"), features.map { it.type() })
-    assertEquals(listOf("270.0", "315.0"), features.map { it.property("rotate") })
+    assertEquals(listOf(270.0, 315.0), features.map { it.property("rotate").toDouble() })
     assertEquals(listOf("1", "0"), features.map { it.property("level") })
     assertEquals(listOf(), features(MapFeatures.legArrows(listOf())))
   }
