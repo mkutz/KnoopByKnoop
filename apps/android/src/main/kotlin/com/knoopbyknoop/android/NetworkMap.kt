@@ -57,6 +57,7 @@ import com.knoopbyknoop.core.PlaceHit
 import com.knoopbyknoop.core.PlaceKind
 import com.knoopbyknoop.core.PlaceLayer
 import com.knoopbyknoop.core.PlaceLook
+import com.knoopbyknoop.core.QuietRoads
 import com.knoopbyknoop.core.RiddenTrack
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
@@ -739,6 +740,7 @@ private class MapHolder {
       reloadStyleIfAppearanceChanged()
       return
     }
+    quietRoads(loaded)
     addLayers(loaded)
     placesFilters = mapOf()
     updatePlaces(loaded)
@@ -1579,6 +1581,20 @@ private class MapHolder {
     val top = maxOf(160, compassTop + (24 * density).toInt())
     val update = CameraUpdateFactory.newLatLngBounds(bounds, 160, top, (104 * density).toInt(), 160)
     if (animated) map?.animateCamera(update) else map?.moveCamera(update)
+  }
+
+  /**
+   * The base map's big roads in neutral colours, so the route is the only orange line, see
+   * `map-planning` "Quiet roads on the base map". Before the bridges are copied over the route, so
+   * the copies take them too; layers a style does not have are skipped.
+   */
+  private fun quietRoads(style: Style) {
+    val dark = styleDark == true
+    for (road in QuietRoads.layers) {
+      (style.getLayer(road.id) as? LineLayer)?.setProperties(
+        PropertyFactory.lineColor(if (dark) road.dark else road.light)
+      )
+    }
   }
 
   private fun addLayers(style: Style) {

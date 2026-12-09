@@ -1093,6 +1093,7 @@ struct NetworkMapView: UIViewRepresentable {
       styleDark = loadingDark
       shownNetwork = nil
       shownRoute = nil
+      quietRoads(on: style)
       addLayers(to: style)
       placesPredicates = nil
       updatePlaces(on: style)
@@ -1464,6 +1465,23 @@ struct NetworkMapView: UIViewRepresentable {
       for placeLayer in PlaceKind.companion.layers {
         (style.layer(withIdentifier: placeLayer.id) as? MLNSymbolStyleLayer)?.predicate = placesPredicate(placeLayer)
       }
+    }
+
+    /// The base map's big roads in neutral colours, so the route is the only orange line, see
+    /// `map-planning` "Quiet roads on the base map". Before the bridges are copied over the route, so
+    /// the copies take them too; layers a style does not have are skipped.
+    private func quietRoads(on style: MLNStyle) {
+      for road in QuietRoads.shared.layers {
+        guard let layer = style.layer(withIdentifier: road.id) as? MLNLineStyleLayer else { continue }
+        layer.lineColor = NSExpression(forConstantValue: color(hex: styleDark == true ? road.dark : road.light))
+      }
+    }
+
+    private func color(hex: String) -> UIColor {
+      let value = UInt32(hex.dropFirst(), radix: 16) ?? 0
+      return UIColor(
+        red: CGFloat(value >> 16 & 0xFF) / 255, green: CGFloat(value >> 8 & 0xFF) / 255,
+        blue: CGFloat(value & 0xFF) / 255, alpha: 1)
     }
 
     private func addLayers(to style: MLNStyle) {

@@ -4,6 +4,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 
 ## Unreleased
 
+- Les autoroutes et les routes principales sont désormais grises et blanches sur la carte au lieu d'orange et jaune, pour que l'itinéraire orange ressorte à côté, dans les deux applis
 - Les schémas de carrefour pendant la navigation montrent désormais aussi une route principale près du carrefour qui file tout droit sur une longue distance sans point à elle à proximité ; auparavant, une telle route, souvent une autoroute, manquait sur le schéma, dans les deux apps
 
 ## 1.3.0

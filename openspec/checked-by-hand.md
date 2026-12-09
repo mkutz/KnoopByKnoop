@@ -141,6 +141,11 @@ A scenario gets a test as soon as one can check it; its line goes then.
 
 ## map-planning
 
+- Route along a motorway — in the simulator and on the emulator, light: the A1 by knot 42 (Veluwe) light grey, the N98 and the B43 near Köln white with a grey edge, the route the only orange line
+- Road hierarchy kept — in the same screenshots: the motorway still drawn widest, residential streets narrowest
+- Stored base map — on the devices offline with the base map stored: the big roads in the same quiet colours (the stored map uses the same style, repainted when it loads)
+- Bridge over the route — on the devices at a bridge over the route: the copy over the route grey or white, not yellow
+- Switching the appearance — on the devices: switching light and dark in the info sheet, the motorway quiet on both maps right away
 - Place on the route filled — on the devices and in the planner: a route with a café as a stop, the café filled with the stop's corner symbol at zoom 14 to 16, the cafés beside it dots or outlined
 - Tapping a dot — on the devices and in the planner at zoom 14: a tap just beside a dot opens its card, and the place is filled while the card shows (planner checked 2026-12-02)
 - Chosen place filled — on the devices and in the planner at zoom 15: the tapped place is filled without a flag, and outlined again after Close (planner checked 2026-12-02)

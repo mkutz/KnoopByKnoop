@@ -4,6 +4,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
 ## Unreleased
 
+- Autobahnen und Hauptstraßen sind auf der Karte jetzt grau und weiß statt orange und gelb, damit die orange Route neben ihnen auffällt, in beiden Apps
 - Kreuzungsbilder beim Navigieren zeigen jetzt auch eine Hauptstraße an der Kreuzung, die lange geradeaus verläuft, ohne in der Nähe einen eigenen Punkt zu haben; bisher fehlte so eine Straße, oft eine Autobahn, im Bild, in beiden Apps
 
 ## 1.3.0
