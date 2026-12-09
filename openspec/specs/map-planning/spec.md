@@ -1020,20 +1020,20 @@ The map SHALL draw places from the base map that matter on a ride, each kind wit
 - **campsites,** not those for motorhomes only
 - **hotels and guest houses:** hotels, motels, hostels and guest houses, not holiday homes
 
-Like knots, places SHALL show one of three states and SHALL never draw more attention than the knots. At zoom 14 a place SHALL be a small dot without icon; from zoom 15 a disc with its kind's icon, a size smaller than a knot badge, white or dark as the knots off the route; from zoom 16 with its name:
+Like knots, places SHALL show one of three states and SHALL never draw more attention than the knots. A place close to the route SHALL be a small dot without icon at zoom 14; from zoom 15 a disc with its kind's icon, a size smaller than a knot badge, white or dark as the knots off the route; from zoom 16 with its name. A place away from the route, and any place without a route, SHALL take each of these steps one zoom later: a dot at zoom 15, a disc with its icon from zoom 16, its name from zoom 17, so places do not bury the network in town centres:
 - **Away from the route, or without a route:** dot, ring and icon in the grey of the knots off the route.
 - **Close to the route:** dot, ring and icon in the kind's colour.
 - **A route point at a place, and the place whose card is open:** filled in the kind's colour with a white edge and icon, the size of a knot badge, at any zoom.
 
-A place SHALL be close to the route when a detour there and back would take about five minutes at 16 km/h cycling or 4.5 km/h hiking, reckoning twice its straight-line distance from the route's course plus 30 %: about 500 m cycling and 150 m hiking. On the dark map, dots, rings and icons SHALL use a lighter tint of the kind's colour; the filled discs SHALL have the same colours on both maps. The kinds' colours SHALL differ from the knots' sign colours and from the route. The base map SHALL NOT draw these places a second time in its own style. The places SHALL be shown from zoom 14, and their names from zoom 16. The knots, the route, the waypoints and the rider's position SHALL be drawn above them, and where a place's icon would overlap a knot's badge, the badge SHALL be shown and the place left out. The places SHALL be shown on the light and the dark map, for both network types, while planning and while navigating. They come with the base map, so where the base map is missing they are missing too; nothing beyond the base map SHALL be loaded to draw them.
+A place SHALL be close to the route when a detour there and back would take about five minutes at 16 km/h cycling or 4.5 km/h hiking, reckoning twice its straight-line distance from the route's course plus 30 %: about 500 m cycling and 150 m hiking. On the dark map, dots, rings and icons SHALL use a lighter tint of the kind's colour; the filled discs SHALL have the same colours on both maps. The kinds' colours SHALL differ from the knots' sign colours and from the route. The base map SHALL NOT draw these places a second time in its own style. The places close to the route SHALL be shown from zoom 14 and their names from zoom 16; the others from zoom 15 and their names from zoom 17. The knots, the route, the waypoints and the rider's position SHALL be drawn above them, and where a place's icon would overlap a knot's badge, the badge SHALL be shown and the place left out. The places SHALL be shown on the light and the dark map, for both network types, while planning and while navigating. They come with the base map, so where the base map is missing they are missing too; nothing beyond the base map SHALL be loaded to draw them.
 
 #### Scenario: Places in a town
-- **WHEN** there is no route and the map shows the centre of Troisdorf at zoom 15
+- **WHEN** there is no route and the map shows the centre of Troisdorf at zoom 16
 - **THEN** cafés and restaurants, supermarkets, the bicycle shops and Troisdorf station each show their kind's icon in grey on a white disc with a grey ring, smaller than the knots' badges, without names
 
 #### Scenario: Names close up
-- **WHEN** the user zooms in to zoom 16 over a highlighted café
-- **THEN** its name is shown next to its icon
+- **WHEN** the user zooms in to zoom 16 over a café close to the route
+- **THEN** its name is shown next to its icon, while a café away from the route shows its name from zoom 17
 
 #### Scenario: Places close to a cycling route
 - **WHEN** a cycling route runs through Troisdorf, a café is 300 m from its course and a supermarket 1 km from it, at zoom 15
@@ -1049,7 +1049,7 @@ A place SHALL be close to the route when a detour there and back would take abou
 
 #### Scenario: Dots at zoom 14
 - **WHEN** a cycling route runs through Troisdorf and the map shows it at zoom 14
-- **THEN** each highlighted place is a small dot without icon, in its kind's colour close to the route and grey away from it, and the knots are the only badges
+- **THEN** each highlighted place close to the route is a small dot without icon in its kind's colour, the places away from it are not shown, and the knots are the only badges
 
 #### Scenario: Place on the route filled
 - **WHEN** a route has a stop at a café and the map shows it at zoom 14 or closer
@@ -1102,6 +1102,14 @@ A place SHALL be close to the route when a detour there and back would take abou
 #### Scenario: Motorhome sites and holiday homes
 - **WHEN** the map shows a site for motorhomes only or a holiday home in a park
 - **THEN** they are drawn in the base map's own style, as before this change
+
+#### Scenario: Town centre without a route
+- **WHEN** there is no route and the map shows the centre of Utrecht at zoom 15
+- **THEN** the places are small grey dots without icons, and at zoom 14 no places are shown, so the network and its knots stand out
+
+#### Scenario: Town centre with a route
+- **WHEN** a cycling route runs through the centre of Utrecht and the map shows it at zoom 15
+- **THEN** the places within about 500 m of the route show their icons in their kinds' colours, and the places further away are grey dots
 
 ### Requirement: Switch for places on the map
 A switch in the info sheet SHALL turn the highlighted places off and on again. It SHALL be on by default, and the choice SHALL be kept across restarts. With the switch off, the map SHALL look as before the places were highlighted.
@@ -1241,15 +1249,15 @@ Knots, route knots, the next knot, the rider's position, the way to the route an
 A tap on a highlighted place, its dot or its disc, SHALL show a card at the place with its kind's icon and its name, or the kind's name when the place has none, and its details. A tap SHALL hit a place within the touch tolerance of its position, however small it is drawn. While the card shows, the place SHALL be drawn filled, see "Places useful on a ride", instead of being marked with a flag. While planning, the card SHALL offer "Add to route" below the name, which SHALL add a route point at the place's position, not at the nearest course, as an empty spot is added, see "Choose a route point on the map". Showing the card SHALL NOT change the route. A knot or a route point within the touch tolerance SHALL go first. A place beyond the distance limit of "Choose a route point on the map" (20 km cycling, 5 km hiking from every course) SHALL show its name without "Add to route". While navigating, the card SHALL show the name only and SHALL NOT change the route or the navigation. A tap beside the card or Back SHALL close it.
 
 #### Scenario: Name of a café
-- **WHEN** the user taps the icon of "Eiscafé Riviera" in Troisdorf at zoom 15
+- **WHEN** the user taps the icon of "Eiscafé Riviera" in Troisdorf at zoom 16
 - **THEN** a card at the café shows the food icon and "Eiscafé Riviera", with "Add to route" below it, and the route does not change
 
 #### Scenario: Tapping a dot
-- **WHEN** the map is at zoom 14 and the user taps just beside the dot of "Eiscafé Riviera", within the touch tolerance
+- **WHEN** the map is at zoom 15 and the user taps just beside the dot of "Eiscafé Riviera", within the touch tolerance
 - **THEN** the card shows "Eiscafé Riviera" as for a tap on its disc, and the dot is drawn as a filled disc while the card shows
 
 #### Scenario: Chosen place filled
-- **WHEN** the user taps an outlined café at zoom 15
+- **WHEN** the user taps an outlined café at zoom 16
 - **THEN** the café is drawn as a filled disc while its card shows, with no flag on it, and outlined again once the card closes without adding it
 
 #### Scenario: Place without a name

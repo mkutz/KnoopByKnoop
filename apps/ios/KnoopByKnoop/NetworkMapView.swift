@@ -49,7 +49,8 @@ private let bridgeOpacity = 0.6
 private let bridgeCopySuffix = "-over"
 /// Our line layers and their copies drawn on top of the bridges for the stretches on a bridge.
 private let bridgeLines = [
-  ("connections", "connections-bridge"), ("route", "route-bridge"), ("route-ahead", "route-ahead-bridge"),
+  ("connections", "connections-bridge"), ("route", "route-bridge"), ("ridden-route", "ridden-route-bridge"),
+  ("route-ahead", "route-ahead-bridge"),
 ]
 /// The edges of a bridge along the route where it runs on one, see "Bridge edges on the route".
 private let bridgeEdgesSuffix = "-bridge-edges"
@@ -111,6 +112,10 @@ struct NetworkMapView: UIViewRepresentable {
   var mainAction: MapMainAction? = nil
   /// The course to the next knot, see `knot-navigation` "Leg ahead on the map".
   var courseAhead: [GeoPoint]? = nil
+  /// The arrows on the course ahead, at fixed places on it, see `LegArrows`.
+  var arrowsAhead: [LegArrow] = []
+  /// The route ridden so far, see `knot-navigation` "Ridden part of the route muted".
+  var riddenRoute: [[GeoPoint]] = []
   /// Off route, where the line back to the route ends, see `knot-navigation` "Way to the route on
   /// the map"; `nil` on the route.
   var wayToRoute: GeoPoint? = nil
@@ -345,7 +350,9 @@ struct NetworkMapView: UIViewRepresentable {
       position: position, nextKnot: nextKnot, wayToRoute: wayToRoute, guidedWay: guidedWay, direction: direction,
       focus: mapFocus, on: mapView)
     context.coordinator.showTrack(track)
-    context.coordinator.showLegAhead(navigating: navigating, courseAhead: courseAhead, geometry: layers?.geometry)
+    context.coordinator.showLegAhead(
+      navigating: navigating, courseAhead: courseAhead, arrowsAhead: arrowsAhead, riddenRoute: riddenRoute,
+      geometry: layers?.geometry)
     context.coordinator.showKnot(shownKnot, on: mapView)
     context.coordinator.showDetour(detour, bottomPadding: detourBottomPadding, on: mapView)
     context.coordinator.onLocate = onLocate
@@ -771,17 +778,27 @@ struct NetworkMapView: UIViewRepresentable {
 
     private var navigating = false
     private var courseAhead: [GeoPoint]?
+    private var arrowsAhead: [LegArrow] = []
 
     private var geometryAhead: NetworkGeometry?
 
+    private var riddenRoute: [[GeoPoint]] = []
+
     func showLegAhead(
-      navigating newNavigating: Bool, courseAhead newCourseAhead: [GeoPoint]?, geometry: NetworkGeometry?
+      navigating newNavigating: Bool, courseAhead newCourseAhead: [GeoPoint]?, arrowsAhead newArrowsAhead: [LegArrow],
+      riddenRoute newRiddenRoute: [[GeoPoint]], geometry: NetworkGeometry?
     ) {
-      guard newNavigating != navigating || newCourseAhead != courseAhead || geometry !== geometryAhead
+      let ridden = newNavigating ? newRiddenRoute : []
+      let arrows = newNavigating ? newArrowsAhead : []
+      guard
+        newNavigating != navigating || newCourseAhead != courseAhead || arrows != arrowsAhead
+          || ridden != riddenRoute || geometry !== geometryAhead
       else { return }
       geometryAhead = geometry
       navigating = newNavigating
       courseAhead = newCourseAhead
+      arrowsAhead = arrows
+      riddenRoute = ridden
       updateLegAhead()
     }
 
@@ -790,6 +807,10 @@ struct NetworkMapView: UIViewRepresentable {
       guard let style else { return }
       (style.source(withIdentifier: "route-ahead") as? MLNShapeSource)?.shape =
         shape(MapFeatures.shared.legAhead(course: courseAhead, geometry: geometryAhead))
+      (style.source(withIdentifier: "route-ahead-arrows") as? MLNShapeSource)?.shape =
+        shape(MapFeatures.shared.legArrows(arrows: arrowsAhead))
+      (style.source(withIdentifier: "ridden-route") as? MLNShapeSource)?.shape =
+        shape(MapFeatures.shared.riddenRoute(ridden: riddenRoute, geometry: geometryAhead))
       for identifier in ["route", "route-bridge"] {
         (style.layer(withIdentifier: identifier) as? MLNLineStyleLayer)?.lineWidth =
           NSExpression(forConstantValue: navigating ? routeWidthCalm : routeWidth)
@@ -1562,6 +1583,21 @@ struct NetworkMapView: UIViewRepresentable {
       pointStraight.lineDashPattern = NSExpression(forConstantValue: [3, 3])
       style.addLayer(pointStraight)
 
+      // While navigating, the route ridden so far, thin and grey over the calm route, see
+      // `knot-navigation` "Ridden part of the route muted".
+      let riddenSource = MLNShapeSource(identifier: "ridden-route", shape: nil)
+      style.addSource(riddenSource)
+      let ridden = MLNLineStyleLayer(identifier: "ridden-route", source: riddenSource)
+      ridden.lineColor = NSExpression(
+        forConstantValue: styleDark == true
+          ? UIColor(red: 0x7C / 255, green: 0x84 / 255, blue: 0x7E / 255, alpha: 1)
+          : UIColor(red: 0x9A / 255, green: 0xA1 / 255, blue: 0x9C / 255, alpha: 1))
+      ridden.lineWidth = NSExpression(forConstantValue: routeWidthCalm)
+      ridden.lineOffset = NSExpression(forConstantValue: routeOffset)
+      ridden.lineCap = NSExpression(forConstantValue: "round")
+      ridden.lineJoin = NSExpression(forConstantValue: "round")
+      style.addLayer(ridden)
+
       // While navigating, the course to the next knot, see `knot-navigation` "Leg ahead on the map".
       let aheadSource = MLNShapeSource(identifier: "route-ahead", shape: nil)
       style.addSource(aheadSource)
@@ -1572,9 +1608,14 @@ struct NetworkMapView: UIViewRepresentable {
       ahead.lineCap = NSExpression(forConstantValue: "round")
       ahead.lineJoin = NSExpression(forConstantValue: "round")
       style.addLayer(ahead)
-      let aheadDirection = MLNSymbolStyleLayer(identifier: "route-ahead-direction", source: aheadSource)
-      aheadDirection.symbolPlacement = NSExpression(forConstantValue: "line")
-      aheadDirection.symbolSpacing = NSExpression(forConstantValue: 48)
+      // Its arrows at fixed places on the course, so they stay put while the rider moves, see
+      // `LegArrows`.
+      let arrowsSource = MLNShapeSource(identifier: "route-ahead-arrows", shape: nil)
+      style.addSource(arrowsSource)
+      let aheadDirection = MLNSymbolStyleLayer(identifier: "route-ahead-direction", source: arrowsSource)
+      aheadDirection.iconRotation = NSExpression(forKeyPath: "rotate")
+      aheadDirection.iconRotationAlignment = NSExpression(forConstantValue: "map")
+      aheadDirection.iconOpacity = NSExpression(mglJSONObject: json(LegArrows.shared.OPACITY))
       aheadDirection.iconImageName = NSExpression(forConstantValue: "route-arrow")
       aheadDirection.iconOffset = NSExpression(forConstantValue: NSValue(cgVector: CGVector(dx: 0, dy: routeOffset)))
       aheadDirection.iconAllowsOverlap = NSExpression(forConstantValue: true)
@@ -1647,6 +1688,36 @@ struct NetworkMapView: UIViewRepresentable {
       detourLayer.lineDashPattern = NSExpression(forConstantValue: [1.5, 1])
       detourLayer.lineJoin = NSExpression(forConstantValue: "round")
       style.addLayer(detourLayer)
+      // The rider's position while navigating, in the blue maps use for it, below the next knot's ring
+      // and the route's knots, see `knot-navigation` "Route knots above the position".
+      // The position found on request while planning: a dot that does not follow the rider.
+      let myPositionSource = MLNShapeSource(identifier: "my-position", shape: nil)
+      style.addSource(myPositionSource)
+      let myPositionLayer = MLNCircleStyleLayer(identifier: "my-position", source: myPositionSource)
+      myPositionLayer.circleRadius = NSExpression(forConstantValue: 7)
+      myPositionLayer.circleColor = NSExpression(forConstantValue: UIColor(red: 0x1A / 255, green: 0x73 / 255, blue: 0xE8 / 255, alpha: 1))
+      myPositionLayer.circleStrokeColor = NSExpression(forConstantValue: UIColor.white)
+      myPositionLayer.circleStrokeWidth = NSExpression(forConstantValue: 3)
+      style.addLayer(myPositionLayer)
+      let positionSource = MLNShapeSource(identifier: "position", shape: nil)
+      style.addSource(positionSource)
+      let positionLayer = MLNCircleStyleLayer(identifier: "position", source: positionSource)
+      positionLayer.predicate = NSPredicate(format: "direction == nil")
+      // 30 pt across with the outline, see `knot-navigation` "Riding direction on the map".
+      positionLayer.circleRadius = NSExpression(forConstantValue: 12)
+      positionLayer.circleColor = NSExpression(forConstantValue: UIColor.systemBlue)
+      positionLayer.circleStrokeColor = NSExpression(forConstantValue: UIColor.white)
+      positionLayer.circleStrokeWidth = NSExpression(forConstantValue: 3)
+      style.addLayer(positionLayer)
+      style.setImage(KnotBadges.riderArrow(), forName: "rider-arrow")
+      let arrowLayer = MLNSymbolStyleLayer(identifier: "position-arrow", source: positionSource)
+      arrowLayer.predicate = NSPredicate(format: "direction != nil")
+      arrowLayer.iconImageName = NSExpression(forConstantValue: "rider-arrow")
+      arrowLayer.iconRotation = NSExpression(forKeyPath: "direction")
+      arrowLayer.iconRotationAlignment = NSExpression(forConstantValue: "map")
+      arrowLayer.iconAllowsOverlap = NSExpression(forConstantValue: true)
+      arrowLayer.iconIgnoresPlacement = NSExpression(forConstantValue: true)
+      style.addLayer(arrowLayer)
       let nextKnotSource = MLNShapeSource(identifier: "next-knot", shape: nil)
       style.addSource(nextKnotSource)
       let nextKnotLayer = MLNCircleStyleLayer(identifier: "next-knot", source: nextKnotSource)
@@ -1683,35 +1754,6 @@ struct NetworkMapView: UIViewRepresentable {
       style.addLayer(offerLayer)
       updateOffer()
 
-      // The rider's position while navigating, above everything else, in the blue maps use for it.
-      // The position found on request while planning: a dot that does not follow the rider.
-      let myPositionSource = MLNShapeSource(identifier: "my-position", shape: nil)
-      style.addSource(myPositionSource)
-      let myPositionLayer = MLNCircleStyleLayer(identifier: "my-position", source: myPositionSource)
-      myPositionLayer.circleRadius = NSExpression(forConstantValue: 7)
-      myPositionLayer.circleColor = NSExpression(forConstantValue: UIColor(red: 0x1A / 255, green: 0x73 / 255, blue: 0xE8 / 255, alpha: 1))
-      myPositionLayer.circleStrokeColor = NSExpression(forConstantValue: UIColor.white)
-      myPositionLayer.circleStrokeWidth = NSExpression(forConstantValue: 3)
-      style.addLayer(myPositionLayer)
-      let positionSource = MLNShapeSource(identifier: "position", shape: nil)
-      style.addSource(positionSource)
-      let positionLayer = MLNCircleStyleLayer(identifier: "position", source: positionSource)
-      positionLayer.predicate = NSPredicate(format: "direction == nil")
-      // 30 pt across with the outline, see `knot-navigation` "Riding direction on the map".
-      positionLayer.circleRadius = NSExpression(forConstantValue: 12)
-      positionLayer.circleColor = NSExpression(forConstantValue: UIColor.systemBlue)
-      positionLayer.circleStrokeColor = NSExpression(forConstantValue: UIColor.white)
-      positionLayer.circleStrokeWidth = NSExpression(forConstantValue: 3)
-      style.addLayer(positionLayer)
-      style.setImage(KnotBadges.riderArrow(), forName: "rider-arrow")
-      let arrowLayer = MLNSymbolStyleLayer(identifier: "position-arrow", source: positionSource)
-      arrowLayer.predicate = NSPredicate(format: "direction != nil")
-      arrowLayer.iconImageName = NSExpression(forConstantValue: "rider-arrow")
-      arrowLayer.iconRotation = NSExpression(forKeyPath: "direction")
-      arrowLayer.iconRotationAlignment = NSExpression(forConstantValue: "map")
-      arrowLayer.iconAllowsOverlap = NSExpression(forConstantValue: true)
-      arrowLayer.iconIgnoresPlacement = NSExpression(forConstantValue: true)
-      style.addLayer(arrowLayer)
       updateNavigation()
       updateMyPosition()
     }

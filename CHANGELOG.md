@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Motorways and main roads on the map are now grey and white instead of orange and yellow, so the orange route stands out next to them, in both apps
+- While navigating, the part of the route you have already ridden is now thin and grey under your blue track, so only the way ahead is orange, and the knot you ride through shows on top of your arrow, in both apps
+- In town centres, places away from your route now show one zoom step later (dots from zoom 15, icons from 16), so the network and its knots stand out; places along the route show as before, in both apps and the web planner
 - Junction pictures while navigating now show a main road next to the junction that runs straight for a long way without a point of its own nearby; before, such a road, often a motorway, was missing from the picture, in both apps
 
 ## 1.3.0

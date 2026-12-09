@@ -144,6 +144,19 @@ internal class Polyline(val points: List<GeoPoint>, knownMeters: List<Double>? =
   }
 
   /**
+   * The bearing of the line [at] meters along it, clamped to its ends: of the segment there, or of
+   * the one starting there at a point; 0 for a line without length.
+   */
+  fun bearingAt(at: Double): Double {
+    val clamped = at.coerceIn(0.0, length)
+    val index =
+      (1..points.lastIndex).firstOrNull { meters[it] > clamped && meters[it] > meters[it - 1] }
+        ?: (points.lastIndex downTo 1).firstOrNull { meters[it] > meters[it - 1] }
+        ?: return 0.0
+    return bearing(points[index - 1], points[index])
+  }
+
+  /**
    * The line from [from] to [to] meters along it, both clamped to its ends, with the points
    * between; reversed when [from] is beyond [to].
    */

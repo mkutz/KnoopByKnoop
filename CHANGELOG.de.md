@@ -5,6 +5,8 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 ## Unreleased
 
 - Autobahnen und Hauptstraßen sind auf der Karte jetzt grau und weiß statt orange und gelb, damit die orange Route neben ihnen auffällt, in beiden Apps
+- Beim Navigieren ist der schon gefahrene Teil der Route jetzt dünn und grau unter deiner blauen Spur, sodass nur der Weg vor dir orange ist, und der Knoten, durch den du fährst, liegt über deinem Pfeil, in beiden Apps
+- In Innenstädten erscheinen Orte abseits deiner Route jetzt eine Zoomstufe später (Punkte ab Zoom 15, Symbole ab 16), damit das Netz und seine Knoten hervortreten; Orte entlang der Route erscheinen wie bisher, in beiden Apps und im Web-Planer
 - Kreuzungsbilder beim Navigieren zeigen jetzt auch eine Hauptstraße an der Kreuzung, die lange geradeaus verläuft, ohne in der Nähe einen eigenen Punkt zu haben; bisher fehlte so eine Straße, oft eine Autobahn, im Bild, in beiden Apps
 
 ## 1.3.0

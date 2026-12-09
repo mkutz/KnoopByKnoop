@@ -80,8 +80,10 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Steady base map while following — on the devices
 - Steady base map off route — on the devices
 - Seeing the position at a glance — on the devices
+- Muted part after navigation — on the emulator and in the simulator: a mocked ride, then Stop: no grey left on the route, arrows along all of it (`clearer-route-on-map` checks)
+- At a knot — on the emulator and in the simulator with the bridge-at-83 fixes: 83's badge and ring above the arrow, its tip and tail beside it (`clearer-route-on-map` checks 2026-12-07)
+- Standing at the start — on the emulator and in the simulator: Navigate at 27 without moving, 27's badge on top of the blue dot
 - Navigation ends — on the devices
-- Riding along the route — on the devices
 - Navigating with the app open — on the devices
 - Turning the display off — on the devices
 - Leaving the app — on the devices
@@ -147,8 +149,8 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Bridge over the route — on the devices at a bridge over the route: the copy over the route grey or white, not yellow
 - Switching the appearance — on the devices: switching light and dark in the info sheet, the motorway quiet on both maps right away
 - Place on the route filled — on the devices and in the planner: a route with a café as a stop, the café filled with the stop's corner symbol at zoom 14 to 16, the cafés beside it dots or outlined
-- Tapping a dot — on the devices and in the planner at zoom 14: a tap just beside a dot opens its card, and the place is filled while the card shows (planner checked 2026-12-02)
-- Chosen place filled — on the devices and in the planner at zoom 15: the tapped place is filled without a flag, and outlined again after Close (planner checked 2026-12-02)
+- Tapping a dot — on the devices and in the planner at zoom 15: a tap just beside a grey dot opens its card, and the place is filled while the card shows (simulator checked 2026-12-07)
+- Chosen place filled — on the devices and in the planner at zoom 16: the tapped place is filled without a flag, and outlined again after Close (planner checked 2026-12-02 at the old zoom)
 - Start on the dark map — on the devices and in the planner, dark: the corner symbols of the waypoint badges have a thin white edge
 - Corner symbol on the light map — on the devices and in the planner, light: the same thin white edge
 - Map buttons with VoiceOver — by `MapAccessibilityTest` (UI test, English and German), and with VoiceOver on the iPhone

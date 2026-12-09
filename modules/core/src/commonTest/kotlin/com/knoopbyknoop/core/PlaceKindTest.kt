@@ -94,6 +94,12 @@ class PlaceKindTest {
       }
       .map { it.id }
 
+  /** The ids of the layers that draw [place] at [zoom]. */
+  private fun shownAt(place: Place, line: String?, zoom: Double): List<String> {
+    val zoomed = PlaceKind.layers.filter { zoom >= it.minZoom && zoom < it.maxZoom }.map { it.id }
+    return layersShowing(place, line, NetworkType.CYCLING).filter { it in zoomed }
+  }
+
   private val town =
     mapOf(
       Place("restaurant", "restaurant") to PlaceKind.FOOD,
@@ -237,6 +243,11 @@ class PlaceKindTest {
     assertEquals(14.0, PlaceKind.MIN_ZOOM)
     assertEquals(15.0, PlaceKind.OUTLINE_ZOOM)
     assertEquals(16.0, PlaceKind.NAME_ZOOM)
+    val near = Place("cafe", "cafe", metersFromRoute = 300.0)
+    val far = Place("cafe", "cafe", metersFromRoute = 1000.0)
+    assertEquals(listOf("places-named-close"), shownAt(near, line, 16.0))
+    assertEquals(listOf("places"), shownAt(far, line, 16.0))
+    assertEquals(listOf("places-named"), shownAt(far, line, 17.0))
   }
 
   // Scenario: Places close to a cycling route
@@ -269,8 +280,9 @@ class PlaceKindTest {
 
   // Scenario: Places in a town
   @Test
-  fun `Places in a town - without a route every place is grey`() {
+  fun `Places in a town - without a route every place is grey with its icon at zoom 16`() {
     val cafe = Place("cafe", "cafe")
+    assertEquals(listOf("places"), shownAt(cafe, null, 16.0))
 
     assertEquals(
       listOf("places-dots", "places", "places-named"),
@@ -285,7 +297,7 @@ class PlaceKindTest {
 
   // Scenario: Dots at zoom 14
   @Test
-  fun `Dots at zoom 14 - dots in colour close to the route and grey away from it with icons from 15`() {
+  fun `Dots at zoom 14 - dots in colour close to the route and none away from it`() {
     val cafe = Place("cafe", "cafe")
     val looks =
       PlaceKind.layers.associate {
@@ -295,8 +307,30 @@ class PlaceKindTest {
     assertEquals("place-dot-food", looks["places-dots-close"])
     assertEquals("place-dot-grey-food", looks["places-dots"])
     assertEquals("place-food", looks["places-close"])
-    assertTrue(PlaceKind.layers.filter { it.dot }.all { it.minZoom == 14.0 && it.maxZoom == 15.0 })
+    val near = Place("cafe", "cafe", metersFromRoute = 300.0)
+    val far = Place("cafe", "cafe", metersFromRoute = 1000.0)
+    assertEquals(listOf("places-dots-close"), shownAt(near, line, 14.0))
+    assertEquals(listOf(), shownAt(far, line, 14.0))
     assertTrue(PlaceKind.layers.filter { !it.dot }.all { it.minZoom >= 15.0 })
+  }
+
+  // Scenario: Town centre without a route
+  @Test
+  fun `Town centre without a route - grey dots at zoom 15 and no places at zoom 14`() {
+    for (place in town.keys) {
+      assertEquals(listOf(), shownAt(place, null, 14.0), "$place")
+      assertEquals(listOf("places-dots"), shownAt(place, null, 15.0), "$place")
+    }
+  }
+
+  // Scenario: Town centre with a route
+  @Test
+  fun `Town centre with a route - icons in colour close to it and grey dots further away at zoom 15`() {
+    val near = Place("restaurant", "restaurant", metersFromRoute = 400.0)
+    val far = Place("restaurant", "restaurant", metersFromRoute = 900.0)
+
+    assertEquals(listOf("places-close"), shownAt(near, line, 15.0))
+    assertEquals(listOf("places-dots"), shownAt(far, line, 15.0))
   }
 
   @Test

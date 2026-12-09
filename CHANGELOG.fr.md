@@ -5,6 +5,8 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 ## Unreleased
 
 - Les autoroutes et les routes principales sont désormais grises et blanches sur la carte au lieu d'orange et jaune, pour que l'itinéraire orange ressorte à côté, dans les deux applis
+- Pendant la navigation, la partie de l'itinéraire déjà parcourue est maintenant fine et grise sous votre trace bleue, pour que seul le chemin devant vous soit orange, et le point-nœud que vous traversez passe au-dessus de votre flèche, dans les deux apps
+- Dans les centres-villes, les lieux éloignés de votre itinéraire apparaissent maintenant un niveau de zoom plus tard (points dès le zoom 15, icônes dès 16), pour que le réseau et ses points-nœuds ressortent ; les lieux le long de l'itinéraire s'affichent comme avant, dans les deux apps et le planificateur web
 - Les schémas de carrefour pendant la navigation montrent désormais aussi une route principale près du carrefour qui file tout droit sur une longue distance sans point à elle à proximité ; auparavant, une telle route, souvent une autoroute, manquait sur le schéma, dans les deux apps
 
 ## 1.3.0

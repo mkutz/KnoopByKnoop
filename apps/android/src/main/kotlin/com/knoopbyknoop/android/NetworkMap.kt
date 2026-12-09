@@ -46,6 +46,8 @@ import com.knoopbyknoop.core.GeoBounds
 import com.knoopbyknoop.core.GeoPoint
 import com.knoopbyknoop.core.Knot
 import com.knoopbyknoop.core.KnotPlate
+import com.knoopbyknoop.core.LegArrow
+import com.knoopbyknoop.core.LegArrows
 import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.MapFocus
 import com.knoopbyknoop.core.MapFocusKind
@@ -146,6 +148,7 @@ private val BRIDGE_LINES =
   listOf(
     "connections" to "connections-bridge",
     "route" to "route-bridge",
+    "ridden-route" to "ridden-route-bridge",
     "route-ahead" to "route-ahead-bridge",
   )
 
@@ -183,6 +186,10 @@ private const val POSITION_BLUE = "#1A73E8"
 
 /** The ridden track, a blue next to the position's, distinct from the orange route. */
 private const val TRACK_BLUE = "#1E6FD9"
+
+/** The route ridden so far, see `knot-navigation` "Ridden part of the route muted". */
+private const val RIDDEN_ROUTE_LIGHT = "#9AA19C"
+private const val RIDDEN_ROUTE_DARK = "#7C847E"
 
 /** The rider's arrow's length, see `knot-navigation` "Riding direction on the map". */
 private const val RIDER_ARROW_DP = 44f
@@ -277,6 +284,9 @@ fun NetworkMap(
   navigating: Boolean = false,
   /** The course to the next knot, see `knot-navigation` "Leg ahead on the map". */
   courseAhead: List<GeoPoint>? = null,
+  /** The arrows on [courseAhead], at fixed places on it, see `LegArrows`. */
+  arrowsAhead: List<LegArrow> = listOf(),
+  riddenRoute: List<List<GeoPoint>> = listOf(),
   /**
    * Off route, where the line back to the route ends, see `knot-navigation` "Way to the route on
    * the map"; `null` on the route.
@@ -478,8 +488,8 @@ fun NetworkMap(
     holder.showNavigation(position, nextKnot, wayToRoute, direction, guidedWay, mapFocus)
   }
   LaunchedEffect(track) { holder.showTrack(track) }
-  LaunchedEffect(navigating, courseAhead, layers?.geometry) {
-    holder.showLegAhead(navigating, courseAhead, layers?.geometry)
+  LaunchedEffect(navigating, courseAhead, arrowsAhead, riddenRoute, layers?.geometry) {
+    holder.showLegAhead(navigating, courseAhead, arrowsAhead, riddenRoute, layers?.geometry)
   }
   LaunchedEffect(topControlsBottom, topControlsStart) {
     holder.compassTop = topControlsBottom
@@ -1361,16 +1371,22 @@ private class MapHolder {
 
   private var navigating = false
   private var courseAhead: List<GeoPoint>? = null
+  private var arrowsAhead: List<LegArrow> = listOf()
+  private var riddenRoute: List<List<GeoPoint>> = listOf()
 
   private var geometryAhead: NetworkGeometry? = null
 
   fun showLegAhead(
     newNavigating: Boolean,
     newCourseAhead: List<GeoPoint>?,
+    newArrowsAhead: List<LegArrow>,
+    newRiddenRoute: List<List<GeoPoint>>,
     geometry: NetworkGeometry?,
   ) {
     navigating = newNavigating
     courseAhead = newCourseAhead
+    arrowsAhead = if (newNavigating) newArrowsAhead else listOf()
+    riddenRoute = if (newNavigating) newRiddenRoute else listOf()
     geometryAhead = geometry
     style?.let { updateLegAhead(it) }
   }
@@ -1380,6 +1396,12 @@ private class MapHolder {
     style
       .getSourceAs<GeoJsonSource>("route-ahead")
       ?.setGeoJson(MapFeatures.legAhead(courseAhead, geometryAhead))
+    style
+      .getSourceAs<GeoJsonSource>("route-ahead-arrows")
+      ?.setGeoJson(MapFeatures.legArrows(arrowsAhead))
+    style
+      .getSourceAs<GeoJsonSource>("ridden-route")
+      ?.setGeoJson(MapFeatures.riddenRoute(riddenRoute, geometryAhead))
     listOf("route", "route-bridge").forEach {
       style
         .getLayer(it)
@@ -1608,7 +1630,9 @@ private class MapHolder {
         "marker",
         "ridden-track",
         "route",
+        "ridden-route",
         "route-ahead",
+        "route-ahead-arrows",
         "route-point-ways",
         "detour",
         "way-to-route",
@@ -1723,6 +1747,18 @@ private class MapHolder {
           PropertyFactory.lineDasharray(arrayOf(3f, 3f)),
         )
     )
+    // While navigating, the route ridden so far, thin and grey over the calm route, see
+    // `knot-navigation` "Ridden part of the route muted".
+    style.addLayer(
+      LineLayer("ridden-route", "ridden-route")
+        .withProperties(
+          PropertyFactory.lineColor(if (dark) RIDDEN_ROUTE_DARK else RIDDEN_ROUTE_LIGHT),
+          PropertyFactory.lineWidth(ROUTE_WIDTH_CALM),
+          PropertyFactory.lineOffset(ROUTE_OFFSET),
+          PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
+          PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
+        )
+    )
     // While navigating, the course to the next knot, see `knot-navigation` "Leg ahead on the map".
     style.addLayer(
       LineLayer("route-ahead", "route-ahead")
@@ -1734,14 +1770,17 @@ private class MapHolder {
           PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
         )
     )
+    // Its arrows at fixed places on the course, so they stay put while the rider moves, see
+    // `LegArrows`.
     style.addLayer(
-      SymbolLayer("route-ahead-direction", "route-ahead")
+      SymbolLayer("route-ahead-direction", "route-ahead-arrows")
         .withProperties(
-          PropertyFactory.symbolPlacement(Property.SYMBOL_PLACEMENT_LINE),
-          PropertyFactory.symbolSpacing(48f),
           PropertyFactory.iconImage("route-arrow"),
           PropertyFactory.iconSize(ARROW_SIZE),
           PropertyFactory.iconOffset(ARROW_OFFSET),
+          PropertyFactory.iconRotate(Expression.get("rotate")),
+          PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
+          PropertyFactory.iconOpacity(Expression.raw(LegArrows.OPACITY)),
           PropertyFactory.iconAllowOverlap(true),
           PropertyFactory.iconIgnorePlacement(true),
         )
@@ -1815,6 +1854,32 @@ private class MapHolder {
           PropertyFactory.circleStrokeWidth(3f),
         )
     )
+    // The rider's position while navigating, below the next knot's ring and the route's knots, so
+    // the rider sees the knot they are at, see `knot-navigation` "Route knots above the position".
+    style.addLayer(
+      CircleLayer("position", "position")
+        .withFilter(Expression.not(Expression.has("direction")))
+        .withProperties(
+          // 30 dp across with the outline, see `knot-navigation` "Riding direction on the map".
+          PropertyFactory.circleRadius(12f),
+          PropertyFactory.circleColor(POSITION_BLUE),
+          PropertyFactory.circleStrokeColor("#FFFFFF"),
+          PropertyFactory.circleStrokeWidth(3f),
+        )
+    )
+    style.addLayer(
+      SymbolLayer("position-arrow", "position")
+        .withFilter(Expression.has("direction"))
+        .withProperties(
+          PropertyFactory.iconImage("rider-arrow"),
+          PropertyFactory.iconRotate(Expression.get("direction")),
+          PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
+          // The bitmap is drawn at the display's density: scaled to an arrow RIDER_ARROW_DP long.
+          PropertyFactory.iconSize(RIDER_ARROW_DP * density / RIDER_ARROW_PIXELS),
+          PropertyFactory.iconAllowOverlap(true),
+          PropertyFactory.iconIgnorePlacement(true),
+        )
+    )
     // The next knot while navigating: a ring under its badge.
     style.addLayer(
       CircleLayer("next-knot", "next-knot")
@@ -1869,31 +1934,6 @@ private class MapHolder {
               Expression.literal(1f),
             )
           ),
-          PropertyFactory.iconAllowOverlap(true),
-          PropertyFactory.iconIgnorePlacement(true),
-        )
-    )
-    // The rider's position while navigating, above everything else.
-    style.addLayer(
-      CircleLayer("position", "position")
-        .withFilter(Expression.not(Expression.has("direction")))
-        .withProperties(
-          // 30 dp across with the outline, see `knot-navigation` "Riding direction on the map".
-          PropertyFactory.circleRadius(12f),
-          PropertyFactory.circleColor(POSITION_BLUE),
-          PropertyFactory.circleStrokeColor("#FFFFFF"),
-          PropertyFactory.circleStrokeWidth(3f),
-        )
-    )
-    style.addLayer(
-      SymbolLayer("position-arrow", "position")
-        .withFilter(Expression.has("direction"))
-        .withProperties(
-          PropertyFactory.iconImage("rider-arrow"),
-          PropertyFactory.iconRotate(Expression.get("direction")),
-          PropertyFactory.iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
-          // The bitmap is drawn at the display's density: scaled to an arrow RIDER_ARROW_DP long.
-          PropertyFactory.iconSize(RIDER_ARROW_DP * density / RIDER_ARROW_PIXELS),
           PropertyFactory.iconAllowOverlap(true),
           PropertyFactory.iconIgnorePlacement(true),
         )

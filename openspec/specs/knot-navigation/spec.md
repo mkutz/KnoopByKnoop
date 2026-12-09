@@ -513,7 +513,7 @@ While navigating, the map SHALL show the track the rider has ridden since naviga
 
 #### Scenario: Riding along the route
 - **WHEN** the rider has ridden the first 2 km of the route as planned
-- **THEN** those 2 km show the blue track on top of the route with the route's orange at both edges, and the rest of the route is orange with its direction arrows
+- **THEN** those 2 km show the blue track on a thin grey line with no orange beside it, and from the rider on the route is orange
 
 #### Scenario: Standing with scattered fixes
 - **WHEN** a hiker stands still for two minutes, with fixes accurate to 20 m that scatter up to 20 m around them
@@ -538,6 +538,17 @@ While navigating, the map SHALL show the track the rider has ridden since naviga
 #### Scenario: Riding fast with good fixes
 - **WHEN** a cyclist rides at 8 m/s with fixes every second accurate to 5 m
 - **THEN** the track has a point at least every 16 m along the way
+
+### Requirement: Ridden part of the route muted
+While navigating, the part of the route the rider has already ridden SHALL be drawn thin and grey under the ridden track, so it does not read as route still ahead. A stretch the route rides again later in the other direction SHALL keep the route's colour until it is ridden.
+
+#### Scenario: Way back on the same road
+- **WHEN** the rider has ridden out along a road that the route rides back along later, and is now 3 km further on
+- **THEN** the way out is thin grey under the blue track, and the way back beside it is still orange
+
+#### Scenario: Muted part after navigation
+- **WHEN** navigation ends
+- **THEN** no part of the route is grey any more, and the route is drawn as while planning
 
 ### Requirement: Display on while navigating in the app
 While navigating and the app is in the foreground, the display SHALL stay on, overriding the system's display timeout. Over the lock screen, and when the app is left or navigation ends, the system's normal display timeout SHALL apply.
@@ -1151,7 +1162,7 @@ Wherever navigation gives a straight distance or direction to the next knot, or 
 - **THEN** the distance, the direction and the dashed line go to the main position of 02
 
 ### Requirement: Leg ahead on the map
-While navigating, the map SHALL show the course to the next knot thick and with arrows, and the rest of the route thin and without arrows. When a knot is passed, the course to the new next knot SHALL take its place. The ridden track SHALL stay on top of the route. Starting on the route nearby on a stretch the route uses in both directions, the plan SHALL start on its first use.
+While navigating, the map SHALL show the course to the next knot thick and with arrows, from the furthest place the rider has reached on it, and the rest of the route thin and without arrows. The arrows SHALL stay in their places on the course, and those the rider passes SHALL go. When a knot is passed, the course to the new next knot SHALL take its place. The ridden track SHALL stay on top of the route. Starting on the route nearby on a stretch the route uses in both directions, the plan SHALL start on its first use.
 
 #### Scenario: Which way at a fork
 - **WHEN** the rider nears a fork where the route also comes back on the other branch, with 28 as the next knot
@@ -1176,6 +1187,29 @@ While navigating, the map SHALL show the course to the next knot thick and with 
 #### Scenario: Ending navigation
 - **WHEN** navigation ends
 - **THEN** the route is drawn as while planning, with arrows along all of it
+
+#### Scenario: Halfway along a leg
+- **WHEN** the rider has ridden 1 km of the 2.5 km course to 28
+- **THEN** the 1.5 km ahead are thick and orange with arrows, and the 1 km behind is thin grey under the blue track
+
+#### Scenario: Turned back on a leg
+- **WHEN** the rider has ridden 1 km toward 28 and then 200 m back along the course
+- **THEN** the course stays thick from the furthest place reached, 1 km along it, and the 200 m back do not make it thick again
+
+#### Scenario: Arrows stay on the course
+- **WHEN** the rider rides 30 m further along the course to 28
+- **THEN** the arrows ahead are at the same places on the course as before, and only the arrows within those 30 m are gone
+
+### Requirement: Route knots above the position
+While navigating, the badges of the route's knots and the next knot's ring SHALL be drawn above the rider's arrow and dot, so the rider sees the knot they are at. The arrow, larger than a badge, SHALL still show around it.
+
+#### Scenario: At a knot
+- **WHEN** the rider rides through knot 83 of the route, so their arrow lies on 83's badge
+- **THEN** 83's badge is shown in full on top of the arrow, and the arrow's tip and tail show beside it
+
+#### Scenario: Standing at the start
+- **WHEN** the rider stands still at the route's start knot 27 after pressing Navigate
+- **THEN** 27's badge is shown in full on top of the position dot, with the dot's blue around it
 
 ### Requirement: Riding the wrong way
 While navigating with the network's courses, a rider within 30 m of the course of the current leg who has ridden at least 150 m back along it from the furthest place they reached on that leg, and has moved at least 100 m in a straight line from that place, SHALL be told they are riding the wrong way. The same SHALL apply on the course of the previous leg after passing a knot: a rider within 30 m of that course, and not within 30 m of the current leg's course, who has ridden at least 150 m back along it away from the knot just passed, and has moved at least 100 m in a straight line from the furthest place they reached, SHALL be told they are riding the wrong way, naming the next knot. The app SHALL say it once and show it until they turn around, pass the next knot or leave the course. It SHALL NOT plan a new route.

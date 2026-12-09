@@ -364,6 +364,31 @@ object MapFeatures {
     }
 
   /**
+   * Points for [arrows], the arrows on the leg ahead, with the properties `rotate` (the icon's
+   * rotation, as the arrow image points east) and `level` (see [LegArrows.OPACITY]).
+   */
+  fun legArrows(arrows: List<LegArrow>): String =
+    featureCollection(arrows) { arrow ->
+      point(arrow.point)
+      properties {
+        property("rotate", (((arrow.bearing - 90) % 360 + 360) % 360).toString())
+        property("level", arrow.level.toString())
+      }
+    }
+
+  /**
+   * The lines of [ridden], the route ridden so far while navigating, drawn muted under the ridden
+   * track, see `knot-navigation` "Ridden part of the route muted"; none for an empty list. Split
+   * where they run on a bridge of [geometry], with the property `bridge`, as [legAhead].
+   */
+  fun riddenRoute(ridden: List<List<GeoPoint>>, geometry: NetworkGeometry? = null): String =
+    featureCollection(ridden.filter { it.size >= 2 }.flatMap { pieces(it, geometry) }) {
+      (line, bridge) ->
+      lineString(line)
+      properties { property("bridge", bridge.toString()) }
+    }
+
+  /**
    * Points with the properties `position`, `role` (`start`, `stop` or `end`) and `point`, whether
    * it is a route point.
    */

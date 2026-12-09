@@ -521,6 +521,8 @@ private fun MapArea(
       nextKnot = state.navigation?.navigation?.nextKnot,
       navigating = state.navigation?.navigation != null,
       courseAhead = state.navigation?.navigation?.courseAhead,
+      arrowsAhead = state.navigation?.navigation?.arrowsAhead.orEmpty(),
+      riddenRoute = state.navigation?.navigation?.riddenRoute.orEmpty(),
       wayToRoute =
         state.navigation?.let { navigating ->
           navigating.position?.let { navigating.navigation?.wayToRoute(it) }

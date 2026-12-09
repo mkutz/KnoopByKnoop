@@ -5,6 +5,8 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 ## Unreleased
 
 - Snelwegen en hoofdwegen zijn op de kaart nu grijs en wit in plaats van oranje en geel, zodat de oranje route ernaast opvalt, in beide apps
+- Tijdens het navigeren is het deel van de route dat je al gereden hebt nu dun en grijs onder je blauwe spoor, zodat alleen de weg vóór je oranje is, en het knooppunt waar je doorheen rijdt ligt boven je pijl, in beide apps
+- In stadscentra verschijnen plekken buiten je route nu één zoomstap later (stippen vanaf zoom 15, pictogrammen vanaf 16), zodat het netwerk en zijn knooppunten opvallen; plekken langs de route verschijnen zoals voorheen, in beide apps en de webplanner
 - Kruisingsafbeeldingen tijdens het navigeren tonen nu ook een hoofdweg bij de kruising die lang rechtdoor loopt zonder een eigen punt in de buurt; voorheen ontbrak zo'n weg, vaak een snelweg, op de afbeelding, in beide apps
 
 ## 1.3.0

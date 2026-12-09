@@ -1,7 +1,9 @@
 package com.knoopbyknoop.core
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -1109,7 +1111,99 @@ class NavigationTest {
     val (navigation, _) = start(east = 0.0).navigation.ride(fix(300.0), fix(400.0, north = 150.0))
 
     assertTrue(navigation.offRoute)
-    assertEquals(listOf(point(knot24), point(knot45)), navigation.courseAhead)
+    assertCourse(listOf(point(300.0), point(knot45)), navigation.courseAhead)
+  }
+
+  // Requirement: Ridden part of the route muted, and the leg ahead from the furthest place
+
+  /** Asserts that [actual] runs through [expected], each point within a metre. */
+  private fun assertCourse(expected: List<GeoPoint>, actual: List<GeoPoint>?) {
+    assertNotNull(actual)
+    assertEquals(expected.size, actual.size, "points of $actual")
+    expected.zip(actual).forEach { (want, got) ->
+      assertTrue(distanceMeters(want, got) < 1.0, "$got is not at $want")
+    }
+  }
+
+  @Test
+  fun `Halfway along a leg - the leg ahead starts where the rider is and the part behind is ridden`() {
+    val (navigation, _) = ride(start(east = 0.0).navigation, 0.0, 400.0)
+
+    assertEquals(knot45, navigation.nextKnot)
+    assertCourse(listOf(point(400.0), point(knot45)), navigation.courseAhead)
+    assertEquals(1, navigation.riddenRoute.size)
+    assertCourse(listOf(point(knot24), point(400.0)), navigation.riddenRoute.single())
+  }
+
+  @Test
+  fun `Turned back on a leg - the leg ahead stays at the furthest place reached`() {
+    val (forward, _) = ride(start(east = 0.0).navigation, 0.0, 600.0)
+
+    val (back, _) = forward.ride(fix(560.0), fix(520.0), fix(480.0), fix(440.0), fix(400.0))
+
+    assertCourse(listOf(point(600.0), point(knot45)), back.courseAhead)
+    assertCourse(listOf(point(knot24), point(600.0)), back.riddenRoute.single())
+  }
+
+  @Test
+  fun `Arrows stay on the course - riding on keeps the arrows ahead in their places`() {
+    val (before, _) = ride(start(east = 0.0).navigation, 0.0, 400.0).first.ride(fix(410.0))
+
+    val (after, _) = before.ride(fix(430.0))
+
+    assertEquals(420.0, before.arrowsAhead.first().point.eastOf())
+    assertEquals(before.arrowsAhead.drop(1), after.arrowsAhead)
+    assertEquals(440.0, after.arrowsAhead.first().point.eastOf())
+    assertTrue(after.arrowsAhead.all { abs(it.bearing - 90.0) < 1.0 })
+    assertTrue(after.arrowsAhead.last().point.eastOf() < 1000.0)
+  }
+
+  @Test
+  fun `the arrows ahead start one step from the knot at the start of the leg`() {
+    val navigation = start(east = 0.0).navigation
+
+    assertEquals(LegArrows.ARROW_METERS, navigation.arrowsAhead.first().point.eastOf())
+  }
+
+  /** How far east of [knot24] this point is, to the meter. */
+  private fun GeoPoint.eastOf(): Double =
+    distanceMeters(point(knot24), this).roundToInt().toDouble()
+
+  @Test
+  fun `Way back on the same road - only the way out is ridden`() {
+    val outAndBack = start(east = 0.0, knots = listOf(knot24, knot45, knot24)).navigation
+
+    val (navigation, _) = ride(outAndBack, 0.0, 600.0)
+
+    assertCourse(listOf(point(knot24), point(600.0)), navigation.riddenRoute.single())
+    assertCourse(listOf(point(600.0), point(knot45)), navigation.courseAhead)
+  }
+
+  @Test
+  fun `passing a knot ends the ridden part of its leg at the knot`() {
+    val (navigation, _) = ride(start(east = 0.0).navigation, 0.0, 1200.0)
+
+    assertEquals(knot12, navigation.nextKnot)
+    assertEquals(2, navigation.riddenRoute.size)
+    assertCourse(listOf(point(knot24), point(knot45)), navigation.riddenRoute.first())
+    assertCourse(listOf(point(knot45), point(1200.0)), navigation.riddenRoute.last())
+    assertCourse(listOf(point(1200.0), point(knot12)), navigation.courseAhead)
+  }
+
+  @Test
+  fun `Riding along the route - the ridden kilometres are ridden route and the rest is ahead`() {
+    val (navigation, _) = ride(start(east = 0.0).navigation, 0.0, 1600.0)
+
+    assertCourse(listOf(point(knot24), point(knot45)), navigation.riddenRoute.first())
+    assertCourse(listOf(point(knot45), point(1600.0)), navigation.riddenRoute.last())
+    assertCourse(listOf(point(1600.0), point(knot12)), navigation.courseAhead)
+  }
+
+  @Test
+  fun `before the first knot nothing is ridden`() {
+    val navigation = start(east = -500.0, north = 300.0).navigation
+
+    assertTrue(navigation.riddenRoute.isEmpty())
   }
 
   @Test

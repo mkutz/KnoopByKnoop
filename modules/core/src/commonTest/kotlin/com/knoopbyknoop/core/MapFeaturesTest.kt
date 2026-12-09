@@ -109,6 +109,22 @@ class MapFeaturesTest {
   }
 
   @Test
+  fun `the arrows ahead are points turned from east to their bearing with their level`() {
+    val arrows =
+      listOf(
+        LegArrow(GeoPoint(52.09, 5.12), bearing = 0.0, level = 1),
+        LegArrow(GeoPoint(52.08, 5.16), bearing = 45.0, level = 0),
+      )
+
+    val features = features(MapFeatures.legArrows(arrows))
+
+    assertEquals(listOf("Point", "Point"), features.map { it.type() })
+    assertEquals(listOf("270.0", "315.0"), features.map { it.property("rotate") })
+    assertEquals(listOf("1", "0"), features.map { it.property("level") })
+    assertEquals(listOf(), features(MapFeatures.legArrows(listOf())))
+  }
+
+  @Test
   fun `the ridden route is a line per ridden course without single points`() {
     val first = listOf(GeoPoint(52.09, 5.12), GeoPoint(52.08, 5.16))
     val second = listOf(GeoPoint(52.08, 5.16), GeoPoint(52.11, 5.19), GeoPoint(52.10, 5.15))

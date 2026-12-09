@@ -83,16 +83,38 @@ enum class PlaceKind(
     const val NAMED_LAYER_ID = "places-named"
 
     /**
+     * How many zooms later the places away from the route, and all places without a route, take
+     * each step than those close to it, so they do not bury the network in town centres, see
+     * `map-planning` "Places useful on a ride".
+     */
+    const val AWAY_ZOOM_SHIFT = 1.0
+
+    /**
      * The place layers, back to front: per zoom range one for the places away from the route, in
      * grey, and above them one for those close to it, in colour, so close places are placed first
-     * where places collide.
+     * where places collide. The away layers start [AWAY_ZOOM_SHIFT] later.
      */
     val layers: List<PlaceLayer> =
       listOf(false, true).flatMap { close ->
+        val shift = if (close) 0.0 else AWAY_ZOOM_SHIFT
         listOf(
-          PlaceLayer(DOTS_LAYER_ID, MIN_ZOOM, OUTLINE_ZOOM, named = false, dot = true, close),
-          PlaceLayer(LAYER_ID, OUTLINE_ZOOM, NAME_ZOOM, named = false, dot = false, close),
-          PlaceLayer(NAMED_LAYER_ID, NAME_ZOOM, 24.0, named = true, dot = false, close),
+          PlaceLayer(
+            DOTS_LAYER_ID,
+            MIN_ZOOM + shift,
+            OUTLINE_ZOOM + shift,
+            named = false,
+            dot = true,
+            close,
+          ),
+          PlaceLayer(
+            LAYER_ID,
+            OUTLINE_ZOOM + shift,
+            NAME_ZOOM + shift,
+            named = false,
+            dot = false,
+            close,
+          ),
+          PlaceLayer(NAMED_LAYER_ID, NAME_ZOOM + shift, 24.0, named = true, dot = false, close),
         )
       }
 

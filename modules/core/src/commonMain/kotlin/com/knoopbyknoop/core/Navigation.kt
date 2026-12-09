@@ -157,7 +157,10 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     val legTurns: List<LegTurns?>,
     /** The route's tricky stretches, see `knot-navigation` "Tricky spots on the route". */
     val tricky: List<RouteTricky>,
-  )
+  ) {
+    /** [drawnCourses] as lines, for the ridden part of the route. */
+    val drawnLines: List<Polyline> by lazy { drawnCourses.map(::Polyline) }
+  }
 
   /** What changes with the fixes; a new one only through [with]. */
   private data class RideState(
@@ -200,6 +203,12 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      * first knot.
      */
     val coursePlaces: List<Double>? = null,
+    /**
+     * The furthest meters the rider has come along the current leg's drawn course, see
+     * `knot-navigation` "Ridden part of the route muted": 0 right after passing a knot, kept off
+     * route, `null` before the first knot and until the rider is first on the leg's courses.
+     */
+    val riddenMeters: Double? = null,
   )
 
   /**
@@ -231,6 +240,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         linePlace = place,
         directionWatch = null,
         coursePlaces = listOf(),
+        riddenMeters = 0.0,
       )
 
   val knots: List<Knot>
@@ -670,7 +680,44 @@ class Navigation private constructor(private val setup: RideSetup, private val s
    * `knot-navigation` "Leg ahead on the map".
    */
   val courseAhead: List<GeoPoint>?
-    get() = drawnCourses.getOrNull(nextIndex - 1).takeUnless { arrived }
+    get() {
+      if (arrived) return null
+      val course = drawnCourses.getOrNull(nextIndex - 1) ?: return null
+      val ridden = state.riddenMeters ?: return course
+      val line = drawnLine(nextIndex - 1) ?: return course
+      return line.stretch(ridden, line.length)
+    }
+
+  /**
+   * The arrows on [courseAhead], at fixed places along the leg's drawn course beyond the furthest
+   * place reached, see `knot-navigation` "Leg ahead on the map"; none before the first knot or
+   * after arriving.
+   */
+  val arrowsAhead: List<LegArrow>
+    get() {
+      if (arrived) return listOf()
+      val line = drawnLine(nextIndex - 1) ?: return listOf()
+      return LegArrows.along(line, state.riddenMeters ?: 0.0)
+    }
+
+  /**
+   * The route the rider has ridden so far as the map draws it: the courses of the legs passed, and
+   * the current leg's up to the furthest place reached, see `knot-navigation` "Ridden part of the
+   * route muted".
+   */
+  val riddenRoute: List<List<GeoPoint>>
+    get() {
+      if (arrived) return drawnCourses.filter { it.size >= 2 }
+      if (nextIndex < 1) return listOf()
+      val passed = drawnCourses.take(nextIndex - 1).filter { it.size >= 2 }
+      val ridden = state.riddenMeters?.takeIf { it > 0 } ?: return passed
+      val current = drawnLine(nextIndex - 1)?.stretch(0.0, ridden) ?: return passed
+      return passed + listOfNotNull(current.takeIf { it.size >= 2 })
+    }
+
+  /** The drawn course of the leg at [leg] as a line, or `null` where it has no length. */
+  private fun drawnLine(leg: Int): Polyline? =
+    setup.drawnLines.getOrNull(leg)?.takeIf { it.points.size >= 2 && it.length > 0 }
 
   val display: NavigationDisplay
     get() =
@@ -1284,7 +1331,30 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         else -> near.meters
       }
     }
-    return with { it.copy(coursePlaces = places) }
+    return with { it.copy(coursePlaces = places) }.followingRidden(position, reach)
+  }
+
+  /**
+   * This navigation with the furthest place reached on the current leg's drawn course moved on to
+   * [position], searched near the place before within [reach] as for [followingCourses], see
+   * `knot-navigation` "Ridden part of the route muted". It never moves back.
+   */
+  private fun followingRidden(position: GeoPoint, reach: Double): Navigation {
+    val line = drawnLine(nextIndex - 1) ?: return this
+    val before = state.riddenMeters
+    val nearest = line.nearest(position)
+    val reached =
+      if (before == null) nearest.meters.takeIf { nearest.distance <= ON_COURSE_METERS }
+      else {
+        val near = line.nearest(position, before - reach, before + reach)
+        when {
+          near.distance <= ON_COURSE_METERS -> near.meters
+          nearest.distance <= ON_COURSE_METERS -> nearest.meters
+          else -> null
+        }
+      } ?: return this
+    val furthest = maxOf(before ?: 0.0, reached)
+    return if (furthest == before) this else with { it.copy(riddenMeters = furthest) }
   }
 
   private val coursePlaces: List<Double>?

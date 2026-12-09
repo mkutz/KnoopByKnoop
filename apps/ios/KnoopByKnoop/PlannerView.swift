@@ -287,6 +287,8 @@ struct PlannerView: View {
           : model.canNavigate
             ? .navigate(finding: model.findingStart) { model.startNavigation() } : nil,
         courseAhead: navigator.state?.navigation?.courseAhead,
+        arrowsAhead: navigator.state?.navigation?.arrowsAhead ?? [],
+        riddenRoute: navigator.state?.navigation?.riddenRoute ?? [],
         wayToRoute: navigator.state.flatMap { state in
           state.position.flatMap { state.navigation?.wayToRoute(fix: $0) }
         },
