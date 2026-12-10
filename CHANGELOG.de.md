@@ -9,6 +9,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 - In Innenstädten erscheinen Orte abseits deiner Route jetzt eine Zoomstufe später (Punkte ab Zoom 15, Symbole ab 16), damit das Netz und seine Knoten hervortreten; Orte entlang der Route erscheinen wie bisher, in beiden Apps und im Web-Planer
 - Beim Navigieren zoomt die Karte jetzt nur noch bei kniffligen Abzweigungen heran: wo die Route an einem Knoten abbiegt, an Zickzacks, wo die Route umkehrt (etwa unter einer Brücke an einer Rampe) und an verwirrenden Kreuzungen auf dem Weg zur Route. Sie zoomt weiter heran, je näher du kommst, statt nur einmal. Knoten, an denen es geradeaus geht, und das Stück nach einem Knoten behalten den üblichen Zoom, und abseits der Route zeigt die Karte höchstens etwa 1,5 km, in beiden Apps
 - Kreuzungsbilder beim Navigieren zeigen jetzt auch eine Hauptstraße an der Kreuzung, die lange geradeaus verläuft, ohne in der Nähe einen eigenen Punkt zu haben; bisher fehlte so eine Straße, oft eine Autobahn, im Bild, in beiden Apps
+- Beim Navigieren hörst du jetzt, wo die Route zwischen Knoten umkehrt, einmal „In 100 Metern umkehren“, oder „Nach der Brücke umkehren“, wo sie von einer Brücke herunterführt, und „Jetzt umkehren“ direkt nach einem Knoten, in beiden Apps
 
 ## 1.3.0
 

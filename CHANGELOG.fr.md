@@ -9,6 +9,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 - Dans les centres-villes, les lieux éloignés de votre itinéraire apparaissent maintenant un niveau de zoom plus tard (points dès le zoom 15, icônes dès 16), pour que le réseau et ses points-nœuds ressortent ; les lieux le long de l'itinéraire s'affichent comme avant, dans les deux apps et le planificateur web
 - Pendant la navigation, la carte ne zoome plus que pour les virages délicats : là où l'itinéraire tourne à un point-nœud, aux zigzags, là où l'itinéraire fait demi-tour (comme sous un pont au pied d'une rampe) et aux carrefours déroutants sur le chemin vers l'itinéraire. Elle zoome davantage à mesure que vous approchez, au lieu d'une seule fois. Les points-nœuds où l'on va tout droit et le tronçon après un point-nœud gardent le zoom habituel, et hors itinéraire la carte montre au plus environ 1,5 km, dans les deux apps
 - Les schémas de carrefour pendant la navigation montrent désormais aussi une route principale près du carrefour qui file tout droit sur une longue distance sans point à elle à proximité ; auparavant, une telle route, souvent une autoroute, manquait sur le schéma, dans les deux apps
+- Pendant la navigation, là où l'itinéraire fait demi-tour entre deux points-nœuds, vous entendez maintenant une fois « Dans 100 mètres, faites demi-tour », ou « Après le pont, faites demi-tour » là où il descend d'un pont, et « Faites demi-tour maintenant » juste après un point-nœud, dans les deux apps
 
 ## 1.3.0
 

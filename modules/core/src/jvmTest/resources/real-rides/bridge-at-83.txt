@@ -61,7 +61,7 @@
 60 50.76691,7.10521 ±5 | LIVE | At 83 follow 15 sharply to the left, 202 m | 212 m to 83
 61 50.76697,7.10509 ±5 | LIVE | At 83 follow 15 sharply to the left, 192 m | 212 m to 83
 62 50.76702,7.10498 ±5 | LIVE | At 83 follow 15 sharply to the left, 182 m | 212 m to 83
-63 50.76708,7.10487 ±5 | LIVE | At 83 follow 15 sharply to the left, 172 m | 212 m to 83
+63 50.76708,7.10487 ±5 | TURN After the bridge, turn back | LIVE | At 83 follow 15 sharply to the left, 172 m | 212 m to 83
 64 50.76713,7.10475 ±5 | LIVE | At 83 follow 15 sharply to the left, 162 m | 212 m to 83
 65 50.76719,7.10464 ±5 | LIVE | At 83 follow 15 sharply to the left, 152 m | 212 m to 83
 66 50.76724,7.10453 ±5 | LIVE | At 83 follow 15 sharply to the left, 142 m | 212 m to 83

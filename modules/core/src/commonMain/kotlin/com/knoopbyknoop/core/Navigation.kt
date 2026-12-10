@@ -160,6 +160,11 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      * the route" and "Zoom at a tricky spot".
      */
     val tricky: List<RouteTricky>,
+    /**
+     * Per leg, the turn-backs on its course, see `knot-navigation` "Turn-back notice on the route";
+     * empty without courses.
+     */
+    val turnBacks: List<List<LegTurnBack>>,
   ) {
     /** [drawnCourses] as lines, for the ridden part of the route. */
     val drawnLines: List<Polyline> by lazy { drawnCourses.map(::Polyline) }
@@ -212,6 +217,11 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      * route, `null` before the first knot and until the rider is first on the leg's courses.
      */
     val riddenMeters: Double? = null,
+    /**
+     * How many of the current leg's turn-backs are told or passed, see `knot-navigation` "Turn-back
+     * notice on the route"; 0 right after passing a knot.
+     */
+    val turnBacksTold: Int = 0,
   )
 
   /**
@@ -244,6 +254,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         directionWatch = null,
         coursePlaces = listOf(),
         riddenMeters = 0.0,
+        turnBacksTold = 0,
       )
 
   val knots: List<Knot>
@@ -932,6 +943,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         .then {
           if (passedIndex == null && !it.offRoute) it.followPlace(fix, before = this) else Step(it)
         }
+        .then { if (passedIndex == null) it.turnBackAhead() else Step(it) }
         .then { if (it.offRoute) it.guide(fix, startedNow = !offRoute) else Step(it) }
     val navigation =
       step.navigation
@@ -990,6 +1002,9 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     val place = route.offsets[index]
     val pace = paceAt(place, fix)
     val ferries = ferryWatch?.atKnot(index, fix.timeMillis, pace.metersPerSecond)
+    // A turn-back right after the knot follows its notice, see "Turn-back notice on the route".
+    val closeBack =
+      guidelessTurnBacks(index).withIndex().lastOrNull { it.value.at < TurnNotice.NOTICE_METERS }
     return Step(
       with {
         it
@@ -999,9 +1014,62 @@ class Navigation private constructor(private val setup: RideSetup, private val s
             passedAtMillis = fix.timeMillis,
             remindedIndex = if (closeToPrevious(newNext)) newNext else remindedIndex,
             ferryWatch = ferries?.first ?: ferryWatch,
+            turnBacksTold = closeBack?.let { back -> back.index + 1 } ?: 0,
           )
       },
-      listOf(notice) + ferries?.second.orEmpty(),
+      listOfNotNull(notice, closeBack?.let { turnBackNotice(0.0, afterBridge = false) }) +
+        ferries?.second.orEmpty(),
+    )
+  }
+
+  /**
+   * The turn-backs on the course of the leg at [leg], none where a guided way leads along it, as
+   * that tells its own turns, see "Guidance to a route point off the network".
+   */
+  private fun guidelessTurnBacks(leg: Int): List<LegTurnBack> =
+    if (legTurns.getOrNull(leg) != null) listOf() else setup.turnBacks.getOrElse(leg) { listOf() }
+
+  /**
+   * The next turn-back on the current leg, once, when the rider on the route comes within
+   * [TurnNotice.NOTICE_METERS] of it along the course, see `knot-navigation` "Turn-back notice on
+   * the route". Followed along the course fix by fix, so a jump of the position back does not tell
+   * it again.
+   */
+  private fun turnBackAhead(): Step {
+    if (offRoute || arrived || onTheWayToStart || nextIndex == 0) return Step(this)
+    val along = coursePlaces?.firstOrNull() ?: return Step(this)
+    val told = state.turnBacksTold
+    val ahead =
+      guidelessTurnBacks(nextIndex - 1).withIndex().drop(told).firstOrNull { it.value.at > along }
+        ?: return Step(this)
+    val meters = ahead.value.at - along
+    if (meters > TurnNotice.NOTICE_METERS) {
+      // The ones passed without a notice stay untold.
+      return if (ahead.index == told) Step(this)
+      else Step(with { it.copy(turnBacksTold = ahead.index) })
+    }
+    return Step(
+      with { it.copy(turnBacksTold = ahead.index + 1) },
+      listOf(turnBackNotice(meters, ahead.value.afterBridge)),
+    )
+  }
+
+  /**
+   * "In 100 m, turn back", "After the bridge, turn back" with [afterBridge], or within
+   * [TurnNotice.NOW_METERS] "Turn back now", see `knot-navigation` "Turn-back notice on the route".
+   */
+  private fun turnBackNotice(meters: Double, afterBridge: Boolean): Notice {
+    fun sentence(texts: Texts, distance: String) =
+      when {
+        meters <= TurnNotice.NOW_METERS -> texts.turnNow(TurnDirection.BACK)
+        afterBridge -> texts.turnBackAfterBridge
+        else -> texts.turnAhead(TurnDirection.BACK, distance)
+      }
+    val rounded = TurnNotice.rounded(meters)
+    return notice(
+      NoticeKind.TURN,
+      sentence(texts, MapFeatures.formatDistance(rounded, language)),
+      sentence(speech, speech.spokenDistanceAhead(rounded)),
     )
   }
 
@@ -1792,6 +1860,9 @@ class Navigation private constructor(private val setup: RideSetup, private val s
               knots.indices.filter { turnAt(knots, courses, drawnCourses, it) in TURNING },
             )
           ),
+        turnBacks =
+          geometry?.let { network -> courses?.map { legTurnBacks(it, network) } }
+            ?: knots.drop(1).map { listOf() },
       )
     }
 

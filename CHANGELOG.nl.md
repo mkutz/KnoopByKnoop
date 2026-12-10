@@ -9,6 +9,7 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 - In stadscentra verschijnen plekken buiten je route nu één zoomstap later (stippen vanaf zoom 15, pictogrammen vanaf 16), zodat het netwerk en zijn knooppunten opvallen; plekken langs de route verschijnen zoals voorheen, in beide apps en de webplanner
 - Tijdens het navigeren zoomt de kaart nu alleen nog in bij lastige afslagen: waar de route bij een knooppunt afslaat, bij zigzags, waar de route omkeert (zoals onder een brug bij een oprit) en bij verwarrende kruisingen op de weg naar de route. Hij zoomt verder in naarmate je dichterbij komt, in plaats van één keer. Knooppunten waar je rechtdoor gaat en het stuk na een knooppunt houden de gewone zoom, en buiten de route toont de kaart hooguit zo'n 1,5 km, in beide apps
 - Kruisingsafbeeldingen tijdens het navigeren tonen nu ook een hoofdweg bij de kruising die lang rechtdoor loopt zonder een eigen punt in de buurt; voorheen ontbrak zo'n weg, vaak een snelweg, op de afbeelding, in beide apps
+- Tijdens het navigeren hoor je nu, waar de route tussen knooppunten omkeert, één keer „Over 100 meter omkeren”, of „Na de brug omkeren” waar hij van een brug af komt, en „Nu omkeren” direct na een knooppunt, in beide apps
 
 ## 1.3.0
 

@@ -171,6 +171,12 @@ internal interface Texts {
   /** E.g. `Turn left now`. */
   fun turnNow(direction: TurnDirection): String
 
+  /**
+   * A turn-back on the route right after a bridge, see `knot-navigation` "Turn-back notice on the
+   * route".
+   */
+  val turnBackAfterBridge: String
+
   /** A switch without a turn on its own, e.g. `To the cycle path`. */
   fun switchName(switchTo: PathSwitch): String
 
@@ -435,6 +441,8 @@ internal object EnglishTexts : Texts {
       TurnDirection.SHARP_RIGHT -> "Turn sharp right now"
       TurnDirection.BACK -> "Turn back now"
     }
+
+  override val turnBackAfterBridge = "After the bridge, turn back"
 
   private fun way(switchTo: PathSwitch) =
     when (switchTo) {
@@ -720,6 +728,8 @@ internal object GermanTexts : Texts {
       TurnDirection.SHARP_RIGHT -> "Jetzt scharf rechts"
       TurnDirection.BACK -> "Jetzt umkehren"
     }
+
+  override val turnBackAfterBridge = "Nach der Brücke umkehren"
 
   private fun way(switchTo: PathSwitch) =
     when (switchTo) {
@@ -1033,6 +1043,8 @@ internal object DutchTexts : Texts {
       TurnDirection.BACK -> "Nu omkeren"
     }
 
+  override val turnBackAfterBridge = "Na de brug omkeren"
+
   private fun way(switchTo: PathSwitch) =
     when (switchTo) {
       PathSwitch.STREET -> "de weg"
@@ -1323,6 +1335,8 @@ internal object FrenchTexts : Texts {
       TurnDirection.SHARP_RIGHT -> "Fortement à droite maintenant"
       TurnDirection.BACK -> "Faites demi-tour maintenant"
     }
+
+  override val turnBackAfterBridge = "Après le pont, faites demi-tour"
 
   private fun way(switchTo: PathSwitch) =
     when (switchTo) {

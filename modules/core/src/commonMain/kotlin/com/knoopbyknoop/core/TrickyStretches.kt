@@ -56,6 +56,31 @@ fun turnBacks(course: List<GeoPoint>): List<Double> {
   return sharpTurns(course, TURN_BACK_DEGREES).filter { it.isTurnBack(length) }.map { it.at }
 }
 
+/**
+ * A turn-back on a leg's course, see `knot-navigation` "Turn-back notice on the route".
+ *
+ * @property at where it is, in metres along the course
+ * @property afterBridge whether the course is on a bridge within [TURN_BACK_BRIDGE_METERS] before
+ *   it
+ */
+internal class LegTurnBack(val at: Double, val afterBridge: Boolean)
+
+/** The turn-backs along [course] (see [turnBacks]), with the bridges before them in [geometry]. */
+internal fun legTurnBacks(course: List<GeoPoint>, geometry: NetworkGeometry): List<LegTurnBack> {
+  val backs = turnBacks(course)
+  if (backs.isEmpty()) return listOf()
+  val along = Polyline(course).meters
+  return backs.map { at ->
+    val bridge =
+      course.indices.drop(1).any { index ->
+        along[index] > at - TURN_BACK_BRIDGE_METERS &&
+          along[index - 1] < at &&
+          geometry.isOnBridge(course[index - 1], course[index])
+      }
+    LegTurnBack(at, bridge)
+  }
+}
+
 /** A turn of a course: where it is along the course, and its sharpest measured angle. */
 private class Turn(val at: Double, val degrees: Double) {
   /** Whether it turns back away from the knots at the ends of a course [length] long. */
@@ -109,3 +134,6 @@ const val TURN_BACK_DEGREES = 150.0
 
 /** Turn-backs closer than this to either end of a leg's course are at its knots. */
 const val TURN_BACK_KNOT_METERS = 20.0
+
+/** A bridge this close before a turn-back is named in its notice. */
+const val TURN_BACK_BRIDGE_METERS = 50.0

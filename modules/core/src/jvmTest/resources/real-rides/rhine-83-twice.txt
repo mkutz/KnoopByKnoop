@@ -275,7 +275,7 @@
 274 50.76775,7.10394 ±5 | LIVE | At 83 follow 27 sharply to the right, 50 m | 100 m to 83
 275 50.76769,7.10404 ±5 | LIVE | At 83 follow 27 sharply to the right, 40 m | 100 m to 83
 276 50.76764,7.10416 ±5 | LIVE | At 83 follow 27 sharply to the right, 30 m | 100 m to 83
-277 50.76759,7.10428 ±5 | NEXT Next 27, then 83 | LIVE | Next 27, 774 m, about 3 min | 819 m to 27
+277 50.76759,7.10428 ±5 | NEXT Next 27, then 83; TURN Turn back now | LIVE | Next 27, 774 m, about 3 min | 819 m to 27
 278 50.76754,7.10440 ±5 | LIVE | Next 27, 819 m, about 3 min | 819 m to 27
 279 50.76749,7.10452 ±5 | LIVE | Next 27, 819 m, about 3 min | 819 m to 27
 280 50.76741,7.10458 ±5 | LIVE | Next 27, 809 m, about 3 min | 819 m to 27
@@ -422,7 +422,7 @@
 421 50.76691,7.10521 ±5 | LIVE | At 83 follow 30 to the left, 202 m | 212 m to 83
 422 50.76697,7.10509 ±5 | LIVE | At 83 follow 30 to the left, 192 m | 212 m to 83
 423 50.76702,7.10498 ±5 | LIVE | At 83 follow 30 to the left, 182 m | 212 m to 83
-424 50.76708,7.10487 ±5 | LIVE | At 83 follow 30 to the left, 172 m | 212 m to 83
+424 50.76708,7.10487 ±5 | TURN After the bridge, turn back | LIVE | At 83 follow 30 to the left, 172 m | 212 m to 83
 425 50.76713,7.10475 ±5 | LIVE | At 83 follow 30 to the left, 162 m | 212 m to 83
 426 50.76719,7.10464 ±5 | LIVE | At 83 follow 30 to the left, 152 m | 212 m to 83
 427 50.76724,7.10453 ±5 | LIVE | At 83 follow 30 to the left, 142 m | 212 m to 83

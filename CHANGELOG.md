@@ -7,6 +7,7 @@
 - In town centres, places away from your route now show one zoom step later (dots from zoom 15, icons from 16), so the network and its knots stand out; places along the route show as before, in both apps and the web planner
 - While navigating, the map now zooms in only for tricky turns: where the route turns at a knot, at zigzags, where the route turns back (as under the bridge at a ramp), and at confusing junctions on the way to the route. It zooms in further as you come closer, instead of once. Knots you pass straight on and the stretch after a knot keep the usual zoom, and off route the map shows at most about 1.5 km, in both apps
 - Junction pictures while navigating now show a main road next to the junction that runs straight for a long way without a point of its own nearby; before, such a road, often a motorway, was missing from the picture, in both apps
+- While navigating, where the route turns back between knots, you now hear "In 100 m, turn back" once, or "After the bridge, turn back" where it comes down from a bridge, and "Turn back now" right after a knot, in both apps
 
 ## 1.3.0
 
