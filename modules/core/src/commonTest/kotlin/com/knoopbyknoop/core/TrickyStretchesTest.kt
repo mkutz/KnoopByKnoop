@@ -7,7 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Covers `knot-navigation` "Tricky spots on the route". */
+/** Covers `knot-navigation` "Tricky spots on the route" and "Turn-backs on the route". */
 class TrickyStretchesTest {
 
   /**
@@ -71,6 +71,37 @@ class TrickyStretchesTest {
     val jittery = (0..200).map { at(it * 3.0, if (it % 2 == 0) 1.5 else -1.5) }
 
     assertTrue(trickyStretches(jittery).isEmpty())
+  }
+
+  @Test
+  fun `a turn-back alone`() {
+    // East 200 m, then back by 170° for 150 m, with no other sharp turn.
+    val back = course(0.0 to 200.0, 170.0 to 150.0)
+
+    val stretch = trickyStretches(back).single()
+    assertEquals(1, stretch.turns)
+    assertEquals(200.0, stretch.startMeters, 1.0)
+    assertEquals(200.0, turnBacks(back).single(), 1.0)
+  }
+
+  @Test
+  fun `sharp bend`() {
+    val corner = course(0.0 to 200.0, 120.0 to 150.0)
+
+    assertTrue(turnBacks(corner).isEmpty())
+    assertTrue(trickyStretches(corner).isEmpty())
+  }
+
+  @Test
+  fun `out-and-back knot`() {
+    // The way out ends at the knot and the way back starts there: each leg's course is straight,
+    // and a turn back within 20 m of a course's end is at its knot.
+    val out = course(0.0 to 300.0)
+    val turnAtTheEnd = course(0.0 to 300.0, 175.0 to 15.0)
+
+    assertTrue(turnBacks(out).isEmpty())
+    assertTrue(turnBacks(turnAtTheEnd).isEmpty())
+    assertTrue(trickyStretches(turnAtTheEnd).isEmpty())
   }
 
   @Test

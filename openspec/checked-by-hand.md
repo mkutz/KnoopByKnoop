@@ -22,10 +22,10 @@ A scenario gets a test as soon as one can check it; its line goes then.
 
 - Same layout in every language — on the emulator and in the simulator: the header in English and German side by side, the same apart from the decimal comma
 - Next knot stays in place — replayed rides on the emulator and in the simulator (veluwe-43): screenshots from 3 km to close to 43, the badge in the same place
-- Recentering near a knot — on the emulator and in the simulator: dragged away before a knot, then Recenter zooms in on it and the route after it
+- Recentering near a knot — mocked ride bridge-at-83 on the emulator and in the simulator: map dragged away about 300 m before 83 (sharp left), Recenter tapped about 240 m before it along the course: back on the rider, zoomed in on 83 and the route after it (zoom-for-tricky-turns, 2026-12-10)
 - No automatic zoom after looking around — on the emulator and in the simulator: dragged before a knot, no zoom at it, the recenter button stays
-- Smooth zoom changes / Zooming in at a knot — screen recordings of a mocked ride on the emulator: one even move per change
-- Labels while zoomed in — the same recordings: labels steady while following
+- Smooth zoom changes / Zooming in at a knot — mocked ride bridge-at-83 on the emulator and in the simulator, screenshots every 4 s and the "map focus" log: in at about 220 m before 83 (sharp left), one step closer at about 150 m, each one even move (zoom-for-tricky-turns, 2026-12-07)
+- Labels while zoomed in — the same rides, screenshots every fix while zoomed in at 83: street names and icons (Fahrhaus, L 269) steady while following (zoom-for-tricky-turns, 2026-12-10)
 - Courses on a slow phone — on the emulator, where the courses take about 20 s: Navigate pressed before they have loaded, a recorded ride replayed
 - Question dismissed — on the devices: Navigate away from the start, the question closed without choosing
 - Recent position — on the devices: Navigate right after "Show my position" asks or starts at once
@@ -137,7 +137,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Question dismissed for one of several ferries — on the devices: on a route over two closed ferries, ride around the first, cancel the question about the second; nothing starts and the plan is as it was
 - Panel dragged up while following — replayed ride in the simulator (veluwe 42 → 43): panel dragged to half while standing and while riding, the rider stays in the middle of the map above it; on the emulator as high as the panel goes (keep-rider-above-panel, 2026-12-04).
 - Panel dragged down again — same ride: panel dragged back down, the rider in the middle above the lower panel (keep-rider-above-panel, 2026-12-04).
-- Next knot above a high panel — same ride in the simulator with the panel at half: within 200 m of 43, the rider and 43 show above the panel (keep-rider-above-panel, 2026-12-04).
+- Next knot above a high panel — mocked ride bridge-at-83 with the panel raised (about half the screen in the simulator, its high position of about 40 % on the emulator): within 150 m of 83 the rider and 83 show together above the panel (zoom-for-tricky-turns, 2026-12-10)
 - Off route above a high panel — on the emulator, guided to the first knot with the panel high: the rider and the knot show above the panel (keep-rider-above-panel, 2026-12-04).
 - Panel dragged after looking around — in the simulator, map moved by hand, then the panel dragged: the map stays where it was (keep-rider-above-panel, 2026-12-04).
 

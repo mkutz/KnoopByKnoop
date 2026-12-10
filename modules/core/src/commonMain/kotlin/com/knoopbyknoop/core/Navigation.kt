@@ -155,7 +155,10 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     val localTime: ((Long) -> LocalMoment)?,
     /** Per leg, where its way along paths leaves or joins the network, see [LegTurns]. */
     val legTurns: List<LegTurns?>,
-    /** The route's tricky stretches, see `knot-navigation` "Tricky spots on the route". */
+    /**
+     * The route's tricky spots, joined where they follow on, see `knot-navigation` "Tricky spots on
+     * the route" and "Zoom at a tricky spot".
+     */
     val tricky: List<RouteTricky>,
   ) {
     /** [drawnCourses] as lines, for the ridden part of the route. */
@@ -533,27 +536,14 @@ class Navigation private constructor(private val setup: RideSetup, private val s
    * within them, see `knot-navigation` "Turn at the next knot"; `null` at the start, at the end,
    * without courses, or where a leg is too short to tell.
    */
-  internal fun turnAt(index: Int): TurnDirection? {
-    if (courses == null || index <= 0 || index >= knots.lastIndex) return null
-    val arrivedAt = drawnCourses[index - 1].lastOrNull() ?: return null
-    val leavesFrom = drawnCourses[index].firstOrNull() ?: return null
-    val before =
-      pointAlong(
-        (index - 1 downTo 0).asSequence().flatMap { drawnCourses[it].asReversed() },
-        TURN_METERS,
-      ) ?: return null
-    val after =
-      pointAlong(
-        (index..drawnCourses.lastIndex).asSequence().flatMap { drawnCourses[it] },
-        TURN_METERS,
-      ) ?: return null
-    if (
-      meters(before, arrivedAt) < TURN_MIN_METERS || meters(leavesFrom, after) < TURN_MIN_METERS
-    ) {
-      return null
+  internal fun turnAt(index: Int): TurnDirection? = turnAt(knots, courses, drawnCourses, index)
+
+  /** The doubtful junction on [guidedWay] at most [MapFocus.TRICKY_AHEAD_METERS] ahead, if any. */
+  private fun doubtfulAhead(guided: GuidedWay) =
+    guided.way.doubtful.withIndex().firstOrNull { (_, doubt) ->
+      doubt.startMeters - guided.place <= MapFocus.TRICKY_AHEAD_METERS &&
+        guided.place <= doubt.endMeters + MapFocus.TRICKY_PAST_METERS
     }
-    return turnOf(signedAngle(bearing(before, arrivedAt), bearing(leavesFrom, after)))
-  }
 
   /**
    * The badge of the knot at [index] in the header: filled as at the knot itself, or with [sign] as
@@ -828,20 +818,16 @@ class Navigation private constructor(private val setup: RideSetup, private val s
 
   /**
    * What the map shows while following the rider at [fix], see `knot-navigation` "Zoom while
-   * following": a tricky spot wins over the next knot, the knot over the zoom-out after passing
-   * one, and that over the navigation zoom. Route points get the navigation zoom, as they have no
-   * signposts. A doubtful junction on [guidedWay] counts as a tricky spot, also off route.
+   * following": close before and at a tricky spot, on and off route, otherwise the navigation zoom,
+   * or off route the way to the route within [MapFocus.OFF_ROUTE_FARTHEST_METERS]. A doubtful
+   * junction on [guidedWay] counts as a tricky spot, also off route.
    */
   fun mapFocus(fix: Fix, guidedWay: GuidedWay? = null): MapFocus {
     if (arrived) return MapFocus.BASE
     // A doubtful junction close ahead on the guided way is a tricky spot, and off route it wins
     // over keeping the end of the way in view, see "Doubtful junction off route".
     guidedWay?.let { guided ->
-      val junction =
-        guided.way.doubtful.withIndex().firstOrNull { (_, doubt) ->
-          doubt.startMeters - guided.place <= MapFocus.TRICKY_AHEAD_METERS &&
-            guided.place <= doubt.endMeters + MapFocus.TRICKY_PAST_METERS
-        }
+      val junction = doubtfulAhead(guided)
       if (junction != null)
         return MapFocus(
           MapFocusKind.TRICKY_SPOT,
@@ -856,58 +842,33 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         )
     }
     if (offRoute) {
-      return MapFocus(MapFocusKind.OFF_ROUTE, nextIndex, listOfNotNull(wayToRoute(fix)), null, null)
-    }
-    val trickyAhead =
-      tricky.withIndex().firstOrNull { (_, stretch) ->
-        stretch.start - place <= MapFocus.TRICKY_AHEAD_METERS &&
-          place <= stretch.end + MapFocus.TRICKY_PAST_METERS
+      // The end of the way back, and the next turn on a guided way, see "Off-route view at most
+      // 1.5 km".
+      val nextTurn = guidedWay?.let { guided ->
+        guided.way.turns
+          .firstOrNull { it.atMeters >= guided.place }
+          ?.let { Polyline(guided.way.points, guided.way.meters).pointAt(it.atMeters) }
       }
-    val course = trickyAhead?.let { courses?.getOrNull(it.value.leg) }
-    if (trickyAhead != null && course != null) {
-      val stretch = trickyAhead.value
       return MapFocus(
-        MapFocusKind.TRICKY_SPOT,
-        trickyAhead.index,
-        Polyline(course)
-          .stretch(stretch.startMeters, stretch.endMeters + MapFocus.TRICKY_AFTER_METERS),
-        MapFocus.TRICKY_CLOSEST_METERS,
-        null,
-      )
-    }
-    val next = knots[nextIndex]
-    if (next.isRoutePoint || nextIndex == 0) return MapFocus.BASE
-    if (remindedIndex == nextIndex) {
-      val after =
-        drawnCourses.getOrNull(nextIndex)?.let {
-          pointAlong(it.asSequence(), MapFocus.KNOT_AFTER_METERS)
-        }
-      return MapFocus(
-        MapFocusKind.KNOT,
+        MapFocusKind.OFF_ROUTE,
         nextIndex,
-        listOfNotNull(headedFor(nextIndex), after),
-        MapFocus.KNOT_CLOSEST_METERS,
+        listOfNotNull(wayToRoute(fix), nextTurn),
         null,
+        MapFocus.OFF_ROUTE_FARTHEST_METERS,
       )
     }
-    val passed = passedAtMillis
-    val passedPlace = route.offsets[nextIndex - 1]
-    // A tricky spot since the knot ends the zoom-out for good.
-    val trickySincePassing = tricky.any {
-      it.start >= passedPlace - 1 && it.start - place <= MapFocus.TRICKY_AHEAD_METERS
-    }
-    if (
-      passed != null && fix.timeMillis - passed <= MapFocus.AFTER_KNOT_MILLIS && !trickySincePassing
-    ) {
-      return MapFocus(
-        MapFocusKind.AFTER_KNOT,
-        nextIndex,
-        listOf(headedFor(nextIndex)),
-        null,
-        MapFocus.AFTER_KNOT_FARTHEST_METERS,
-      )
-    }
-    return MapFocus.BASE
+    val spot =
+      tricky.withIndex().firstOrNull { (_, spot) ->
+        spot.start - place <= MapFocus.TRICKY_AHEAD_METERS &&
+          place <= spot.end + MapFocus.TRICKY_PAST_METERS
+      } ?: return MapFocus.BASE
+    return MapFocus(
+      MapFocusKind.TRICKY_SPOT,
+      spot.index,
+      spot.value.points,
+      MapFocus.TRICKY_CLOSEST_METERS,
+      null,
+    )
   }
 
   /**
@@ -1663,6 +1624,16 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      */
     private const val GUIDED_TRICKY_KEYS = 100_000
 
+    /** The turns at a knot that make it a tricky spot, see "Tricky spots on the route". */
+    private val TURNING =
+      setOf(
+        TurnDirection.LEFT,
+        TurnDirection.RIGHT,
+        TurnDirection.SHARP_LEFT,
+        TurnDirection.SHARP_RIGHT,
+        TurnDirection.BACK,
+      )
+
     /** How far before and after a knot its turn is measured, see "Turn at the next knot". */
     const val TURN_METERS = 40.0
 
@@ -1812,7 +1783,15 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         route = route,
         localTime = localTime,
         legTurns = courses?.let { legTurnsOf(knots, graph, it) } ?: knots.drop(1).map { null },
-        tricky = routeTricky(courses, route.offsets),
+        tricky =
+          joinedTricky(
+            routeTricky(
+              courses,
+              drawnCourses,
+              route.offsets,
+              knots.indices.filter { turnAt(knots, courses, drawnCourses, it) in TURNING },
+            )
+          ),
       )
     }
 
@@ -1983,4 +1962,38 @@ private fun densified(points: List<GeoPoint>, step: Double): List<GeoPoint> {
     }
   }
   return result
+}
+
+/**
+ * The turn the route through [knots] makes at the knot at [index], comparing its direction over the
+ * [Navigation.TURN_METERS] before the knot with the [Navigation.TURN_METERS] after it, along the
+ * [drawnCourses] and across knots within them, see `knot-navigation` "Turn at the next knot";
+ * `null` at the start, at the end, without [courses], or where a leg is too short to tell.
+ */
+internal fun turnAt(
+  knots: List<Knot>,
+  courses: List<List<GeoPoint>>?,
+  drawnCourses: List<List<GeoPoint>>,
+  index: Int,
+): TurnDirection? {
+  if (courses == null || index <= 0 || index >= knots.lastIndex) return null
+  val arrivedAt = drawnCourses[index - 1].lastOrNull() ?: return null
+  val leavesFrom = drawnCourses[index].firstOrNull() ?: return null
+  val before =
+    pointAlong(
+      (index - 1 downTo 0).asSequence().flatMap { drawnCourses[it].asReversed() },
+      Navigation.TURN_METERS,
+    ) ?: return null
+  val after =
+    pointAlong(
+      (index..drawnCourses.lastIndex).asSequence().flatMap { drawnCourses[it] },
+      Navigation.TURN_METERS,
+    ) ?: return null
+  if (
+    meters(before, arrivedAt) < Navigation.TURN_MIN_METERS ||
+      meters(leavesFrom, after) < Navigation.TURN_MIN_METERS
+  ) {
+    return null
+  }
+  return turnOf(signedAngle(bearing(before, arrivedAt), bearing(leavesFrom, after)))
 }

@@ -129,6 +129,11 @@ private const val NAVIGATION_ZOOM = 15.0
 
 /** Around the view fitted for a [MapFocus], in pixels. */
 private const val FOCUS_PADDING = 48
+
+/**
+ * The least change of zoom while one focus lasts, see `knot-navigation` "Zoom at a tricky spot".
+ */
+private const val ZOOM_STEP_MIN = 0.5
 private const val ROUTE_WIDTH = 5f
 
 /** How opaque the copies of the base map's bridges over the route are, see "Route and bridges". */
@@ -1107,13 +1112,7 @@ private class MapHolder {
     style?.let { updateNavigation(it) }
     if (newPosition == null || !following) return
     val map = map ?: return
-    val rider = LatLng(newPosition.latitude, newPosition.longitude)
-    // Off route, close before a doubtful junction on the guided way, the zoom on it wins over the
-    // end of the way back, see `knot-navigation` "Doubtful junction off route".
-    if (newWayToRoute != null && newFocus?.kind != MapFocusKind.TRICKY_SPOT) {
-      fitWayBack(map, rider, newWayToRoute)
-      appliedFocus = focusKey
-    } else if (begins) {
+    if (begins) {
       val zoom =
         if (newFocus == null || newFocus.kind == MapFocusKind.BASE)
           maxOf(map.cameraPosition.zoom, NAVIGATION_ZOOM)
@@ -1138,13 +1137,37 @@ private class MapHolder {
     } else {
       // One even move per fix, as long as the time to the next one: an animation restarted with
       // every fix makes the base map place its labels anew all the time, so they flicker, see
-      // `knot-navigation` "Following the rider".
-      val zoom = followZoom ?: map.cameraPosition.zoom
+      // `knot-navigation` "Following the rider". While the focus lasts, the zoom changes a whole
+      // step at a time, see "Zoom at a tricky spot".
+      val zoom = steppedZoom(map, newFocus, newPosition)
+      if (zoom != followZoom) {
+        Log.i("Navigation", "map focus step: ${newFocus?.kind}, zoom $zoom")
+      }
+      followZoom = zoom
       map.easeCamera(
-        CameraUpdateFactory.newLatLng(aboveThePanel(map, newPosition, zoom)),
+        CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, newPosition, zoom), zoom),
         FOLLOW_MOVE_MILLIS,
         false,
       )
+    }
+  }
+
+  /**
+   * The zoom while [focus] lasts: closer, by up to one level, once its view fits at least half a
+   * level closer or is as close as it comes, and off route also farther out the same way; otherwise
+   * the same, so the map does not zoom with every fix.
+   */
+  private fun steppedZoom(map: MapLibreMap, focus: MapFocus?, rider: Fix): Double {
+    val current = followZoom ?: map.cameraPosition.zoom
+    if (focus == null || focus.kind == MapFocusKind.BASE) return current
+    val fitted = zoomFor(map, focus, rider)
+    return when {
+      fitted >= current + ZOOM_STEP_MIN -> minOf(fitted, current + 1)
+      // The last bit to the closest view, so a tricky spot ends there.
+      focus.isClosest(rider) && fitted > current -> minOf(fitted, current + 1)
+      focus.kind == MapFocusKind.OFF_ROUTE && fitted <= current - ZOOM_STEP_MIN ->
+        maxOf(fitted, current - 1)
+      else -> current
     }
   }
 
@@ -1275,38 +1298,15 @@ private class MapHolder {
     val map = map ?: return
     if (!navigating || !following) return
     // Off route, the rider and the way back above the new panel right away, not with the next
-    // position, which can take seconds with a weak signal.
-    val way = wayToRoute
-    if (way != null && mapFocus?.kind != MapFocusKind.TRICKY_SPOT) {
-      fitWayBack(map, LatLng(rider.latitude, rider.longitude), way)
-      return
-    }
-    // At the zoom following moved to last, which an ongoing move may not have reached yet.
-    val zoom = followZoom ?: map.cameraPosition.zoom
+    // position, which can take seconds with a weak signal; otherwise at the zoom following moved
+    // to last, which an ongoing move may not have reached yet.
+    val focus = mapFocus
+    val zoom =
+      if (focus?.kind == MapFocusKind.OFF_ROUTE) zoomFor(map, focus, rider)
+      else followZoom ?: map.cameraPosition.zoom
+    followZoom = zoom
     map.easeCamera(
       CameraUpdateFactory.newLatLngZoom(aboveThePanel(map, rider, zoom), zoom),
-      FOLLOW_MOVE_MILLIS,
-      false,
-    )
-  }
-
-  /** Off route, the rider and the end of the way back, so they see where the route is. */
-  private fun fitWayBack(map: MapLibreMap, rider: LatLng, end: GeoPoint) {
-    val bounds =
-      LatLngBounds.Builder().include(rider).include(LatLng(end.latitude, end.longitude)).build()
-    // Below the controls at the top, above the panel, and no closer than following, as the way back
-    // can be short.
-    val camera =
-      map.getCameraForLatLngBounds(
-        bounds,
-        intArrayOf(160, compassTop + 160, 160, maxOf(160, panelBottom.roundToInt() + 96)),
-      ) ?: return
-    // One even move per fix too, or the labels flicker as they do while following.
-    followZoom = null
-    map.easeCamera(
-      CameraUpdateFactory.newCameraPosition(
-        CameraPosition.Builder(camera).zoom(minOf(camera.zoom, NAVIGATION_ZOOM)).build()
-      ),
       FOLLOW_MOVE_MILLIS,
       false,
     )
@@ -1340,8 +1340,7 @@ private class MapHolder {
   /**
    * The zoom for [focus] with the rider at [rider]: a circle around the rider out to the farthest
    * of its points, within its limits across the narrower side of the map; the navigation zoom for
-   * the base focus, and never closer than that after a knot, see `knot-navigation` "Zoom while
-   * following".
+   * the base focus, see `knot-navigation` "Zoom while following".
    */
   private fun zoomFor(map: MapLibreMap, focus: MapFocus?, rider: Fix): Double {
     val view = focus?.viewAround(rider) ?: return NAVIGATION_ZOOM
@@ -1359,7 +1358,7 @@ private class MapHolder {
           ),
         )
         ?.zoom ?: return NAVIGATION_ZOOM
-    return if (focus.kind == MapFocusKind.AFTER_KNOT) minOf(zoom, NAVIGATION_ZOOM) else zoom
+    return zoom
   }
 
   private var track: RiddenTrack? = null
