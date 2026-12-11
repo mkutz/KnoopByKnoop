@@ -2,7 +2,7 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
-## Unreleased
+## 1.4.0
 
 - Snelwegen en hoofdwegen zijn op de kaart nu grijs en wit in plaats van oranje en geel, zodat de oranje route ernaast opvalt, in beide apps
 - Tijdens het navigeren is het deel van de route dat je al gereden hebt nu dun en grijs onder je blauwe spoor, zodat alleen de weg vóór je oranje is, en het knooppunt waar je doorheen rijdt ligt boven je pijl, in beide apps

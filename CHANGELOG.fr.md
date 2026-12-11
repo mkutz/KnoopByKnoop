@@ -2,7 +2,7 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
-## Unreleased
+## 1.4.0
 
 - Les autoroutes et les routes principales sont désormais grises et blanches sur la carte au lieu d'orange et jaune, pour que l'itinéraire orange ressorte à côté, dans les deux applis
 - Pendant la navigation, la partie de l'itinéraire déjà parcourue est maintenant fine et grise sous votre trace bleue, pour que seul le chemin devant vous soit orange, et le point-nœud que vous traversez passe au-dessus de votre flèche, dans les deux apps

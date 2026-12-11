@@ -2,7 +2,7 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
-## Unreleased
+## 1.4.0
 
 - Autobahnen und Hauptstraßen sind auf der Karte jetzt grau und weiß statt orange und gelb, damit die orange Route neben ihnen auffällt, in beiden Apps
 - Beim Navigieren ist der schon gefahrene Teil der Route jetzt dünn und grau unter deiner blauen Spur, sodass nur der Weg vor dir orange ist, und der Knoten, durch den du fährst, liegt über deinem Pfeil, in beiden Apps
