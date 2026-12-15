@@ -389,18 +389,20 @@ class NavigationTest {
     ) to merged
   }
 
-  @Test
-  fun `passing a merged knot at its other node`() {
-    // 45 is also tagged 195 m north of its position; the course from 24 passes that node, and runs
-    // on to 45's position, as the pipeline draws it.
-    val (mergedGraph, merged45) = mergedGraph(knot45, east = 1000.0, north = 195.0)
+  /**
+   * Navigation started at 24 on a network where 45 is also tagged [north] meters north of its
+   * position; the course from 24 passes that node, and runs on to 45's position, as the pipeline
+   * draws it.
+   */
+  private fun startWithMerged45(north: Double = 195.0): Navigation {
+    val (mergedGraph, merged45) = mergedGraph(knot45, east = 1000.0, north = north)
     val mergedRoute = listOf(knot24, merged45, knot12, knot31)
     val courses =
       mergedGraph.connections.map { connection ->
         if (connection.fromId == 24L && connection.toId == 45L)
           listOf(
             GeoPoint(latitude(0.0), longitude(0.0)),
-            GeoPoint(latitude(195.0), longitude(1000.0)),
+            GeoPoint(latitude(north), longitude(1000.0)),
             GeoPoint(latitude(0.0), longitude(1000.0)),
           )
         else
@@ -409,21 +411,63 @@ class NavigationTest {
             GeoPoint(knot.latitude, knot.longitude)
           }
       }
-    val started =
-      assertNotNull(
+    return assertNotNull(
         Navigation.start(mergedRoute, mergedGraph, NetworkGeometry(mergedGraph, courses), fix(0.0))
       )
+      .navigation
+  }
 
-    val (navigation, notices) =
-      started.navigation.ride(
-        *(1..25).map { fix(east = it * 40.0, north = it * 40.0 * 0.195) }.toTypedArray()
-      )
+  /** From 24 along the course to the other node of 45, [north] meters north of its position. */
+  private fun toTheOtherNodeOf45(north: Double = 195.0): Array<Fix> =
+    (1..25).map { fix(east = it * 40.0, north = it * north / 25) }.toTypedArray()
+
+  @Test
+  fun `passing a merged knot at its other node`() {
+    val (navigation, notices) = startWithMerged45().ride(*toTheOtherNodeOf45())
 
     assertEquals(knot12, navigation.nextKnot)
     assertFalse(navigation.offRoute)
     assertEquals(
       listOf("Next 12, then 31"),
       notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+  }
+
+  // Requirement: Riding the wrong way
+
+  @Test
+  fun `Riding on from a merged knot's other node`() {
+    // 45's other node 300 m north, about as far as at 79 near Bonn.
+    val started = startWithMerged45(north = 300.0)
+    val approach = toTheOtherNodeOf45(north = 300.0)
+    // Down the rest of the course to 45's position, a fix every 15 m, then on towards 12.
+    val rest =
+      (1..20).map { fix(east = 1000.0, north = 300.0 - it * 15.0) } +
+        (1..10).map { fix(east = 1000.0 + it * 40.0) }
+
+    val (navigation, notices) = started.ride(*approach, *rest.toTypedArray())
+
+    assertEquals(knot12, navigation.nextKnot)
+    assertFalse(navigation.wrongWay)
+    assertEquals(
+      listOf("Next 12, then 31"),
+      notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+    assertTrue(notices.none { it.kind == NoticeKind.WRONG_WAY }, notices.joinToString { it.text })
+  }
+
+  @Test
+  fun `Riding back from a merged knot's other node`() {
+    val started = startWithMerged45(north = 300.0)
+    val approach = toTheOtherNodeOf45(north = 300.0)
+    // From the other node back along the course from 24, 240 m.
+    val back = (1..8).map { fix(east = 1000.0 - it * 30.0, north = 300.0 - it * 9.0) }
+
+    val (navigation, notices) = started.ride(*approach, *back.toTypedArray())
+    assertTrue(navigation.wrongWay)
+    assertEquals(
+      listOf("Wrong direction, turn around, next 12"),
+      notices.filter { it.kind == NoticeKind.WRONG_WAY }.map { it.text },
     )
   }
 

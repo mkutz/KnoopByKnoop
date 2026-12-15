@@ -85,10 +85,16 @@ class RealRideTest {
 
   @Test
   fun `every area reads as the apps read it`() {
+    // Each area's data date as listed in NOTICE: `- <area> <yyyy-mm-dd> <box> <what it has>`.
+    val dates =
+      REAL_AREAS.resolve("NOTICE")
+        .readLines()
+        .mapNotNull { Regex("^- (\\S+)\\s+(\\d{4}-\\d{2}-\\d{2})\\s").find(it) }
+        .associate { it.groupValues[1] to it.groupValues[2] }
     REAL_AREAS.listFiles()!!.filter { it.isDirectory }
       .forEach { directory ->
         val area = RealArea.load(directory.name)
-        assertEquals("2026-11-08", area.paths.dataDate, directory.name)
+        assertEquals(dates[directory.name], area.paths.dataDate, directory.name)
         assertTrue(area.graph.connections.isNotEmpty(), directory.name)
         // Reading a square checks its checksum.
         area.graph.knots.values.forEach {
@@ -130,6 +136,8 @@ class RealRideTest {
     assertRide("rhine-coarse-screen-off")
 
   @Test fun `Veluwe through the double knot 43`() = assertRide("veluwe-43")
+
+  @Test fun `Merged knot 79 from 80`() = assertRide("79-from-80")
 
   @Test fun `Titz from a start flag off the network`() = assertRide("titz-start-flag")
 }

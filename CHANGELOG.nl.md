@@ -2,6 +2,10 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
+## Unreleased
+
+- Tijdens het navigeren geeft verder rijden na een knooppunt met twee bordjes een eind uit elkaar, zoals 79 bij Bonn vanaf 80, niet langer een onterecht „Verkeerde richting” gevolgd door „Terug op de route”
+
 ## 1.4.0
 
 - Snelwegen en hoofdwegen zijn op de kaart nu grijs en wit in plaats van oranje en geel, zodat de oranje route ernaast opvalt

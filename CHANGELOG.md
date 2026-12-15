@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- While navigating, riding on after a knot that has two signposts some way apart, such as 79 near Bonn coming from 80, no longer gives a false "Wrong direction" followed by "Back on route"
+
 ## 1.4.0
 
 - Motorways and main roads on the map are now grey and white instead of orange and yellow, so the orange route stands out next to them

@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
+## Unreleased
+
+- Beim Navigieren gibt es nach einem Knotenpunkt mit zwei weiter auseinanderliegenden Schildern, etwa 79 bei Bonn aus Richtung 80, kein falsches „Falsche Richtung“ mit anschließendem „Zurück auf der Route“ mehr
+
 ## 1.4.0
 
 - Autobahnen und Hauptstraßen sind auf der Karte jetzt grau und weiß statt orange und gelb, damit die orange Route neben ihnen auffällt

@@ -222,7 +222,16 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      * notice on the route"; 0 right after passing a knot.
      */
     val turnBacksTold: Int = 0,
+    /**
+     * Where along the route and with which fix the knot passed last was passed, see
+     * `knot-navigation` "Riding the wrong way": short of the end of its course at another node of a
+     * merged knot, else that end; `null` before the first knot is passed.
+     */
+    val passedAt: PassedAt? = null,
   )
+
+  /** Where along the route, [place], and with which [fix] a knot was passed. */
+  data class PassedAt(val place: Double, val fix: Fix)
 
   /**
    * This navigation with its state changed by [change]; the one way to a new navigation, so the
@@ -1012,6 +1021,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
           .copy(
             passedKnot = knots[index],
             passedAtMillis = fix.timeMillis,
+            passedAt = passedAt(index, fix),
             remindedIndex = if (closeToPrevious(newNext)) newNext else remindedIndex,
             ferryWatch = ferries?.first ?: ferryWatch,
             turnBacksTold = closeBack?.let { back -> back.index + 1 } ?: 0,
@@ -1020,6 +1030,22 @@ class Navigation private constructor(private val setup: RideSetup, private val s
       listOfNotNull(notice, closeBack?.let { turnBackNotice(0.0, afterBridge = false) }) +
         ferries?.second.orEmpty(),
     )
+  }
+
+  /**
+   * Where along the route the rider passed the route's knot at [index] with [fix]: the nearest
+   * place on the course of the leg to it, or the knot's place within [PASS_RADIUS_METERS] of the
+   * course's end, as at most knots. Short of the end at another node of a merged knot, whose course
+   * the pipeline extends to the knot's position, see `knot-navigation` "Riding the wrong way".
+   */
+  private fun passedAt(index: Int, fix: Fix): PassedAt {
+    val knotPlace = PassedAt(route.offsets[index], fix)
+    val leg = index - 1
+    val course = courses?.getOrNull(leg)?.takeIf { leg >= 0 && it.size >= 2 } ?: return knotPlace
+    val line = Polyline(course)
+    val fraction = line.nearest(GeoPoint(fix.latitude, fix.longitude)).fraction
+    if ((1 - fraction) * line.length <= PASS_RADIUS_METERS) return knotPlace
+    return PassedAt(route.offsets[leg] + fraction * route.legLength(leg), fix)
   }
 
   /**
@@ -1180,8 +1206,16 @@ class Navigation private constructor(private val setup: RideSetup, private val s
    */
   private fun watchingDirection(place: Double, fix: Fix): Step {
     val course = courses?.getOrNull(nextIndex - 1)?.takeIf { it.size >= 2 } ?: return Step(this)
+    val offCourse =
+      Polyline(course).distanceTo(GeoPoint(fix.latitude, fix.longitude)) > ON_COURSE_METERS
     val watch =
-      directionWatch ?: return Step(with { it.copy(directionWatch = DirectionWatch(place, fix)) })
+      directionWatch
+        ?: return if (offCourse) {
+          // Not on the leg's course yet, e.g. still on the rest of the previous one after passing
+          // a merged knot at its other node: the watch starts at the knot, not at a place the fix
+          // only projects to.
+          watchingBack(fix, DirectionWatch(route.offsets[nextIndex - 1], fix))
+        } else Step(with { it.copy(directionWatch = DirectionWatch(place, fix)) })
     // Where a course doubles back past itself, the nearest place can jump: no riding, start anew.
     val moved = lastPreciseFix?.let { distanceBetween(it, fix) } ?: 0.0
     if (abs(place - this.place) > moved * PLACE_JUMP_RATIO + PLACE_JUMP_METERS) {
@@ -1194,8 +1228,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         }
       )
     }
-    if (Polyline(course).distanceTo(GeoPoint(fix.latitude, fix.longitude)) > ON_COURSE_METERS)
-      return watchingBack(fix, watch)
+    if (offCourse) return watchingBack(fix, watch)
     if (watch.wrongWay) {
       if (place >= watch.lowestPlace + TURNED_AROUND_METERS) {
         return Step(
@@ -1233,12 +1266,14 @@ class Navigation private constructor(private val setup: RideSetup, private val s
       return Step(with { it.copy(directionWatch = current.copy(backPlace = null)) })
     }
     val place = route.offsets[leg] + line.nearest(position).fraction * route.legLength(leg)
-    // Coming onto it, the rider was last at the knot just passed, as far as they got.
+    // Coming onto it, the rider was last where they passed the knot, as far as they got: at its
+    // place, or short of it at another node of a merged knot.
     val knot = knots[nextIndex - 1]
     val knotPlace = route.offsets[leg + 1]
     val watch =
       if (current.backPlace == null && !current.wrongWay && current.furthestPlace <= knotPlace) {
-        DirectionWatch(knotPlace, Fix(knot.latitude, knot.longitude, 0.0, fix.timeMillis))
+        state.passedAt?.let { DirectionWatch(it.place, it.fix) }
+          ?: DirectionWatch(knotPlace, Fix(knot.latitude, knot.longitude, 0.0, fix.timeMillis))
       } else current
     // As on the current leg: a place that jumps, where the course doubles back, starts anew.
     val last = watch.backPlace

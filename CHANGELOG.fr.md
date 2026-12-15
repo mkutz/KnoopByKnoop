@@ -2,6 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
+## Unreleased
+
+- Pendant la navigation, continuer après un point-nœud dont les deux panneaux sont assez éloignés, comme le 79 près de Bonn en venant du 80, ne donne plus de faux « Mauvaise direction » suivi de « De retour sur l'itinéraire »
+
 ## 1.4.0
 
 - Les autoroutes et les routes principales sont désormais grises et blanches sur la carte au lieu d'orange et jaune, pour que l'itinéraire orange ressorte à côté

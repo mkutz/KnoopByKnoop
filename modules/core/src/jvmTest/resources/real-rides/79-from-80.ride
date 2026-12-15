@@ -1,0 +1,7 @@
+# Bonn-Beuel, 80 → 79 → 01 as on the route Siegburg → Bonn of 2026-12-11: 79 is tagged on two
+# nodes 265 m apart, the course from 80 ends at the northern one and is drawn on in a straight
+# line to 79's position, where the course to 01 starts. Passing 79 at its northern node and riding
+# on must not count as riding the wrong way (ride-on-from-other-node).
+area bonn-79
+route 736865789 27411461 253116166
+along 0 2
