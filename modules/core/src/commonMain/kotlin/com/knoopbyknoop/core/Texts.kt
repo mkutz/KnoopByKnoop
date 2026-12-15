@@ -122,6 +122,12 @@ internal interface Texts {
 
   fun backOnRoute(next: String): String
 
+  /**
+   * E.g. `Stop 80 skipped.`, or `Stop skipped.` for a route point without a number, before the
+   * notice for the knot after it, see `knot-navigation` "Skipped stops told".
+   */
+  fun skippedStop(ref: String?): String
+
   /** E.g. `Wrong direction, turn around, next 45`, see `knot-navigation` "Riding the wrong way". */
   fun wrongWay(next: String): String
 
@@ -374,6 +380,8 @@ internal object EnglishTexts : Texts {
   override fun guidance(next: String, way: String) = "Next $next, $way"
 
   override fun backOnRoute(next: String) = "Back on route, next $next"
+
+  override fun skippedStop(ref: String?) = ref?.let { "Stop $it skipped." } ?: "Stop skipped."
 
   override fun wrongWay(next: String) = "Wrong direction, turn around, next $next"
 
@@ -661,6 +669,9 @@ internal object GermanTexts : Texts {
   override fun guidance(next: String, way: String) = "Nächster Knotenpunkt $next, $way"
 
   override fun backOnRoute(next: String) = "Zurück auf der Route, nächster Knotenpunkt $next"
+
+  override fun skippedStop(ref: String?) =
+    ref?.let { "Zwischenstopp $it ausgelassen." } ?: "Zwischenstopp ausgelassen."
 
   override fun wrongWay(next: String) = "Falsche Richtung, bitte wenden, nächster Knotenpunkt $next"
 
@@ -967,6 +978,9 @@ internal object DutchTexts : Texts {
 
   override fun backOnRoute(next: String) = "Terug op de route, volgend knooppunt $next"
 
+  override fun skippedStop(ref: String?) =
+    ref?.let { "Tussenstop $it overgeslagen." } ?: "Tussenstop overgeslagen."
+
   override fun wrongWay(next: String) = "Verkeerde richting, keer om, volgend knooppunt $next"
 
   override fun wrongWayNext(next: String) = "Verkeerde richting, volgende $next"
@@ -1267,6 +1281,8 @@ internal object FrenchTexts : Texts {
   override fun guidance(next: String, way: String) = "Prochain point-nœud $next, $way"
 
   override fun backOnRoute(next: String) = "De retour sur l'itinéraire, prochain point-nœud $next"
+
+  override fun skippedStop(ref: String?) = ref?.let { "Étape $it sautée." } ?: "Étape sautée."
 
   override fun wrongWay(next: String) =
     "Mauvaise direction, faites demi-tour, prochain point-nœud $next"

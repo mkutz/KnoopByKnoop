@@ -5,6 +5,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 ## Unreleased
 
 - Pendant la navigation, continuer après un point-nœud dont les deux panneaux sont assez éloignés, comme le 79 près de Bonn en venant du 80, ne donne plus de faux « Mauvaise direction » suivi de « De retour sur l'itinéraire »
+- Pendant la navigation, si vous manquez un point-nœud et rejoignez l'itinéraire après lui, la navigation passe au point-nœud suivant après environ 50 m au lieu de vous laisser sans guidage jusqu'au point-nœud manqué, et une étape sautée est annoncée, par exemple « Étape 80 sautée. Prochain point-nœud 79 »
 
 ## 1.4.0
 

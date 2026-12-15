@@ -62,6 +62,15 @@ class NavigationTest {
     geometry: NetworkGeometry? = this.geometry,
   ) = assertNotNull(Navigation.start(knots, graph, geometry, fix(east, north)))
 
+  private fun Navigation.rideDebug(vararg fixes: Fix): Pair<Navigation, List<Notice>> =
+    fixes.fold(this to listOf()) { (navigation, notices), fix ->
+      val update = navigation.update(fix)
+      println(
+        "DBG next ${update.navigation.nextKnot.ref}/${update.navigation.nextKnot.isRoutePoint} off ${update.navigation.offRoute} ${update.notices.map { it.text }}"
+      )
+      update.navigation to notices + update.notices
+    }
+
   /** Rides along the fixes, collecting every notice. */
   private fun Navigation.ride(vararg fixes: Fix): Pair<Navigation, List<Notice>> =
     fixes.fold(this to listOf()) { (navigation, notices), fix ->
@@ -431,6 +440,233 @@ class NavigationTest {
       listOf("Next 12, then 31"),
       notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
     )
+  }
+
+  // Requirement: Skipping ahead on the next leg
+
+  /**
+   * The test network with the course 45 → 12 leaving 45 to the north first: 45, 150 m north, then
+   * east to 150 m north of 12, and south to 12, so the next leg can be joined without passing 45.
+   */
+  private fun bentGraphAndGeometry(): Pair<NetworkGraph, NetworkGeometry> {
+    val courses =
+      graph.connections.map { connection ->
+        if (connection.fromId == 45L && connection.toId == 12L)
+          listOf(point(1000.0), point(1000.0, 150.0), point(2000.0, 150.0), point(2000.0))
+        else
+          listOf(connection.fromId, connection.toId).map {
+            val knot = graph.knots.getValue(it)
+            GeoPoint(knot.latitude, knot.longitude)
+          }
+      }
+    return graph to NetworkGeometry(graph, courses)
+  }
+
+  private fun startBent(
+    stops: Set<Int> = setOf(),
+    language: Language = Language.EN,
+  ): Navigation {
+    val (bentGraph, bentGeometry) = bentGraphAndGeometry()
+    return assertNotNull(
+        Navigation.start(
+          route,
+          bentGraph,
+          bentGeometry,
+          fix(0.0),
+          stops = stops,
+          language = language,
+        )
+      )
+      .navigation
+  }
+
+  /** From 24 towards 45, then off the road onto the course 45 → 12 without passing 45. */
+  private fun ontoTheBentLeg(): Array<Fix> =
+    ((0..23).map { fix(east = it * 40.0) } + listOf(fix(east = 960.0, north = 50.0))).toTypedArray()
+
+  @Test
+  fun `Joining the next leg`() {
+    val started = startBent()
+    val (onLeg, _) = started.ride(*ontoTheBentLeg(), fix(east = 990.0, north = 90.0))
+    assertEquals(knot45, onLeg.nextKnot)
+
+    val (joined, notices) =
+      onLeg.ride(fix(east = 1000.0, north = 130.0), fix(east = 1020.0, north = 150.0))
+
+    assertEquals(knot12, joined.nextKnot)
+    assertEquals(listOf("Next 12, then 31"), notices.map { it.text })
+  }
+
+  @Test
+  fun `Joining the next leg from off route`() {
+    val started = startBent()
+    // Away from the route to the north, then back onto the course 45 → 12 north of 45.
+    val away =
+      (0..20).map { fix(east = it * 40.0) } +
+        (1..8).map { fix(east = 800.0, north = it * 40.0) } +
+        listOf(fix(east = 880.0, north = 260.0), fix(east = 960.0, north = 200.0))
+    val (offRoute, _) = started.ride(*away.toTypedArray())
+    assertTrue(offRoute.offRoute, "off route before joining")
+
+    val (joined, notices) =
+      offRoute.ride(
+        fix(east = 990.0, north = 150.0),
+        fix(east = 1030.0, north = 150.0),
+        fix(east = 1070.0, north = 150.0),
+      )
+
+    assertEquals(knot12, joined.nextKnot)
+    assertFalse(joined.offRoute)
+    assertEquals(listOf("Next 12, then 31"), notices.map { it.text })
+    assertTrue(notices.none { it.kind == NoticeKind.BACK_ON_ROUTE })
+  }
+
+  @Test
+  fun `Shortly on the next leg`() {
+    val started = startBent()
+    val (near45, _) = started.ride(*ontoTheBentLeg())
+
+    // Across the course 45 → 12, and 30 m along it and off again.
+    val (crossed, crossing) =
+      near45.ride(
+        fix(east = 980.0, north = 100.0),
+        fix(east = 1020.0, north = 100.0),
+        fix(east = 1060.0, north = 100.0),
+      )
+    val (along, alongNotices) =
+      crossed.ride(
+        fix(east = 1000.0, north = 80.0),
+        fix(east = 1000.0, north = 110.0),
+        fix(east = 950.0, north = 110.0),
+        fix(east = 900.0, north = 110.0),
+      )
+
+    assertEquals(knot45, crossed.nextKnot)
+    assertEquals(knot45, along.nextKnot)
+    assertTrue((crossing + alongNotices).none { it.kind == NoticeKind.NEXT })
+  }
+
+  @Test
+  fun `On the next leg the other way`() {
+    // 45, 12, 45 out and back on the same road: riding to 12 is riding the leg 12 → 45 backwards.
+    val started =
+      assertNotNull(Navigation.start(listOf(knot45, knot12, knot45), graph, geometry, fix(1000.0)))
+        .navigation
+
+    val (towards12, notices) = ride(started, 1040.0, 1960.0)
+    assertEquals(knot12, towards12.nextKnot)
+    assertTrue(notices.none { it.kind == NoticeKind.NEXT })
+
+    val (passed, _) = towards12.ride(fix(east = 2000.0))
+    assertEquals(knot45, passed.nextKnot)
+  }
+
+  @Test
+  fun `Not before the start`() {
+    // Away from 24, then onto the course 24 → 45 and 50 m and more along it towards 45.
+    val started = start(east = 300.0, north = -200.0)
+    assertEquals(knot24, started.navigation.nextKnot)
+
+    val (along, notices) =
+      started.navigation.ride(
+        fix(east = 300.0, north = -100.0),
+        fix(east = 300.0, north = 0.0),
+        fix(east = 340.0),
+        fix(east = 380.0),
+        fix(east = 420.0),
+      )
+
+    assertEquals(knot24, along.nextKnot)
+    assertTrue(notices.none { it.kind == NoticeKind.NEXT })
+  }
+
+  // Requirement: Skipped stops told
+
+  @Test
+  fun `Skipping a stop`() {
+    // By the next leg's course.
+    val started = startBent(stops = setOf(1))
+    val (_, byLeg) =
+      started.ride(
+        *ontoTheBentLeg(),
+        fix(east = 990.0, north = 90.0),
+        fix(east = 1000.0, north = 130.0),
+        fix(east = 1020.0, north = 150.0),
+      )
+    assertEquals(
+      listOf("Stop 45 skipped. Next 12, then 31"),
+      byLeg.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+
+    // By passing 12 without passing 45: the next position after a minute without any is at 12.
+    val straight =
+      assertNotNull(Navigation.start(route, graph, geometry, fix(0.0), stops = setOf(1))).navigation
+    val (before45, _) = ride(straight, 40.0, 920.0)
+    time += 60_000
+    val (passed12, byKnot) = before45.ride(fix(east = 2000.0))
+    assertEquals(knot31, passed12.nextKnot)
+    assertEquals(listOf("Stop 45 skipped. Next 31"), byKnot.map { it.text })
+  }
+
+  @Test
+  fun `Skipping a stop at a route point`() {
+    // A stop at a route point at 1500 m between 45 and 12, skipped by a detour around it.
+    val place = CoursePlace(graph.connectionBetween(45, 12)!!, 0.5, point(1500.0), 0.0)
+    val stop = routePointKnot(point(1500.0), NetworkType.CYCLING, place)
+    val pointGraph = graph.withRoutePoints(listOf(stop))
+    val started =
+      assertNotNull(
+          Navigation.start(
+            listOf(knot45, stop, knot12, knot31),
+            pointGraph,
+            geometry.withRoutePoints(pointGraph),
+            fix(1000.0),
+          )
+        )
+        .navigation
+
+    val (_, notices) =
+      started.ride(
+        *((1..10).map { fix(east = 1000.0 + it * 40.0) } +
+            listOf(
+              fix(east = 1440.0, north = 50.0),
+              fix(east = 1480.0, north = 60.0),
+              fix(east = 1520.0, north = 60.0),
+              fix(east = 1560.0, north = 40.0),
+              fix(east = 1600.0),
+              fix(east = 1640.0),
+              fix(east = 1680.0),
+            ))
+          .toTypedArray()
+      )
+
+    assertEquals(
+      listOf("Stop skipped. Next 12, then 31"),
+      notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+  }
+
+  @Test
+  fun `Skipped stop in the app's language`() {
+    val expected =
+      mapOf(
+        Language.DE to "Zwischenstopp 45 ausgelassen.",
+        Language.NL to "Tussenstop 45 overgeslagen.",
+        Language.FR to "Étape 45 sautée.",
+      )
+    expected.forEach { (language, skipped) ->
+      val started = startBent(stops = setOf(1), language = language)
+      val (_, notices) =
+        started.ride(
+          *ontoTheBentLeg(),
+          fix(east = 990.0, north = 90.0),
+          fix(east = 1000.0, north = 130.0),
+          fix(east = 1020.0, north = 150.0),
+        )
+      val notice = notices.single { it.kind == NoticeKind.NEXT }
+      assertTrue(notice.text.startsWith("$skipped "), "${notice.text} in $language")
+      assertTrue(notice.speech.startsWith("$skipped "), "${notice.speech} in $language")
+    }
   }
 
   // Requirement: Riding the wrong way

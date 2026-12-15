@@ -3,6 +3,7 @@
 ## Unreleased
 
 - While navigating, riding on after a knot that has two signposts some way apart, such as 79 near Bonn coming from 80, no longer gives a false "Wrong direction" followed by "Back on route"
+- While navigating, if you miss a knot and join the route after it, navigation now moves on to the next knot within about 50 m instead of leaving you without guidance until you pass the missed knot, and a skipped stop is told, e.g. "Stop 80 skipped. Next 79"
 
 ## 1.4.0
 

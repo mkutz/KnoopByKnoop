@@ -5,6 +5,7 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 ## Unreleased
 
 - Tijdens het navigeren geeft verder rijden na een knooppunt met twee bordjes een eind uit elkaar, zoals 79 bij Bonn vanaf 80, niet langer een onterecht „Verkeerde richting” gevolgd door „Terug op de route”
+- Wie tijdens het navigeren een knooppunt mist en na dat knooppunt op de route komt, wordt na ongeveer 50 m naar het volgende knooppunt geleid in plaats van zonder begeleiding te blijven tot het gemiste knooppunt, en een overgeslagen tussenstop wordt gemeld, zoals „Tussenstop 80 overgeslagen. Volgend knooppunt 79”
 
 ## 1.4.0
 
