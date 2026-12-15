@@ -24,7 +24,7 @@
 
 - [x] 3.1 Android `Navigating.kt`: the banner below the header row while `navigation.skipQuestion` is set, "Keep 80" and "Skip" calling `onSkipAnswer`, a progress line for the 10 s (design 5).
 - [x] 3.2 iOS navigator view: the same banner in the iOS style, calling `onSkipAnswer`.
-- [ ] 3.3 `openspec/checked-by-hand.md`: "Question on the screen", checked with a mocked ride on the Android emulator (the skip ride 80 → 79 → 01 of `skip-ahead-on-the-next-leg` 3.1) and on iOS in the simulator or on the maintainer's iPhone. Check it on the emulator: the question spoken, the banner, "Keep" and "Skip", and the timeout with the screen off.
+- [x] 3.3 `openspec/checked-by-hand.md`: "Question on the screen", checked with a mocked ride on the Android emulator (the skip ride 80 → 79 → 01 of `skip-ahead-on-the-next-leg` 3.1) and on iOS in the simulator or on the maintainer's iPhone. Check it on the emulator: the question spoken, the banner, "Keep" and "Skip", and the timeout with the screen off.
 
 ## 4. Checks
 

@@ -28,7 +28,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Labels while zoomed in — the same rides, screenshots every fix while zoomed in at 83: street names and icons (Fahrhaus, L 269) steady while following (zoom-for-tricky-turns, 2026-12-10)
 - Courses on a slow phone — on the emulator, where the courses take about 20 s: Navigate pressed before they have loaded, a recorded ride replayed
 - Question dismissed — on the devices: Navigate away from the start, the question closed without choosing
-- Question on the screen — mocked ride 80 → 79 → 01 near Bonn on the emulator, 79 skipped by a shortcut: "Skip 79?" below the header with "Keep 79", "Skip" and the filling line; no answer skips 10 s later, Skip at once, Keep 79 keeps 79 (ask-before-skipping, 2026-12-15); in the simulator still to check
+- Question on the screen — mocked ride 80 → 79 → 01 near Bonn on the emulator, 79 skipped by a shortcut: "Skip 79?" below the header with "Keep 79", "Skip" and the filling line; no answer skips 10 s later, Skip at once, Keep 79 keeps 79; the same ride in the simulator through a throwaway UI test: the banner gone after 10.4 s without an answer, 2.2 s after Skip or Keep 79 (ask-before-skipping, 2026-12-15)
 - Recent position — on the devices: Navigate right after "Show my position" asks or starts at once
 - Position too old or too rough — on the devices: Navigate indoors after a while without a position, decided within about two seconds outdoors
 - Waiting for the position — on the devices indoors: a spinner on Navigate at once, further taps ignored, read as "Finding your position" by TalkBack and VoiceOver
