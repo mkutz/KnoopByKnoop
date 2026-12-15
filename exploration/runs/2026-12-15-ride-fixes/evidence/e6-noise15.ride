@@ -1,0 +1,6 @@
+# stops 1
+area scratchpad/areas/bonn-81
+route 203047416 736865789 27411461
+noise 15
+line 50.73913 7.11562
+leg 1 180 1072

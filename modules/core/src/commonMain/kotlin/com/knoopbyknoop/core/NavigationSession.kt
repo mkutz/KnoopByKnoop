@@ -150,6 +150,33 @@ class NavigationSession(
   }
 
   /**
+   * The rider's answer to the open [Navigation.skipQuestion], see `knot-navigation` "Question
+   * before skipping": [skip] passes the knot now with the usual notice, else it is kept. Without an
+   * open question, nothing changes.
+   *
+   * @param nowMillis as for [onFix]
+   */
+  fun onSkipAnswer(skip: Boolean, visible: Boolean, nowMillis: Long): SessionStep {
+    val current = state.navigation ?: return SessionStep.NOTHING
+    if (ending || current.skipQuestion == null) return SessionStep.NOTHING
+    val update = current.answerSkip(skip, visible)
+    val navigation = update.navigation
+    val fix = navigation.lastFix
+    val guide =
+      wayGuide.onFix(
+        navigation,
+        update.notices,
+        fix,
+        route.graph.network,
+        state.direction,
+        nowMillis,
+        speechLanguage,
+      )
+    state = state.copy(navigation = navigation, guidedWay = wayGuide.way)
+    return SessionStep(state, guide.notices, guide.search, update.precision)
+  }
+
+  /**
    * Takes the result of the last [SessionStep.search], `null` if there is no way. Shows it only
    * while it still matters: navigating and off route.
    */

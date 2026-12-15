@@ -1,0 +1,444 @@
+0 51.69390,5.97302 ±5 | NEXT Next 02, then 07 | LIVE | Next 02, 2.3 km, about 8 min | 2.3 km to 02
+1 51.69398,5.97306 ±5 | LIVE | Next 02, 2.3 km, about 8 min | 2.3 km to 02
+2 51.69407,5.97306 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+3 51.69412,5.97295 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+4 51.69417,5.97282 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+5 51.69419,5.97269 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+6 51.69417,5.97255 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+7 51.69415,5.97240 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+8 51.69413,5.97226 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.3 km to 02
+9 51.69411,5.97212 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.2 km to 02
+10 51.69409,5.97198 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.2 km to 02
+11 51.69408,5.97183 ±5 | LIVE | Next 02, 2.2 km, about 8 min | 2.2 km to 02
+12 51.69407,5.97169 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+13 51.69406,5.97154 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+14 51.69405,5.97140 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+15 51.69404,5.97125 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+16 51.69403,5.97111 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+17 51.69402,5.97096 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+18 51.69401,5.97081 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.2 km to 02
+19 51.69400,5.97067 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.1 km to 02
+20 51.69399,5.97052 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.1 km to 02
+21 51.69399,5.97038 ±5 | LIVE | Next 02, 2.1 km, about 8 min | 2.1 km to 02
+22 51.69398,5.97023 ±5 | LIVE | Next 02, 2.0 km, about 8 min | 2.1 km to 02
+23 51.69397,5.97009 ±5 | LIVE | Next 02, 2.0 km, about 8 min | 2.1 km to 02
+24 51.69396,5.96994 ±5 | LIVE | Next 02, 2.0 km, about 8 min | 2.1 km to 02
+25 51.69395,5.96980 ±5 | LIVE | Next 02, 2.0 km, about 8 min | 2.1 km to 02
+26 51.69394,5.96965 ±5 | LIVE | Next 02, 2.0 km, about 8 min | 2.1 km to 02
+27 51.69393,5.96950 ±5 | LIVE | Next 02, 2.0 km, about 7 min | 2.1 km to 02
+28 51.69392,5.96936 ±5 | LIVE | Next 02, 2.0 km, about 7 min | 2.1 km to 02
+29 51.69391,5.96921 ±5 | LIVE | Next 02, 2.0 km, about 7 min | 2.0 km to 02
+30 51.69390,5.96907 ±5 | LIVE | Next 02, 2.0 km, about 7 min | 2.0 km to 02
+31 51.69390,5.96892 ±5 | LIVE | Next 02, 2.0 km, about 7 min | 2.0 km to 02
+32 51.69389,5.96878 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+33 51.69388,5.96863 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+34 51.69387,5.96848 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+35 51.69386,5.96834 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+36 51.69385,5.96819 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+37 51.69384,5.96805 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+38 51.69383,5.96790 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 2.0 km to 02
+39 51.69383,5.96776 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 1.9 km to 02
+40 51.69386,5.96762 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 1.9 km to 02
+41 51.69389,5.96748 ±5 | LIVE | Next 02, 1.9 km, about 7 min | 1.9 km to 02
+42 51.69391,5.96734 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+43 51.69394,5.96720 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+44 51.69396,5.96706 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+45 51.69395,5.96691 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+46 51.69395,5.96676 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+47 51.69394,5.96662 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+48 51.69394,5.96647 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.9 km to 02
+49 51.69393,5.96633 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.8 km to 02
+50 51.69393,5.96618 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.8 km to 02
+51 51.69392,5.96603 ±5 | LIVE | Next 02, 1.8 km, about 7 min | 1.8 km to 02
+52 51.69392,5.96589 ±5 | LIVE | Next 02, 1.7 km, about 7 min | 1.8 km to 02
+53 51.69391,5.96574 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.8 km to 02
+54 51.69387,5.96562 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.8 km to 02
+55 51.69381,5.96551 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.8 km to 02
+56 51.69377,5.96538 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.8 km to 02
+57 51.69375,5.96524 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.8 km to 02
+58 51.69374,5.96510 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.8 km to 02
+59 51.69372,5.96495 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.7 km to 02
+60 51.69371,5.96481 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.7 km to 02
+61 51.69369,5.96466 ±5 | LIVE | Next 02, 1.7 km, about 6 min | 1.7 km to 02
+62 51.69368,5.96452 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+63 51.69366,5.96437 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+64 51.69365,5.96423 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+65 51.69363,5.96409 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+66 51.69362,5.96394 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+67 51.69361,5.96379 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+68 51.69360,5.96365 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.7 km to 02
+69 51.69360,5.96350 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.6 km to 02
+70 51.69359,5.96336 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.6 km to 02
+71 51.69358,5.96321 ±5 | LIVE | Next 02, 1.6 km, about 6 min | 1.6 km to 02
+72 51.69356,5.96307 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+73 51.69355,5.96292 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+74 51.69354,5.96278 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+75 51.69353,5.96263 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+76 51.69352,5.96249 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+77 51.69350,5.96234 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+78 51.69349,5.96220 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.6 km to 02
+79 51.69348,5.96205 ±5 | LIVE | Next 02, 1.5 km, about 6 min | 1.5 km to 02
+80 51.69347,5.96191 ±5 | LIVE | Next 02, 1.5 km, about 5 min | 1.5 km to 02
+81 51.69346,5.96176 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+82 51.69344,5.96162 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+83 51.69343,5.96147 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+84 51.69342,5.96133 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+85 51.69341,5.96118 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+86 51.69340,5.96104 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+87 51.69339,5.96089 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+88 51.69338,5.96075 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.5 km to 02
+89 51.69337,5.96060 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.4 km to 02
+90 51.69336,5.96045 ±5 | LIVE | Next 02, 1.4 km, about 5 min | 1.4 km to 02
+91 51.69335,5.96031 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+92 51.69334,5.96016 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+93 51.69333,5.96002 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+94 51.69332,5.95987 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+95 51.69331,5.95973 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+96 51.69330,5.95958 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+97 51.69329,5.95944 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+98 51.69328,5.95929 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.4 km to 02
+99 51.69327,5.95914 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.3 km to 02
+100 51.69326,5.95900 ±5 | LIVE | Next 02, 1.3 km, about 5 min | 1.3 km to 02
+101 51.69326,5.95885 ±5 | LIVE | Next 02, 1.2 km, about 5 min | 1.3 km to 02
+102 51.69325,5.95871 ±5 | LIVE | Next 02, 1.2 km, about 5 min | 1.3 km to 02
+103 51.69324,5.95856 ±5 | LIVE | Next 02, 1.2 km, about 5 min | 1.3 km to 02
+104 51.69323,5.95842 ±5 | LIVE | Next 02, 1.2 km, about 5 min | 1.3 km to 02
+105 51.69322,5.95827 ±5 | LIVE | Next 02, 1.2 km, about 5 min | 1.3 km to 02
+106 51.69321,5.95813 ±5 | LIVE | Next 02, 1.2 km, about 4 min | 1.3 km to 02
+107 51.69320,5.95798 ±5 | LIVE | Next 02, 1.2 km, about 4 min | 1.3 km to 02
+108 51.69319,5.95783 ±5 | LIVE | Next 02, 1.2 km, about 4 min | 1.3 km to 02
+109 51.69318,5.95769 ±5 | LIVE | Next 02, 1.2 km, about 4 min | 1.2 km to 02
+110 51.69317,5.95754 ±5 | LIVE | Next 02, 1.2 km, about 4 min | 1.2 km to 02
+111 51.69316,5.95740 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+112 51.69315,5.95725 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+113 51.69314,5.95711 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+114 51.69313,5.95696 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+115 51.69313,5.95682 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+116 51.69312,5.95667 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+117 51.69311,5.95653 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+118 51.69304,5.95642 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+119 51.69298,5.95632 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.2 km to 02
+120 51.69292,5.95621 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.1 km to 02
+121 51.69286,5.95611 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.1 km to 02
+122 51.69279,5.95600 ±5 | LIVE | Next 02, 1.1 km, about 4 min | 1.1 km to 02
+123 51.69279,5.95585 ±5 | LIVE | Next 02, 1.0 km, about 4 min | 1.1 km to 02
+124 51.69278,5.95570 ±5 | LIVE | Next 02, 1.0 km, about 4 min | 1.1 km to 02
+125 51.69278,5.95555 ±5 | LIVE | Next 02, 1.0 km, about 4 min | 1.1 km to 02
+126 51.69277,5.95540 ±5 | LIVE | Next 02, 1.0 km, about 4 min | 1.1 km to 02
+127 51.69277,5.95525 ±5 | SKIP_QUESTION Skip 02? Going on to 07 in 10 seconds. | LIVE | Next 02, 1.0 km, about 4 min | 1.1 km to 02
+128 51.69276,5.95510 ±5 | LIVE | Next 02, 989 m, about 4 min | 1.1 km to 02
+129 51.69276,5.95495 ±5 | LIVE | Next 02, 979 m, about 4 min | 1.1 km to 02
+130 51.69275,5.95480 ±5 | LIVE | Next 02, 969 m, about 4 min | 1.1 km to 02
+131 51.69275,5.95465 ±5 | LIVE | Next 02, 958 m, about 4 min | 958 m to 02
+132 51.69274,5.95450 ±5 | NEXT Next 07 | LIVE | 07 is the end, 1.5 km, about 6 min | 2.2 km to the end
+133 51.69274,5.95435 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.5 km to the end
+134 51.69273,5.95420 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.5 km to the end
+135 51.69273,5.95405 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.5 km to the end
+136 51.69272,5.95390 ±5 | LIVE | 07 is the end, 1.5 km, about 5 min | 1.5 km to the end
+137 51.69272,5.95375 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+138 51.69271,5.95360 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+139 51.69271,5.95345 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+140 51.69270,5.95330 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+141 51.69270,5.95315 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+142 51.69269,5.95300 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+143 51.69276,5.95291 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+144 51.69283,5.95282 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+145 51.69291,5.95273 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+146 51.69297,5.95263 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+147 51.69297,5.95248 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+148 51.69297,5.95234 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+149 51.69297,5.95219 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+150 51.69297,5.95204 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+151 51.69297,5.95190 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+152 51.69297,5.95175 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+153 51.69298,5.95160 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+154 51.69298,5.95146 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+155 51.69298,5.95131 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+156 51.69298,5.95117 ±5 | WRONG_WAY Wrong direction, turn around, next 07 | LIVE | Wrong direction, next 07, 1.3 km | 1.3 km to the end
+157 51.69298,5.95102 ±5 | LIVE | Wrong direction, next 07, 1.3 km | 1.3 km to the end
+158 51.69298,5.95087 ±5 | LIVE | Wrong direction, next 07, 1.3 km | 1.3 km to the end
+159 51.69298,5.95073 ±5 | LIVE | Wrong direction, next 07, 1.2 km | 1.3 km to the end
+160 51.69298,5.95058 ±5 | LIVE | Wrong direction, next 07, 1.2 km | 1.3 km to the end
+161 51.69298,5.95043 ±5 | BACK_ON_ROUTE Back on route, next 07 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+162 51.69298,5.95029 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+163 51.69298,5.95014 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+164 51.69298,5.95000 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.3 km to the end
+165 51.69300,5.94997 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.3 km to the end
+166 51.69305,5.95009 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.3 km to the end
+167 51.69309,5.95022 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+168 51.69314,5.95035 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+169 51.69318,5.95048 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+170 51.69323,5.95060 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+171 51.69327,5.95073 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+172 51.69331,5.95086 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+173 51.69336,5.95099 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+174 51.69341,5.95111 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+175 51.69347,5.95121 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+176 51.69354,5.95131 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+177 51.69361,5.95141 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+178 51.69368,5.95149 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+179 51.69376,5.95155 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+180 51.69385,5.95160 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+181 51.69393,5.95166 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+182 51.69401,5.95172 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+183 51.69410,5.95178 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+184 51.69418,5.95184 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+185 51.69426,5.95190 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+186 51.69435,5.95195 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+187 51.69443,5.95201 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+188 51.69451,5.95207 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+189 51.69460,5.95213 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+190 51.69468,5.95219 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+191 51.69476,5.95224 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+192 51.69485,5.95230 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+193 51.69493,5.95236 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+194 51.69501,5.95242 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.3 km to the end
+195 51.69510,5.95248 ±5 | LIVE | 07 is the end, 2.0 km, about 7 min | 2.0 km to the end
+196 51.69518,5.95254 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+197 51.69526,5.95259 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+198 51.69534,5.95265 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+199 51.69543,5.95271 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+200 51.69551,5.95278 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+201 51.69559,5.95285 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+202 51.69567,5.95292 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.0 km to the end
+203 51.69575,5.95299 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.0 km to the end
+204 51.69583,5.95306 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.0 km to the end
+205 51.69591,5.95313 ±5 | WRONG_WAY Wrong direction, turn around, next 07 | LIVE | Wrong direction, next 07, 2.1 km | 2.0 km to the end
+206 51.69599,5.95320 ±5 | LIVE | Wrong direction, next 07, 2.1 km | 2.0 km to the end
+207 51.69606,5.95327 ±5 | LIVE | Wrong direction, next 07, 2.1 km | 2.0 km to the end
+208 51.69614,5.95334 ±5 | LIVE | Wrong direction, next 07, 2.1 km | 2.0 km to the end
+209 51.69622,5.95341 ±5 | LIVE | Wrong direction, next 07, 2.1 km | 2.0 km to the end
+210 51.69630,5.95348 ±5 | BACK_ON_ROUTE Back on route, next 07 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.0 km to the end
+211 51.69638,5.95356 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+212 51.69645,5.95365 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+213 51.69653,5.95373 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+214 51.69660,5.95382 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+215 51.69667,5.95391 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+216 51.69674,5.95400 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+217 51.69681,5.95409 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+218 51.69689,5.95418 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+219 51.69696,5.95427 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+220 51.69703,5.95436 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+221 51.69709,5.95447 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+222 51.69715,5.95458 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+223 51.69721,5.95469 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+224 51.69727,5.95480 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+225 51.69733,5.95490 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+226 51.69739,5.95501 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+227 51.69745,5.95512 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+228 51.69751,5.95523 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+229 51.69746,5.95535 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+230 51.69739,5.95542 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+231 51.69730,5.95547 ±5 | LIVE | 07 is the end, 2.2 km, about 8 min | 2.1 km to the end
+232 51.69723,5.95542 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+233 51.69716,5.95533 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+234 51.69708,5.95529 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+235 51.69700,5.95534 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+236 51.69692,5.95540 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+237 51.69683,5.95545 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+238 51.69675,5.95551 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+239 51.69667,5.95557 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+240 51.69658,5.95562 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+241 51.69650,5.95568 ±5 | LIVE | 07 is the end, 2.1 km, about 8 min | 2.1 km to the end
+242 51.69642,5.95573 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.1 km to the end
+243 51.69633,5.95579 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.1 km to the end
+244 51.69625,5.95584 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.1 km to the end
+245 51.69617,5.95590 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.1 km to the end
+246 51.69608,5.95596 ±5 | LIVE | 07 is the end, 2.0 km, about 8 min | 2.1 km to the end
+247 51.69600,5.95601 ±5 | LIVE | 07 is the end, 2.0 km, about 7 min | 2.0 km to the end
+248 51.69592,5.95607 ±5 | LIVE | 07 is the end, 2.0 km, about 7 min | 2.0 km to the end
+249 51.69583,5.95612 ±5 | LIVE | 07 is the end, 2.0 km, about 7 min | 2.0 km to the end
+250 51.69575,5.95618 ±5 | LIVE | 07 is the end, 2.0 km, about 7 min | 2.0 km to the end
+251 51.69567,5.95624 ±5 | LIVE | 07 is the end, 2.0 km, about 7 min | 2.0 km to the end
+252 51.69558,5.95629 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 2.0 km to the end
+253 51.69550,5.95635 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 2.0 km to the end
+254 51.69542,5.95640 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 2.0 km to the end
+255 51.69533,5.95646 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 2.0 km to the end
+256 51.69525,5.95648 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 2.0 km to the end
+257 51.69516,5.95647 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 1.9 km to the end
+258 51.69507,5.95646 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 1.9 km to the end
+259 51.69498,5.95645 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 1.9 km to the end
+260 51.69489,5.95644 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 1.9 km to the end
+261 51.69480,5.95643 ±5 | LIVE | 07 is the end, 1.9 km, about 7 min | 1.9 km to the end
+262 51.69471,5.95641 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.9 km to the end
+263 51.69462,5.95640 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.9 km to the end
+264 51.69453,5.95639 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.9 km to the end
+265 51.69444,5.95638 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.9 km to the end
+266 51.69435,5.95637 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.9 km to the end
+267 51.69426,5.95636 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.8 km to the end
+268 51.69417,5.95635 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.8 km to the end
+269 51.69408,5.95634 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.8 km to the end
+270 51.69399,5.95632 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.8 km to the end
+271 51.69390,5.95631 ±5 | LIVE | 07 is the end, 1.8 km, about 7 min | 1.8 km to the end
+272 51.69381,5.95630 ±5 | LIVE | 07 is the end, 1.7 km, about 7 min | 1.8 km to the end
+273 51.69372,5.95629 ±5 | LIVE | 07 is the end, 1.7 km, about 7 min | 1.8 km to the end
+274 51.69363,5.95628 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.8 km to the end
+275 51.69354,5.95627 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.8 km to the end
+276 51.69345,5.95626 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.8 km to the end
+277 51.69336,5.95625 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.7 km to the end
+278 51.69327,5.95623 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.7 km to the end
+279 51.69318,5.95622 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.7 km to the end
+280 51.69309,5.95624 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.7 km to the end
+281 51.69300,5.95626 ±5 | LIVE | 07 is the end, 1.7 km, about 6 min | 1.7 km to the end
+282 51.69291,5.95628 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.7 km to the end
+283 51.69282,5.95629 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.7 km to the end
+284 51.69273,5.95631 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.7 km to the end
+285 51.69273,5.95617 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.7 km to the end
+286 51.69272,5.95602 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.7 km to the end
+287 51.69272,5.95587 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.6 km to the end
+288 51.69272,5.95573 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.6 km to the end
+289 51.69272,5.95558 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.6 km to the end
+290 51.69272,5.95544 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.6 km to the end
+291 51.69271,5.95529 ±5 | LIVE | 07 is the end, 1.6 km, about 6 min | 1.6 km to the end
+292 51.69271,5.95515 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.6 km to the end
+293 51.69271,5.95500 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.6 km to the end
+294 51.69271,5.95486 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.6 km to the end
+295 51.69270,5.95471 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.6 km to the end
+296 51.69270,5.95456 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.6 km to the end
+297 51.69270,5.95442 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.5 km to the end
+298 51.69270,5.95427 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.5 km to the end
+299 51.69270,5.95413 ±5 | LIVE | 07 is the end, 1.5 km, about 6 min | 1.5 km to the end
+300 51.69269,5.95398 ±5 | LIVE | 07 is the end, 1.5 km, about 5 min | 1.5 km to the end
+301 51.69269,5.95384 ±5 | LIVE | 07 is the end, 1.5 km, about 5 min | 1.5 km to the end
+302 51.69269,5.95369 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+303 51.69269,5.95355 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+304 51.69268,5.95340 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+305 51.69268,5.95326 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+306 51.69267,5.95311 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.5 km to the end
+307 51.69266,5.95297 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+308 51.69265,5.95282 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+309 51.69264,5.95268 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+310 51.69263,5.95253 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+311 51.69262,5.95239 ±5 | LIVE | 07 is the end, 1.4 km, about 5 min | 1.4 km to the end
+312 51.69261,5.95224 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+313 51.69260,5.95210 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+314 51.69259,5.95195 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+315 51.69259,5.95181 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+316 51.69258,5.95166 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.4 km to the end
+317 51.69257,5.95152 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+318 51.69256,5.95137 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+319 51.69255,5.95123 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+320 51.69254,5.95108 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+321 51.69253,5.95094 ±5 | LIVE | 07 is the end, 1.3 km, about 5 min | 1.3 km to the end
+322 51.69252,5.95079 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+323 51.69251,5.95065 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+324 51.69250,5.95050 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+325 51.69250,5.95036 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+326 51.69249,5.95021 ±5 | LIVE | 07 is the end, 1.2 km, about 5 min | 1.3 km to the end
+327 51.69248,5.95007 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.2 km to the end
+328 51.69247,5.94992 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.2 km to the end
+329 51.69246,5.94978 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.2 km to the end
+330 51.69245,5.94963 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.2 km to the end
+331 51.69244,5.94949 ±5 | LIVE | 07 is the end, 1.2 km, about 4 min | 1.2 km to the end
+332 51.69238,5.94946 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.2 km to the end
+333 51.69229,5.94950 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.2 km to the end
+334 51.69220,5.94953 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.2 km to the end
+335 51.69211,5.94956 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.2 km to the end
+336 51.69203,5.94959 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.2 km to the end
+337 51.69194,5.94963 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.1 km to the end
+338 51.69185,5.94966 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.1 km to the end
+339 51.69176,5.94969 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.1 km to the end
+340 51.69167,5.94972 ±5 | LIVE | 07 is the end, 1.1 km, about 4 min | 1.1 km to the end
+341 51.69159,5.94975 ±5 | LIVE | 07 is the end, 1.0 km, about 4 min | 1.1 km to the end
+342 51.69150,5.94979 ±5 | LIVE | 07 is the end, 1.0 km, about 4 min | 1.1 km to the end
+343 51.69141,5.94980 ±5 | LIVE | 07 is the end, 1.0 km, about 4 min | 1.1 km to the end
+344 51.69132,5.94981 ±5 | LIVE | 07 is the end, 1.0 km, about 4 min | 1.1 km to the end
+345 51.69123,5.94983 ±5 | LIVE | 07 is the end, 1.0 km, about 4 min | 1.1 km to the end
+346 51.69114,5.94984 ±5 | LIVE | 07 is the end, 999 m, about 4 min | 1.1 km to the end
+347 51.69105,5.94985 ±5 | LIVE | 07 is the end, 989 m, about 4 min | 989 m to the end
+348 51.69096,5.94986 ±5 | LIVE | 07 is the end, 978 m, about 4 min | 989 m to the end
+349 51.69087,5.94988 ±5 | LIVE | 07 is the end, 968 m, about 4 min | 989 m to the end
+350 51.69078,5.94989 ±5 | LIVE | 07 is the end, 958 m, about 4 min | 989 m to the end
+351 51.69069,5.94990 ±5 | LIVE | 07 is the end, 948 m, about 4 min | 989 m to the end
+352 51.69060,5.94992 ±5 | LIVE | 07 is the end, 938 m, about 4 min | 989 m to the end
+353 51.69051,5.94993 ±5 | LIVE | 07 is the end, 928 m, about 3 min | 989 m to the end
+354 51.69042,5.94994 ±5 | LIVE | 07 is the end, 918 m, about 3 min | 989 m to the end
+355 51.69033,5.94995 ±5 | LIVE | 07 is the end, 908 m, about 3 min | 989 m to the end
+356 51.69024,5.94997 ±5 | LIVE | 07 is the end, 898 m, about 3 min | 989 m to the end
+357 51.69015,5.94998 ±5 | LIVE | 07 is the end, 888 m, about 3 min | 888 m to the end
+358 51.69006,5.95000 ±5 | LIVE | 07 is the end, 878 m, about 3 min | 888 m to the end
+359 51.68997,5.95003 ±5 | LIVE | 07 is the end, 868 m, about 3 min | 888 m to the end
+360 51.68989,5.95007 ±5 | LIVE | 07 is the end, 857 m, about 3 min | 888 m to the end
+361 51.68980,5.95010 ±5 | LIVE | 07 is the end, 847 m, about 3 min | 888 m to the end
+362 51.68971,5.95013 ±5 | LIVE | 07 is the end, 837 m, about 3 min | 888 m to the end
+363 51.68962,5.95017 ±5 | LIVE | 07 is the end, 827 m, about 3 min | 888 m to the end
+364 51.68953,5.95020 ±5 | LIVE | 07 is the end, 817 m, about 3 min | 888 m to the end
+365 51.68945,5.95024 ±5 | LIVE | 07 is the end, 807 m, about 3 min | 888 m to the end
+366 51.68936,5.95027 ±5 | LIVE | 07 is the end, 797 m, about 3 min | 888 m to the end
+367 51.68927,5.95031 ±5 | LIVE | 07 is the end, 787 m, about 3 min | 787 m to the end
+368 51.68918,5.95034 ±5 | LIVE | 07 is the end, 777 m, about 3 min | 787 m to the end
+369 51.68910,5.95037 ±5 | LIVE | 07 is the end, 767 m, about 3 min | 787 m to the end
+370 51.68901,5.95041 ±5 | LIVE | 07 is the end, 757 m, about 3 min | 787 m to the end
+371 51.68892,5.95044 ±5 | LIVE | 07 is the end, 746 m, about 3 min | 787 m to the end
+372 51.68886,5.95040 ±5 | LIVE | 07 is the end, 736 m, about 3 min | 787 m to the end
+373 51.68884,5.95026 ±5 | LIVE | 07 is the end, 726 m, about 3 min | 787 m to the end
+374 51.68882,5.95012 ±5 | LIVE | 07 is the end, 716 m, about 3 min | 787 m to the end
+375 51.68880,5.94998 ±5 | LIVE | 07 is the end, 706 m, about 3 min | 787 m to the end
+376 51.68878,5.94984 ±5 | LIVE | 07 is the end, 696 m, about 3 min | 787 m to the end
+377 51.68876,5.94969 ±5 | LIVE | 07 is the end, 686 m, about 3 min | 686 m to the end
+378 51.68874,5.94955 ±5 | LIVE | 07 is the end, 676 m, about 3 min | 686 m to the end
+379 51.68872,5.94941 ±5 | LIVE | 07 is the end, 666 m, about 2 min | 686 m to the end
+380 51.68870,5.94927 ±5 | LIVE | 07 is the end, 656 m, about 2 min | 686 m to the end
+381 51.68868,5.94913 ±5 | LIVE | 07 is the end, 646 m, about 2 min | 686 m to the end
+382 51.68866,5.94898 ±5 | LIVE | 07 is the end, 636 m, about 2 min | 686 m to the end
+383 51.68864,5.94884 ±5 | LIVE | 07 is the end, 625 m, about 2 min | 686 m to the end
+384 51.68862,5.94870 ±5 | LIVE | 07 is the end, 615 m, about 2 min | 686 m to the end
+385 51.68860,5.94856 ±5 | LIVE | 07 is the end, 605 m, about 2 min | 686 m to the end
+386 51.68858,5.94842 ±5 | LIVE | 07 is the end, 595 m, about 2 min | 686 m to the end
+387 51.68856,5.94827 ±5 | LIVE | 07 is the end, 585 m, about 2 min | 585 m to the end
+388 51.68854,5.94813 ±5 | LIVE | 07 is the end, 575 m, about 2 min | 585 m to the end
+389 51.68852,5.94799 ±5 | LIVE | 07 is the end, 565 m, about 2 min | 585 m to the end
+390 51.68850,5.94785 ±5 | LIVE | 07 is the end, 555 m, about 2 min | 585 m to the end
+391 51.68848,5.94771 ±5 | LIVE | 07 is the end, 545 m, about 2 min | 585 m to the end
+392 51.68846,5.94756 ±5 | LIVE | 07 is the end, 535 m, about 2 min | 585 m to the end
+393 51.68843,5.94745 ±5 | LIVE | 07 is the end, 525 m, about 2 min | 585 m to the end
+394 51.68834,5.94748 ±5 | LIVE | 07 is the end, 514 m, about 2 min | 585 m to the end
+395 51.68825,5.94751 ±5 | LIVE | 07 is the end, 504 m, about 2 min | 585 m to the end
+396 51.68816,5.94754 ±5 | LIVE | 07 is the end, 494 m, about 2 min | 585 m to the end
+397 51.68807,5.94756 ±5 | LIVE | 07 is the end, 484 m, about 2 min | 484 m to the end
+398 51.68799,5.94759 ±5 | LIVE | 07 is the end, 474 m, about 2 min | 484 m to the end
+399 51.68790,5.94762 ±5 | LIVE | 07 is the end, 464 m, about 2 min | 484 m to the end
+400 51.68781,5.94765 ±5 | LIVE | 07 is the end, 454 m, about 2 min | 484 m to the end
+401 51.68772,5.94768 ±5 | LIVE | 07 is the end, 444 m, about 2 min | 484 m to the end
+402 51.68763,5.94770 ±5 | LIVE | 07 is the end, 434 m, about 2 min | 484 m to the end
+403 51.68756,5.94776 ±5 | LIVE | 07 is the end, 424 m, about 2 min | 484 m to the end
+404 51.68751,5.94788 ±5 | LIVE | 07 is the end, 414 m, about 2 min | 484 m to the end
+405 51.68746,5.94801 ±5 | LIVE | 07 is the end, 404 m, about 1 min | 484 m to the end
+406 51.68738,5.94806 ±5 | LIVE | 07 is the end, 393 m, about 1 min | 484 m to the end
+407 51.68729,5.94810 ±5 | LIVE | 07 is the end, 383 m, about 1 min | 383 m to the end
+408 51.68720,5.94814 ±5 | LIVE | 07 is the end, 373 m, about 1 min | 383 m to the end
+409 51.68712,5.94817 ±5 | LIVE | 07 is the end, 363 m, about 1 min | 383 m to the end
+410 51.68703,5.94821 ±5 | LIVE | 07 is the end, 353 m, about 1 min | 383 m to the end
+411 51.68694,5.94825 ±5 | LIVE | 07 is the end, 343 m, about 1 min | 383 m to the end
+412 51.68686,5.94829 ±5 | LIVE | 07 is the end, 333 m, about 1 min | 383 m to the end
+413 51.68677,5.94833 ±5 | LIVE | 07 is the end, 323 m, about 1 min | 383 m to the end
+414 51.68668,5.94836 ±5 | LIVE | 07 is the end, 313 m, about 1 min | 383 m to the end
+415 51.68659,5.94840 ±5 | LIVE | 07 is the end, 303 m, about 1 min | 383 m to the end
+416 51.68652,5.94834 ±5 | LIVE | 07 is the end, 293 m, about 1 min | 383 m to the end
+417 51.68644,5.94826 ±5 | LIVE | 07 is the end, 282 m, about 1 min | 282 m to the end
+418 51.68636,5.94819 ±5 | LIVE | 07 is the end, 272 m, about 1 min | 282 m to the end
+419 51.68630,5.94809 ±5 | LIVE | 07 is the end, 262 m, about 1 min | 282 m to the end
+420 51.68629,5.94795 ±5 | LIVE | 07 is the end, 252 m, about 1 min | 282 m to the end
+421 51.68627,5.94780 ±5 | LIVE | 07 is the end, 242 m, about 1 min | 282 m to the end
+422 51.68626,5.94766 ±5 | LIVE | 07 is the end, 232 m, about 1 min | 282 m to the end
+423 51.68624,5.94752 ±5 | LIVE | 07 is the end, 222 m, about 1 min | 282 m to the end
+424 51.68623,5.94737 ±5 | LIVE | 07 is the end, 212 m, about 1 min | 282 m to the end
+425 51.68622,5.94723 ±5 | REMINDER 07 ahead, the end | LIVE | 07 is the end, 202 m, about 1 min | 282 m to the end
+426 51.68620,5.94709 ±5 | LIVE | 07 is the end, 192 m, about 1 min | 282 m to the end
+427 51.68619,5.94694 ±5 | LIVE | 07 is the end, 182 m, about 1 min | 182 m to the end
+428 51.68617,5.94680 ±5 | LIVE | 07 is the end, 171 m, about 1 min | 182 m to the end
+429 51.68616,5.94665 ±5 | LIVE | 07 is the end, 161 m, about 1 min | 182 m to the end
+430 51.68614,5.94651 ±5 | LIVE | 07 is the end, 151 m, about 1 min | 182 m to the end
+431 51.68613,5.94637 ±5 | LIVE | 07 is the end, 141 m, about 1 min | 182 m to the end
+432 51.68612,5.94622 ±5 | LIVE | 07 is the end, 131 m, about 1 min | 182 m to the end
+433 51.68610,5.94608 ±5 | LIVE | 07 is the end, 121 m, about 1 min | 182 m to the end
+434 51.68609,5.94594 ±5 | LIVE | 07 is the end, 111 m, about 1 min | 182 m to the end
+435 51.68607,5.94579 ±5 | LIVE | 07 is the end, 101 m, about 1 min | 182 m to the end
+436 51.68606,5.94565 ±5 | LIVE | 07 is the end, 91 m, about 1 min | 182 m to the end
+437 51.68605,5.94550 ±5 | LIVE | 07 is the end, 81 m, about 1 min | 81 m to the end
+438 51.68603,5.94536 ±5 | LIVE | 07 is the end, 71 m, about 1 min | 81 m to the end
+439 51.68602,5.94522 ±5 | LIVE | 07 is the end, 61 m, about 1 min | 81 m to the end
+440 51.68603,5.94507 ±5 | LIVE | 07 is the end, 50 m, about 1 min | 81 m to the end
+441 51.68604,5.94493 ±5 | LIVE | 07 is the end, 40 m, about 1 min | 81 m to the end
+442 51.68605,5.94478 ±5 | LIVE | 07 is the end, 30 m, about 1 min | 81 m to the end
+443 51.68606,5.94464 ±5 | ARRIVED You've arrived | null | 07 is the end, 30 m, about 1 min | 81 m to the end | end AFTER_SPEECH

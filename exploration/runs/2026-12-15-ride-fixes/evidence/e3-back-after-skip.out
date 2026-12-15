@@ -1,0 +1,187 @@
+COURSE 0 80->79 50.738815,7.113125 50.739133,7.115623 50.738942,7.114663 50.737817,7.106649 50.737711,7.105810 50.737800,7.105658 50.738455,7.105407 50.738599,7.106869 50.736226,7.107516
+COURSE 1 79->01 50.736226,7.107516 50.736045,7.106103 50.735730,7.105041 50.734693,7.105412 50.734376,7.103884 50.734165,7.104228 50.733368,7.103117 50.733313,7.103229 50.732946,7.102767 50.732989,7.102681 50.732421,7.102003 50.732468,7.101910 50.731709,7.100973
+KNOT 80 736865789 50.738815,7.113125 50.737900,7.113390
+KNOT 79 27411461 50.736226,7.107516 50.738571,7.106723
+KNOT 01 253116166 50.731709,7.100973
+0 50.738833,7.113266 next 79 off false wrong false | NEXT Next 79, then 01 | Next 79, 1.3 km, about 5 min
+1 50.738851,7.113406 next 79 off false wrong false |  | Next 79, 1.3 km, about 5 min
+2 50.738869,7.113547 next 79 off false wrong false |  | Next 79, 1.2 km, about 5 min
+3 50.738887,7.113688 next 79 off false wrong false |  | Next 79, 1.2 km, about 5 min
+4 50.738905,7.113829 next 79 off false wrong false |  | Next 79, 1.2 km, about 5 min
+5 50.738922,7.113969 next 79 off false wrong false |  | Next 79, 1.2 km, about 5 min
+6 50.738940,7.114110 next 79 off false wrong false |  | Next 79, 1.2 km, about 5 min
+7 50.738958,7.114251 next 79 off false wrong false | TURN In 100 m, turn back | Next 79, 1.2 km, about 4 min
+8 50.738976,7.114392 next 79 off false wrong false |  | Next 79, 1.2 km, about 4 min
+9 50.738994,7.114532 next 79 off false wrong false |  | Next 79, 1.2 km, about 4 min
+10 50.739012,7.114673 next 79 off false wrong false |  | Next 79, 1.2 km, about 4 min
+11 50.739030,7.114814 next 79 off false wrong false |  | Next 79, 1.2 km, about 4 min
+12 50.739048,7.114955 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+13 50.739066,7.115095 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+14 50.739084,7.115236 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+15 50.739102,7.115377 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+16 50.739120,7.115518 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+17 50.739126,7.115589 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+18 50.739099,7.115452 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+19 50.739072,7.115315 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+20 50.739044,7.115178 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+21 50.739017,7.115041 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+22 50.738990,7.114904 next 79 off false wrong false |  | Next 79, 1.1 km, about 4 min
+23 50.738963,7.114767 next 79 off false wrong false |  | Next 79, 1.0 km, about 4 min
+24 50.738937,7.114629 next 79 off false wrong false |  | Next 79, 1.0 km, about 4 min
+25 50.738918,7.114489 next 79 off false wrong false |  | Next 79, 1.0 km, about 4 min
+26 50.738898,7.114349 next 79 off false wrong false |  | Next 79, 1.0 km, about 4 min
+27 50.738878,7.114209 next 79 off false wrong false |  | Next 79, 1.0 km, about 4 min
+28 50.738859,7.114069 next 79 off false wrong false |  | Next 79, 997 m, about 4 min
+29 50.738839,7.113928 next 79 off false wrong false |  | Next 79, 987 m, about 4 min
+30 50.738819,7.113788 next 79 off false wrong false |  | Next 79, 978 m, about 4 min
+31 50.738800,7.113648 next 79 off false wrong false |  | Next 79, 968 m, about 4 min
+32 50.738780,7.113508 next 79 off false wrong false |  | Next 79, 958 m, about 4 min
+33 50.738760,7.113368 next 79 off false wrong false |  | Next 79, 949 m, about 4 min
+34 50.738741,7.113228 next 79 off false wrong false |  | Next 79, 939 m, about 4 min
+35 50.738721,7.113088 next 79 off false wrong false |  | Next 79, 930 m, about 3 min
+36 50.738701,7.112947 next 79 off false wrong false |  | Next 79, 920 m, about 3 min
+37 50.738681,7.112807 next 79 off false wrong false |  | Next 79, 911 m, about 3 min
+38 50.738662,7.112667 next 79 off false wrong false |  | Next 79, 901 m, about 3 min
+39 50.738642,7.112527 next 79 off false wrong false |  | Next 79, 892 m, about 3 min
+40 50.738622,7.112387 next 79 off false wrong false |  | Next 79, 882 m, about 3 min
+41 50.738603,7.112247 next 79 off false wrong false |  | Next 79, 873 m, about 3 min
+42 50.738583,7.112107 next 79 off false wrong false |  | Next 79, 863 m, about 3 min
+43 50.738563,7.111966 next 79 off false wrong false |  | Next 79, 854 m, about 3 min
+44 50.738544,7.111826 next 79 off false wrong false |  | Next 79, 844 m, about 3 min
+45 50.738524,7.111686 next 79 off false wrong false |  | Next 79, 835 m, about 3 min
+46 50.738504,7.111546 next 79 off false wrong false |  | Next 79, 825 m, about 3 min
+47 50.738485,7.111406 next 79 off false wrong false |  | Next 79, 816 m, about 3 min
+48 50.738465,7.111266 next 79 off false wrong false |  | Next 79, 806 m, about 3 min
+49 50.738445,7.111125 next 79 off false wrong false |  | Next 79, 796 m, about 3 min
+50 50.738426,7.110985 next 79 off false wrong false |  | Next 79, 787 m, about 3 min
+51 50.738406,7.110845 next 79 off false wrong false |  | Next 79, 777 m, about 3 min
+52 50.738386,7.110705 next 79 off false wrong false |  | Next 79, 768 m, about 3 min
+53 50.738367,7.110565 next 79 off false wrong false |  | Next 79, 758 m, about 3 min
+54 50.738347,7.110425 next 79 off false wrong false |  | Next 79, 749 m, about 3 min
+55 50.738327,7.110285 next 79 off false wrong false |  | Next 79, 739 m, about 3 min
+56 50.738308,7.110144 next 79 off false wrong false |  | Next 79, 730 m, about 3 min
+57 50.738288,7.110004 next 79 off false wrong false |  | Next 79, 720 m, about 3 min
+58 50.738268,7.109864 next 79 off false wrong false |  | Next 79, 711 m, about 3 min
+59 50.738249,7.109724 next 79 off false wrong false |  | Next 79, 701 m, about 3 min
+60 50.738229,7.109584 next 79 off false wrong false |  | Next 79, 692 m, about 3 min
+61 50.738209,7.109444 next 79 off false wrong false | REMINDER 79 ahead, then 01 | At 79 follow 01 to the right, 682 m
+62 50.738190,7.109303 next 79 off false wrong false |  | At 79 follow 01 to the right, 673 m
+63 50.738170,7.109163 next 79 off false wrong false |  | At 79 follow 01 to the right, 663 m
+64 50.738150,7.109023 next 79 off false wrong false |  | At 79 follow 01 to the right, 654 m
+65 50.738131,7.108883 next 79 off false wrong false |  | At 79 follow 01 to the right, 644 m
+66 50.738111,7.108743 next 79 off false wrong false |  | At 79 follow 01 to the right, 634 m
+67 50.738091,7.108603 next 79 off false wrong false |  | At 79 follow 01 to the right, 625 m
+68 50.738072,7.108463 next 79 off false wrong false |  | At 79 follow 01 to the right, 615 m
+69 50.738052,7.108322 next 79 off false wrong false |  | At 79 follow 01 to the right, 606 m
+70 50.738032,7.108182 next 79 off false wrong false |  | At 79 follow 01 to the right, 596 m
+71 50.738013,7.108042 next 79 off false wrong false |  | At 79 follow 01 to the right, 587 m
+72 50.737993,7.107902 next 79 off false wrong false |  | At 79 follow 01 to the right, 577 m
+73 50.737973,7.107762 next 79 off false wrong false |  | At 79 follow 01 to the right, 568 m
+74 50.737954,7.107622 next 79 off false wrong false |  | At 79 follow 01 to the right, 558 m
+75 50.737934,7.107482 next 79 off false wrong false |  | At 79 follow 01 to the right, 549 m
+76 50.737914,7.107341 next 79 off false wrong false |  | At 79 follow 01 to the right, 539 m
+77 50.737895,7.107201 next 79 off false wrong false |  | At 79 follow 01 to the right, 530 m
+78 50.737875,7.107061 next 79 off false wrong false |  | At 79 follow 01 to the right, 520 m
+79 50.737855,7.106921 next 79 off false wrong false |  | At 79 follow 01 to the right, 511 m
+80 50.737836,7.106781 next 79 off false wrong false |  | At 79 follow 01 to the right, 501 m
+81 50.737816,7.106641 next 79 off false wrong false |  | At 79 follow 01 to the right, 492 m
+82 50.737798,7.106500 next 79 off false wrong false |  | At 79 follow 01 to the right, 482 m
+83 50.737780,7.106359 next 79 off false wrong false |  | At 79 follow 01 to the right, 472 m
+84 50.737763,7.106218 next 79 off false wrong false |  | At 79 follow 01 to the right, 463 m
+85 50.737745,7.106077 next 79 off false wrong false |  | At 79 follow 01 to the right, 453 m
+86 50.737727,7.105937 next 79 off false wrong false |  | At 79 follow 01 to the right, 444 m
+87 50.737717,7.105799 next 79 off false wrong false |  | At 79 follow 01 to the right, 434 m
+88 50.737627,7.105765 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+89 50.737537,7.105730 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+90 50.737446,7.105696 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+91 50.737356,7.105661 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+92 50.737266,7.105627 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+93 50.737175,7.105592 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+94 50.737085,7.105558 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+95 50.736995,7.105523 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+96 50.736904,7.105489 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+97 50.736814,7.105454 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+98 50.736724,7.105420 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+99 50.736633,7.105385 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+100 50.736543,7.105351 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+101 50.736453,7.105316 next 79 off false wrong false |  | At 79 follow 01 to the right, 435 m
+102 50.736362,7.105282 next 79 off false wrong false |  | At 79 follow 01 to the right, 39 m
+103 50.736272,7.105247 next 79 off false wrong false |  | At 79 follow 01 to the right, 30 m
+104 50.736182,7.105213 next 79 off false wrong false |  | At 79 follow 01 to the right, 21 m
+105 50.736091,7.105178 next 79 off false wrong false |  | At 79 follow 01 to the right, 12 m
+106 50.736001,7.105144 next 79 off false wrong false |  | At 79 follow 01 to the right, 4 m
+107 50.735911,7.105109 next 79 off false wrong false |  | At 79 follow 01 to the right, 0 m
+108 50.735820,7.105075 next 79 off false wrong false |  | At 79 follow 01 to the right, 0 m
+109 50.735730,7.105040 next 79 off false wrong false |  | At 79 follow 01 to the right, 0 m
+110 50.735639,7.105074 next 79 off false wrong false |  | At 79 follow 01 to the right, 0 m
+111 50.735548,7.105106 next 79 off false wrong false |  | At 79 follow 01 to the right, 0 m
+112 50.735456,7.105139 next 01 off false wrong false | NEXT Stop 79 skipped. Next 01 | 01 is the end, 660 m, about 2 min
+113 50.735365,7.105172 next 01 off false wrong false |  | 01 is the end, 649 m, about 2 min
+114 50.735273,7.105204 next 01 off false wrong false |  | 01 is the end, 638 m, about 2 min
+115 50.735181,7.105237 next 01 off false wrong false |  | 01 is the end, 627 m, about 2 min
+116 50.735090,7.105270 next 01 off false wrong false |  | 01 is the end, 616 m, about 2 min
+117 50.734998,7.105303 next 01 off false wrong false |  | 01 is the end, 605 m, about 2 min
+118 50.734907,7.105335 next 01 off false wrong false |  | 01 is the end, 593 m, about 2 min
+119 50.734815,7.105368 next 01 off false wrong false |  | 01 is the end, 582 m, about 2 min
+120 50.734724,7.105401 next 01 off false wrong false |  | 01 is the end, 571 m, about 2 min
+121 50.734674,7.105319 next 01 off false wrong false |  | 01 is the end, 560 m, about 2 min
+122 50.734644,7.105178 next 01 off false wrong false |  | 01 is the end, 549 m, about 2 min
+123 50.734615,7.105037 next 01 off false wrong false |  | 01 is the end, 538 m, about 2 min
+124 50.734644,7.105176 next 01 off false wrong false |  | 01 is the end, 549 m, about 2 min
+125 50.734673,7.105315 next 01 off false wrong false |  | 01 is the end, 560 m, about 2 min
+126 50.734721,7.105402 next 01 off false wrong false |  | 01 is the end, 571 m, about 2 min
+127 50.734811,7.105370 next 01 off false wrong false |  | 01 is the end, 582 m, about 2 min
+128 50.734902,7.105337 next 01 off false wrong false |  | 01 is the end, 593 m, about 2 min
+129 50.734992,7.105305 next 01 off false wrong false |  | 01 is the end, 604 m, about 2 min
+130 50.735083,7.105273 next 01 off false wrong false |  | 01 is the end, 615 m, about 2 min
+131 50.735173,7.105240 next 01 off false wrong false |  | 01 is the end, 626 m, about 2 min
+132 50.735263,7.105208 next 01 off false wrong false |  | 01 is the end, 637 m, about 2 min
+133 50.735354,7.105176 next 01 off false wrong false |  | 01 is the end, 648 m, about 2 min
+134 50.735444,7.105143 next 01 off false wrong false |  | 01 is the end, 659 m, about 2 min
+135 50.735535,7.105111 next 01 off false wrong false |  | 01 is the end, 670 m, about 3 min
+136 50.735625,7.105078 next 01 off false wrong false |  | 01 is the end, 681 m, about 3 min
+137 50.735716,7.105046 next 01 off false wrong true | WRONG_WAY Wrong direction, turn around, next 01 | Wrong direction, next 01, 692 m
+138 50.735763,7.105153 next 01 off false wrong true |  | Wrong direction, next 01, 703 m
+139 50.735802,7.105285 next 01 off false wrong true |  | Wrong direction, next 01, 714 m
+140 50.735842,7.105418 next 01 off false wrong true |  | Wrong direction, next 01, 725 m
+141 50.735881,7.105551 next 01 off false wrong true |  | Wrong direction, next 01, 736 m
+142 50.735921,7.105683 next 01 off false wrong true |  | Wrong direction, next 01, 747 m
+143 50.735960,7.105816 next 01 off false wrong true |  | Wrong direction, next 01, 758 m
+144 50.735999,7.105949 next 01 off false wrong true |  | Wrong direction, next 01, 769 m
+145 50.736039,7.106082 next 01 off false wrong true |  | Wrong direction, next 01, 781 m
+146 50.736060,7.106223 next 01 off false wrong true |  | Wrong direction, next 01, 792 m
+147 50.736079,7.106367 next 01 off false wrong true |  | Wrong direction, next 01, 803 m
+148 50.736097,7.106511 next 01 off false wrong true |  | Wrong direction, next 01, 814 m
+149 50.736116,7.106654 next 01 off false wrong true |  | Wrong direction, next 01, 825 m
+150 50.736134,7.106798 next 01 off false wrong true |  | Wrong direction, next 01, 836 m
+151 50.736152,7.106941 next 01 off false wrong true |  | Wrong direction, next 01, 847 m
+152 50.736171,7.107085 next 01 off false wrong true |  | Wrong direction, next 01, 858 m
+153 50.736189,7.107229 next 01 off false wrong true |  | Wrong direction, next 01, 869 m
+154 50.736208,7.107372 next 01 off false wrong true |  | Wrong direction, next 01, 880 m
+155 50.736226,7.107516 next 01 off false wrong true |  | Wrong direction, next 01, 891 m
+156 50.736316,7.107485 next 01 off false wrong true |  | Wrong direction, next 01, 891 m
+157 50.736406,7.107455 next 01 off false wrong true |  | Wrong direction, next 01, 891 m
+158 50.736496,7.107424 next 01 off false wrong true |  | Wrong direction, next 01, 891 m
+159 50.736587,7.107394 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+160 50.736677,7.107363 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+161 50.736767,7.107332 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+162 50.736857,7.107302 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+163 50.736947,7.107271 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+164 50.737037,7.107240 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+165 50.737128,7.107210 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+166 50.737218,7.107179 next 01 off false wrong true |  | Wrong direction, next 01, 890 m
+167 50.737308,7.107149 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+168 50.737398,7.107118 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+169 50.737488,7.107087 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+170 50.737578,7.107057 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+171 50.737668,7.107026 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+172 50.737759,7.106996 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+173 50.737849,7.106965 next 01 off false wrong true |  | Wrong direction, next 01, 889 m
+174 50.737939,7.106934 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+175 50.738029,7.106904 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+176 50.738119,7.106873 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+177 50.738209,7.106842 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+178 50.738300,7.106812 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+179 50.738390,7.106781 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+180 50.738480,7.106751 next 01 off false wrong true |  | Wrong direction, next 01, 888 m
+181 50.738570,7.106720 next 01 off false wrong true |  | Wrong direction, next 01, 888 m

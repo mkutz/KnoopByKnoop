@@ -853,6 +853,33 @@ struct RouteKnots: View {
   }
 }
 
+/// The question whether to skip the next knot, below the header row, with the time left until it is
+/// skipped without an answer, see `knot-navigation` "Question before skipping".
+private struct SkipQuestionBanner: View {
+
+  let question: SkipQuestion
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text(question.question).font(.headline)
+      // The question's time is the position's, which comes from the same clock as this one.
+      TimelineView(.periodic(from: .now, by: 0.2)) { context in
+        let waited = context.date.timeIntervalSince1970 * 1000 - Double(question.askedAtMillis)
+        ProgressView(value: min(max(waited / Double(question.waitMillis), 0), 1))
+      }
+      HStack(spacing: 8) {
+        Spacer()
+        Button(question.keep) { Navigator.shared.answerSkip(false) }
+          .buttonStyle(.bordered)
+        Button(question.skip) { Navigator.shared.answerSkip(true) }
+          .buttonStyle(.borderedProminent)
+      }
+    }
+    .padding(12)
+    .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
+  }
+}
+
 /// The number to follow at the next knot as the most prominent information, with the knots as
 /// badges and the distance to the next knot, and Stop, see `knot-navigation` "Number to follow".
 private struct NavigationHeader: View {
@@ -900,6 +927,9 @@ private struct NavigationHeader: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(guided.pictureSentence ?? "")
+      }
+      if let question = state.navigation?.skipQuestion {
+        SkipQuestionBanner(question: question)
       }
     }
   }

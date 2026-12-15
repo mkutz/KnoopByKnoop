@@ -1,0 +1,166 @@
+0 50.74269,7.11465 ±5 | NEXT Next 80, then 79 | LIVE | Next 80, 530 m, about 2 min | 540 m to 80
+1 50.74267,7.11451 ±5 | LIVE | Next 80, 519 m, about 2 min | 540 m to 80
+2 50.74264,7.11437 ±5 | LIVE | Next 80, 509 m, about 2 min | 540 m to 80
+3 50.74262,7.11422 ±5 | LIVE | Next 80, 499 m, about 2 min | 540 m to 80
+4 50.74260,7.11408 ±5 | LIVE | Next 80, 488 m, about 2 min | 540 m to 80
+5 50.74258,7.11394 ±5 | LIVE | Next 80, 478 m, about 2 min | 540 m to 80
+6 50.74256,7.11380 ±5 | LIVE | Next 80, 468 m, about 2 min | 540 m to 80
+7 50.74254,7.11365 ±5 | LIVE | Next 80, 457 m, about 2 min | 540 m to 80
+8 50.74249,7.11354 ±5 | LIVE | Next 80, 447 m, about 2 min | 540 m to 80
+9 50.74243,7.11342 ±5 | LIVE | Next 80, 437 m, about 2 min | 437 m to 80
+10 50.74237,7.11331 ±5 | LIVE | Next 80, 427 m, about 2 min | 437 m to 80
+11 50.74231,7.11320 ±5 | LIVE | Next 80, 416 m, about 2 min | 437 m to 80
+12 50.74226,7.11309 ±5 | LIVE | Next 80, 406 m, about 2 min | 437 m to 80
+13 50.74220,7.11297 ±5 | LIVE | Next 80, 396 m, about 1 min | 437 m to 80
+14 50.74214,7.11286 ±5 | LIVE | Next 80, 385 m, about 1 min | 437 m to 80
+15 50.74208,7.11275 ±5 | LIVE | Next 80, 375 m, about 1 min | 437 m to 80
+16 50.74202,7.11265 ±5 | LIVE | Next 80, 365 m, about 1 min | 437 m to 80
+17 50.74193,7.11263 ±5 | LIVE | Next 80, 354 m, about 1 min | 437 m to 80
+18 50.74183,7.11262 ±5 | LIVE | Next 80, 344 m, about 1 min | 437 m to 80
+19 50.74174,7.11261 ±5 | LIVE | Next 80, 334 m, about 1 min | 334 m to 80
+20 50.74165,7.11265 ±5 | LIVE | Next 80, 323 m, about 1 min | 334 m to 80
+21 50.74156,7.11269 ±5 | LIVE | Next 80, 313 m, about 1 min | 334 m to 80
+22 50.74148,7.11273 ±5 | LIVE | Next 80, 303 m, about 1 min | 334 m to 80
+23 50.74139,7.11277 ±5 | LIVE | Next 80, 292 m, about 1 min | 334 m to 80
+24 50.74130,7.11281 ±5 | LIVE | Next 80, 282 m, about 1 min | 334 m to 80
+25 50.74121,7.11285 ±5 | LIVE | Next 80, 272 m, about 1 min | 334 m to 80
+26 50.74112,7.11289 ±5 | LIVE | Next 80, 261 m, about 1 min | 334 m to 80
+27 50.74103,7.11291 ±5 | LIVE | Next 80, 251 m, about 1 min | 334 m to 80
+28 50.74094,7.11293 ±5 | LIVE | Next 80, 241 m, about 1 min | 334 m to 80
+29 50.74085,7.11295 ±5 | LIVE | Next 80, 230 m, about 1 min | 230 m to 80
+30 50.74076,7.11298 ±5 | LIVE | Next 80, 220 m, about 1 min | 230 m to 80
+31 50.74067,7.11300 ±5 | LIVE | Next 80, 210 m, about 1 min | 230 m to 80
+32 50.74057,7.11302 ±5 | REMINDER 80 ahead, then 79 | LIVE | At 80 follow 79 to the left, 200 m | 230 m to 80
+33 50.74048,7.11304 ±5 | LIVE | At 80 follow 79 to the left, 189 m | 230 m to 80
+34 50.74039,7.11307 ±5 | LIVE | At 80 follow 79 to the left, 179 m | 230 m to 80
+35 50.74030,7.11309 ±5 | LIVE | At 80 follow 79 to the left, 169 m | 230 m to 80
+36 50.74021,7.11310 ±5 | LIVE | At 80 follow 79 to the left, 158 m | 230 m to 80
+37 50.74012,7.11307 ±5 | LIVE | At 80 follow 79 to the left, 148 m | 230 m to 80
+38 50.74003,7.11304 ±5 | LIVE | At 80 follow 79 to the left, 138 m | 230 m to 80
+39 50.73994,7.11308 ±5 | LIVE | At 80 follow 79 to the left, 129 m | 129 m to 80
+40 50.73985,7.11313 ±5 | LIVE | At 80 follow 79 to the left, 120 m | 129 m to 80
+41 50.73976,7.11317 ±5 | LIVE | At 80 follow 79 to the left, 105 m | 129 m to 80
+42 50.73967,7.11322 ±5 | LIVE | At 80 follow 79 to the left, 94 m | 129 m to 80
+43 50.73958,7.11326 ±5 | LIVE | At 80 follow 79 to the left, 84 m | 129 m to 80
+44 50.73949,7.11331 ±5 | LIVE | At 80 follow 79 to the left, 73 m | 129 m to 80
+45 50.73940,7.11335 ±5 | LIVE | At 80 follow 79 to the left, 63 m | 129 m to 80
+46 50.73931,7.11340 ±5 | LIVE | At 80 follow 79 to the left, 53 m | 129 m to 80
+47 50.73922,7.11344 ±5 | LIVE | At 80 follow 79 to the left, 42 m | 129 m to 80
+48 50.73913,7.11349 ±5 | LIVE | At 80 follow 79 to the left, 32 m | 129 m to 80
+49 50.73904,7.11353 ±5 | LIVE | At 80 follow 79 to the left, 22 m | 22 m to 80
+50 50.73895,7.11358 ±5 | LIVE | At 80 follow 79 to the left, 11 m | 22 m to 80
+51 50.73886,7.11362 ±5 | LIVE | At 80 follow 79 to the left, 1 m | 22 m to 80
+52 50.73877,7.11367 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+53 50.73868,7.11371 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+54 50.73859,7.11376 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+55 50.73850,7.11380 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+56 50.73841,7.11374 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+57 50.73833,7.11368 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+58 50.73824,7.11362 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+59 50.73816,7.11357 ±5 | LIVE | At 80 follow 79 to the left, 0 m | 22 m to 80
+60 50.73807,7.11351 ±5 | NEXT Next 79 | LIVE | 79 is the end, 942 m, about 4 min | 1.3 km to the end
+61 50.73799,7.11345 ±5 | LIVE | 79 is the end, 937 m, about 4 min | 937 m to the end
+62 50.73790,7.11339 ±5 | LIVE | 79 is the end, 931 m, about 3 min | 937 m to the end
+63 50.73790,7.11324 ±5 | LIVE | 79 is the end, 921 m, about 3 min | 937 m to the end
+64 50.73791,7.11310 ±5 | LIVE | 79 is the end, 912 m, about 3 min | 937 m to the end
+65 50.73791,7.11295 ±5 | LIVE | 79 is the end, 903 m, about 3 min | 937 m to the end
+66 50.73792,7.11280 ±5 | LIVE | 79 is the end, 893 m, about 3 min | 937 m to the end
+67 50.73792,7.11265 ±5 | LIVE | 79 is the end, 884 m, about 3 min | 937 m to the end
+68 50.73793,7.11251 ±5 | LIVE | 79 is the end, 874 m, about 3 min | 937 m to the end
+69 50.73793,7.11236 ±5 | LIVE | 79 is the end, 865 m, about 3 min | 937 m to the end
+70 50.73793,7.11221 ±5 | LIVE | 79 is the end, 855 m, about 3 min | 937 m to the end
+71 50.73794,7.11206 ±5 | LIVE | 79 is the end, 846 m, about 3 min | 937 m to the end
+72 50.73794,7.11192 ±5 | LIVE | 79 is the end, 836 m, about 3 min | 836 m to the end
+73 50.73795,7.11177 ±5 | LIVE | 79 is the end, 827 m, about 3 min | 836 m to the end
+74 50.73795,7.11162 ±5 | LIVE | 79 is the end, 817 m, about 3 min | 836 m to the end
+75 50.73796,7.11147 ±5 | LIVE | 79 is the end, 808 m, about 3 min | 836 m to the end
+76 50.73796,7.11133 ±5 | LIVE | 79 is the end, 799 m, about 3 min | 836 m to the end
+77 50.73797,7.11118 ±5 | LIVE | 79 is the end, 789 m, about 3 min | 836 m to the end
+78 50.73797,7.11103 ±5 | LIVE | 79 is the end, 780 m, about 3 min | 836 m to the end
+79 50.73797,7.11088 ±5 | LIVE | 79 is the end, 770 m, about 3 min | 836 m to the end
+80 50.73798,7.11074 ±5 | LIVE | 79 is the end, 761 m, about 3 min | 836 m to the end
+81 50.73798,7.11059 ±5 | LIVE | 79 is the end, 751 m, about 3 min | 836 m to the end
+82 50.73799,7.11044 ±5 | LIVE | 79 is the end, 742 m, about 3 min | 836 m to the end
+83 50.73799,7.11029 ±5 | LIVE | 79 is the end, 732 m, about 3 min | 732 m to the end
+84 50.73800,7.11015 ±5 | LIVE | 79 is the end, 723 m, about 3 min | 732 m to the end
+85 50.73800,7.11000 ±5 | LIVE | 79 is the end, 713 m, about 3 min | 732 m to the end
+86 50.73804,7.11013 ±5 | LIVE | 79 is the end, 723 m, about 3 min | 732 m to the end
+87 50.73807,7.11026 ±5 | LIVE | 79 is the end, 732 m, about 3 min | 732 m to the end
+88 50.73811,7.11040 ±5 | LIVE | 79 is the end, 742 m, about 3 min | 732 m to the end
+89 50.73814,7.11053 ±5 | LIVE | 79 is the end, 751 m, about 3 min | 732 m to the end
+90 50.73818,7.11066 ±5 | LIVE | 79 is the end, 760 m, about 3 min | 732 m to the end
+91 50.73821,7.11079 ±5 | LIVE | 79 is the end, 770 m, about 3 min | 732 m to the end
+92 50.73825,7.11093 ±5 | LIVE | 79 is the end, 779 m, about 3 min | 732 m to the end
+93 50.73828,7.11106 ±5 | LIVE | 79 is the end, 788 m, about 3 min | 732 m to the end
+94 50.73832,7.11119 ±5 | LIVE | 79 is the end, 798 m, about 3 min | 732 m to the end
+95 50.73835,7.11132 ±5 | LIVE | 79 is the end, 807 m, about 3 min | 732 m to the end
+96 50.73839,7.11145 ±5 | LIVE | 79 is the end, 816 m, about 3 min | 732 m to the end
+97 50.73842,7.11159 ±5 | LIVE | 79 is the end, 826 m, about 3 min | 732 m to the end
+98 50.73846,7.11172 ±5 | LIVE | 79 is the end, 835 m, about 3 min | 835 m to the end
+99 50.73849,7.11185 ±5 | LIVE | 79 is the end, 845 m, about 3 min | 835 m to the end
+100 50.73853,7.11198 ±5 | LIVE | 79 is the end, 854 m, about 3 min | 835 m to the end
+101 50.73856,7.11212 ±5 | LIVE | 79 is the end, 863 m, about 3 min | 835 m to the end
+102 50.73860,7.11225 ±5 | LIVE | 79 is the end, 873 m, about 3 min | 835 m to the end
+103 50.73860,7.11223 ±5 | LIVE | 79 is the end, 872 m, about 3 min | 835 m to the end
+104 50.73858,7.11209 ±5 | LIVE | 79 is the end, 862 m, about 3 min | 835 m to the end
+105 50.73856,7.11195 ±5 | LIVE | 79 is the end, 852 m, about 3 min | 835 m to the end
+106 50.73854,7.11181 ±5 | LIVE | 79 is the end, 843 m, about 3 min | 835 m to the end
+107 50.73852,7.11167 ±5 | LIVE | 79 is the end, 833 m, about 3 min | 835 m to the end
+108 50.73850,7.11153 ±5 | LIVE | 79 is the end, 824 m, about 3 min | 835 m to the end
+109 50.73848,7.11139 ±5 | LIVE | 79 is the end, 814 m, about 3 min | 835 m to the end
+110 50.73846,7.11125 ±5 | LIVE | 79 is the end, 805 m, about 3 min | 835 m to the end
+111 50.73844,7.11111 ±5 | LIVE | 79 is the end, 795 m, about 3 min | 835 m to the end
+112 50.73842,7.11097 ±5 | LIVE | 79 is the end, 786 m, about 3 min | 835 m to the end
+113 50.73840,7.11083 ±5 | LIVE | 79 is the end, 776 m, about 3 min | 835 m to the end
+114 50.73838,7.11069 ±5 | LIVE | 79 is the end, 767 m, about 3 min | 835 m to the end
+115 50.73836,7.11055 ±5 | LIVE | 79 is the end, 757 m, about 3 min | 835 m to the end
+116 50.73834,7.11041 ±5 | LIVE | 79 is the end, 748 m, about 3 min | 835 m to the end
+117 50.73833,7.11027 ±5 | LIVE | 79 is the end, 738 m, about 3 min | 835 m to the end
+118 50.73831,7.11013 ±5 | LIVE | 79 is the end, 729 m, about 3 min | 729 m to the end
+119 50.73829,7.10999 ±5 | LIVE | 79 is the end, 719 m, about 3 min | 729 m to the end
+120 50.73827,7.10985 ±5 | LIVE | 79 is the end, 710 m, about 3 min | 729 m to the end
+121 50.73825,7.10971 ±5 | LIVE | 79 is the end, 700 m, about 3 min | 729 m to the end
+122 50.73823,7.10957 ±5 | LIVE | 79 is the end, 691 m, about 3 min | 729 m to the end
+123 50.73821,7.10943 ±5 | REMINDER 79 ahead, the end | LIVE | 79 is the end, 681 m, about 3 min | 729 m to the end
+124 50.73819,7.10929 ±5 | LIVE | 79 is the end, 672 m, about 3 min | 729 m to the end
+125 50.73817,7.10915 ±5 | LIVE | 79 is the end, 662 m, about 2 min | 729 m to the end
+126 50.73815,7.10901 ±5 | LIVE | 79 is the end, 653 m, about 2 min | 729 m to the end
+127 50.73813,7.10887 ±5 | LIVE | 79 is the end, 643 m, about 2 min | 729 m to the end
+128 50.73811,7.10873 ±5 | LIVE | 79 is the end, 634 m, about 2 min | 729 m to the end
+129 50.73809,7.10859 ±5 | LIVE | 79 is the end, 624 m, about 2 min | 624 m to the end
+130 50.73807,7.10845 ±5 | LIVE | 79 is the end, 615 m, about 2 min | 624 m to the end
+131 50.73805,7.10831 ±5 | LIVE | 79 is the end, 605 m, about 2 min | 624 m to the end
+132 50.73803,7.10817 ±5 | LIVE | 79 is the end, 596 m, about 2 min | 624 m to the end
+133 50.73801,7.10803 ±5 | LIVE | 79 is the end, 586 m, about 2 min | 624 m to the end
+134 50.73799,7.10789 ±5 | LIVE | 79 is the end, 577 m, about 2 min | 624 m to the end
+135 50.73797,7.10775 ±5 | LIVE | 79 is the end, 567 m, about 2 min | 624 m to the end
+136 50.73795,7.10761 ±5 | LIVE | 79 is the end, 558 m, about 2 min | 624 m to the end
+137 50.73793,7.10747 ±5 | LIVE | 79 is the end, 548 m, about 2 min | 624 m to the end
+138 50.73791,7.10733 ±5 | LIVE | 79 is the end, 539 m, about 2 min | 624 m to the end
+139 50.73789,7.10719 ±5 | LIVE | 79 is the end, 529 m, about 2 min | 624 m to the end
+140 50.73787,7.10705 ±5 | LIVE | 79 is the end, 519 m, about 2 min | 519 m to the end
+141 50.73785,7.10691 ±5 | LIVE | 79 is the end, 510 m, about 2 min | 519 m to the end
+142 50.73783,7.10677 ±5 | LIVE | 79 is the end, 500 m, about 2 min | 519 m to the end
+143 50.73781,7.10663 ±5 | LIVE | 79 is the end, 491 m, about 2 min | 519 m to the end
+144 50.73780,7.10649 ±5 | LIVE | 79 is the end, 481 m, about 2 min | 519 m to the end
+145 50.73778,7.10635 ±5 | LIVE | 79 is the end, 472 m, about 2 min | 519 m to the end
+146 50.73776,7.10621 ±5 | LIVE | 79 is the end, 462 m, about 2 min | 519 m to the end
+147 50.73774,7.10607 ±5 | LIVE | 79 is the end, 453 m, about 2 min | 519 m to the end
+148 50.73773,7.10593 ±5 | LIVE | 79 is the end, 443 m, about 2 min | 519 m to the end
+149 50.73772,7.10579 ±5 | LIVE | 79 is the end, 434 m, about 2 min | 519 m to the end
+150 50.73778,7.10569 ±5 | LIVE | 79 is the end, 424 m, about 2 min | 519 m to the end
+151 50.73786,7.10563 ±5 | LIVE | 79 is the end, 415 m, about 2 min | 415 m to the end
+152 50.73795,7.10560 ±5 | LIVE | 79 is the end, 405 m, about 2 min | 415 m to the end
+153 50.73804,7.10557 ±5 | LIVE | 79 is the end, 396 m, about 1 min | 415 m to the end
+154 50.73813,7.10553 ±5 | LIVE | 79 is the end, 386 m, about 1 min | 415 m to the end
+155 50.73821,7.10550 ±5 | LIVE | 79 is the end, 377 m, about 1 min | 415 m to the end
+156 50.73830,7.10547 ±5 | LIVE | 79 is the end, 367 m, about 1 min | 415 m to the end
+157 50.73839,7.10543 ±5 | LIVE | 79 is the end, 358 m, about 1 min | 415 m to the end
+158 50.73846,7.10545 ±5 | LIVE | 79 is the end, 348 m, about 1 min | 415 m to the end
+159 50.73847,7.10559 ±5 | LIVE | 79 is the end, 339 m, about 1 min | 415 m to the end
+160 50.73848,7.10573 ±5 | LIVE | 79 is the end, 329 m, about 1 min | 415 m to the end
+161 50.73850,7.10587 ±5 | LIVE | 79 is the end, 320 m, about 1 min | 415 m to the end
+162 50.73851,7.10601 ±5 | LIVE | 79 is the end, 310 m, about 1 min | 310 m to the end
+163 50.73852,7.10616 ±5 | LIVE | 79 is the end, 301 m, about 1 min | 310 m to the end
+164 50.73853,7.10630 ±5 | LIVE | 79 is the end, 291 m, about 1 min | 310 m to the end
+165 50.73855,7.10644 ±5 | ARRIVED You've arrived | null | 79 is the end, 291 m, about 1 min | 310 m to the end | end AFTER_SPEECH

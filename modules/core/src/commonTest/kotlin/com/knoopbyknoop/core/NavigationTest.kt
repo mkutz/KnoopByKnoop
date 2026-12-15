@@ -484,14 +484,33 @@ class NavigationTest {
   private fun ontoTheBentLeg(): Array<Fix> =
     ((0..23).map { fix(east = it * 40.0) } + listOf(fix(east = 960.0, north = 50.0))).toTypedArray()
 
+  /** On the bent course 45 → 12, from where it is joined to 50 m along it: the question comes. */
+  private fun upToTheQuestion(): Array<Fix> =
+    arrayOf(
+      *ontoTheBentLeg(),
+      fix(east = 990.0, north = 90.0),
+      fix(east = 1000.0, north = 130.0),
+      fix(east = 1020.0, north = 150.0),
+    )
+
+  /**
+   * On along the bent course 45 → 12 for [count] fixes, 5 s apart, from where the question came.
+   */
+  private fun onAlongTheBentLeg(count: Int = 2): Array<Fix> =
+    (1..count).map { fix(east = 1020.0 + it * 40.0, north = 150.0) }.toTypedArray()
+
   @Test
   fun `Joining the next leg`() {
     val started = startBent()
     val (onLeg, _) = started.ride(*ontoTheBentLeg(), fix(east = 990.0, north = 90.0))
     assertEquals(knot45, onLeg.nextKnot)
 
-    val (joined, notices) =
+    val (asked, question) =
       onLeg.ride(fix(east = 1000.0, north = 130.0), fix(east = 1020.0, north = 150.0))
+    assertEquals(knot45, asked.nextKnot)
+    assertEquals(listOf("Skip 45? Going on to 12 in 10 seconds."), question.map { it.text })
+
+    val (joined, notices) = asked.ride(*onAlongTheBentLeg())
 
     assertEquals(knot12, joined.nextKnot)
     assertEquals(listOf("Next 12, then 31"), notices.map { it.text })
@@ -513,11 +532,18 @@ class NavigationTest {
         fix(east = 990.0, north = 150.0),
         fix(east = 1030.0, north = 150.0),
         fix(east = 1070.0, north = 150.0),
+        fix(east = 1110.0, north = 150.0),
+        fix(east = 1150.0, north = 150.0),
       )
 
     assertEquals(knot12, joined.nextKnot)
     assertFalse(joined.offRoute)
-    assertEquals(listOf("Next 12, then 31"), notices.map { it.text })
+    assertEquals(
+      listOf("Skip 45? Going on to 12 in 10 seconds.", "Next 12, then 31"),
+      notices
+        .filter { it.kind != NoticeKind.TURN && it.kind != NoticeKind.GUIDANCE }
+        .map { it.text },
+    )
     assertTrue(notices.none { it.kind == NoticeKind.BACK_ON_ROUTE })
   }
 
@@ -543,7 +569,11 @@ class NavigationTest {
 
     assertEquals(knot45, crossed.nextKnot)
     assertEquals(knot45, along.nextKnot)
-    assertTrue((crossing + alongNotices).none { it.kind == NoticeKind.NEXT })
+    assertTrue(
+      (crossing + alongNotices).none {
+        it.kind == NoticeKind.NEXT || it.kind == NoticeKind.SKIP_QUESTION
+      }
+    )
   }
 
   @Test
@@ -577,7 +607,7 @@ class NavigationTest {
       )
 
     assertEquals(knot24, along.nextKnot)
-    assertTrue(notices.none { it.kind == NoticeKind.NEXT })
+    assertTrue(notices.none { it.kind == NoticeKind.NEXT || it.kind == NoticeKind.SKIP_QUESTION })
   }
 
   // Requirement: Skipped stops told
@@ -586,13 +616,7 @@ class NavigationTest {
   fun `Skipping a stop`() {
     // By the next leg's course.
     val started = startBent(stops = setOf(1))
-    val (_, byLeg) =
-      started.ride(
-        *ontoTheBentLeg(),
-        fix(east = 990.0, north = 90.0),
-        fix(east = 1000.0, north = 130.0),
-        fix(east = 1020.0, north = 150.0),
-      )
+    val (_, byLeg) = started.ride(*upToTheQuestion(), *onAlongTheBentLeg())
     assertEquals(
       listOf("Stop 45 skipped. Next 12, then 31"),
       byLeg.filter { it.kind == NoticeKind.NEXT }.map { it.text },
@@ -636,6 +660,8 @@ class NavigationTest {
               fix(east = 1600.0),
               fix(east = 1640.0),
               fix(east = 1680.0),
+              fix(east = 1720.0),
+              fix(east = 1760.0),
             ))
           .toTypedArray()
       )
@@ -656,16 +682,86 @@ class NavigationTest {
       )
     expected.forEach { (language, skipped) ->
       val started = startBent(stops = setOf(1), language = language)
-      val (_, notices) =
-        started.ride(
-          *ontoTheBentLeg(),
-          fix(east = 990.0, north = 90.0),
-          fix(east = 1000.0, north = 130.0),
-          fix(east = 1020.0, north = 150.0),
-        )
+      val (_, notices) = started.ride(*upToTheQuestion(), *onAlongTheBentLeg())
       val notice = notices.single { it.kind == NoticeKind.NEXT }
       assertTrue(notice.text.startsWith("$skipped "), "${notice.text} in $language")
       assertTrue(notice.speech.startsWith("$skipped "), "${notice.speech} in $language")
+    }
+  }
+
+  // Requirement: Question before skipping
+
+  @Test
+  fun `Skipping without an answer`() {
+    val (asked, _) = startBent(stops = setOf(1)).ride(*upToTheQuestion())
+    val question = assertNotNull(asked.skipQuestion)
+    assertEquals("Skip 45?", question.question)
+
+    val (waiting, early) = asked.ride(*onAlongTheBentLeg(1))
+    assertEquals(knot45, waiting.nextKnot, "5 s after asking")
+    assertTrue(early.isEmpty())
+
+    val (skipped, notices) = waiting.ride(*onAlongTheBentLeg(1))
+    assertEquals(knot12, skipped.nextKnot, "10 s after asking")
+    assertNull(skipped.skipQuestion)
+    assertEquals(listOf("Stop 45 skipped. Next 12, then 31"), notices.map { it.text })
+  }
+
+  @Test
+  fun `Choosing to skip`() {
+    val (asked, _) = startBent().ride(*upToTheQuestion())
+
+    val answered = asked.answerSkip(skip = true)
+
+    assertEquals(knot12, answered.navigation.nextKnot)
+    assertNull(answered.navigation.skipQuestion)
+    assertEquals(listOf("Next 12, then 31"), answered.notices.map { it.text })
+  }
+
+  @Test
+  fun `Choosing to keep the knot`() {
+    val (asked, _) = startBent().ride(*upToTheQuestion())
+    val question = assertNotNull(asked.skipQuestion)
+    assertEquals(listOf("Skip", "Keep 45"), listOf(question.skip, question.keep))
+
+    val answered = asked.answerSkip(skip = false)
+    assertTrue(answered.notices.isEmpty())
+    val (rodeOn, notices) = answered.navigation.ride(*onAlongTheBentLeg(6))
+
+    assertEquals(knot45, rodeOn.nextKnot)
+    assertNull(rodeOn.skipQuestion)
+    assertTrue(notices.none { it.kind == NoticeKind.SKIP_QUESTION || it.kind == NoticeKind.NEXT })
+  }
+
+  @Test
+  fun `Back on the current leg before the answer`() {
+    val (asked, _) = startBent().ride(*upToTheQuestion())
+
+    // Back within 30 m of the course 24 → 45, 100 m short of 45.
+    val (back, notices) =
+      asked.ride(fix(east = 950.0, north = 80.0), fix(east = 900.0, north = 20.0))
+
+    assertNull(back.skipQuestion)
+    assertEquals(knot45, back.nextKnot)
+    val (later, _) = back.ride(fix(east = 940.0, north = 0.0))
+    assertEquals(knot45, later.nextKnot)
+    assertTrue(notices.none { it.kind == NoticeKind.NEXT })
+  }
+
+  @Test
+  fun `Question in the app's language`() {
+    val expected =
+      mapOf(
+        Language.DE to listOf("45 auslassen?", "Auslassen", "45 behalten"),
+        Language.NL to listOf("45 overslaan?", "Overslaan", "45 houden"),
+        Language.FR to listOf("Sauter le 45 ?", "Sauter", "Garder le 45"),
+      )
+    expected.forEach { (language, texts) ->
+      val (asked, notices) = startBent(language = language).ride(*upToTheQuestion())
+      val question = assertNotNull(asked.skipQuestion)
+      assertEquals(texts, listOf(question.question, question.skip, question.keep), "$language")
+      val notice = notices.single { it.kind == NoticeKind.SKIP_QUESTION }
+      assertTrue(notice.speech.startsWith("${texts[0]} "), "${notice.speech} in $language")
     }
   }
 

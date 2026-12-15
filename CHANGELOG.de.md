@@ -5,7 +5,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 ## Unreleased
 
 - Beim Navigieren gibt es nach einem Knotenpunkt mit zwei weiter auseinanderliegenden Schildern, etwa 79 bei Bonn aus Richtung 80, kein falsches „Falsche Richtung“ mit anschließendem „Zurück auf der Route“ mehr
-- Wer beim Navigieren einen Knotenpunkt verpasst und hinter ihm auf die Route kommt, wird nach etwa 50 m zum nächsten Knotenpunkt geführt, statt bis zum verpassten Knotenpunkt ohne Führung zu bleiben, und ein ausgelassener Zwischenstopp wird angesagt, etwa „Zwischenstopp 80 ausgelassen. Nächster Knotenpunkt 79“
+- Wer beim Navigieren einen Knotenpunkt verpasst und hinter ihm auf die Route kommt, wird nach etwa 50 m gefragt, ob er ausgelassen werden soll, etwa „80 auslassen?“, mit „Auslassen“ und „80 behalten“ auf dem Bildschirm, und ohne Antwort nach 10 Sekunden zum nächsten Knotenpunkt geführt, statt bis zum verpassten Knotenpunkt ohne Führung zu bleiben; ein ausgelassener Zwischenstopp wird angesagt, etwa „Zwischenstopp 80 ausgelassen. Nächster Knotenpunkt 79“
 
 ## 1.4.0
 

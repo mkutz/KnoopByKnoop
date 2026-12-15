@@ -49,6 +49,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.BottomSheetScaffold
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -64,6 +65,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -145,12 +147,14 @@ import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.NavigationState
 import com.knoopbyknoop.core.RouteDescription
 import com.knoopbyknoop.core.RouteSummary
+import com.knoopbyknoop.core.SkipQuestion
 import com.knoopbyknoop.core.StartChoice
 import com.knoopbyknoop.core.WaypointRole
 import com.knoopbyknoop.core.hasStraightLines
 import com.knoopbyknoop.core.nameIn
 import kotlin.math.ceil
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val WAYPOINT_ROW_HEIGHT = 48.dp
@@ -1390,6 +1394,44 @@ private fun NavigationHeader(navigation: NavigationState, onStop: () -> Unit, sh
     ) {
       JunctionPictureView(picture, Modifier.size(104.dp))
       Text(sentence, style = MaterialTheme.typography.titleMedium)
+    }
+  }
+  current?.skipQuestion?.let { SkipQuestionCard(it) }
+}
+
+/**
+ * The question whether to skip the next knot, below the header row, with the time left until it is
+ * skipped without an answer, see `knot-navigation` "Question before skipping".
+ */
+@Composable
+private fun SkipQuestionCard(question: SkipQuestion) {
+  var progress by remember(question) { mutableFloatStateOf(0f) }
+  LaunchedEffect(question) {
+    while (true) {
+      // The question's time is the position's, which comes from the same clock as this one.
+      val waited = System.currentTimeMillis() - question.askedAtMillis
+      progress = (waited.toFloat() / question.waitMillis).coerceIn(0f, 1f)
+      delay(200)
+    }
+  }
+  Surface(
+    color = MaterialTheme.colorScheme.secondaryContainer,
+    shape = RoundedCornerShape(12.dp),
+    modifier = Modifier.padding(top = 8.dp).fillMaxWidth(),
+  ) {
+    Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
+      Text(question.question, style = MaterialTheme.typography.titleMedium)
+      LinearProgressIndicator(
+        progress = { progress },
+        modifier = Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth(),
+      )
+      Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        modifier = Modifier.fillMaxWidth(),
+      ) {
+        TextButton(onClick = { Navigating.answerSkip(false) }) { Text(question.keep) }
+        Button(onClick = { Navigating.answerSkip(true) }) { Text(question.skip) }
+      }
     }
   }
 }

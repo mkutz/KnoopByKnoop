@@ -1,0 +1,11 @@
+# 81 → 80 → 79 near Bonn: the rider leaves the course 81 → 80 and passes 38 m east of 80, where the
+# course 80 → 79 starts up the ramp of the Kennedybrücke and its part across the bridge passes
+# close by. The nearest place on that course jumps from about 36 m to 326 m along it: no question
+# at the jump, only after 50 m ridden (ask-before-skipping).
+area bonn-81
+route 203047416 736865789 27411461
+leg 0 0 400
+line 50.73850 7.11380
+line 50.73790 7.11339
+line 50.73800 7.11000
+leg 1 420 1072

@@ -1,0 +1,8 @@
+# 81 → 80 → 79 near Bonn as on the ride of 2026-12-11: straight on after 81 instead of the course
+# to 80, onto the east end of the ramp of the Kennedybrücke, and west across the bridge, which
+# passes over 80. The question whether to skip 80 comes on the bridge, the skip 10 s later
+# (skip-ahead-on-the-next-leg, ask-before-skipping).
+area bonn-81
+route 203047416 736865789 27411461
+line 50.73913 7.11562
+leg 1 180 1072

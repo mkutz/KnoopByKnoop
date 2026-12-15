@@ -1,0 +1,11 @@
+# 51 → 02 → 07 in the Netherlands: 02 lies on a spur, and the course 02 → 07 runs west 39 m beside
+# the course 51 → 02. For about 210 m the positions drift 32 m off the course 51 → 02 onto the
+# parallel road; then the rider rides on to 02 and 07 as planned. Without an answer, the question
+# whether to skip 02 comes and 02 is skipped 10 s later (ask-before-skipping).
+area nl-02
+route 417985358 43558009 492697388
+leg 0 0 1190
+line 51.692793 5.95600
+line 51.692693 5.95300
+leg 0 1458 2289
+along 1 2

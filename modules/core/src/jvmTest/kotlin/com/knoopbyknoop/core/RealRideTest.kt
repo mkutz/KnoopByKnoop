@@ -139,5 +139,42 @@ class RealRideTest {
 
   @Test fun `Merged knot 79 from 80`() = assertRide("79-from-80")
 
+  @Test
+  fun `Drifting beside a parallel next leg without an answer at 02`() = assertRide("nl-02-drift")
+
+  @Test
+  fun `Drifting beside a parallel next leg`() {
+    // The drift of nl-02-drift, answered with "Keep 02" through the session as the apps do.
+    val script = RideScript.read(REAL_RIDES.resolve("nl-02-drift.ride"))
+    val session =
+      NavigationSession(NavigationRoute(script.knots, script.graph, script.geometry), null)
+    val notices = mutableListOf<Notice>()
+    var kept = false
+    for (rideFix in script.fixes) {
+      val fix = rideFix.fix
+      val step = session.onFix(fix, true, fix.timeMillis)
+      step.search?.let { session.onWay(script.area.router.way(it)) }
+      notices += step.notices
+      if (step.notices.any { it.kind == NoticeKind.SKIP_QUESTION }) {
+        assertEquals("Skip 02?", session.state.navigation?.skipQuestion?.question)
+        notices += session.onSkipAnswer(skip = false, visible = true, fix.timeMillis).notices
+        kept = true
+        assertEquals("02", session.state.navigation?.nextKnot?.ref, "02 kept")
+      }
+      if (step.end != SessionEnd.NONE) break
+    }
+    assertTrue(kept, "asked")
+    assertTrue(notices.none { it.kind == NoticeKind.WRONG_WAY }, notices.toString())
+    assertEquals(
+      listOf("Next 02, then 07", "Next 07"),
+      notices.filter { it.kind == NoticeKind.NEXT }.map { it.text },
+    )
+    assertEquals(NoticeKind.ARRIVED, notices.last().kind)
+  }
+
+  @Test fun `Jumping along the next leg at 80`() = assertRide("80-south-of-the-bridge")
+
+  @Test fun `Missed 80 from 81 onto the bridge`() = assertRide("80-missed-from-81")
+
   @Test fun `Titz from a start flag off the network`() = assertRide("titz-start-flag")
 }

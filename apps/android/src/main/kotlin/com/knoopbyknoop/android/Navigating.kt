@@ -3,8 +3,11 @@ package com.knoopbyknoop.android
 import com.knoopbyknoop.core.NavigationRoute
 import com.knoopbyknoop.core.NavigationState
 import com.knoopbyknoop.core.NetworkGeometry
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
@@ -31,6 +34,19 @@ object Navigating {
    * `knot-navigation` "Courses loaded after the start"; `null` until then.
    */
   val lateCourses = MutableStateFlow<NetworkGeometry?>(null)
+
+  private val answers = MutableSharedFlow<Boolean>(extraBufferCapacity = 1)
+
+  /**
+   * The rider's answers to the question whether to skip the next knot, `true` to skip, for
+   * [NavigationService], see `knot-navigation` "Question before skipping".
+   */
+  val skipAnswers: SharedFlow<Boolean> = answers.asSharedFlow()
+
+  /** Passes the rider's answer to the question whether to skip the next knot to the service. */
+  fun answerSkip(skip: Boolean) {
+    answers.tryEmit(skip)
+  }
 
   /** The route for the next start of [NavigationService]. */
   @Volatile var route: NavigationRoute? = null

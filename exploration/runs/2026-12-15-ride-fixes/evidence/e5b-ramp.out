@@ -1,0 +1,113 @@
+COURSE 0 81->80 50.742706,7.114792 50.742539,7.113631 50.742029,7.112652 50.741752,7.112603 50.741115,7.112888 50.740221,7.113109 50.739778,7.112939 50.738815,7.113125
+COURSE 1 80->79 50.738815,7.113125 50.739133,7.115623 50.738942,7.114663 50.737817,7.106649 50.737711,7.105810 50.737800,7.105658 50.738455,7.105407 50.738571,7.106723
+ALLKNOT 79 27411461 50.736226,7.107516 other 1
+ALLKNOT 81 203047416 50.742706,7.114792 other 0
+ALLKNOT 01 253116166 50.731709,7.100973 other 0
+ALLKNOT 80 736865789 50.738815,7.113125 other 1
+KNOT 81 203047416 50.742706,7.114792
+KNOT 80 736865789 50.738815,7.113125 50.737900,7.113390
+KNOT 79 27411461 50.736226,7.107516 50.738571,7.106723
+0 50.742617,7.114813 next 80 off false wrong false | NEXT Next 80, then 79 | Next 80, 539 m, about 2 min
+1 50.742527,7.114833 next 80 off false wrong false |  | Next 80, 538 m, about 2 min
+2 50.742438,7.114854 next 80 off false wrong false |  | Next 80, 538 m, about 2 min
+3 50.742348,7.114875 next 80 off false wrong false |  | Next 80, 537 m, about 2 min
+4 50.742259,7.114895 next 80 off false wrong false |  | Next 80, 536 m, about 2 min
+5 50.742170,7.114916 next 80 off false wrong false |  | Next 80, 535 m, about 2 min
+6 50.742080,7.114937 next 80 off false wrong false |  | Next 80, 534 m, about 2 min
+7 50.741991,7.114958 next 80 off false wrong false |  | Next 80, 534 m, about 2 min
+8 50.741901,7.114978 next 80 off false wrong false |  | Next 80, 533 m, about 2 min
+9 50.741812,7.114999 next 80 off true wrong false | OFF_ROUTE Off route, next 80, 358 m to the south | Off route, next 80, Right in 180 m, Von-Sandt-Straße, 680 m
+10 50.741723,7.115020 next 80 off true wrong false |  | Off route, next 80, Right in 180 m, Von-Sandt-Straße, 680 m
+11 50.741633,7.115040 next 80 off true wrong false |  | Off route, next 80, Right in 150 m, Von-Sandt-Straße, 650 m
+12 50.741544,7.115061 next 80 off true wrong false |  | Off route, next 80, Right in 140 m, Von-Sandt-Straße, 640 m
+13 50.741454,7.115082 next 80 off true wrong false |  | Off route, next 80, Right in 130 m, Von-Sandt-Straße, 630 m
+14 50.741365,7.115103 next 80 off true wrong false |  | Off route, next 80, Right in 120 m, Von-Sandt-Straße, 620 m
+15 50.741276,7.115123 next 80 off true wrong false | TURN In 90 m, turn right | Off route, next 80, Right in 90 m, Von-Sandt-Straße, 590 m
+16 50.741186,7.115144 next 80 off true wrong false |  | Off route, next 80, Right in 90 m, Von-Sandt-Straße, 590 m
+17 50.741097,7.115165 next 80 off true wrong false |  | Off route, next 80, Right in 110 m, Von-Sandt-Straße, 610 m
+18 50.741007,7.115185 next 80 off true wrong false |  | Off route, next 80, Right in 120 m, Von-Sandt-Straße, 620 m
+19 50.740918,7.115206 next 80 off true wrong false |  | Off route, next 80, Right in 130 m, Von-Sandt-Straße, 630 m
+20 50.740829,7.115227 next 80 off true wrong false |  | Off route, next 80, Right in 60 m, Combahnstraße, 370 m
+21 50.740739,7.115247 next 80 off true wrong false | TURN In 60 m, turn right | Off route, next 80, Right in 60 m, Combahnstraße, 370 m
+22 50.740650,7.115268 next 80 off true wrong false |  | Off route, next 80, Right in 20 m, Combahnstraße, 330 m
+23 50.740560,7.115289 next 80 off true wrong false |  | Off route, next 80, Right in 10 m, Combahnstraße, 320 m
+24 50.740471,7.115309 next 80 off true wrong false |  | Off route, next 80, Right in 0 m, Combahnstraße, 310 m
+25 50.740382,7.115330 next 80 off true wrong false |  | Off route, next 80, Left in 120 m, Rheinaustraße, 310 m
+26 50.740292,7.115351 next 80 off true wrong false |  | Off route, next 80, Left in 140 m, Rheinaustraße, 330 m
+27 50.740203,7.115372 next 80 off true wrong false |  | Off route, next 80, Left in 150 m, Rheinaustraße, 340 m
+28 50.740113,7.115392 next 80 off true wrong false |  | Off route, next 80, Left in 160 m, Rheinaustraße, 350 m
+29 50.740024,7.115413 next 80 off true wrong false |  | Off route, next 80, Right in 110 m, 290 m
+30 50.739935,7.115434 next 80 off true wrong false | TURN In 90 m, take the cycle path on the right | Off route, next 80, Right in 90 m, 280 m
+31 50.739845,7.115454 next 80 off true wrong false | REMINDER 80 ahead, then 79 | Off route, next 80, Right in 80 m, 270 m
+32 50.739756,7.115475 next 80 off true wrong false |  | Off route, next 80, Right in 70 m, 260 m
+33 50.739666,7.115496 next 80 off true wrong false |  | Off route, next 80, Right in 60 m, 250 m
+34 50.739577,7.115517 next 80 off true wrong false |  | Off route, next 80, Right in 50 m, 240 m
+35 50.739488,7.115537 next 80 off true wrong false |  | Off route, next 80, Right in 40 m, 230 m
+36 50.739398,7.115558 next 80 off true wrong false |  | Off route, next 80, Right in 30 m, 220 m
+37 50.739309,7.115579 next 80 off true wrong false |  | Off route, next 80, Right in 20 m, 210 m
+38 50.739219,7.115599 next 80 off true wrong false |  | Off route, next 80, Right in 10 m, 200 m
+39 50.739130,7.115620 next 80 off true wrong false |  | Off route, next 80, Follow the way, 180 m
+40 50.739105,7.115482 next 80 off true wrong false |  | Off route, next 80, Follow the way, 170 m
+41 50.739078,7.115345 next 80 off true wrong false |  | Off route, next 80, Follow the way, 160 m
+42 50.739050,7.115207 next 80 off true wrong false |  | Off route, next 80, Follow the way, 150 m
+43 50.739023,7.115070 next 80 off true wrong false |  | Off route, next 80, Follow the way, 140 m
+44 50.738996,7.114932 next 79 off false wrong false | NEXT Stop 80 skipped. Next 79 | 79 is the end, 1.1 km, about 4 min
+45 50.738968,7.114795 next 79 off false wrong false |  | 79 is the end, 1.0 km, about 4 min
+46 50.738941,7.114657 next 79 off false wrong false |  | 79 is the end, 1.0 km, about 4 min
+47 50.738921,7.114516 next 79 off false wrong false |  | 79 is the end, 1.0 km, about 4 min
+48 50.738902,7.114375 next 79 off false wrong false |  | 79 is the end, 1.0 km, about 4 min
+49 50.738882,7.114234 next 79 off false wrong false |  | 79 is the end, 1.0 km, about 4 min
+50 50.738862,7.114094 next 79 off false wrong false |  | 79 is the end, 998 m, about 4 min
+51 50.738842,7.113953 next 79 off false wrong false |  | 79 is the end, 989 m, about 4 min
+52 50.738823,7.113812 next 79 off false wrong false |  | 79 is the end, 979 m, about 4 min
+53 50.738803,7.113671 next 79 off false wrong false |  | 79 is the end, 970 m, about 4 min
+54 50.738783,7.113531 next 79 off false wrong false |  | 79 is the end, 960 m, about 4 min
+55 50.738763,7.113390 next 79 off false wrong false |  | 79 is the end, 950 m, about 4 min
+56 50.738743,7.113249 next 79 off false wrong false |  | 79 is the end, 941 m, about 4 min
+57 50.738724,7.113108 next 79 off false wrong false |  | 79 is the end, 931 m, about 3 min
+58 50.738704,7.112967 next 79 off false wrong false |  | 79 is the end, 922 m, about 3 min
+59 50.738684,7.112827 next 79 off false wrong false |  | 79 is the end, 912 m, about 3 min
+60 50.738664,7.112686 next 79 off false wrong false |  | 79 is the end, 903 m, about 3 min
+61 50.738645,7.112545 next 79 off false wrong false |  | 79 is the end, 893 m, about 3 min
+62 50.738625,7.112404 next 79 off false wrong false |  | 79 is the end, 883 m, about 3 min
+63 50.738605,7.112263 next 79 off false wrong false |  | 79 is the end, 874 m, about 3 min
+64 50.738585,7.112123 next 79 off false wrong false |  | 79 is the end, 864 m, about 3 min
+65 50.738566,7.111982 next 79 off false wrong false |  | 79 is the end, 855 m, about 3 min
+66 50.738546,7.111841 next 79 off false wrong false |  | 79 is the end, 845 m, about 3 min
+67 50.738526,7.111700 next 79 off false wrong false |  | 79 is the end, 836 m, about 3 min
+68 50.738506,7.111560 next 79 off false wrong false |  | 79 is the end, 826 m, about 3 min
+69 50.738487,7.111419 next 79 off false wrong false |  | 79 is the end, 816 m, about 3 min
+70 50.738467,7.111278 next 79 off false wrong false |  | 79 is the end, 807 m, about 3 min
+71 50.738447,7.111137 next 79 off false wrong false |  | 79 is the end, 797 m, about 3 min
+72 50.738427,7.110996 next 79 off false wrong false |  | 79 is the end, 788 m, about 3 min
+73 50.738408,7.110856 next 79 off false wrong false |  | 79 is the end, 778 m, about 3 min
+74 50.738388,7.110715 next 79 off false wrong false |  | 79 is the end, 769 m, about 3 min
+75 50.738368,7.110574 next 79 off false wrong false |  | 79 is the end, 759 m, about 3 min
+76 50.738348,7.110433 next 79 off false wrong false |  | 79 is the end, 749 m, about 3 min
+77 50.738328,7.110293 next 79 off false wrong false |  | 79 is the end, 740 m, about 3 min
+78 50.738309,7.110152 next 79 off false wrong false |  | 79 is the end, 730 m, about 3 min
+79 50.738289,7.110011 next 79 off false wrong false |  | 79 is the end, 721 m, about 3 min
+80 50.738269,7.109870 next 79 off false wrong false |  | 79 is the end, 711 m, about 3 min
+81 50.738249,7.109729 next 79 off false wrong false |  | 79 is the end, 702 m, about 3 min
+82 50.738230,7.109589 next 79 off false wrong false |  | 79 is the end, 692 m, about 3 min
+83 50.738210,7.109448 next 79 off false wrong false | REMINDER 79 ahead, the end | 79 is the end, 682 m, about 3 min
+84 50.738190,7.109307 next 79 off false wrong false |  | 79 is the end, 673 m, about 3 min
+85 50.738170,7.109166 next 79 off false wrong false |  | 79 is the end, 663 m, about 2 min
+86 50.738151,7.109025 next 79 off false wrong false |  | 79 is the end, 654 m, about 2 min
+87 50.738131,7.108885 next 79 off false wrong false |  | 79 is the end, 644 m, about 2 min
+88 50.738111,7.108744 next 79 off false wrong false |  | 79 is the end, 635 m, about 2 min
+89 50.738091,7.108603 next 79 off false wrong false |  | 79 is the end, 625 m, about 2 min
+90 50.738072,7.108462 next 79 off false wrong false |  | 79 is the end, 615 m, about 2 min
+91 50.738052,7.108322 next 79 off false wrong false |  | 79 is the end, 606 m, about 2 min
+92 50.738032,7.108181 next 79 off false wrong false |  | 79 is the end, 596 m, about 2 min
+93 50.738012,7.108040 next 79 off false wrong false |  | 79 is the end, 587 m, about 2 min
+94 50.737992,7.107899 next 79 off false wrong false |  | 79 is the end, 577 m, about 2 min
+95 50.737973,7.107758 next 79 off false wrong false |  | 79 is the end, 568 m, about 2 min
+96 50.737953,7.107618 next 79 off false wrong false |  | 79 is the end, 558 m, about 2 min
+97 50.737933,7.107477 next 79 off false wrong false |  | 79 is the end, 548 m, about 2 min
+98 50.737913,7.107336 next 79 off false wrong false |  | 79 is the end, 539 m, about 2 min
+99 50.737894,7.107195 next 79 off false wrong false |  | 79 is the end, 529 m, about 2 min
+100 50.737874,7.107054 next 79 off false wrong false |  | 79 is the end, 520 m, about 2 min
+101 50.737854,7.106914 next 79 off false wrong false |  | 79 is the end, 510 m, about 2 min
+102 50.737834,7.106773 next 79 off false wrong false |  | 79 is the end, 501 m, about 2 min
+103 50.737815,7.106632 next 79 off false wrong false |  | 79 is the end, 491 m, about 2 min

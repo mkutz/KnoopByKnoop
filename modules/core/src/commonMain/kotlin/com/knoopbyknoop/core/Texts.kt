@@ -128,6 +128,21 @@ internal interface Texts {
    */
   fun skippedStop(ref: String?): String
 
+  /**
+   * E.g. `Skip 80?`, or `Skip the stop?` for a route point without a number, see `knot-navigation`
+   * "Question before skipping".
+   */
+  fun skipQuestion(ref: String?): String
+
+  /** After [skipQuestion], e.g. `Going on to 79 in 10 seconds.`, or without the knot's number. */
+  fun goingOn(next: String?): String
+
+  /** The choice to skip the knot, e.g. `Skip`. */
+  val skipChoice: String
+
+  /** The choice to keep the knot, e.g. `Keep 80`, or `Keep the stop`. */
+  fun keepChoice(ref: String?): String
+
   /** E.g. `Wrong direction, turn around, next 45`, see `knot-navigation` "Riding the wrong way". */
   fun wrongWay(next: String): String
 
@@ -382,6 +397,15 @@ internal object EnglishTexts : Texts {
   override fun backOnRoute(next: String) = "Back on route, next $next"
 
   override fun skippedStop(ref: String?) = ref?.let { "Stop $it skipped." } ?: "Stop skipped."
+
+  override fun skipQuestion(ref: String?) = ref?.let { "Skip $it?" } ?: "Skip the stop?"
+
+  override fun goingOn(next: String?) =
+    next?.let { "Going on to $it in 10 seconds." } ?: "Going on in 10 seconds."
+
+  override val skipChoice = "Skip"
+
+  override fun keepChoice(ref: String?) = ref?.let { "Keep $it" } ?: "Keep the stop"
 
   override fun wrongWay(next: String) = "Wrong direction, turn around, next $next"
 
@@ -672,6 +696,16 @@ internal object GermanTexts : Texts {
 
   override fun skippedStop(ref: String?) =
     ref?.let { "Zwischenstopp $it ausgelassen." } ?: "Zwischenstopp ausgelassen."
+
+  override fun skipQuestion(ref: String?) =
+    ref?.let { "$it auslassen?" } ?: "Zwischenstopp auslassen?"
+
+  override fun goingOn(next: String?) =
+    next?.let { "In 10 Sekunden weiter zu $it." } ?: "In 10 Sekunden geht es weiter."
+
+  override val skipChoice = "Auslassen"
+
+  override fun keepChoice(ref: String?) = ref?.let { "$it behalten" } ?: "Zwischenstopp behalten"
 
   override fun wrongWay(next: String) = "Falsche Richtung, bitte wenden, nächster Knotenpunkt $next"
 
@@ -981,6 +1015,15 @@ internal object DutchTexts : Texts {
   override fun skippedStop(ref: String?) =
     ref?.let { "Tussenstop $it overgeslagen." } ?: "Tussenstop overgeslagen."
 
+  override fun skipQuestion(ref: String?) = ref?.let { "$it overslaan?" } ?: "Tussenstop overslaan?"
+
+  override fun goingOn(next: String?) =
+    next?.let { "Over 10 seconden verder naar $it." } ?: "Over 10 seconden verder."
+
+  override val skipChoice = "Overslaan"
+
+  override fun keepChoice(ref: String?) = ref?.let { "$it houden" } ?: "Tussenstop houden"
+
   override fun wrongWay(next: String) = "Verkeerde richting, keer om, volgend knooppunt $next"
 
   override fun wrongWayNext(next: String) = "Verkeerde richting, volgende $next"
@@ -1283,6 +1326,15 @@ internal object FrenchTexts : Texts {
   override fun backOnRoute(next: String) = "De retour sur l'itinéraire, prochain point-nœud $next"
 
   override fun skippedStop(ref: String?) = ref?.let { "Étape $it sautée." } ?: "Étape sautée."
+
+  override fun skipQuestion(ref: String?) = ref?.let { "Sauter le $it ?" } ?: "Sauter l'étape ?"
+
+  override fun goingOn(next: String?) =
+    next?.let { "Suite vers le $it dans 10 secondes." } ?: "Suite dans 10 secondes."
+
+  override val skipChoice = "Sauter"
+
+  override fun keepChoice(ref: String?) = ref?.let { "Garder le $it" } ?: "Garder l'étape"
 
   override fun wrongWay(next: String) =
     "Mauvaise direction, faites demi-tour, prochain point-nœud $next"

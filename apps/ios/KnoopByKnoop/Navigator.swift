@@ -176,6 +176,13 @@ final class Navigator: NSObject, ObservableObject {
     }
   }
 
+  /// The rider's answer to the question whether to skip the next knot, `true` to skip, see
+  /// `knot-navigation` "Question before skipping".
+  func answerSkip(_ skip: Bool) {
+    guard let session else { return }
+    act(session.onSkipAnswer(skip: skip, visible: visible, nowMillis: Int64(Date().timeIntervalSince1970 * 1000)))
+  }
+
   private func onLocation(_ location: CLLocation) {
     guard let session, location.horizontalAccuracy >= 0 else { return }
     let fix = Fix(

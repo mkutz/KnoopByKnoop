@@ -251,6 +251,15 @@ class NavigationService : Service() {
         session?.state?.navigation?.let { request(it.precision(visible)) }
       }
     }
+    // The rider's answer to the question whether to skip the next knot, see `knot-navigation`
+    // "Question before skipping".
+    scope.launch {
+      Navigating.skipAnswers.collect { skip ->
+        session?.let {
+          act(it.onSkipAnswer(skip, Navigating.visible.value, SystemClock.elapsedRealtime()))
+        }
+      }
+    }
     // Courses loaded after the start, see `knot-navigation` "Courses loaded after the start".
     scope.launch {
       Navigating.lateCourses.filterNotNull().collect { geometry ->

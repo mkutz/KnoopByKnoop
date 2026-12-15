@@ -39,6 +39,8 @@ enum class NoticeKind {
   /** Riding along the route the wrong way, see `knot-navigation` "Riding the wrong way". */
   WRONG_WAY,
   ARRIVED,
+  /** Whether to skip the next knot, see `knot-navigation` "Question before skipping". */
+  SKIP_QUESTION,
 
   /** A ferry ahead is closed when the rider gets there, see `knot-navigation` "Ferry warning". */
   FERRY,
@@ -77,6 +79,19 @@ data class Guidance(
  *   `Next 8, then 12`
  */
 data class Notice(val kind: NoticeKind, val text: String, val speech: String)
+
+/**
+ * The question whether to skip the next knot, see `knot-navigation` "Question before skipping": the
+ * [question], the labels of the choices to [skip] and to [keep] the knot, and when it was asked,
+ * [askedAtMillis] (the position's time); without an answer the knot is skipped after [waitMillis].
+ */
+data class SkipQuestion(
+  val question: String,
+  val skip: String,
+  val keep: String,
+  val askedAtMillis: Long,
+  val waitMillis: Long,
+)
 
 /**
  * The number to follow, the most prominent information while navigating, see `knot-navigation`
@@ -229,12 +244,25 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      */
     val passedAt: PassedAt? = null,
     /**
-     * Where along the course of the leg after the next knot the rider came onto it, in meters,
-     * while they stay on it away from the current leg's course, see `knot-navigation` "Skipping
-     * ahead on the next leg"; `null` while they are not.
+     * The watch on the course of the leg after the next knot while the rider stays on it away from
+     * the current leg's course, see `knot-navigation` "Skipping ahead on the next leg"; `null`
+     * while they are not.
      */
-    val nextLegPlace: Double? = null,
+    val nextLeg: NextLegWatch? = null,
+    /** The open question whether to skip the next knot, see "Question before skipping". */
+    val pendingSkip: PendingSkip? = null,
+    /** The knot the rider chose to keep when asked, until it is passed. */
+    val keptIndex: Int? = null,
   )
+
+  /**
+   * Where along the next leg's course the rider came onto it, [from], and was at the last fix,
+   * [last], in meters; [reached] once they rode far enough along it to be asked.
+   */
+  private data class NextLegWatch(val from: Double, val last: Double, val reached: Boolean = false)
+
+  /** The question about skipping the route's knot at [index], asked at [askedAtMillis]. */
+  private data class PendingSkip(val index: Int, val askedAtMillis: Long)
 
   /** Where along the route, [place], and with which [fix] a knot was passed. */
   data class PassedAt(val place: Double, val fix: Fix)
@@ -949,9 +977,16 @@ class Navigation private constructor(private val setup: RideSetup, private val s
     val followed = forgetPassedKnot(fix).followingCourses(fix)
     val passing = followed.passedRouteIndex(fix)
     val start = if (passing == null) followed.watchingNextLeg(fix) else followed
-    // Skipping the next knot on the course of the leg after it counts as passing it, see
-    // `knot-navigation` "Skipping ahead on the next leg".
-    val skipsNext = passing == null && start.nextLegReached
+    // On the course of the leg after the next knot, the rider is asked whether to skip it, and
+    // skipping it counts as passing it, see `knot-navigation` "Skipping ahead on the next leg" and
+    // "Question before skipping".
+    val pending = start.state.pendingSkip
+    val asks = passing == null && pending == null && start.state.nextLeg?.reached == true
+    val skipsNext =
+      passing == null &&
+        pending != null &&
+        fix.timeMillis - pending.askedAtMillis >= SKIP_QUESTION_MILLIS &&
+        start.onNextLegOnly(fix)
     val passedIndex = passing?.last ?: if (skipsNext) nextIndex else null
     val step =
       Step(start)
@@ -964,6 +999,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
             else -> it.towardsStart(fix) ?: it.followCourse(fix)
           }
         }
+        .then { if (asks) it.askingToSkip(fix) else Step(it) }
         .then { it.remind(fix) }
         .then {
           if (passedIndex == null && !it.offRoute) it.followPlace(fix, before = this) else Step(it)
@@ -1003,7 +1039,6 @@ class Navigation private constructor(private val setup: RideSetup, private val s
       with { it.copy(passedKnot = null) }
     else this
 
-  /** Passing the route's knot at [index] with [fix]: on to the next one, or arrived at the end. */
   /**
    * Passing the route's knot at [index] with [fix]: on to the next one, or arrived at the end. The
    * knots at [skipped] were not passed; a stop among them is told, see `knot-navigation` "Skipped
@@ -1051,7 +1086,9 @@ class Navigation private constructor(private val setup: RideSetup, private val s
             passedKnot = knots[index],
             passedAtMillis = fix.timeMillis,
             passedAt = passedAt(index, fix),
-            nextLegPlace = null,
+            nextLeg = null,
+            pendingSkip = null,
+            keptIndex = null,
             remindedIndex = if (closeToPrevious(newNext)) newNext else remindedIndex,
             ferryWatch = ferries?.first ?: ferryWatch,
             turnBacksTold = closeBack?.let { back -> back.index + 1 } ?: 0,
@@ -1188,7 +1225,7 @@ class Navigation private constructor(private val setup: RideSetup, private val s
         offRoute &&
         // On the next leg's course only, skipping to it ends being off route, see `knot-navigation`
         // "Skipping ahead on the next leg".
-        !onNextLegOnly(fix) &&
+        !(onNextLegOnly(fix) && nextIndex != state.keptIndex) &&
         (state.offRouteKnot == null ||
           distanceToNearestNode(fix, state.offRouteKnot) > OFF_COURSE_METERS) ->
         // On the first leg's course close to the start, the reminder of the start follows.
@@ -1565,22 +1602,78 @@ class Navigation private constructor(private val setup: RideSetup, private val s
    */
   private fun watchingNextLeg(fix: Fix): Navigation {
     val line = nextLegCourse()
-    if (line == null || !onNextLegOnly(fix)) {
-      return if (state.nextLegPlace == null) this else with { it.copy(nextLegPlace = null) }
+    // Back on the current leg's course, an open question ends without skipping, see
+    // "Question before skipping".
+    val pendingSkip = state.pendingSkip?.takeUnless { onCurrentCourse(fix) }
+    if (line == null || nextIndex == state.keptIndex || !onNextLegOnly(fix)) {
+      return if (state.nextLeg == null && pendingSkip == state.pendingSkip) this
+      else with { it.copy(nextLeg = null, pendingSkip = pendingSkip) }
     }
     val meters = line.nearest(GeoPoint(fix.latitude, fix.longitude)).fraction * line.length
-    val from = state.nextLegPlace
-    return when {
-      from == null || meters < from -> with { it.copy(nextLegPlace = meters) }
-      meters - from >= SKIP_ON_NEXT_LEG_METERS ->
-        with { it.copy(nextLegPlace = Double.POSITIVE_INFINITY) }
-      else -> this
-    }
+    val watch = state.nextLeg
+    // Where the course passes itself, the nearest place can jump: only meters ridden count.
+    val moved = lastPreciseFix?.let { distanceBetween(it, fix) } ?: 0.0
+    val jumped =
+      watch != null && abs(meters - watch.last) > moved * PLACE_JUMP_RATIO + PLACE_JUMP_METERS
+    val newWatch =
+      when {
+        watch == null || jumped || meters < watch.from -> NextLegWatch(meters, meters)
+        meters - watch.from >= SKIP_ON_NEXT_LEG_METERS -> watch.copy(last = meters, reached = true)
+        else -> watch.copy(last = meters)
+      }
+    return with { it.copy(nextLeg = newWatch, pendingSkip = pendingSkip) }
   }
 
-  /** Whether [watchingNextLeg] found the rider far enough along the next leg to skip to it. */
-  private val nextLegReached: Boolean
-    get() = state.nextLegPlace == Double.POSITIVE_INFINITY
+  /** This navigation asking whether to skip the next knot, see "Question before skipping". */
+  private fun askingToSkip(fix: Fix): Step =
+    Step(
+      with { it.copy(pendingSkip = PendingSkip(nextIndex, fix.timeMillis)) },
+      listOf(skipQuestionNotice(nextIndex)),
+    )
+
+  private fun skipQuestionNotice(index: Int): Notice {
+    val ref = knots[index].takeUnless { it.isRoutePoint }?.ref
+    val next = knots.getOrNull(index + 1)?.takeUnless { it.isRoutePoint }?.ref
+    return notice(
+      NoticeKind.SKIP_QUESTION,
+      "${texts.skipQuestion(ref)} ${texts.goingOn(next)}",
+      "${speech.skipQuestion(ref?.let(::spoken))} ${speech.goingOn(next?.let(::spoken))}",
+    )
+  }
+
+  /**
+   * The open question whether to skip the next knot, in the app's language, see `knot-navigation`
+   * "Question before skipping"; `null` if there is none.
+   */
+  val skipQuestion: SkipQuestion?
+    get() =
+      state.pendingSkip?.let { pending ->
+        val ref = knots[pending.index].takeUnless { it.isRoutePoint }?.ref
+        SkipQuestion(
+          texts.skipQuestion(ref),
+          texts.skipChoice,
+          texts.keepChoice(ref),
+          pending.askedAtMillis,
+          SKIP_QUESTION_MILLIS,
+        )
+      }
+
+  /**
+   * The rider's answer to [skipQuestion]: [skip] passes the knot now, with the usual notice, else
+   * it is kept and not asked about again until passed. Without an open question, nothing changes.
+   */
+  fun answerSkip(skip: Boolean, visible: Boolean = false): NavigationUpdate {
+    val pending = state.pendingSkip
+    if (pending == null || pending.index != nextIndex || arrived) {
+      return NavigationUpdate(this, listOf(), precision(visible))
+    }
+    if (!skip) {
+      val kept = with { it.copy(pendingSkip = null, keptIndex = nextIndex, nextLeg = null) }
+      return NavigationUpdate(kept, listOf(), kept.precision(visible))
+    }
+    val step = passKnot(nextIndex, lastFix, skipped = nextIndex..nextIndex, onNextLeg = true)
+    return NavigationUpdate(step.navigation, step.notices, step.navigation.precision(visible))
+  }
 
   private fun enteredOffRouteKnot(fix: Fix): Knot? =
     locator.nearestAtAnyNode(fix.latitude, fix.longitude, PASS_RADIUS_METERS)?.takeIf {
@@ -1902,6 +1995,12 @@ class Navigation private constructor(private val setup: RideSetup, private val s
      * "Skipping ahead on the next leg".
      */
     private const val SKIP_ON_NEXT_LEG_METERS = 50.0
+
+    /**
+     * How long the question whether to skip the next knot waits for an answer, see
+     * `knot-navigation` "Question before skipping".
+     */
+    const val SKIP_QUESTION_MILLIS = 10_000L
 
     /** In a straight line from the furthest place, so a jump of the place alone does not count. */
     private const val WRONG_WAY_MOVED_METERS = 100.0

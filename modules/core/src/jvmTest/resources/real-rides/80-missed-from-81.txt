@@ -1,0 +1,127 @@
+0 50.74262,7.11481 ±5 | NEXT Next 80, then 79 | LIVE | Next 80, 539 m, about 2 min | 540 m to 80
+1 50.74253,7.11483 ±5 | LIVE | Next 80, 538 m, about 2 min | 540 m to 80
+2 50.74244,7.11485 ±5 | LIVE | Next 80, 538 m, about 2 min | 540 m to 80
+3 50.74235,7.11487 ±5 | LIVE | Next 80, 537 m, about 2 min | 540 m to 80
+4 50.74226,7.11490 ±5 | LIVE | Next 80, 536 m, about 2 min | 540 m to 80
+5 50.74217,7.11492 ±5 | LIVE | Next 80, 535 m, about 2 min | 540 m to 80
+6 50.74208,7.11494 ±5 | LIVE | Next 80, 534 m, about 2 min | 540 m to 80
+7 50.74199,7.11496 ±5 | LIVE | Next 80, 534 m, about 2 min | 540 m to 80
+8 50.74190,7.11498 ±5 | LIVE | Next 80, 533 m, about 2 min | 540 m to 80
+9 50.74181,7.11500 ±5 | OFF_ROUTE Off route, next 80, 358 m to the south | LIVE | way 682 m, turns RIGHT at 178 m, RIGHT at 260 m, LEFT at 492 m, RIGHT at 633 m | Off route, next 80, Right in 180 m, Von-Sandt-Straße, 680 m | 358 m south to 80 | guided Right in 180 m · 680 m
+10 50.74172,7.11502 ±5 | LIVE | Off route, next 80, Right in 180 m, Von-Sandt-Straße, 680 m | 358 m south to 80 | guided Right in 180 m · 680 m
+11 50.74163,7.11504 ±5 | LIVE | Off route, next 80, Right in 150 m, Von-Sandt-Straße, 650 m | 358 m south to 80 | guided Right in 150 m · 650 m
+12 50.74154,7.11506 ±5 | LIVE | Off route, next 80, Right in 140 m, Von-Sandt-Straße, 640 m | 358 m south to 80 | guided Right in 140 m · 640 m
+13 50.74145,7.11508 ±5 | LIVE | Off route, next 80, Right in 130 m, Von-Sandt-Straße, 630 m | 358 m south to 80 | guided Right in 130 m · 630 m
+14 50.74137,7.11510 ±5 | LIVE | Off route, next 80, Right in 120 m, Von-Sandt-Straße, 620 m | 358 m south to 80 | guided Right in 120 m · 620 m
+15 50.74128,7.11512 ±5 | TURN In 90 m, turn right | LIVE | Off route, next 80, Right in 90 m, Von-Sandt-Straße, 590 m | 358 m south to 80 | guided Right in 90 m · 590 m
+16 50.74119,7.11514 ±5 | LIVE | Off route, next 80, Right in 90 m, Von-Sandt-Straße, 590 m | 358 m south to 80 | guided Right in 90 m · 590 m
+17 50.74110,7.11516 ±5 | LIVE | Off route, next 80, Right in 110 m, Von-Sandt-Straße, 610 m | 358 m south to 80 | guided Right in 110 m · 610 m
+18 50.74101,7.11519 ±5 | LIVE | Off route, next 80, Right in 120 m, Von-Sandt-Straße, 620 m | 358 m south to 80 | guided Right in 120 m · 620 m
+19 50.74092,7.11521 ±5 | LIVE | Off route, next 80, Right in 130 m, Von-Sandt-Straße, 630 m | 358 m south to 80 | guided Right in 130 m · 630 m
+20 50.74083,7.11523 ±5 | LIVE | way 366 m, turns RIGHT at 58 m, LEFT at 176 m, RIGHT at 317 m | Off route, next 80, Right in 60 m, Combahnstraße, 370 m | 358 m south to 80 | guided Right in 60 m · 370 m
+21 50.74074,7.11525 ±5 | TURN In 60 m, turn right | LIVE | Off route, next 80, Right in 60 m, Combahnstraße, 370 m | 358 m south to 80 | guided Right in 60 m · 370 m
+22 50.74065,7.11527 ±5 | LIVE | Off route, next 80, Right in 20 m, Combahnstraße, 330 m | 254 m south-west to 80 | guided Right in 20 m · 330 m
+23 50.74056,7.11529 ±5 | LIVE | Off route, next 80, Right in 10 m, Combahnstraße, 320 m | 254 m south-west to 80 | guided Right in 10 m · 320 m
+24 50.74047,7.11531 ±5 | LIVE | Off route, next 80, Right in 0 m, Combahnstraße, 310 m | 254 m south-west to 80 | guided Right in 0 m · 310 m
+25 50.74038,7.11533 ±5 | LIVE | Off route, next 80, Left in 120 m, Rheinaustraße, 310 m | 254 m south-west to 80 | guided Left in 120 m · 310 m
+26 50.74029,7.11535 ±5 | LIVE | Off route, next 80, Left in 140 m, Rheinaustraße, 330 m | 254 m south-west to 80 | guided Left in 140 m · 330 m
+27 50.74020,7.11537 ±5 | LIVE | Off route, next 80, Left in 150 m, Rheinaustraße, 340 m | 254 m south-west to 80 | guided Left in 150 m · 340 m
+28 50.74011,7.11539 ±5 | LIVE | Off route, next 80, Left in 160 m, Rheinaustraße, 350 m | 254 m south-west to 80 | guided Left in 160 m · 350 m
+29 50.74002,7.11541 ±5 | LIVE | way 293 m, turns RIGHT at 108 m | Off route, next 80, Right in 110 m, 290 m | 254 m south-west to 80 | guided Right in 110 m · 290 m
+30 50.73993,7.11543 ±5 | TURN In 90 m, take the cycle path on the right | LIVE | Off route, next 80, Right in 90 m, 280 m | 254 m south-west to 80 | guided Right in 90 m · 280 m
+31 50.73985,7.11545 ±5 | REMINDER 80 ahead, then 79 | LIVE | Off route, next 80, Right in 80 m, 270 m | 254 m south-west to 80 | guided Right in 80 m · 270 m
+32 50.73976,7.11548 ±5 | LIVE | Off route, next 80, Right in 70 m, 260 m | 254 m south-west to 80 | guided Right in 70 m · 260 m
+33 50.73967,7.11550 ±5 | LIVE | Off route, next 80, Right in 60 m, 250 m | 254 m south-west to 80 | guided Right in 60 m · 250 m
+34 50.73958,7.11552 ±5 | LIVE | Off route, next 80, Right in 50 m, 240 m | 254 m south-west to 80 | guided Right in 50 m · 240 m
+35 50.73949,7.11554 ±5 | LIVE | Off route, next 80, Right in 40 m, 230 m | 254 m south-west to 80 | guided Right in 40 m · 230 m
+36 50.73940,7.11556 ±5 | LIVE | Off route, next 80, Right in 30 m, 220 m | 254 m south-west to 80 | guided Right in 30 m · 220 m
+37 50.73931,7.11558 ±5 | LIVE | Off route, next 80, Right in 20 m, 210 m | 254 m south-west to 80 | guided Right in 20 m · 210 m
+38 50.73922,7.11560 ±5 | LIVE | Off route, next 80, Right in 10 m, 200 m | 254 m south-west to 80 | guided Right in 10 m · 200 m
+39 50.73913,7.11562 ±5 | LIVE | Off route, next 80, Follow the way, 180 m | 254 m south-west to 80 | guided Follow the way · 180 m
+40 50.73911,7.11548 ±5 | LIVE | Off route, next 80, Follow the way, 170 m | 254 m south-west to 80 | guided Follow the way · 170 m
+41 50.73908,7.11535 ±5 | LIVE | Off route, next 80, Follow the way, 160 m | 254 m south-west to 80 | guided Follow the way · 160 m
+42 50.73905,7.11521 ±5 | LIVE | Off route, next 80, Follow the way, 150 m | 149 m west to 80 | guided Follow the way · 150 m
+43 50.73902,7.11508 ±5 | LIVE | Off route, next 80, Follow the way, 140 m | 149 m west to 80 | guided Follow the way · 140 m
+44 50.73900,7.11494 ±5 | SKIP_QUESTION Skip 80? Going on to 79 in 10 seconds. | LIVE | Off route, next 80, Follow the way, 130 m | 149 m west to 80 | guided Follow the way · 130 m
+45 50.73897,7.11481 ±5 | LIVE | Off route, next 80, Follow the way, 120 m | 149 m west to 80 | guided Follow the way · 120 m
+46 50.73894,7.11467 ±5 | LIVE | Off route, next 80, Follow the way, 110 m | 149 m west to 80 | guided Follow the way · 110 m
+47 50.73892,7.11453 ±5 | LIVE | Off route, next 80, Follow the way, 100 m | 149 m west to 80 | guided Follow the way · 100 m
+48 50.73890,7.11439 ±5 | LIVE | Off route, next 80, Follow the way, 90 m | 149 m west to 80 | guided Follow the way · 90 m
+49 50.73888,7.11425 ±5 | NEXT Next 79 | LIVE | 79 is the end, 1.0 km, about 4 min | 1.3 km to the end
+50 50.73886,7.11411 ±5 | LIVE | 79 is the end, 1.0 km, about 4 min | 1.0 km to the end
+51 50.73885,7.11397 ±5 | LIVE | 79 is the end, 990 m, about 4 min | 1.0 km to the end
+52 50.73883,7.11384 ±5 | LIVE | 79 is the end, 981 m, about 4 min | 1.0 km to the end
+53 50.73881,7.11370 ±5 | LIVE | 79 is the end, 971 m, about 4 min | 1.0 km to the end
+54 50.73879,7.11356 ±5 | LIVE | 79 is the end, 962 m, about 4 min | 1.0 km to the end
+55 50.73877,7.11342 ±5 | LIVE | 79 is the end, 952 m, about 4 min | 1.0 km to the end
+56 50.73875,7.11328 ±5 | LIVE | 79 is the end, 943 m, about 4 min | 1.0 km to the end
+57 50.73873,7.11314 ±5 | LIVE | 79 is the end, 934 m, about 4 min | 1.0 km to the end
+58 50.73871,7.11300 ±5 | LIVE | 79 is the end, 924 m, about 3 min | 1.0 km to the end
+59 50.73869,7.11286 ±5 | LIVE | 79 is the end, 915 m, about 3 min | 1.0 km to the end
+60 50.73867,7.11272 ±5 | LIVE | 79 is the end, 905 m, about 3 min | 1.0 km to the end
+61 50.73865,7.11259 ±5 | LIVE | 79 is the end, 896 m, about 3 min | 896 m to the end
+62 50.73863,7.11245 ±5 | LIVE | 79 is the end, 886 m, about 3 min | 896 m to the end
+63 50.73861,7.11231 ±5 | LIVE | 79 is the end, 877 m, about 3 min | 896 m to the end
+64 50.73859,7.11217 ±5 | LIVE | 79 is the end, 867 m, about 3 min | 896 m to the end
+65 50.73857,7.11203 ±5 | LIVE | 79 is the end, 858 m, about 3 min | 896 m to the end
+66 50.73855,7.11189 ±5 | LIVE | 79 is the end, 848 m, about 3 min | 896 m to the end
+67 50.73853,7.11175 ±5 | LIVE | 79 is the end, 839 m, about 3 min | 896 m to the end
+68 50.73851,7.11161 ±5 | LIVE | 79 is the end, 830 m, about 3 min | 896 m to the end
+69 50.73849,7.11147 ±5 | LIVE | 79 is the end, 820 m, about 3 min | 896 m to the end
+70 50.73847,7.11133 ±5 | LIVE | 79 is the end, 811 m, about 3 min | 896 m to the end
+71 50.73846,7.11120 ±5 | LIVE | 79 is the end, 801 m, about 3 min | 896 m to the end
+72 50.73844,7.11106 ±5 | LIVE | 79 is the end, 792 m, about 3 min | 792 m to the end
+73 50.73842,7.11092 ±5 | LIVE | 79 is the end, 782 m, about 3 min | 792 m to the end
+74 50.73840,7.11078 ±5 | LIVE | 79 is the end, 773 m, about 3 min | 792 m to the end
+75 50.73838,7.11064 ±5 | LIVE | 79 is the end, 763 m, about 3 min | 792 m to the end
+76 50.73836,7.11050 ±5 | LIVE | 79 is the end, 754 m, about 3 min | 792 m to the end
+77 50.73834,7.11036 ±5 | LIVE | 79 is the end, 745 m, about 3 min | 792 m to the end
+78 50.73832,7.11022 ±5 | LIVE | 79 is the end, 735 m, about 3 min | 792 m to the end
+79 50.73830,7.11008 ±5 | LIVE | 79 is the end, 726 m, about 3 min | 792 m to the end
+80 50.73828,7.10994 ±5 | LIVE | 79 is the end, 716 m, about 3 min | 792 m to the end
+81 50.73826,7.10981 ±5 | LIVE | 79 is the end, 707 m, about 3 min | 792 m to the end
+82 50.73824,7.10967 ±5 | LIVE | 79 is the end, 697 m, about 3 min | 792 m to the end
+83 50.73822,7.10953 ±5 | LIVE | 79 is the end, 688 m, about 3 min | 688 m to the end
+84 50.73820,7.10939 ±5 | REMINDER 79 ahead, the end | LIVE | 79 is the end, 678 m, about 3 min | 688 m to the end
+85 50.73818,7.10925 ±5 | LIVE | 79 is the end, 669 m, about 3 min | 688 m to the end
+86 50.73816,7.10911 ±5 | LIVE | 79 is the end, 660 m, about 2 min | 688 m to the end
+87 50.73814,7.10897 ±5 | LIVE | 79 is the end, 650 m, about 2 min | 688 m to the end
+88 50.73812,7.10883 ±5 | LIVE | 79 is the end, 641 m, about 2 min | 688 m to the end
+89 50.73810,7.10869 ±5 | LIVE | 79 is the end, 631 m, about 2 min | 688 m to the end
+90 50.73808,7.10856 ±5 | LIVE | 79 is the end, 622 m, about 2 min | 688 m to the end
+91 50.73807,7.10842 ±5 | LIVE | 79 is the end, 612 m, about 2 min | 688 m to the end
+92 50.73805,7.10828 ±5 | LIVE | 79 is the end, 603 m, about 2 min | 688 m to the end
+93 50.73803,7.10814 ±5 | LIVE | 79 is the end, 593 m, about 2 min | 688 m to the end
+94 50.73801,7.10800 ±5 | LIVE | 79 is the end, 584 m, about 2 min | 584 m to the end
+95 50.73799,7.10786 ±5 | LIVE | 79 is the end, 574 m, about 2 min | 584 m to the end
+96 50.73797,7.10772 ±5 | LIVE | 79 is the end, 565 m, about 2 min | 584 m to the end
+97 50.73795,7.10758 ±5 | LIVE | 79 is the end, 556 m, about 2 min | 584 m to the end
+98 50.73793,7.10744 ±5 | LIVE | 79 is the end, 546 m, about 2 min | 584 m to the end
+99 50.73791,7.10730 ±5 | LIVE | 79 is the end, 537 m, about 2 min | 584 m to the end
+100 50.73789,7.10717 ±5 | LIVE | 79 is the end, 527 m, about 2 min | 584 m to the end
+101 50.73787,7.10703 ±5 | LIVE | 79 is the end, 518 m, about 2 min | 584 m to the end
+102 50.73785,7.10689 ±5 | LIVE | 79 is the end, 508 m, about 2 min | 584 m to the end
+103 50.73783,7.10675 ±5 | LIVE | 79 is the end, 499 m, about 2 min | 584 m to the end
+104 50.73781,7.10661 ±5 | LIVE | 79 is the end, 489 m, about 2 min | 584 m to the end
+105 50.73779,7.10647 ±5 | LIVE | 79 is the end, 480 m, about 2 min | 480 m to the end
+106 50.73778,7.10633 ±5 | LIVE | 79 is the end, 471 m, about 2 min | 480 m to the end
+107 50.73776,7.10619 ±5 | LIVE | 79 is the end, 461 m, about 2 min | 480 m to the end
+108 50.73774,7.10605 ±5 | LIVE | 79 is the end, 452 m, about 2 min | 480 m to the end
+109 50.73772,7.10591 ±5 | LIVE | 79 is the end, 442 m, about 2 min | 480 m to the end
+110 50.73773,7.10578 ±5 | LIVE | 79 is the end, 433 m, about 2 min | 480 m to the end
+111 50.73779,7.10568 ±5 | LIVE | 79 is the end, 423 m, about 2 min | 480 m to the end
+112 50.73787,7.10563 ±5 | LIVE | 79 is the end, 414 m, about 2 min | 480 m to the end
+113 50.73796,7.10560 ±5 | LIVE | 79 is the end, 404 m, about 2 min | 480 m to the end
+114 50.73805,7.10556 ±5 | LIVE | 79 is the end, 395 m, about 1 min | 480 m to the end
+115 50.73813,7.10553 ±5 | LIVE | 79 is the end, 385 m, about 1 min | 480 m to the end
+116 50.73822,7.10550 ±5 | LIVE | 79 is the end, 376 m, about 1 min | 376 m to the end
+117 50.73831,7.10546 ±5 | LIVE | 79 is the end, 367 m, about 1 min | 376 m to the end
+118 50.73840,7.10543 ±5 | LIVE | 79 is the end, 357 m, about 1 min | 376 m to the end
+119 50.73846,7.10545 ±5 | LIVE | 79 is the end, 348 m, about 1 min | 376 m to the end
+120 50.73847,7.10560 ±5 | LIVE | 79 is the end, 338 m, about 1 min | 376 m to the end
+121 50.73848,7.10574 ±5 | LIVE | 79 is the end, 329 m, about 1 min | 376 m to the end
+122 50.73850,7.10588 ±5 | LIVE | 79 is the end, 319 m, about 1 min | 376 m to the end
+123 50.73851,7.10602 ±5 | LIVE | 79 is the end, 310 m, about 1 min | 376 m to the end
+124 50.73852,7.10616 ±5 | LIVE | 79 is the end, 300 m, about 1 min | 376 m to the end
+125 50.73853,7.10630 ±5 | LIVE | 79 is the end, 291 m, about 1 min | 376 m to the end
+126 50.73855,7.10644 ±5 | ARRIVED You've arrived | null | 79 is the end, 291 m, about 1 min | 376 m to the end | end AFTER_SPEECH

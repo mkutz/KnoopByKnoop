@@ -1,0 +1,460 @@
+COURSE 0 51->02 51.693827,5.972930 51.693923,5.973061 51.694079,5.973059 51.694200,5.972726 51.694080,5.971901 51.693826,5.967804 51.693960,5.967066 51.693914,5.965717 51.693770,5.965423 51.693627,5.964056 51.693588,5.963369 51.693386,5.960907 51.693083,5.956152 51.692969,5.952670 51.692985,5.949911 51.693400,5.951102 51.693640,5.951460 51.695413,5.952699 51.696357,5.953527 51.697008,5.954327 51.697513,5.955230
+COURSE 1 02->07 51.697513,5.955230 51.697450,5.955390 51.697273,5.955482 51.697110,5.955269 51.695292,5.956487 51.693180,5.956224 51.692728,5.956309 51.692685,5.953405 51.692438,5.949443 51.691490,5.949790 51.690080,5.949989 51.688870,5.950463 51.688443,5.947446 51.687570,5.947724 51.687450,5.948028 51.686588,5.948405 51.686304,5.948130 51.686021,5.945256 51.686058,5.944605 51.686191,5.944460
+ALLKNOT 29 43469500 51.675851,5.976293 other 0
+ALLKNOT 02 43558009 51.697513,5.95523 other 0
+ALLKNOT 25 43562545 51.6988,5.971734 other 0
+ALLKNOT 39 43574900 51.702272,5.969871 other 0
+ALLKNOT 41 43575863 51.702549,5.981921 other 0
+ALLKNOT 12 43586953 51.706041,5.937844 other 0
+ALLKNOT 14 126392056 51.680694,5.925561 other 0
+ALLKNOT 51 417985358 51.693827,5.97293 other 0
+ALLKNOT 07 492697388 51.686191,5.94446 other 0
+ALLKNOT 42 2284923417 51.686861,5.974716 other 0
+KNOT 51 417985358 51.693827,5.972930
+KNOT 02 43558009 51.697513,5.955230
+KNOT 07 492697388 51.686191,5.944460
+0 51.693896,5.973024 next 02 off false wrong false | NEXT Next 02, then 07 | Next 02, 2.3 km, about 8 min
+1 51.693979,5.973060 next 02 off false wrong false |  | Next 02, 2.3 km, about 8 min
+2 51.694069,5.973059 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+3 51.694120,5.972946 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+4 51.694166,5.972820 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+5 51.694195,5.972690 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+6 51.694174,5.972547 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+7 51.694153,5.972405 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+8 51.694133,5.972262 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+9 51.694112,5.972120 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+10 51.694091,5.971977 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+11 51.694076,5.971834 next 02 off false wrong false |  | Next 02, 2.2 km, about 8 min
+12 51.694067,5.971688 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+13 51.694058,5.971542 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+14 51.694049,5.971397 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+15 51.694040,5.971251 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+16 51.694031,5.971106 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+17 51.694022,5.970960 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+18 51.694013,5.970814 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+19 51.694004,5.970669 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+20 51.693995,5.970523 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+21 51.693986,5.970378 next 02 off false wrong false |  | Next 02, 2.1 km, about 8 min
+22 51.693977,5.970232 next 02 off false wrong false |  | Next 02, 2.0 km, about 8 min
+23 51.693968,5.970086 next 02 off false wrong false |  | Next 02, 2.0 km, about 8 min
+24 51.693958,5.969941 next 02 off false wrong false |  | Next 02, 2.0 km, about 8 min
+25 51.693949,5.969795 next 02 off false wrong false |  | Next 02, 2.0 km, about 8 min
+26 51.693940,5.969650 next 02 off false wrong false |  | Next 02, 2.0 km, about 8 min
+27 51.693931,5.969504 next 02 off false wrong false |  | Next 02, 2.0 km, about 7 min
+28 51.693922,5.969359 next 02 off false wrong false |  | Next 02, 2.0 km, about 7 min
+29 51.693913,5.969213 next 02 off false wrong false |  | Next 02, 2.0 km, about 7 min
+30 51.693904,5.969067 next 02 off false wrong false |  | Next 02, 2.0 km, about 7 min
+31 51.693895,5.968922 next 02 off false wrong false |  | Next 02, 2.0 km, about 7 min
+32 51.693886,5.968776 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+33 51.693877,5.968631 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+34 51.693868,5.968485 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+35 51.693859,5.968339 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+36 51.693850,5.968194 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+37 51.693841,5.968048 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+38 51.693832,5.967903 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+39 51.693834,5.967759 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+40 51.693860,5.967618 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+41 51.693885,5.967478 next 02 off false wrong false |  | Next 02, 1.9 km, about 7 min
+42 51.693911,5.967337 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+43 51.693936,5.967197 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+44 51.693960,5.967056 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+45 51.693955,5.966910 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+46 51.693950,5.966764 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+47 51.693945,5.966618 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+48 51.693940,5.966472 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+49 51.693935,5.966326 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+50 51.693930,5.966180 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+51 51.693925,5.966034 next 02 off false wrong false |  | Next 02, 1.8 km, about 7 min
+52 51.693920,5.965888 next 02 off false wrong false |  | Next 02, 1.7 km, about 7 min
+53 51.693915,5.965741 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+54 51.693867,5.965621 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+55 51.693811,5.965507 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+56 51.693766,5.965384 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+57 51.693751,5.965240 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+58 51.693736,5.965095 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+59 51.693721,5.964951 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+60 51.693706,5.964807 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+61 51.693690,5.964662 next 02 off false wrong false |  | Next 02, 1.7 km, about 6 min
+62 51.693675,5.964518 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+63 51.693660,5.964374 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+64 51.693645,5.964230 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+65 51.693630,5.964085 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+66 51.693620,5.963940 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+67 51.693612,5.963794 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+68 51.693604,5.963649 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+69 51.693596,5.963503 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+70 51.693587,5.963357 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+71 51.693575,5.963212 next 02 off false wrong false |  | Next 02, 1.6 km, about 6 min
+72 51.693563,5.963067 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+73 51.693551,5.962922 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+74 51.693539,5.962777 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+75 51.693528,5.962632 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+76 51.693516,5.962487 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+77 51.693504,5.962342 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+78 51.693492,5.962197 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+79 51.693480,5.962052 next 02 off false wrong false |  | Next 02, 1.5 km, about 6 min
+80 51.693468,5.961907 next 02 off false wrong false |  | Next 02, 1.5 km, about 5 min
+81 51.693456,5.961762 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+82 51.693444,5.961617 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+83 51.693432,5.961472 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+84 51.693420,5.961327 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+85 51.693409,5.961181 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+86 51.693397,5.961036 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+87 51.693385,5.960891 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+88 51.693376,5.960746 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+89 51.693366,5.960600 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+90 51.693357,5.960455 next 02 off false wrong false |  | Next 02, 1.4 km, about 5 min
+91 51.693348,5.960309 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+92 51.693339,5.960164 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+93 51.693329,5.960018 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+94 51.693320,5.959873 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+95 51.693311,5.959727 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+96 51.693302,5.959581 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+97 51.693292,5.959436 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+98 51.693283,5.959290 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+99 51.693274,5.959145 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+100 51.693264,5.958999 next 02 off false wrong false |  | Next 02, 1.3 km, about 5 min
+101 51.693255,5.958854 next 02 off false wrong false |  | Next 02, 1.2 km, about 5 min
+102 51.693246,5.958708 next 02 off false wrong false |  | Next 02, 1.2 km, about 5 min
+103 51.693237,5.958563 next 02 off false wrong false |  | Next 02, 1.2 km, about 5 min
+104 51.693227,5.958417 next 02 off false wrong false |  | Next 02, 1.2 km, about 5 min
+105 51.693218,5.958272 next 02 off false wrong false |  | Next 02, 1.2 km, about 5 min
+106 51.693209,5.958126 next 02 off false wrong false |  | Next 02, 1.2 km, about 4 min
+107 51.693200,5.957980 next 02 off false wrong false |  | Next 02, 1.2 km, about 4 min
+108 51.693190,5.957835 next 02 off false wrong false |  | Next 02, 1.2 km, about 4 min
+109 51.693181,5.957689 next 02 off false wrong false |  | Next 02, 1.2 km, about 4 min
+110 51.693172,5.957544 next 02 off false wrong false |  | Next 02, 1.2 km, about 4 min
+111 51.693162,5.957398 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+112 51.693153,5.957253 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+113 51.693144,5.957107 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+114 51.693135,5.956962 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+115 51.693125,5.956816 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+116 51.693116,5.956671 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+117 51.693107,5.956525 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+118 51.693044,5.956420 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+119 51.692981,5.956315 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+120 51.692919,5.956210 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+121 51.692856,5.956105 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+122 51.692793,5.956000 next 02 off false wrong false |  | Next 02, 1.1 km, about 4 min
+123 51.692788,5.955850 next 02 off false wrong false |  | Next 02, 1.0 km, about 4 min
+124 51.692783,5.955700 next 02 off false wrong false |  | Next 02, 1.0 km, about 4 min
+125 51.692778,5.955550 next 02 off false wrong false |  | Next 02, 1.0 km, about 4 min
+126 51.692773,5.955400 next 02 off false wrong false |  | Next 02, 1.0 km, about 4 min
+127 51.692768,5.955250 next 07 off false wrong false | NEXT Next 07 | 07 is the end, 1.6 km, about 6 min
+128 51.692763,5.955100 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+129 51.692758,5.954950 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+130 51.692753,5.954800 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+131 51.692748,5.954650 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+132 51.692743,5.954500 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+133 51.692738,5.954350 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+134 51.692733,5.954200 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+135 51.692728,5.954050 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+136 51.692723,5.953900 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 5 min
+137 51.692718,5.953750 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+138 51.692713,5.953600 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+139 51.692708,5.953450 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+140 51.692703,5.953300 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+141 51.692698,5.953150 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+142 51.692693,5.953000 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+143 51.692764,5.952909 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+144 51.692835,5.952817 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+145 51.692905,5.952726 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+146 51.692969,5.952629 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+147 51.692970,5.952483 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+148 51.692971,5.952336 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+149 51.692972,5.952190 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+150 51.692973,5.952044 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+151 51.692973,5.951897 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+152 51.692974,5.951751 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+153 51.692975,5.951605 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+154 51.692976,5.951458 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+155 51.692977,5.951312 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+156 51.692978,5.951166 next 07 off false wrong true | WRONG_WAY Wrong direction, turn around, next 07 | Wrong direction, next 07, 1.3 km
+157 51.692979,5.951019 next 07 off false wrong true |  | Wrong direction, next 07, 1.3 km
+158 51.692979,5.950873 next 07 off false wrong true |  | Wrong direction, next 07, 1.3 km
+159 51.692980,5.950727 next 07 off false wrong true |  | Wrong direction, next 07, 1.2 km
+160 51.692981,5.950580 next 07 off false wrong true |  | Wrong direction, next 07, 1.2 km
+161 51.692982,5.950434 next 07 off false wrong false | BACK_ON_ROUTE Back on route, next 07 | 07 is the end, 1.2 km, about 5 min
+162 51.692983,5.950288 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+163 51.692984,5.950142 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+164 51.692985,5.949995 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+165 51.693004,5.949965 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+166 51.693048,5.950093 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+167 51.693093,5.950220 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+168 51.693137,5.950348 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+169 51.693182,5.950475 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+170 51.693226,5.950603 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+171 51.693271,5.950730 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+172 51.693315,5.950858 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+173 51.693359,5.950986 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+174 51.693406,5.951111 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+175 51.693472,5.951210 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+176 51.693539,5.951309 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+177 51.693606,5.951409 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+178 51.693680,5.951488 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+179 51.693763,5.951546 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+180 51.693847,5.951604 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+181 51.693930,5.951663 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+182 51.694013,5.951721 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+183 51.694096,5.951779 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+184 51.694180,5.951837 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+185 51.694263,5.951895 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+186 51.694346,5.951953 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+187 51.694429,5.952012 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+188 51.694513,5.952070 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+189 51.694596,5.952128 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+190 51.694679,5.952186 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+191 51.694762,5.952244 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+192 51.694845,5.952302 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+193 51.694929,5.952361 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+194 51.695012,5.952419 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+195 51.695095,5.952477 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 7 min
+196 51.695178,5.952535 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+197 51.695262,5.952593 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+198 51.695345,5.952651 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+199 51.695427,5.952712 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+200 51.695507,5.952781 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+201 51.695587,5.952851 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+202 51.695666,5.952921 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+203 51.695746,5.952991 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+204 51.695826,5.953061 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+205 51.695905,5.953131 next 07 off false wrong true | WRONG_WAY Wrong direction, turn around, next 07 | Wrong direction, next 07, 2.1 km
+206 51.695985,5.953201 next 07 off false wrong true |  | Wrong direction, next 07, 2.1 km
+207 51.696065,5.953271 next 07 off false wrong true |  | Wrong direction, next 07, 2.1 km
+208 51.696145,5.953341 next 07 off false wrong true |  | Wrong direction, next 07, 2.1 km
+209 51.696224,5.953411 next 07 off false wrong true |  | Wrong direction, next 07, 2.1 km
+210 51.696304,5.953480 next 07 off false wrong false | BACK_ON_ROUTE Back on route, next 07 | 07 is the end, 2.1 km, about 8 min
+211 51.696381,5.953557 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+212 51.696453,5.953645 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+213 51.696525,5.953734 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+214 51.696598,5.953823 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+215 51.696670,5.953911 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+216 51.696742,5.954000 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+217 51.696814,5.954089 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+218 51.696886,5.954177 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+219 51.696958,5.954266 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+220 51.697027,5.954361 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+221 51.697088,5.954469 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+222 51.697148,5.954578 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+223 51.697209,5.954687 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+224 51.697270,5.954795 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+225 51.697331,5.954904 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+226 51.697391,5.955013 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+227 51.697452,5.955121 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+228 51.697513,5.955230 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+229 51.697465,5.955353 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+230 51.697390,5.955421 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+231 51.697304,5.955466 next 07 off false wrong false |  | 07 is the end, 2.2 km, about 8 min
+232 51.697228,5.955424 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+233 51.697158,5.955332 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+234 51.697084,5.955286 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+235 51.697001,5.955342 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+236 51.696917,5.955398 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+237 51.696834,5.955454 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+238 51.696751,5.955510 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+239 51.696667,5.955566 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+240 51.696584,5.955622 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+241 51.696501,5.955677 next 07 off false wrong false |  | 07 is the end, 2.1 km, about 8 min
+242 51.696417,5.955733 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+243 51.696334,5.955789 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+244 51.696250,5.955845 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+245 51.696167,5.955901 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+246 51.696084,5.955957 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 8 min
+247 51.696000,5.956012 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 7 min
+248 51.695917,5.956068 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 7 min
+249 51.695834,5.956124 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 7 min
+250 51.695750,5.956180 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 7 min
+251 51.695667,5.956236 next 07 off false wrong false |  | 07 is the end, 2.0 km, about 7 min
+252 51.695584,5.956292 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+253 51.695500,5.956347 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+254 51.695417,5.956403 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+255 51.695334,5.956459 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+256 51.695247,5.956481 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+257 51.695157,5.956470 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+258 51.695067,5.956459 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+259 51.694977,5.956448 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+260 51.694887,5.956437 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+261 51.694797,5.956425 next 07 off false wrong false |  | 07 is the end, 1.9 km, about 7 min
+262 51.694707,5.956414 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+263 51.694617,5.956403 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+264 51.694527,5.956392 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+265 51.694437,5.956381 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+266 51.694347,5.956369 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+267 51.694257,5.956358 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+268 51.694167,5.956347 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+269 51.694077,5.956336 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+270 51.693987,5.956325 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+271 51.693897,5.956313 next 07 off false wrong false |  | 07 is the end, 1.8 km, about 7 min
+272 51.693807,5.956302 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 7 min
+273 51.693717,5.956291 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 7 min
+274 51.693627,5.956280 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+275 51.693538,5.956269 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+276 51.693448,5.956257 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+277 51.693358,5.956246 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+278 51.693268,5.956235 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+279 51.693178,5.956224 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+280 51.693088,5.956241 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+281 51.692998,5.956258 next 07 off false wrong false |  | 07 is the end, 1.7 km, about 6 min
+282 51.692909,5.956275 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+283 51.692819,5.956292 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+284 51.692729,5.956309 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+285 51.692726,5.956166 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+286 51.692724,5.956020 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+287 51.692722,5.955875 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+288 51.692719,5.955729 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+289 51.692717,5.955584 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+290 51.692715,5.955438 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+291 51.692713,5.955293 next 07 off false wrong false |  | 07 is the end, 1.6 km, about 6 min
+292 51.692711,5.955147 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+293 51.692709,5.955001 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+294 51.692706,5.954856 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+295 51.692704,5.954710 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+296 51.692702,5.954565 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+297 51.692700,5.954419 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+298 51.692698,5.954274 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+299 51.692696,5.954128 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 6 min
+300 51.692694,5.953983 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 5 min
+301 51.692691,5.953837 next 07 off false wrong false |  | 07 is the end, 1.5 km, about 5 min
+302 51.692689,5.953692 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+303 51.692687,5.953546 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+304 51.692685,5.953401 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+305 51.692676,5.953256 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+306 51.692667,5.953111 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+307 51.692658,5.952966 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+308 51.692649,5.952821 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+309 51.692640,5.952676 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+310 51.692631,5.952531 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+311 51.692622,5.952387 next 07 off false wrong false |  | 07 is the end, 1.4 km, about 5 min
+312 51.692612,5.952242 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+313 51.692603,5.952097 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+314 51.692594,5.951952 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+315 51.692585,5.951807 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+316 51.692576,5.951662 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+317 51.692567,5.951517 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+318 51.692558,5.951373 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+319 51.692549,5.951228 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+320 51.692540,5.951083 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+321 51.692531,5.950938 next 07 off false wrong false |  | 07 is the end, 1.3 km, about 5 min
+322 51.692522,5.950793 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+323 51.692513,5.950648 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+324 51.692504,5.950504 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+325 51.692495,5.950359 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+326 51.692486,5.950214 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 5 min
+327 51.692477,5.950069 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+328 51.692468,5.949924 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+329 51.692459,5.949779 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+330 51.692450,5.949634 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+331 51.692441,5.949490 next 07 off false wrong false |  | 07 is the end, 1.2 km, about 4 min
+332 51.692378,5.949465 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+333 51.692290,5.949497 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+334 51.692202,5.949529 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+335 51.692114,5.949561 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+336 51.692026,5.949594 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+337 51.691938,5.949626 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+338 51.691850,5.949658 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+339 51.691762,5.949690 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+340 51.691674,5.949723 next 07 off false wrong false |  | 07 is the end, 1.1 km, about 4 min
+341 51.691586,5.949755 next 07 off false wrong false |  | 07 is the end, 1.0 km, about 4 min
+342 51.691498,5.949787 next 07 off false wrong false |  | 07 is the end, 1.0 km, about 4 min
+343 51.691409,5.949802 next 07 off false wrong false |  | 07 is the end, 1.0 km, about 4 min
+344 51.691319,5.949814 next 07 off false wrong false |  | 07 is the end, 1.0 km, about 4 min
+345 51.691229,5.949827 next 07 off false wrong false |  | 07 is the end, 1.0 km, about 4 min
+346 51.691139,5.949840 next 07 off false wrong false |  | 07 is the end, 999 m, about 4 min
+347 51.691049,5.949852 next 07 off false wrong false |  | 07 is the end, 989 m, about 4 min
+348 51.690959,5.949865 next 07 off false wrong false |  | 07 is the end, 978 m, about 4 min
+349 51.690869,5.949878 next 07 off false wrong false |  | 07 is the end, 968 m, about 4 min
+350 51.690779,5.949890 next 07 off false wrong false |  | 07 is the end, 958 m, about 4 min
+351 51.690689,5.949903 next 07 off false wrong false |  | 07 is the end, 948 m, about 4 min
+352 51.690599,5.949916 next 07 off false wrong false |  | 07 is the end, 938 m, about 4 min
+353 51.690510,5.949928 next 07 off false wrong false |  | 07 is the end, 928 m, about 3 min
+354 51.690420,5.949941 next 07 off false wrong false |  | 07 is the end, 918 m, about 3 min
+355 51.690330,5.949954 next 07 off false wrong false |  | 07 is the end, 908 m, about 3 min
+356 51.690240,5.949966 next 07 off false wrong false |  | 07 is the end, 898 m, about 3 min
+357 51.690150,5.949979 next 07 off false wrong false |  | 07 is the end, 888 m, about 3 min
+358 51.690061,5.949997 next 07 off false wrong false |  | 07 is the end, 878 m, about 3 min
+359 51.689973,5.950031 next 07 off false wrong false |  | 07 is the end, 868 m, about 3 min
+360 51.689885,5.950065 next 07 off false wrong false |  | 07 is the end, 857 m, about 3 min
+361 51.689797,5.950100 next 07 off false wrong false |  | 07 is the end, 847 m, about 3 min
+362 51.689710,5.950134 next 07 off false wrong false |  | 07 is the end, 837 m, about 3 min
+363 51.689622,5.950168 next 07 off false wrong false |  | 07 is the end, 827 m, about 3 min
+364 51.689534,5.950203 next 07 off false wrong false |  | 07 is the end, 817 m, about 3 min
+365 51.689447,5.950237 next 07 off false wrong false |  | 07 is the end, 807 m, about 3 min
+366 51.689359,5.950271 next 07 off false wrong false |  | 07 is the end, 797 m, about 3 min
+367 51.689271,5.950306 next 07 off false wrong false |  | 07 is the end, 787 m, about 3 min
+368 51.689184,5.950340 next 07 off false wrong false |  | 07 is the end, 777 m, about 3 min
+369 51.689096,5.950375 next 07 off false wrong false |  | 07 is the end, 767 m, about 3 min
+370 51.689008,5.950409 next 07 off false wrong false |  | 07 is the end, 757 m, about 3 min
+371 51.688920,5.950443 next 07 off false wrong false |  | 07 is the end, 746 m, about 3 min
+372 51.688861,5.950403 next 07 off false wrong false |  | 07 is the end, 736 m, about 3 min
+373 51.688841,5.950261 next 07 off false wrong false |  | 07 is the end, 726 m, about 3 min
+374 51.688821,5.950119 next 07 off false wrong false |  | 07 is the end, 716 m, about 3 min
+375 51.688801,5.949977 next 07 off false wrong false |  | 07 is the end, 706 m, about 3 min
+376 51.688781,5.949835 next 07 off false wrong false |  | 07 is the end, 696 m, about 3 min
+377 51.688761,5.949693 next 07 off false wrong false |  | 07 is the end, 686 m, about 3 min
+378 51.688741,5.949551 next 07 off false wrong false |  | 07 is the end, 676 m, about 3 min
+379 51.688721,5.949409 next 07 off false wrong false |  | 07 is the end, 666 m, about 2 min
+380 51.688701,5.949267 next 07 off false wrong false |  | 07 is the end, 656 m, about 2 min
+381 51.688681,5.949126 next 07 off false wrong false |  | 07 is the end, 646 m, about 2 min
+382 51.688661,5.948984 next 07 off false wrong false |  | 07 is the end, 636 m, about 2 min
+383 51.688641,5.948842 next 07 off false wrong false |  | 07 is the end, 625 m, about 2 min
+384 51.688620,5.948700 next 07 off false wrong false |  | 07 is the end, 615 m, about 2 min
+385 51.688600,5.948558 next 07 off false wrong false |  | 07 is the end, 605 m, about 2 min
+386 51.688580,5.948416 next 07 off false wrong false |  | 07 is the end, 595 m, about 2 min
+387 51.688560,5.948274 next 07 off false wrong false |  | 07 is the end, 585 m, about 2 min
+388 51.688540,5.948132 next 07 off false wrong false |  | 07 is the end, 575 m, about 2 min
+389 51.688520,5.947990 next 07 off false wrong false |  | 07 is the end, 565 m, about 2 min
+390 51.688500,5.947848 next 07 off false wrong false |  | 07 is the end, 555 m, about 2 min
+391 51.688480,5.947706 next 07 off false wrong false |  | 07 is the end, 545 m, about 2 min
+392 51.688460,5.947564 next 07 off false wrong false |  | 07 is the end, 535 m, about 2 min
+393 51.688428,5.947451 next 07 off false wrong false |  | 07 is the end, 525 m, about 2 min
+394 51.688340,5.947479 next 07 off false wrong false |  | 07 is the end, 514 m, about 2 min
+395 51.688251,5.947507 next 07 off false wrong false |  | 07 is the end, 504 m, about 2 min
+396 51.688163,5.947535 next 07 off false wrong false |  | 07 is the end, 494 m, about 2 min
+397 51.688074,5.947563 next 07 off false wrong false |  | 07 is the end, 484 m, about 2 min
+398 51.687986,5.947592 next 07 off false wrong false |  | 07 is the end, 474 m, about 2 min
+399 51.687897,5.947620 next 07 off false wrong false |  | 07 is the end, 464 m, about 2 min
+400 51.687809,5.947648 next 07 off false wrong false |  | 07 is the end, 454 m, about 2 min
+401 51.687720,5.947676 next 07 off false wrong false |  | 07 is the end, 444 m, about 2 min
+402 51.687632,5.947704 next 07 off false wrong false |  | 07 is the end, 434 m, about 2 min
+403 51.687555,5.947761 next 07 off false wrong false |  | 07 is the end, 424 m, about 2 min
+404 51.687507,5.947884 next 07 off false wrong false |  | 07 is the end, 414 m, about 2 min
+405 51.687458,5.948007 next 07 off false wrong false |  | 07 is the end, 404 m, about 1 min
+406 51.687378,5.948060 next 07 off false wrong false |  | 07 is the end, 393 m, about 1 min
+407 51.687291,5.948098 next 07 off false wrong false |  | 07 is the end, 383 m, about 1 min
+408 51.687204,5.948136 next 07 off false wrong false |  | 07 is the end, 373 m, about 1 min
+409 51.687116,5.948174 next 07 off false wrong false |  | 07 is the end, 363 m, about 1 min
+410 51.687029,5.948212 next 07 off false wrong false |  | 07 is the end, 353 m, about 1 min
+411 51.686942,5.948250 next 07 off false wrong false |  | 07 is the end, 343 m, about 1 min
+412 51.686855,5.948288 next 07 off false wrong false |  | 07 is the end, 333 m, about 1 min
+413 51.686768,5.948326 next 07 off false wrong false |  | 07 is the end, 323 m, about 1 min
+414 51.686681,5.948364 next 07 off false wrong false |  | 07 is the end, 313 m, about 1 min
+415 51.686594,5.948402 next 07 off false wrong false |  | 07 is the end, 303 m, about 1 min
+416 51.686516,5.948335 next 07 off false wrong false |  | 07 is the end, 293 m, about 1 min
+417 51.686438,5.948260 next 07 off false wrong false |  | 07 is the end, 282 m, about 1 min
+418 51.686361,5.948185 next 07 off false wrong false |  | 07 is the end, 272 m, about 1 min
+419 51.686300,5.948092 next 07 off false wrong false |  | 07 is the end, 262 m, about 1 min
+420 51.686286,5.947949 next 07 off false wrong false |  | 07 is the end, 252 m, about 1 min
+421 51.686272,5.947805 next 07 off false wrong false |  | 07 is the end, 242 m, about 1 min
+422 51.686258,5.947661 next 07 off false wrong false |  | 07 is the end, 232 m, about 1 min
+423 51.686244,5.947517 next 07 off false wrong false |  | 07 is the end, 222 m, about 1 min
+424 51.686230,5.947374 next 07 off false wrong false |  | 07 is the end, 212 m, about 1 min
+425 51.686215,5.947230 next 07 off false wrong false | REMINDER 07 ahead, the end | 07 is the end, 202 m, about 1 min
+426 51.686201,5.947086 next 07 off false wrong false |  | 07 is the end, 192 m, about 1 min
+427 51.686187,5.946942 next 07 off false wrong false |  | 07 is the end, 182 m, about 1 min
+428 51.686173,5.946799 next 07 off false wrong false |  | 07 is the end, 171 m, about 1 min
+429 51.686159,5.946655 next 07 off false wrong false |  | 07 is the end, 161 m, about 1 min
+430 51.686145,5.946511 next 07 off false wrong false |  | 07 is the end, 151 m, about 1 min
+431 51.686130,5.946367 next 07 off false wrong false |  | 07 is the end, 141 m, about 1 min
+432 51.686116,5.946223 next 07 off false wrong false |  | 07 is the end, 131 m, about 1 min
+433 51.686102,5.946080 next 07 off false wrong false |  | 07 is the end, 121 m, about 1 min
+434 51.686088,5.945936 next 07 off false wrong false |  | 07 is the end, 111 m, about 1 min
+435 51.686074,5.945792 next 07 off false wrong false |  | 07 is the end, 101 m, about 1 min
+436 51.686060,5.945648 next 07 off false wrong false |  | 07 is the end, 91 m, about 1 min
+437 51.686045,5.945505 next 07 off false wrong false |  | 07 is the end, 81 m, about 1 min
+438 51.686031,5.945361 next 07 off false wrong false |  | 07 is the end, 71 m, about 1 min
+439 51.686023,5.945217 next 07 off false wrong false |  | 07 is the end, 61 m, about 1 min
+440 51.686031,5.945072 next 07 off false wrong false |  | 07 is the end, 50 m, about 1 min
+441 51.686040,5.944927 next 07 off false wrong false |  | 07 is the end, 40 m, about 1 min
+442 51.686048,5.944782 next 07 off false wrong false |  | 07 is the end, 30 m, about 1 min
+443 51.686056,5.944637 next 07 off false wrong false | ARRIVED You've arrived | 07 is the end, 30 m, about 1 min
+end AFTER_SPEECH
