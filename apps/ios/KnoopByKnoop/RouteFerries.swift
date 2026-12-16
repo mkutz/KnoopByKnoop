@@ -92,15 +92,19 @@ struct RouteFerries: View {
       Button {
         if expanded { self.expanded.remove(ferry.fromPosition) } else { self.expanded.insert(ferry.fromPosition) }
       } label: {
-        HStack(spacing: 0) {
+        // On the first line's baseline, so the place stays next to the status's first line when it
+        // takes two.
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
           // Where the ferry is on the route rather than its name, which is often long, see
           // `map-planning` "Ferries on the route".
           Text("⛴ \(ferry.place)").font(.callout).foregroundStyle(.primary)
             .layoutPriority(1)
           if !expanded {
-            // On a second line rather than cut off in a narrow side panel, see `map-planning`
-            // "Landscape layout".
-            Text(" · \(line.text)").font(.callout.weight(.medium)).foregroundStyle(line.color)
+            Text(" · ").font(.callout.weight(.medium)).foregroundStyle(line.color)
+              .layoutPriority(1)
+            // On a second line rather than cut off in a narrow side panel, starting below the
+            // status's first word, see `map-planning` "Landscape layout".
+            Text(line.text).font(.callout.weight(.medium)).foregroundStyle(line.color)
               .lineLimit(besidePanel ? 2 : 1)
           }
           Spacer(minLength: 8)

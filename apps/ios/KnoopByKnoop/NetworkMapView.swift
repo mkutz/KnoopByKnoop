@@ -111,7 +111,7 @@ struct NetworkMapView: UIViewRepresentable {
   /// layout": also on a screen wide enough in portrait, so the map is taller than wide.
   var besidePanel = false
   /// Navigate or Stop on the sheet's edge, `nil` hides it, see `map-planning` "Clear actions in the
-  /// planner panel".
+  /// planner panel"; beside the side panel, the planner shows it over the panel's corner instead.
   var mainAction: MapMainAction? = nil
   /// The course to the next knot, see `knot-navigation` "Leg ahead on the map".
   var courseAhead: [GeoPoint]? = nil
@@ -234,9 +234,9 @@ struct NetworkMapView: UIViewRepresentable {
     return container
   }
 
-  /// The map's buttons in groups on glass, in one column on the sheet's edge, see `map-planning`
-  /// "Map buttons in groups": the search; the position and the nearest knots; zoom in and out; the
-  /// recenter button while navigating.
+  /// The map's buttons in groups on glass, in one column on the sheet's edge, or at the map's bottom
+  /// left beside the side panel, see `map-planning` "Map buttons in groups": the search; the
+  /// position and the nearest knots; zoom in and out; the recenter button while navigating.
   private func addZoomButtons(to container: MapContainer, coordinator: Coordinator) {
     func button(_ symbol: String, _ action: Selector, label: String? = nil) -> UIButton {
       let button = UIButton(type: .system)
@@ -304,7 +304,7 @@ struct NetworkMapView: UIViewRepresentable {
       mainSpinner.centerXAnchor.constraint(equalTo: main.centerXAnchor),
       mainSpinner.centerYAnchor.constraint(equalTo: main.centerYAnchor),
     ])
-    let column = UIStackView(arrangedSubviews: groups + [recenter, main])
+    let column = MapButtonColumn(arrangedSubviews: groups + [recenter, main])
     column.axis = .vertical
     column.alignment = .trailing
     column.spacing = 12
@@ -319,6 +319,19 @@ struct NetworkMapView: UIViewRepresentable {
     coordinator.mainButton = main
     coordinator.mainSpinner = mainSpinner
     coordinator.buttonGroups = groups
+    coordinator.column = column
+    // At the right edge in portrait: within the safe area, or at the screen's edge where the camera
+    // sits beside the screen, see `Coordinator.placeColumn`; at the map's left beside the side panel.
+    coordinator.columnAtSafeRight = column.trailingAnchor.constraint(
+      equalTo: container.safeAreaLayoutGuide.trailingAnchor, constant: -12)
+    coordinator.columnAtRight = column.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -12)
+    coordinator.columnAtLeft = column.leadingAnchor.constraint(
+      equalTo: container.safeAreaLayoutGuide.leadingAnchor, constant: 12)
+    coordinator.columnAtLeftEdge = column.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 12)
+    container.onLayout = { [weak coordinator, weak container] in
+      guard let coordinator, let container else { return }
+      coordinator.placeColumn(in: container)
+    }
     let aboveSheet = column.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -12)
     // Gives way to the top limit when the groups that are left still do not fit.
     aboveSheet.priority = UILayoutPriority(999)
@@ -327,7 +340,7 @@ struct NetworkMapView: UIViewRepresentable {
       aboveSheet,
       column.topAnchor.constraint(
         greaterThanOrEqualTo: container.safeAreaLayoutGuide.topAnchor, constant: Coordinator.topControls),
-      column.trailingAnchor.constraint(equalTo: container.safeAreaLayoutGuide.trailingAnchor, constant: -12),
+      coordinator.columnAtSafeRight!,
     ])
   }
 
@@ -340,6 +353,7 @@ struct NetworkMapView: UIViewRepresentable {
       String(localized: "My position", bundle: AppLanguage.bundle)
     context.coordinator.onTap = onTap
     context.coordinator.besidePanel = besidePanel
+    context.coordinator.placeColumn(in: container)
     context.coordinator.show(mainAction)
     context.coordinator.onAnyTap = onAnyTap
     context.coordinator.showPlaces(places)
@@ -427,6 +441,48 @@ struct NetworkMapView: UIViewRepresentable {
     var aboveSheet: NSLayoutConstraint?
     /// The search, the position and the zoom groups, top to bottom.
     var buttonGroups: [MapButtonGroup] = []
+    weak var column: MapButtonColumn?
+    var columnAtSafeRight: NSLayoutConstraint?
+    var columnAtRight: NSLayoutConstraint?
+    var columnAtLeft: NSLayoutConstraint?
+    var columnAtLeftEdge: NSLayoutConstraint?
+
+    /// Places the column, see `map-planning` "Map buttons in groups": beside the side panel at the
+    /// map's left, leading-aligned; in portrait at the right edge. Where the camera sits at that
+    /// edge's top, as on the iPhone Duo's outer screen, the safe area runs down the whole side; there
+    /// the column stands as far from the screen's edge as elsewhere, and only the buttons level with
+    /// the camera keep the safe area's distance. Where a bar on that edge may start, and how far in,
+    /// iOS tells from 27.2; before, and where the bar needs the safe area's distance too, as beside a
+    /// Dynamic Island in the middle of the edge, the column keeps the safe area.
+    func placeColumn(in container: MapContainer) {
+      guard let column, let atSafeRight = columnAtSafeRight, let atRight = columnAtRight,
+        let atSafeLeft = columnAtLeft, let atLeft = columnAtLeftEdge
+      else { return }
+      let left = besidePanel
+      let safe = container.safeAreaInsets
+      let safeSide = left ? safe.left : safe.right
+      var cameraBottom: CGFloat = 0
+      if safeSide > safe.top, #available(iOS 27.2, *) {
+        let bar = container.edgeInsets(for: .bar(onEdge: left ? UIRectEdge.left : UIRectEdge.right))
+        if (left ? bar.left : bar.right) < safeSide { cameraBottom = bar.top }
+      }
+      let edge = cameraBottom > 0
+      let active = left ? (edge ? atLeft : atSafeLeft) : (edge ? atRight : atSafeRight)
+      if !active.isActive {
+        NSLayoutConstraint.deactivate([atLeft, atSafeLeft, atRight, atSafeRight])
+        active.isActive = true
+        column.alignment = left ? .leading : .trailing
+        container.setNeedsLayout()
+      }
+      // Moves the buttons level with the camera in, clear of it.
+      column.layoutIfNeeded()
+      for view in column.arrangedSubviews {
+        let top = column.convert(view.frame, to: container).minY
+        let shift: CGFloat = edge && top < cameraBottom ? (left ? safeSide : -safeSide) : 0
+        if view.transform.tx != shift { view.transform = CGAffineTransform(translationX: shift, y: 0) }
+      }
+    }
+
     /// The room the network switch and the gear take at the top of the map.
     static let topControls: CGFloat = 68
     /// Room around the view of a map focus while following, see `knot-navigation` "Zoom while
@@ -1848,6 +1904,15 @@ struct NetworkMapView: UIViewRepresentable {
 
 /// Map buttons that belong together on one piece of glass, with thin lines between them, see
 /// `map-planning` "Glass on the map". Hidden when all its buttons are, or when left out for room.
+/// The map's button column; also takes touches on buttons moved out of it, clear of a camera beside
+/// the screen, see `NetworkMapView.Coordinator.placeColumn`.
+final class MapButtonColumn: UIStackView {
+  override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+    super.point(inside: point, with: event)
+      || arrangedSubviews.contains { !$0.isHidden && $0.frame.contains(point) }
+  }
+}
+
 final class MapButtonGroup: UIVisualEffectView {
   static let size: CGFloat = 44
   private let buttons: [UIButton]
@@ -1938,8 +2003,12 @@ final class MapContainer: UIView {
   var onResize: (() -> Void)?
   private var laidOutSize: CGSize = .zero
 
+  /// After each layout, e.g. to place the map's buttons by the safe area's shape.
+  var onLayout: (() -> Void)?
+
   override func layoutSubviews() {
     super.layoutSubviews()
+    onLayout?()
     let size = bounds.size
     guard size != laidOutSize else { return }
     let first = laidOutSize == .zero

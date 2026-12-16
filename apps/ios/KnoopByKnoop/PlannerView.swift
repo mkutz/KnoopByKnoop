@@ -93,6 +93,13 @@ struct PlannerView: View {
             .environment(\.besidePanel, true)
             .frame(width: min(380, geometry.size.width * 0.4))
             .background(Color(.systemBackground))
+            // Navigate and Stop at the panel's bottom right, for the right thumb, see `map-planning`
+            // "Clear actions in the planner panel"; not over the search, the info or a question.
+            .overlay(alignment: .bottomTrailing) {
+              if let mainAction, !searching, !showInfo, model.ferryDetour == nil {
+                MainActionButton(action: mainAction).padding(16)
+              }
+            }
         }
       }
       // Without the sheet, the messages are shown from here.
@@ -263,6 +270,13 @@ struct PlannerView: View {
     }
   }
 
+  /// Navigate, or Stop while navigating, see `map-planning` "Clear actions in the planner panel".
+  private var mainAction: MapMainAction? {
+    navigator.state?.navigation != nil
+      ? .stop { model.stopNavigation() }
+      : model.canNavigate ? .navigate(finding: model.findingStart) { model.startNavigation() } : nil
+  }
+
   /// The map is shown right away; the network follows when it is loaded, see `map-planning`.
   private func content(landscape: Bool, keyboardShown: Bool, screen: GeometryProxy) -> some View {
     ZStack(alignment: .top) {
@@ -289,10 +303,7 @@ struct PlannerView: View {
         nextKnot: navigator.state?.navigation?.nextKnot,
         navigating: navigator.state?.navigation != nil,
         besidePanel: landscape,
-        mainAction: navigator.state?.navigation != nil
-          ? .stop { model.stopNavigation() }
-          : model.canNavigate
-            ? .navigate(finding: model.findingStart) { model.startNavigation() } : nil,
+        mainAction: landscape ? nil : mainAction,
         courseAhead: navigator.state?.navigation?.courseAhead,
         arrowsAhead: navigator.state?.navigation?.arrowsAhead ?? [],
         riddenRoute: navigator.state?.navigation?.riddenRoute ?? [],
@@ -667,6 +678,8 @@ private struct WaypointSheet: View {
     // Beside the map, the list's rows start at the panel's edge, where the sheet has its own
     // margin: in from the edge as far as the summary above, see `map-planning` "Landscape layout".
     .padding(.leading, besidePanel ? 13 : 0)
+    // Beside the map, the last row scrolls clear of Navigate or Stop at the panel's bottom right.
+    .contentMargins(.bottom, besidePanel ? MainActionButton.size + 32 : 0, for: .scrollContent)
     // One compact line per waypoint, as high as a touch target.
     .environment(\.defaultMinListRowHeight, 44)
     // Always editing while planning, so every waypoint shows the system's reorder grip and, where
@@ -1422,4 +1435,45 @@ extension EnvironmentValues {
   /// Whether the planner panel is beside the map rather than a sheet over it, see `map-planning`
   /// "Landscape layout".
   @Entry var besidePanel = false
+}
+
+/// Navigate, or Stop while navigating, at the side panel's bottom right, as the map shows it on the
+/// sheet's edge in portrait, see `map-planning` "Clear actions in the planner panel".
+struct MainActionButton: View {
+  let action: MapMainAction
+  static let size: CGFloat = NetworkMapView.Coordinator.mainSize
+
+  var body: some View {
+    let finding: Bool
+    let symbol: String
+    let color: Color
+    let label: LocalizedStringKey
+    let identifier: String
+    switch action {
+    case .navigate(let busy, _):
+      (finding, symbol, color, identifier) = (busy, "location.north.fill", .actionGreen, "navigate")
+      label = busy ? "Finding your position" : "Navigate"
+    case .stop:
+      (finding, symbol, color, label, identifier) = (false, "stop.fill", .actionRed, "Stop", "stop")
+    }
+    return Button {
+      switch action {
+      case .navigate(let busy, let run): if !busy { run() }
+      case .stop(let run): run()
+      }
+    } label: {
+      ZStack {
+        Circle().fill(color)
+        if finding {
+          ProgressView().tint(.white)
+        } else {
+          Image(systemName: symbol).font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
+        }
+      }
+      .frame(width: Self.size, height: Self.size)
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(label)
+    .accessibilityIdentifier(identifier)
+  }
 }

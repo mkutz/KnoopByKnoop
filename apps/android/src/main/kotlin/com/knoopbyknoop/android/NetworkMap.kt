@@ -8,9 +8,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SmallFloatingActionButton
@@ -604,15 +607,23 @@ fun NetworkMap(
     }
     val showZoom = room >= searchHeight + positionHeight + zoomHeight
     val showPosition = room >= searchHeight + positionHeight
+    // At the right edge in portrait; beside the side panel at the map's left, for the left thumb.
+    val besidePanel = sidePanelLayout()
     Column(
       verticalArrangement = Arrangement.spacedBy(12.dp),
+      horizontalAlignment = if (besidePanel) Alignment.Start else Alignment.End,
       modifier =
-        Modifier.align(Alignment.TopEnd).padding(end = 20.dp).layout { measurable, constraints ->
-          val placeable = measurable.measure(constraints.copy(minHeight = 0))
-          layout(placeable.width, placeable.height) {
-            placeable.place(0, (bottomInMap - placeable.height).roundToInt())
-          }
-        },
+        (if (besidePanel)
+            Modifier.align(Alignment.TopStart)
+              .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start))
+              .padding(start = 20.dp)
+          else Modifier.align(Alignment.TopEnd).padding(end = 20.dp))
+          .layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints.copy(minHeight = 0))
+            layout(placeable.width, placeable.height) {
+              placeable.place(0, (bottomInMap - placeable.height).roundToInt())
+            }
+          },
     ) {
       if (onSearch != null)
         MapButtonGroup {

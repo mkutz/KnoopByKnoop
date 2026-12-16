@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -273,11 +274,14 @@ fun ComingKnots(
   coming: List<ComingKnot>,
   onShowKnot: (Knot) -> Unit,
   modifier: Modifier = Modifier,
+  /** More room below the last knot, beside the map for Stop over the panel's corner. */
+  bottomRoom: Dp = 0.dp,
 ) {
   // The last knot clear of the navigation bar when the list is scrolled to its end.
+  val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
   LazyColumn(
     modifier = modifier,
-    contentPadding = WindowInsets.navigationBars.asPaddingValues(),
+    contentPadding = PaddingValues(bottom = navigationBar + bottomRoom),
   ) {
     items(coming) { item ->
       val knot = item.knot

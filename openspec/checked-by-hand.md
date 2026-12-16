@@ -216,10 +216,13 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Above Stop on Android — on the emulator while navigating: the column stands above the Stop button, nothing covered
 - Panel pulled far up — on the emulator and in the simulator: the zoom group drops out first, then the position group
 - Glass on iOS — in the simulator and on the iPhone, light and dark
+- Unfolded with a route — Duo simulator fully open in portrait with the demo route: the column at the screen's left edge at the bottom, Navigate at the side panel's bottom right; Android emulator at `wm size 1840x2208` the same (2026-12-16)
+- Navigating beside the side panel — Duo simulator, folded in landscape and fully open in portrait, and the Android emulator in landscape, navigating the demo route: zoom (and recenter after moving the map) at the map's bottom left, Stop at the side panel's bottom right (2026-12-16)
+- Camera beside the screen — Duo simulator's outer screen in portrait with the demo route: position, zoom and Navigate 12 pt from the screen's right edge below the camera, search (level with the camera) and the gear clear of it and of the clock beside it (2026-12-16). A real Duo is still unchecked
 - Note on the panel's edge — on the devices: after a tapped knot the note stands on the panel, the buttons above it
 - Note on a small phone — on a small simulator and emulator: the note keeps its place, groups drop out
 - Buttons with a screen reader — on the devices with TalkBack and VoiceOver: every button and group read by its name
-- Landscape — on the emulator and in the simulator in landscape: the column at the map's bottom right, above the attribution
+- Landscape — on the emulator and in the simulator in landscape: the column at the map's bottom left, above the attribution and the MapLibre logo, clear of the cutout (iPhone 18 Pro: at the Dynamic Island's distance; Duo outer screen: at the edge below the camera), 2026-12-16
 - Note and card in glass — on the devices: the tap note and the place card in the map's glass
 - Navigate closes the note — on the emulator and the phones: tap a knot onto a route, choose Navigate while the note shows, the note goes at once
 - Place card on Navigate — on the emulator and in the simulator: tap a café with a route planned, choose Navigate, the card goes and the route stays
@@ -247,10 +250,10 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Readable on glass — on the devices, light and dark, over bright and dark map areas
 - Back to start on a narrow phone — on the emulator at 360 dp (`wm size 1080x2400`, `wm density 480`) and on a 375 pt iPhone: a cycling route after an edit shows Back to start as an icon, the other actions and both symbols in one row; TalkBack and VoiceOver read "Back to start"
 - Zoom buttons as one control — on the devices: one group, read as "Zoom in" and "Zoom out"
-- Navigate in landscape — on the emulator and in the simulator: a round Navigate at the end of the side panel's header
+- Navigate in landscape — on the emulator and in the simulator: Navigate at the bottom right corner of the side panel, the floating action button on Android and the round button on iOS, and the last waypoint scrolls clear of it (iPhone 18 Pro, Duo, Android emulator, 2026-12-16)
 - Navigate stands out — on the devices: on Android a rounded-square floating button
 - Stop stands out — on the devices: on Android the red floating button in Navigate's place, no Stop in the header
-- Stop in landscape on Android — on the emulator in landscape while navigating: the round red Stop at the end of the side panel's header
+- Stop in landscape on Android — on the emulator in landscape while navigating: the red floating action button at the side panel's bottom right, no Stop in the header (2026-12-16)
 - Icon buttons with a screen reader — on the devices with a screen reader
 - Name of an icon button on Android — on Android
 - Readable actions — on the devices by measuring contrast

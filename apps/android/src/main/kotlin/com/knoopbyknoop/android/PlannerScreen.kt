@@ -55,7 +55,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -64,7 +63,6 @@ import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -128,6 +126,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -247,27 +246,40 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
         // The panel's background reaches behind the navigation bar; its content keeps its width
         // clear of it, so the header stays one row, see `map-planning` "Clear of the system bars".
         Surface(modifier = Modifier.fillMaxHeight()) {
-          Column(
-            modifier =
-              Modifier.windowInsetsPadding(
-                  WindowInsets.safeDrawing.only(
-                    WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom
+          Box {
+            Column(
+              modifier =
+                Modifier.windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(
+                      WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom
+                    )
                   )
+                  .width(360.dp)
+                  .padding(top = 16.dp)
+            ) {
+              // The search takes the panel's place while open, see `map-planning` "Landscape
+              // layout".
+              if (searching) PlaceSearchField(state, viewModel, onClose = closeSearch)
+              else
+                WaypointSheet(
+                  state,
+                  viewModel,
+                  // The last row scrolls clear of Navigate or Stop.
+                  bottomRoom = FAB_SIZE + 32.dp,
+                  onShowKnot = viewModel::showOnMap,
+                  onSearch = { searching = true },
                 )
-                .width(360.dp)
-                .padding(top = 16.dp)
-          ) {
-            // The search takes the panel's place while open, see `map-planning` "Landscape
-            // layout".
-            if (searching) PlaceSearchField(state, viewModel, onClose = closeSearch)
-            else
-              WaypointSheet(
-                state,
-                viewModel,
-                navigateInHeader = true,
-                onShowKnot = viewModel::showOnMap,
-                onSearch = { searching = true },
-              )
+            }
+            // Navigate and Stop at the panel's bottom end, for the right thumb, see `map-planning`
+            // "Clear actions in the planner panel".
+            val fabModifier =
+              Modifier.align(Alignment.BottomEnd)
+                .windowInsetsPadding(
+                  WindowInsets.safeDrawing.only(WindowInsetsSides.End + WindowInsetsSides.Bottom)
+                )
+                .padding(16.dp)
+            if (state.navigating) StopFab(viewModel, fabModifier)
+            else if (state.canNavigate && !searching) NavigateFab(viewModel, fabModifier)
           }
         }
       }
@@ -682,8 +694,8 @@ private fun MapArea(
 private fun WaypointSheet(
   state: AppState,
   viewModel: AppViewModel,
-  /** Whether Navigate is in the header, in landscape; in portrait it floats over the map. */
-  navigateInHeader: Boolean = false,
+  /** Room below the lists, beside the map for Navigate or Stop over the panel's corner. */
+  bottomRoom: Dp = 0.dp,
   onNavigationHeight: (height: Int, picture: Boolean) -> Unit = { _, _ -> },
   onSummaryHeight: (Int) -> Unit = {},
   onShowKnot: (Knot) -> Unit = {},
@@ -707,12 +719,7 @@ private fun WaypointSheet(
             onNavigationHeight(it.height, navigation.guidedWay?.junctionAhead() != null)
           }
       ) {
-        NavigationHeader(
-          navigation,
-          onStop = viewModel::stopNavigation,
-          // In portrait, Stop floats in Navigate's place instead.
-          showStop = navigateInHeader,
-        )
+        NavigationHeader(navigation)
         val current = navigation.navigation
         if (progress != null && current != null)
           ProgressPanel(progress, complete?.ferries.orEmpty(), current)
@@ -769,15 +776,7 @@ private fun WaypointSheet(
                   )
               }
             },
-            // Side by side, so the header stays one row and the badges fit into the smallest sheet.
-            actions = {
-              Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-              ) {
-                if (state.canNavigate && navigateInHeader) NavigateButton(viewModel)
-              }
-            },
+            actions = {},
           )
         complete?.let { RouteKnots(it) }
         // Clear is in the empty panel itself before there is a route.
@@ -802,6 +801,7 @@ private fun WaypointSheet(
         progress?.coming.orEmpty(),
         onShowKnot,
         modifier = Modifier.weight(1f, fill = false),
+        bottomRoom = bottomRoom,
       )
     // A suggestion can't be edited before it is taken.
     else if (state.roundTrips == null)
@@ -814,6 +814,7 @@ private fun WaypointSheet(
         viewModel,
         editable = true,
         modifier = Modifier.weight(1f, fill = false),
+        bottomRoom = bottomRoom,
       ) {
         if (complete != null && complete.ferries.isNotEmpty()) {
           Box(modifier = Modifier.padding(bottom = 8.dp)) {
@@ -1109,29 +1110,9 @@ private fun rememberNavigate(viewModel: AppViewModel): () -> Unit {
   }
 }
 
-/** Navigate as a round icon button in the side panel's header, in landscape. */
-@Composable
-private fun NavigateButton(viewModel: AppViewModel) {
-  val navigate = rememberNavigate(viewModel)
-  val finding = viewModel.state.findingStart
-  NamedAction(stringResource(R.string.navigate)) {
-    FilledIconButton(
-      onClick = { if (!finding) navigate() },
-      colors =
-        IconButtonDefaults.filledIconButtonColors(
-          containerColor = ActionColors.green,
-          contentColor = Color.White,
-        ),
-      modifier = Modifier.size(48.dp),
-    ) {
-      NavigateIcon(finding, Modifier.size(24.dp))
-    }
-  }
-}
-
 /**
- * Navigate as a floating action button on the panel's edge, in portrait, see `map-planning` "Clear
- * actions in the planner panel".
+ * Navigate as a floating action button on the panel's edge in portrait, or at the side panel's
+ * bottom end, see `map-planning` "Clear actions in the planner panel".
  */
 @Composable
 private fun NavigateFab(viewModel: AppViewModel, modifier: Modifier) {
@@ -1149,9 +1130,9 @@ private fun NavigateFab(viewModel: AppViewModel, modifier: Modifier) {
 }
 
 /**
- * Stop in Navigate's place while navigating, in portrait: the same floating action button in red,
- * or over the lock screen the outlined button to hold, in its shape, see `map-planning` "Clear
- * actions in the planner panel" and `knot-navigation` "Navigation over the lock screen".
+ * Stop in Navigate's place while navigating: the same floating action button in red, or over the
+ * lock screen the outlined button to hold, in its shape, see `map-planning` "Clear actions in the
+ * planner panel" and `knot-navigation` "Navigation over the lock screen".
  */
 @Composable
 private fun StopFab(viewModel: AppViewModel, modifier: Modifier) {
@@ -1325,11 +1306,10 @@ private fun FirstThatFits(modifier: Modifier, vararg choices: @Composable () -> 
 }
 
 /**
- * What to look for on the signs, as a row without words, and Stop, see `knot-navigation` "Number to
- * follow".
+ * What to look for on the signs, as a row without words, see `knot-navigation` "Number to follow".
  */
 @Composable
-private fun NavigationHeader(navigation: NavigationState, onStop: () -> Unit, showStop: Boolean) {
+private fun NavigationHeader(navigation: NavigationState) {
   val current = navigation.navigation
   val position = navigation.position
   val row =
@@ -1367,15 +1347,7 @@ private fun NavigationHeader(navigation: NavigationState, onStop: () -> Unit, sh
           modifier = Modifier.weight(1f),
         )
       } else {
-        // A gap before Stop, so a badge's corner symbol does not touch it.
-        HeaderRowView(row, Modifier.weight(1f).padding(end = if (showStop) 12.dp else 0.dp))
-      }
-      if (showStop) {
-        // Over the lock screen, a touch in the pocket shouldn't end the ride.
-        val overLockScreen by Navigating.overLockScreen.collectAsState()
-        if (overLockScreen)
-          HoldAction(stringResource(R.string.stop_hold), R.drawable.ic_action_stop, onStop)
-        else StopIconAction(stringResource(R.string.stop), onStop)
+        HeaderRowView(row, Modifier.weight(1f))
       }
     }
   }
@@ -1474,6 +1446,7 @@ private fun WaypointList(
   viewModel: AppViewModel,
   editable: Boolean,
   modifier: Modifier = Modifier,
+  bottomRoom: Dp = 0.dp,
   summary: @Composable () -> Unit,
 ) {
   val rowHeightPixels = with(LocalDensity.current) { WAYPOINT_ROW_HEIGHT.toPx() }
@@ -1512,7 +1485,7 @@ private fun WaypointList(
     dragOffset = 0f
   }
 
-  LazyColumn(modifier = modifier) {
+  LazyColumn(modifier = modifier, contentPadding = PaddingValues(bottom = bottomRoom)) {
     // Not animated, so it does not jump when the route changes; the drag offsets only count the
     // waypoint rows.
     item(key = "summary") { summary() }
@@ -1871,7 +1844,7 @@ private fun StartChoiceDialog(choice: StartChoice, viewModel: AppViewModel) {
  * layout".
  */
 @Composable
-private fun sidePanelLayout(): Boolean {
+internal fun sidePanelLayout(): Boolean {
   val configuration = LocalConfiguration.current
   return configuration.orientation == Configuration.ORIENTATION_LANDSCAPE ||
     configuration.screenWidthDp >= 600

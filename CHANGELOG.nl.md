@@ -7,6 +7,7 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 - Tijdens het navigeren geeft verder rijden na een knooppunt met twee bordjes een eind uit elkaar, zoals 79 bij Bonn vanaf 80, niet langer een onterecht „Verkeerde richting” gevolgd door „Terug op de route”
 - Wie tijdens het navigeren een knooppunt mist en na dat knooppunt op de route komt, krijgt na ongeveer 50 m de vraag of het overgeslagen moet worden, zoals „80 overslaan?”, met „Overslaan” en „80 houden” op het scherm, en wordt zonder antwoord na 10 seconden naar het volgende knooppunt geleid in plaats van zonder begeleiding te blijven tot het gemiste knooppunt; een overgeslagen tussenstop wordt gemeld, zoals „Tussenstop 80 overgeslagen. Volgend knooppunt 79”
 - Op een opengevouwen vouwtelefoon of een ander scherm van minstens 600 punten breed staan de routepunten nu ook staand naast de kaart, net als liggend; als het scherm van grootte verandert, bijvoorbeeld bij dichtvouwen of draaien, houdt de kaart het deel in beeld waar je naar keek; naast de kaart hebben de verwijderknoppen en veerponten nu ruimte tot de rand, en veertijden en namen krijgen een tweede regel in plaats van afgekapt te worden, in beide apps
+- Op een telefoon in liggende stand, een opengevouwen vouwtelefoon of een ander breed scherm staan de knoppen van de kaart nu linksonder op de kaart en Navigeren of Stoppen rechtsonder in het zijpaneel, zodat beide duimen erbij kunnen; op het buitenscherm van de iPhone Duo staan de knoppen van de kaart onder de camera nu aan de rand
 
 ## 1.4.0
 
