@@ -463,7 +463,10 @@ struct NetworkMapView: UIViewRepresentable {
       let safeSide = left ? safe.left : safe.right
       var cameraBottom: CGFloat = 0
       if safeSide > safe.top, #available(iOS 27.2, *) {
-        let bar = container.edgeInsets(for: .bar(onEdge: left ? UIRectEdge.left : UIRectEdge.right))
+        // With the extent the iOS 27.1 SDK needs; 44 points gives what the system's default bar
+        // gives, on the Duo's outer screen and beside a Dynamic Island (measured 2026-12-16).
+        let barEdge: UIRectEdge = left ? .left : .right
+        let bar = container.edgeInsets(for: .bar(onEdge: barEdge, extent: 44))
         if (left ? bar.left : bar.right) < safeSide { cameraBottom = bar.top }
       }
       let edge = cameraBottom > 0

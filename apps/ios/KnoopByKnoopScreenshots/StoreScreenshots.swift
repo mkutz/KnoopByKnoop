@@ -163,9 +163,8 @@ final class StoreScreenshots: XCTestCase {
   /// map. Attached as `duo-<n>-<name>`, in the panel's own orientation; the workflow turns them upright.
   func testDuoScreenshots() throws {
     let positions = try XCTUnwrap(demo["RIDE_POSITIONS"]).split(separator: " ").map(location)
-    let hinge = try XCTUnwrap(XCUIDevice.shared.hinge, "no hinge: not an iPhone Duo")
     XCUIDevice.shared.orientation = .portrait
-    hinge.angle = .pi
+    try openHinge()
     pause(5)
     XCUIDevice.shared.location = XCUILocation(location: positions[0])
 
@@ -185,6 +184,16 @@ final class StoreScreenshots: XCTestCase {
     openRoute(dark)
     sidePanel(dark)
     shot(dark, "duo-3-dark")
+  }
+
+  /// Opens the iPhone Duo fully: `XCUIDevice.hinge` (XCUIAutomation, Xcode 27.3) at π. Looked up by
+  /// name, so the screenshot target still builds with older Xcodes, which lack it.
+  private func openHinge() throws {
+    let device = XCUIDevice.shared
+    let hinge = try XCTUnwrap(
+      device.responds(to: NSSelectorFromString("hinge")) ? device.value(forKey: "hinge") as? NSObject : nil,
+      "no hinge: needs an iPhone Duo and Xcode 27.3 or newer")
+    hinge.setValue(CGFloat.pi, forKey: "angle")
   }
 
   /// Fails unless the side panel shows beside the map: the waypoint list, which the sheet only shows
