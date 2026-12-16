@@ -6,8 +6,9 @@ private let searchLog = Logger(subsystem: "com.knoopbyknoop", category: "Search"
 
 /// The map with the network, the network switch and the place search, next to the panel with the
 /// waypoints, which also shows the info, see `map-planning`, `network-sync` and `place-search`. In
-/// portrait, the panel is a sheet over the map, with the search right above it; in landscape, it is
-/// shown next to the map, with the search at the bottom of the map.
+/// portrait, the panel is a sheet over the map, with the search right above it; in landscape and on
+/// screens at least 600 points wide, it is shown next to the map, with the search at the bottom of
+/// the map.
 struct PlannerView: View {
 
   @ObservedObject var model: AppModel
@@ -75,8 +76,12 @@ struct PlannerView: View {
   var body: some View {
     GeometryReader { geometry in
       // The keyboard's safe area counts as height, so the keyboard does not turn portrait into
-      // landscape on small phones.
-      let landscape = geometry.size.width > geometry.size.height + geometry.safeAreaInsets.bottom
+      // landscape on small phones. A screen at least 600 points wide counts as landscape also in
+      // portrait, e.g. the unfolded inner screen of the iPhone Duo, see `map-planning` "Landscape
+      // layout".
+      let landscape =
+        geometry.size.width > geometry.size.height + geometry.safeAreaInsets.bottom
+        || geometry.size.width >= 600
       let keyboardShown = Self.keyboardShown(geometry)
       // The map stays the first view of this stack in both orientations, so rotating keeps it,
       // with its position, instead of creating a new one.
@@ -85,6 +90,7 @@ struct PlannerView: View {
         if landscape {
           Divider()
           panel
+            .environment(\.besidePanel, true)
             .frame(width: min(380, geometry.size.width * 0.4))
             .background(Color(.systemBackground))
         }
@@ -282,6 +288,7 @@ struct PlannerView: View {
         position: navigator.state?.position,
         nextKnot: navigator.state?.navigation?.nextKnot,
         navigating: navigator.state?.navigation != nil,
+        besidePanel: landscape,
         mainAction: navigator.state?.navigation != nil
           ? .stop { model.stopNavigation() }
           : model.canNavigate
@@ -527,6 +534,7 @@ private struct WaypointSheet: View {
   let onShowKnot: (Knot) -> Void
   /// Opens the place search, `nil` while it is open.
   var onSearch: (() -> Void)? = nil
+  @Environment(\.besidePanel) private var besidePanel
 
   var body: some View {
     let complete = model.routeDescription as? RouteDescriptionComplete
@@ -629,7 +637,10 @@ private struct WaypointSheet: View {
           // place"; read with a comma, not the dot.
           // Its own text from a route file instead, see `route-sharing` "Knot texts in a route file".
           if let placeName = session.labelOf(knot: row.knot) ?? Self.placeName(of: row.knot) {
-            Text(verbatim: "\(Self.roleName(role(index))) · \(placeName)").font(.callout).lineLimit(1)
+            // On a second line rather than cut off in a narrow side panel, see `map-planning`
+            // "Landscape layout".
+            Text(verbatim: "\(Self.roleName(role(index))) · \(placeName)").font(.callout)
+              .lineLimit(besidePanel ? 2 : 1)
               .accessibilityLabel(Text(verbatim: "\(Self.roleName(role(index))), \(placeName)"))
           } else {
             Text(Self.roleName(role(index))).font(.callout)
@@ -653,6 +664,9 @@ private struct WaypointSheet: View {
       }
     }
     .listStyle(.plain)
+    // Beside the map, the list's rows start at the panel's edge, where the sheet has its own
+    // margin: in from the edge as far as the summary above, see `map-planning` "Landscape layout".
+    .padding(.leading, besidePanel ? 13 : 0)
     // One compact line per waypoint, as high as a touch target.
     .environment(\.defaultMinListRowHeight, 44)
     // Always editing while planning, so every waypoint shows the system's reorder grip and, where
@@ -680,7 +694,7 @@ private struct WaypointSheet: View {
         Text(coming.distance).bold()
         // The place a knot lies in, or what lies beyond a border, see `knot-navigation` "Coming knots".
         if let line = coming.placeName ?? coming.border {
-          Text(verbatim: line).font(.callout).foregroundStyle(.secondary).lineLimit(1)
+          Text(verbatim: line).font(.callout).foregroundStyle(.secondary).lineLimit(besidePanel ? 2 : 1)
         }
       }
       Spacer()
@@ -1402,4 +1416,10 @@ private struct KnotPreviewRow: View {
     }
     .fixedSize()
   }
+}
+
+extension EnvironmentValues {
+  /// Whether the planner panel is beside the map rather than a sheet over it, see `map-planning`
+  /// "Landscape layout".
+  @Entry var besidePanel = false
 }

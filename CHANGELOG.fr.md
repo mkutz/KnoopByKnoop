@@ -6,6 +6,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 
 - Pendant la navigation, continuer après un point-nœud dont les deux panneaux sont assez éloignés, comme le 79 près de Bonn en venant du 80, ne donne plus de faux « Mauvaise direction » suivi de « De retour sur l'itinéraire »
 - Pendant la navigation, si vous manquez un point-nœud et rejoignez l'itinéraire après lui, la navigation vous demande après environ 50 m s'il faut le sauter, par exemple « Sauter le 80 ? », avec « Sauter » et « Garder le 80 » à l'écran, et passe au point-nœud suivant sans réponse au bout de 10 secondes, au lieu de vous laisser sans guidage jusqu'au point-nœud manqué ; une étape sautée est annoncée, par exemple « Étape 80 sautée. Prochain point-nœud 79 »
+- Sur un téléphone pliable déplié, ou tout écran d'au moins 600 points de large, les étapes s'affichent désormais à côté de la carte aussi en portrait, comme en paysage ; quand l'écran change de taille, par exemple en pliant ou en tournant le téléphone, la carte garde en vue la partie que vous regardiez ; à côté de la carte, les boutons de suppression et les bacs ont maintenant une marge par rapport au bord, et les horaires des bacs et les noms passent sur une deuxième ligne au lieu d'être coupés, dans les deux applis
 
 ## 1.4.0
 

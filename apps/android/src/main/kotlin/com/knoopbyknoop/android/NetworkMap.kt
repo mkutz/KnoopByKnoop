@@ -1,5 +1,6 @@
 package com.knoopbyknoop.android
 
+import android.graphics.PointF
 import android.graphics.RectF
 import android.util.Log
 import android.view.Gravity
@@ -395,11 +396,25 @@ fun NetworkMap(
         .foregroundLoadColor(if (dark) OFFLINE_DARK_BACKGROUND else OFFLINE_LIGHT_BACKGROUND)
     MapView(context, options).apply {
       onCreate(null)
+      // Another size, e.g. on rotating, folding or unfolding the phone, keeps what was in view.
+      addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom
+        ->
+        val width = right - left
+        val height = bottom - top
+        val oldWidth = oldRight - oldLeft
+        val oldHeight = oldBottom - oldTop
+        if ((width != oldWidth || height != oldHeight) && oldWidth > 0 && oldHeight > 0) {
+          holder.keepView(width, height)
+        }
+      }
       addOnDidFinishRenderingFrameListener { _, _, _ -> holder.markVisibleLayers(width, height) }
       getMapAsync { map ->
         holder.map = map
         holder.placeCompass()
-        map.addOnCameraIdleListener { holder.place()?.let { holder.onMove(it, holder.knotArea()) } }
+        map.addOnCameraIdleListener {
+          holder.cameraStopped(width, height)
+          holder.place()?.let { holder.onMove(it, holder.knotArea()) }
+        }
         // The offered place's choices stay at its flag while the map moves.
         map.addOnCameraMoveListener {
           holder.reportOffer()
@@ -410,6 +425,7 @@ fun NetworkMap(
         map.addOnCameraMoveStartedListener { reason ->
           if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) {
             holder.following = false
+            holder.gestureStarted()
           }
         }
         map.addOnMapClickListener { point ->
@@ -1294,6 +1310,8 @@ private class MapHolder {
   fun panelRests(bottom: Float) {
     if (bottom == panelBottom) return
     panelBottom = bottom
+    // The sheet comes or rests anew after the map got another size: what was in view above it.
+    if (resizing) fitKeptView()
     val rider = position ?: return
     val map = map ?: return
     if (!navigating || !following) return
@@ -1495,6 +1513,73 @@ private class MapHolder {
       ?.visibleRegion
       ?.latLngBounds
       ?.let { GeoBounds(it.latitudeSouth, it.longitudeWest, it.latitudeNorth, it.longitudeEast) }
+
+  /**
+   * The part of the map in view and not covered by the panel, after the last move by the user or
+   * the app, see `map-planning` "Landscape layout". Not after the fits of it when the map gets
+   * another size, nor any move in the 1.5 s after that, unless the user moves the map: so rotating
+   * there and back shows the same part again, not one zoomed out further each time.
+   */
+  private var keptView: LatLngBounds? = null
+  /** The map's size in pixels when [keptView] was taken or fitted. */
+  private var keptSize = 0 to 0
+  /**
+   * When the map last got another size: for 1.5 s, unless the user moves the map, [keptView] stays
+   * as it is, and the panel coming to rest fits it again.
+   */
+  private var resizedAt = 0L
+  private val resizing
+    get() = System.currentTimeMillis() - resizedAt < 1500
+
+  fun gestureStarted() {
+    resizedAt = 0L
+  }
+
+  fun cameraStopped(width: Int, height: Int) {
+    if (!navigating && !resizing && (keptSize == 0 to 0 || keptSize == width to height)) {
+      // Not a stop caused by the map getting another size, which [keepView] handles.
+      keptView = uncoveredView(width, height)
+      keptSize = width to height
+    }
+  }
+
+  /**
+   * After the map got another size while planning, shows at least the part that was in view before,
+   * zoomed out if needed; not while navigating, when the map follows the rider.
+   */
+  fun keepView(width: Int, height: Int) {
+    keptSize = width to height
+    if (navigating || keptView == null) return
+    resizedAt = System.currentTimeMillis()
+    fitKeptView()
+    // Again once the panel has its height for the new size, which can come after the size.
+    android.os
+      .Handler(android.os.Looper.getMainLooper())
+      .postDelayed(
+        { if (resizing) fitKeptView() },
+        300,
+      )
+  }
+
+  private fun fitKeptView() {
+    val map = map ?: return
+    val view = keptView ?: return
+    if (navigating || keptSize.second - panelBottom < 80 * density) return
+    map.moveCamera(CameraUpdateFactory.newLatLngBounds(view, 0, 0, 0, panelBottom.toInt()))
+  }
+
+  private fun uncoveredView(width: Int, height: Int): LatLngBounds? {
+    val map = map ?: return null
+    val bottom = height - panelBottom
+    if (width <= 0 || bottom <= 0) return null
+    val projection = map.projection
+    return LatLngBounds.Builder()
+      .include(projection.fromScreenLocation(PointF(0f, 0f)))
+      .include(projection.fromScreenLocation(PointF(width.toFloat(), 0f)))
+      .include(projection.fromScreenLocation(PointF(0f, bottom)))
+      .include(projection.fromScreenLocation(PointF(width.toFloat(), bottom)))
+      .build()
+  }
 
   fun place(): CameraPlace? =
     map?.cameraPosition?.let { camera ->

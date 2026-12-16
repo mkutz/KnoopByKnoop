@@ -3,7 +3,7 @@
 ### Requirement: Landscape layout
 In landscape, the app SHALL show the map and the waypoint list side by side, so both can be seen and used at the same time. While searching, the search field and its hits SHALL be at the top of the side panel, on both apps, see `place-search`, and the map SHALL keep its width. In portrait, the waypoint list SHALL stay a sheet over the map, except on a screen at least 600 points (iOS) or 600 dp (Android) wide, such as the unfolded inner screen of a foldable phone: such a screen SHALL be laid out as in landscape, and what these specs say about landscape SHALL apply to it.
 
-When the map's size changes while planning, e.g. by rotating, folding or unfolding the phone, the map SHALL show at least the part that was in view before, zooming out if needed. In the side panel, the waypoints' remove controls, the ferries and the coming knots SHALL keep the same margin from the panel's edge as the summary above them.
+When the map's size changes while planning, e.g. by rotating, folding or unfolding the phone, the map SHALL show at least the part that was in view before, zooming out if needed. In the side panel, the waypoints' remove controls, the ferries and the coming knots SHALL keep the same margin from the panel's edge as the summary above them, and a ferry's state, a waypoint's name and a coming knot's place SHALL take a second line rather than be cut off.
 
 #### Scenario: Planning in landscape
 - **WHEN** the device is in landscape and the user taps knots 12 and 45 on the map
@@ -36,3 +36,7 @@ When the map's size changes while planning, e.g. by rotating, folding or unfoldi
 #### Scenario: Margins in the side panel
 - **WHEN** a route with a ferry is planned in landscape
 - **THEN** the ferry rows and the waypoints' remove controls are as far from the side panel's left edge as the route's length above them
+
+#### Scenario: Narrow side panel
+- **WHEN** the route 14 → 04 → 62 → 14 with the ferry 61 → 03 closed until 12:00 is planned on the unfolded inner screen in portrait, where the side panel is 268 points wide
+- **THEN** the ferry row shows "Closed until 12:00" and the waypoint row "Start · Kinderdijk" in full, on two lines where needed

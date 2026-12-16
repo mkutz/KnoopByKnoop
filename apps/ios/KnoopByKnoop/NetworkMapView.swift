@@ -107,6 +107,9 @@ struct NetworkMapView: UIViewRepresentable {
   /// Whether navigation has begun, so the route is calm, see `knot-navigation` "Leg ahead on the
   /// map".
   var navigating = false
+  /// Whether the panel is beside the map rather than a sheet over it, see `map-planning` "Landscape
+  /// layout": also on a screen wide enough in portrait, so the map is taller than wide.
+  var besidePanel = false
   /// Navigate or Stop on the sheet's edge, `nil` hides it, see `map-planning` "Clear actions in the
   /// planner panel".
   var mainAction: MapMainAction? = nil
@@ -215,6 +218,9 @@ struct NetworkMapView: UIViewRepresentable {
     }
     mapView.addGestureRecognizer(tap)
     let container = MapContainer(mapView: mapView)
+    container.onResize = { [weak coordinator, weak mapView] in
+      if let coordinator, let mapView { coordinator.keepView(on: mapView) }
+    }
     addZoomButtons(to: container, coordinator: context.coordinator)
     DispatchQueue.main.asyncAfter(deadline: .now() + baseMapTimeout) { [weak mapView] in
       guard let mapView, coordinator.style == nil else { return }
@@ -333,6 +339,7 @@ struct NetworkMapView: UIViewRepresentable {
     context.coordinator.locateButton?.accessibilityLabel =
       String(localized: "My position", bundle: AppLanguage.bundle)
     context.coordinator.onTap = onTap
+    context.coordinator.besidePanel = besidePanel
     context.coordinator.show(mainAction)
     context.coordinator.onAnyTap = onAnyTap
     context.coordinator.showPlaces(places)
@@ -688,6 +695,8 @@ struct NetworkMapView: UIViewRepresentable {
     func panelRests(at bottom: CGFloat, on mapView: MLNMapView) {
       guard bottom != panelBottom else { return }
       panelBottom = bottom
+      // The sheet comes or rests anew after the map got another size: what was in view above it.
+      if resizing { fitKeptView(on: mapView) }
       guard navigating, following, let position else { return }
       // Off route, the rider and the way back above the new panel right away, not with the next
       // position, which can take seconds with a weak signal; otherwise at the zoom following last
@@ -767,11 +776,70 @@ struct NetworkMapView: UIViewRepresentable {
     /// Moving or zooming the map by hand stops following the rider; the app's own camera moves
     /// don't.
     func mapView(_ mapView: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
+      changeReason = reason
       let gestures: MLNCameraChangeReason = [
         .gesturePan, .gesturePinch, .gestureRotate, .gestureZoomIn, .gestureZoomOut, .gestureOneFingerZoom,
         .gestureTilt,
       ]
-      if !reason.intersection(gestures).isEmpty { following = false }
+      if !reason.intersection(gestures).isEmpty {
+        following = false
+        resized = nil
+      }
+    }
+
+    /// The part of the map in view and not covered by the panel, after the last move by the user or
+    /// the app, see `map-planning` "Landscape layout". Not after the fits of it when the map gets
+    /// another size, nor any move in the 1.5 s after that, unless the user moves the map: so
+    /// rotating there and back shows the same part again, not one zoomed out further each time.
+    private var keptView: MLNCoordinateBounds?
+    /// Whether `keptView` is being fitted, which moves the camera right away.
+    private var fittingKeptView = false
+    /// Why the camera moves; none for the map's own moves when it gets another size.
+    private var changeReason: MLNCameraChangeReason = []
+    /// See `NetworkMapView.besidePanel`.
+    var besidePanel = false
+    /// The map's size when `keptView` was taken or fitted.
+    private var keptSize: CGSize = .zero
+    /// When the map last got another size: for 1.5 s, unless the user moves the map, `keptView` stays
+    /// as it is, and the panel coming to rest fits it again.
+    private var resized: Date?
+    private var resizing: Bool { resized.map { Date().timeIntervalSince($0) < 1.5 } ?? false }
+
+    /// After the map got another size while planning, shows at least the part that was in view
+    /// before, zoomed out if needed; not while navigating, when the map follows the rider.
+    func keepView(on mapView: MLNMapView) {
+      keptSize = mapView.bounds.size
+      guard !navigating, keptView != nil else { return }
+      resized = Date()
+      fitKeptView(on: mapView)
+      // Again once the panel has its height for the new size, which can come after the size.
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self, weak mapView] in
+        guard let self, let mapView, self.resizing else { return }
+        self.fitKeptView(on: mapView)
+      }
+    }
+
+    private func fitKeptView(on mapView: MLNMapView) {
+      guard !navigating, let keptView else { return }
+      let top = mapView.safeAreaInsets.top
+      guard mapView.bounds.height - top - panelBottom > 80 else { return }
+      fittingKeptView = true
+      // The map adds its content insets, the safe areas, to the padding.
+      mapView.setVisibleCoordinateBounds(
+        keptView,
+        edgePadding: UIEdgeInsets(
+          top: max(0, top - mapView.contentInset.top), left: 0,
+          bottom: max(0, panelBottom - mapView.contentInset.bottom), right: 0),
+        animated: false, completionHandler: nil)
+      fittingKeptView = false
+    }
+
+    private func uncoveredView(of mapView: MLNMapView) -> MLNCoordinateBounds? {
+      let top = mapView.safeAreaInsets.top
+      let height = mapView.bounds.height - top - panelBottom
+      guard mapView.bounds.width > 0, height > 0 else { return nil }
+      return mapView.convert(
+        CGRect(x: 0, y: top, width: mapView.bounds.width, height: height), toCoordinateBoundsFrom: mapView)
     }
 
     func showTrack(_ newTrack: RiddenTrack?) {
@@ -1003,6 +1071,14 @@ struct NetworkMapView: UIViewRepresentable {
     }
 
     func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
+      // A move by the user or the app, not a fit of `keptView` nor the map's own move when it got
+      // another size, which `keepView` handles.
+      if !navigating, !fittingKeptView, !resizing, !changeReason.isEmpty,
+        keptSize == .zero || keptSize == mapView.bounds.size
+      {
+        keptView = uncoveredView(of: mapView)
+        keptSize = mapView.bounds.size
+      }
       reportOffer(on: mapView)
       reportNote(on: mapView)
       onMove(
@@ -1232,12 +1308,12 @@ struct NetworkMapView: UIViewRepresentable {
     }
 
     /// The room around knots fitted into view. In portrait, clear of the network switch at the top
-    /// and of the search and the sheet at the bottom; in landscape, the panel is beside the map and
-    /// the search at its bottom, and the map is too low for the portrait room, which zoomed out to
-    /// the whole region.
+    /// and of the search and the sheet at the bottom; with the panel beside the map (landscape, or a
+    /// wide screen in portrait), the search is at the map's bottom and there is no sheet, and in
+    /// landscape the map is too low for the portrait room, which zoomed out to the whole region.
     private func edgePadding(in mapView: MLNMapView) -> UIEdgeInsets {
       var padding =
-        mapView.bounds.width > mapView.bounds.height
+        besidePanel || mapView.bounds.width > mapView.bounds.height
         // Right: clear of the map's buttons, with room for a badge.
         ? UIEdgeInsets(top: 72, left: 40, bottom: 96, right: 96)
         : UIEdgeInsets(top: 140, left: 40, bottom: 260, right: 96)
@@ -1857,6 +1933,19 @@ final class MapContainer: UIView {
 
   @available(*, unavailable)
   required init?(coder: NSCoder) { fatalError("not used") }
+
+  /// Called after the map got another size, e.g. on rotating, folding or unfolding the phone.
+  var onResize: (() -> Void)?
+  private var laidOutSize: CGSize = .zero
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    let size = bounds.size
+    guard size != laidOutSize else { return }
+    let first = laidOutSize == .zero
+    laidOutSize = size
+    if !first, size.width > 0, size.height > 0 { onResize?() }
+  }
 }
 
 /// The main action on the sheet's edge, see `map-planning` "Clear actions in the planner panel".

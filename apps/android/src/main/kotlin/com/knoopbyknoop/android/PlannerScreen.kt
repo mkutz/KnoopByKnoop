@@ -162,7 +162,7 @@ private val WAYPOINT_ROW_HEIGHT = 48.dp
 /**
  * The map with the network, the network switch, the waypoints and the info sheet, see
  * `map-planning` and `network-sync`. In portrait, the waypoints are a sheet over the map; in
- * landscape, they are shown next to it.
+ * landscape and on screens at least 600 dp wide, they are shown next to it.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -205,7 +205,7 @@ fun PlannerScreen(state: AppState, viewModel: AppViewModel, snackbarHostState: S
   LaunchedEffect(state.navigating, state.findingStart) {
     if (state.navigating || state.findingStart) searching = false
   }
-  val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+  val landscape = sidePanelLayout()
   // The same map in both layouts: moving it instead of creating a new one keeps its position when
   // the device is rotated, see `map-planning` "Landscape layout".
   // How high the question about a closed ferry is, so the map shows the detour above it.
@@ -667,8 +667,7 @@ private fun MapArea(
         Modifier.align(Alignment.BottomEnd)
           // In landscape the map reaches the bottom edge; in portrait the sheet is below it.
           .windowInsetsPadding(
-            if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE)
-              WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+            if (sidePanelLayout()) WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
             else WindowInsets(0)
           )
           .padding(4.dp)
@@ -1864,4 +1863,16 @@ private fun StartChoiceDialog(choice: StartChoice, viewModel: AppViewModel) {
       }
     },
   )
+}
+
+/**
+ * Whether the panel is beside the map, as in landscape: also on a screen at least 600 dp wide in
+ * portrait, e.g. the unfolded inner screen of a foldable phone, see `map-planning` "Landscape
+ * layout".
+ */
+@Composable
+private fun sidePanelLayout(): Boolean {
+  val configuration = LocalConfiguration.current
+  return configuration.orientation == Configuration.ORIENTATION_LANDSCAPE ||
+    configuration.screenWidthDp >= 600
 }

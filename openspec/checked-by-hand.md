@@ -182,6 +182,11 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Rotating with a route — on the devices in landscape
 - Map controls in landscape — on the devices in landscape
 - Typing in the search in landscape — on Android in landscape
+- Unfolded in portrait — iPhone Duo simulator in DeviceHub, fully open in portrait, with the demo route (side panel beside the map, 2026-12-16); Android emulator with `adb shell wm size 1840x2208` (701 dp wide, side panel, 2026-12-16)
+- Phone in portrait — the Duo's outer screen in portrait (466 pt, sheet) and the Android emulator at 411 dp (sheet), 2026-12-16
+- Folding with a route — Duo simulator: demo route on the inner screen, then folded; the outer screen showed the whole route with 14 and 61; rotating there and back twice gave the same view each time; Android emulator: `wm size 1840x2208`, then `wm size reset`, the same view as before (2026-12-16). A real foldable is still unchecked
+- Margins in the side panel — iPhone 18 Pro simulator in landscape with the demo route: ferry rows and remove controls in line with "11 km"; Android emulator in landscape: already in line (2026-12-16)
+- Narrow side panel — Duo simulator, fully open in portrait (268 pt panel) and folded in landscape: "Closed until 12:00" and "Start · Kinderdijk" in full on two lines; Android at 701 dp: on one line (2026-12-16)
 - Normal start — on the devices
 - Planning before the courses are shown — on the devices
 - Courses do not move the map — on the devices

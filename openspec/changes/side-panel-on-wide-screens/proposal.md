@@ -14,6 +14,7 @@ A modest effort for the new form factor, which also helps Android foldables.
 - **Side panel on wide screens:** a screen at least 600 pt (iOS) or 600 dp (Android) wide is laid out as in landscape, also in portrait: the map and the side panel side by side. Phones in portrait stay below that width and keep the sheet.
 - **What was in view stays in view:** when the map's size changes while planning (folding, unfolding, rotating, the side panel appearing or disappearing), the map shows at least the part that was in view before, zooming out if needed, instead of keeping only its center and zoom. While navigating, the map keeps following the rider as before.
 - **Margins in the side panel:** the waypoints' remove controls, the ferry rows and the coming knots get the same margin from the panel's edge as the summary above them.
+- **Text in a narrow side panel:** a ferry's state, a waypoint's name and a coming knot's place wrap to a second line instead of being cut off. Found while applying: at 268 pt, the side panel on the Duo (and on any screen under about 800 pt wide in landscape) showed "Closed until 1…". The maintainer chose wrapping over a wider panel.
 
 ## Out of scope
 

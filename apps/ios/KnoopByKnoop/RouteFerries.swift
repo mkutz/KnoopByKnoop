@@ -37,6 +37,8 @@ struct FerryBadge: View {
 /// "Ferry arrival estimate".
 struct RouteFerries: View {
 
+  @Environment(\.besidePanel) private var besidePanel
+
   let ferries: [RouteFerry]
   var navigation: Navigation? = nil
 
@@ -96,8 +98,10 @@ struct RouteFerries: View {
           Text("⛴ \(ferry.place)").font(.callout).foregroundStyle(.primary)
             .layoutPriority(1)
           if !expanded {
+            // On a second line rather than cut off in a narrow side panel, see `map-planning`
+            // "Landscape layout".
             Text(" · \(line.text)").font(.callout.weight(.medium)).foregroundStyle(line.color)
-              .lineLimit(1)
+              .lineLimit(besidePanel ? 2 : 1)
           }
           Spacer(minLength: 8)
           Image(systemName: "chevron.down").font(.caption).foregroundStyle(.secondary)

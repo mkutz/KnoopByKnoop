@@ -6,6 +6,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
 - Beim Navigieren gibt es nach einem Knotenpunkt mit zwei weiter auseinanderliegenden Schildern, etwa 79 bei Bonn aus Richtung 80, kein falsches „Falsche Richtung“ mit anschließendem „Zurück auf der Route“ mehr
 - Wer beim Navigieren einen Knotenpunkt verpasst und hinter ihm auf die Route kommt, wird nach etwa 50 m gefragt, ob er ausgelassen werden soll, etwa „80 auslassen?“, mit „Auslassen“ und „80 behalten“ auf dem Bildschirm, und ohne Antwort nach 10 Sekunden zum nächsten Knotenpunkt geführt, statt bis zum verpassten Knotenpunkt ohne Führung zu bleiben; ein ausgelassener Zwischenstopp wird angesagt, etwa „Zwischenstopp 80 ausgelassen. Nächster Knotenpunkt 79“
+- Auf einem aufgeklappten Faltphone oder einem anderen Bildschirm ab 600 Punkt Breite stehen die Wegpunkte jetzt auch im Hochformat neben der Karte, wie im Querformat; ändert sich die Bildschirmgröße, etwa beim Zu- oder Aufklappen oder Drehen, behält die Karte den Ausschnitt im Blick, den du gerade angesehen hast; neben der Karte haben die Entfernen-Knöpfe und Fähren jetzt Abstand zum Rand, und Fährzeiten und Namen bekommen eine zweite Zeile, statt abgeschnitten zu werden, in beiden Apps
 
 ## 1.4.0
 
