@@ -54,6 +54,7 @@ struct RouteFerries: View {
         let now = Self.ferryMoment(context.date)
         row(ferry, line: line(of: ferry, now: now), expanded: expanded.contains(ferry.fromPosition))
       }
+      .modifier(CompactVerticalInsets())
       .listRowSeparator(.hidden)
       .listRowBackground(Color.clear)
     }
@@ -167,6 +168,20 @@ struct FerryDetails: View {
       {
         Link("Website", destination: url).font(.caption).buttonStyle(.borderless)
       }
+    }
+  }
+}
+
+/// As compact as the waypoint rows: a ferry's button is a touch target high, and the list's own
+/// vertical insets would add some 30 points to each ferry. Only the vertical insets, so the list
+/// keeps its own margins at the sides, which differ between the sheet and the side panel; iOS 17
+/// to 25 keep the list's insets.
+private struct CompactVerticalInsets: ViewModifier {
+  func body(content: Content) -> some View {
+    if #available(iOS 26.0, *) {
+      content.listRowInsets(.vertical, 2)
+    } else {
+      content
     }
   }
 }

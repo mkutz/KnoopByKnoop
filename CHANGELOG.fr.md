@@ -8,6 +8,7 @@ La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1
 - Pendant la navigation, si vous manquez un point-nœud et rejoignez l'itinéraire après lui, la navigation vous demande après environ 50 m s'il faut le sauter, par exemple « Sauter le 80 ? », avec « Sauter » et « Garder le 80 » à l'écran, et passe au point-nœud suivant sans réponse au bout de 10 secondes, au lieu de vous laisser sans guidage jusqu'au point-nœud manqué ; une étape sautée est annoncée, par exemple « Étape 80 sautée. Prochain point-nœud 79 »
 - Sur un téléphone pliable déplié, ou tout écran d'au moins 600 points de large, les étapes s'affichent désormais à côté de la carte aussi en portrait, comme en paysage ; quand l'écran change de taille, par exemple en pliant ou en tournant le téléphone, la carte garde en vue la partie que vous regardiez ; à côté de la carte, les boutons de suppression et les bacs ont maintenant une marge par rapport au bord, et les horaires des bacs et les noms passent sur une deuxième ligne au lieu d'être coupés, dans les deux applis
 - Sur un téléphone en paysage, un pliable déplié ou un autre écran large, les boutons de la carte sont désormais en bas à gauche de la carte et Naviguer ou Arrêter en bas à droite du panneau, à portée des deux pouces ; sur l'écran extérieur de l'iPhone Duo, les boutons de la carte sous la caméra sont désormais au bord
+- Sur iPhone, les bacs dans le panneau prennent désormais aussi peu de place que les étapes en dessous, au lieu de laisser une ligne vide sous chacun
 
 ## 1.4.0
 

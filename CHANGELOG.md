@@ -6,6 +6,7 @@
 - While navigating, if you miss a knot and join the route after it, navigation now asks after about 50 m whether to skip it, e.g. "Skip 80?", with "Skip" and "Keep 80" on the screen, and moves on to the next knot if you don't answer within 10 seconds, instead of leaving you without guidance until you pass the missed knot; a skipped stop is told, e.g. "Stop 80 skipped. Next 79"
 - On a foldable phone unfolded, or any screen at least 600 points wide, the waypoints now show beside the map also in portrait, as in landscape; when the screen changes size, e.g. on folding or rotating, the map keeps the part you were looking at in view; beside the map, the remove buttons and ferries now have a margin from the edge, and ferry times and names take a second line instead of being cut off, in both apps
 - On a phone in landscape, an unfolded foldable or another wide screen, the map's buttons now stand at the map's bottom left and Navigate or Stop at the panel's bottom right, so both thumbs reach them; on the outer screen of the iPhone Duo, the map's buttons below the camera now stand at the edge
+- On iPhone, the ferries in the panel now take as little room as the waypoints below them, instead of leaving an empty line under each
 
 ## 1.4.0
 
