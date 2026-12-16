@@ -704,14 +704,27 @@ private struct WaypointSheet: View {
     return HStack(spacing: 12) {
       comingBadge(coming).frame(width: 40)
       VStack(alignment: .leading, spacing: 2) {
-        Text(coming.distance).bold()
+        if besidePanel {
+          // Beside the map, the arrival next to the distance, so the place has the row's whole
+          // width below them and wraps between words, e.g. "Nieuw- / Lekkerland", see
+          // `map-planning` "Landscape layout".
+          HStack(alignment: .firstTextBaseline) {
+            Text(coming.distance).bold()
+            Spacer(minLength: 8)
+            comingArrival(coming)
+          }
+        } else {
+          Text(coming.distance).bold()
+        }
         // The place a knot lies in, or what lies beyond a border, see `knot-navigation` "Coming knots".
         if let line = coming.placeName ?? coming.border {
           Text(verbatim: line).font(.callout).foregroundStyle(.secondary).lineLimit(besidePanel ? 2 : 1)
         }
       }
-      Spacer()
-      comingArrival(coming)
+      if !besidePanel {
+        Spacer()
+        comingArrival(coming)
+      }
     }
     .contentShape(Rectangle())
     .accessibilityElement(children: .ignore)
