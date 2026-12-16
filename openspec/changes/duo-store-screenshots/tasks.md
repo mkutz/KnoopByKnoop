@@ -21,7 +21,7 @@
 
 ## 4. Runners without Xcode 27.3
 
-- [ ] 4.1 Make the iOS app and the screenshot target build with Xcode 27.1: the side camera region with an extent, the hinge found at runtime; verify the Build workflow's iOS job passes
+- [x] 4.1 Make the iOS app and the screenshot target build with Xcode 27.1: the side camera region with an extent, the hinge found at runtime; verify the Build workflow's iOS job passes
 - [x] 4.2 In `ios-duo`, select the newest Xcode and skip with a warning below 27.3; run the sheet job whenever Android and iPhone succeeded, copying Duo shots only where present, and `contact-sheet.sh` without Duo rows when there are none; verify actionlint, `screenshots-workflow-test.sh` and the contact sheet with and without Duo shots
 - [x] 4.3 Add `.github/scripts/ios-duo-screenshots.sh` and take the Duo set with it into `fastlane/screenshots/ios/<locale>/`; verify three upright 2853 × 2007 shots per language and `store-listing-check.sh` passes
 - [x] 4.4 Add "Runner cannot open the Duo" to `checked-by-hand.md` and the script to CONTRIBUTING.md

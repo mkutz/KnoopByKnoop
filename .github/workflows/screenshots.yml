@@ -88,10 +88,19 @@ jobs:
 
       - run: xcodegen --spec apps/ios/project.yml
 
+      # The newest Xcode and iOS runtime on the runner, as for the Duo: on the oldest (iOS 27.0
+      # with Xcode 27.1) a UI query once timed out (2026-12-16).
+      - name: Choose the newest Xcode
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_*.app' | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
       - name: Create the simulator
         run: |
-          runtime=$(xcrun simctl list runtimes available | grep -m1 '^iOS' \
+          runtime=$(xcrun simctl list runtimes available | grep '^iOS' | tail -1 \
             | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+')
+          echo "Runtime: $runtime"
           device=$(xcrun simctl create "Screenshots" \
             com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max "$runtime")
           echo "DEVICE=$device" >> "$GITHUB_ENV"
