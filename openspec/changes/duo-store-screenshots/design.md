@@ -12,6 +12,7 @@
   - Apple's header says opening from closed is not supported on physical devices; it works on the simulator.
   - `XCUIScreen.main.screenshot()` returns the inner screen as 2006 × 2852 pixels in the panel's own orientation, so the wide layout comes out turned on its side. That is one pixel short of the 2007 × 2853 Apple and deliver take, apparently rounded to whole points (668.67 pt × 3).
   - Screenshotting the inactive screen fails ("Cannot screenshot inactive display"). After the hinge changed, `simctl io screenshot` timed out on both screens ("Timeout waiting for screen surfaces").
+- **CI runner (checked 2026-12-16):** the `xcode-27` image (20261123.0387) has Xcode 27.0, 27.1 (default) and 27.2. Xcode 27.3 RC is in the image's toolset since 2026-12-14, without simulator runtimes, but no image with it is released; actions/runner-images #15534 says it is delayed by the newer CoreSimulator 27.3 installs. The iOS 27.1 SDK has the side camera region only as `bar(onEdge:extent:)`, and no `XCUIDevice.hinge`.
 - **App layout:** the open inner screen held wide shows the side panel beside the map, with Navigate at its bottom right, as checked by hand on 2026-12-16.
 
 ## Goals / Non-Goals
@@ -54,13 +55,21 @@ The new job `ios-duo` runs beside `ios` on the same runner type and builds the s
 - **Shared steps:** the steps for the clock, seeding the networks and the status bar are copied rather than abstracted into a composite action, because the workflow is short and run by hand.
 - **Device type check:** the job's first step fails with a clear message when the runner has no `com.apple.CoreSimulator.SimDeviceType.iPhone-Duo` on its newest iOS runtime.
 - **Extraction script:** `ios-screenshots-from-results.sh` gets the expected count and a file prefix as optional arguments: 5 and none for the iPhone, 3 and `duo-` for the Duo.
+- **Newest Xcode:** the job selects the newest `/Applications/Xcode_*.app`. Below 27.3 it warns and skips its other steps, so the run stays green.
+
+### Until the runner has Xcode 27.3: a script on the Mac
+`.github/scripts/ios-duo-screenshots.sh` does on the maintainer's Mac what the job does: a fresh Duo simulator on the newest runtime, the networks seeded, the test per language, the shots extracted into `fastlane/screenshots/ios/<locale>/`. The contact sheet job runs whenever the Android and iPhone jobs succeeded, with Duo rows only where Duo shots exist.
+- **The clock:** the script can't move the Mac's clock, so it runs at the real time: the maintainer runs it when the demo route's ferries are open, and the status bar shows the real time instead of 12:00.
+- **The test target on older Xcodes:** the test finds the hinge by name at runtime (`XCUIDevice.value(forKey: "hinge")`), so the screenshot target still builds with Xcode 27.1 for the iPhone job.
+- **Alternative: keep the Duo job required.** No contact sheet and a red Build until the image has 27.3, with no date for it.
 
 ### fastlane at 2.241.1 or newer
 `release-store-listing.yml` installs `fastlane -v '>= 2.241.1'`. An older cached or pinned fastlane would fail on the Duo shots instead of uploading them.
 
 ## Risks / Trade-offs
 
-- **[The `xcode-27` runner lacks Xcode 27.3 or the Duo device type]** → The device type check fails the `ios-duo` job early with a message, while `ios` and `android` still succeed. If that happens, a run by hand on this Mac (Xcode 27.3) with the same test can produce the set until the runner image catches up.
+- **[The `xcode-27` runner lacks Xcode 27.3]** → It does as of 2026-12-16. The job skips with a warning, and the script takes the set on the Mac.
+- **[The image's Xcode 27.3 comes without the iOS 27.3 runtime]** → The job then runs on the newest runtime there, which may not open the hinge; the test fails with "no hinge", the contact sheet still comes, and the script stays the way.
 - **[A later Xcode returns 2007 × 2853, or another size]** → The script pads only what is missing and fails on any size it can't bring to 2853 × 2007, so a change shows up as a failed run, not as a wrong upload.
 - **[The hinge opens, but the app keeps the outer screen's layout for a moment]** → The test waits until the side panel shows (a waypoint row hittable without a drag) before each shot.
 - **[A listing run before the Duo set is committed]** → None in the repository means none uploaded. The Duo slot stays empty, as it is today.

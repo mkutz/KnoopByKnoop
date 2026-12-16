@@ -93,6 +93,7 @@ On the iPhone Duo, opened by the test and held wide so the side panel shows besi
 To retake them:
 
 1. Start the workflow **Store screenshots** by hand. It takes all 52 on an Android emulator, an iPhone simulator and an iPhone Duo simulator, in about 40 minutes, and needs no secrets; it commits nothing.
+   Opening the Duo needs Xcode 27.3; as long as the runner has none (December 2026), the run warns and has no Duo shots, and `.github/scripts/ios-duo-screenshots.sh` takes them on a Mac with Xcode 27.3 into `fastlane/screenshots/ios/<locale>/`, at the Mac's own time, so run it when the demo route's ferries are open.
 2. Review the contact sheet `contact-sheet.png` in its artifact `store-screenshots-<run>`: one row per platform, device and language. Check the language, the clock at 12:00, the map tiles and the open place card.
 3. Copy the artifact's `fastlane/` folder over the repository's, commit the screenshots to `main`, and start **Release store listing**.
 

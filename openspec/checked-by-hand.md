@@ -491,6 +491,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 
 - Screenshots for review — by a run of Store screenshots: one artifact with 52 screenshots in the fastlane folders, the 12 of the iPhone Duo among them, and the contact sheet with an iPhone Duo row per language
 - Duo screenshots beside the map — on the contact sheet of a run: the Duo screenshots upright, 2853 × 2007, with the side panel beside the map
+- Runner cannot open the Duo — by a run of Store screenshots on the `xcode-27` runner with Xcode 27.2 at most: the iPhone Duo job warns and skips, the run has the 40 other screenshots and a contact sheet without Duo rows
 - Screenshot in the wrong language — on the contact sheet of a run: each row's texts are in its language
 - Closed ferry — by running `.github/scripts/android-screenshots.sh` on an emulator with the clock on a Sunday at 12:00: it fails naming the Lekkerkerk ferry
 

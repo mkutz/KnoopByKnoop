@@ -19,10 +19,17 @@
 - [x] 3.2 Add to `checked-by-hand.md` under `store-listing`: "Duo screenshots in the store" (by a run of Release store listing: App Store Connect shows three under iPhone Duo and five under the largest iPhone, per language)
 - [x] 3.3 Update CONTRIBUTING.md "Store listing" and "To retake them": the three `duo-*.png` per language at 2853 × 2007 on the open Duo's inner screen, 52 screenshots per run, the Duo rows on the contact sheet
 
-## 4. Wrap-up
+## 4. Runners without Xcode 27.3
 
-- [x] 4.1 Run `./gradlew check` and `npx @fission-ai/openspec validate duo-store-screenshots`, and verify both pass
-- [x] 4.2 Run `./gradlew checkScenarios -Pchange=duo-store-screenshots` and verify every scenario has a test or a hand-check entry
+- [ ] 4.1 Make the iOS app and the screenshot target build with Xcode 27.1: the side camera region with an extent, the hinge found at runtime; verify the Build workflow's iOS job passes
+- [x] 4.2 In `ios-duo`, select the newest Xcode and skip with a warning below 27.3; run the sheet job whenever Android and iPhone succeeded, copying Duo shots only where present, and `contact-sheet.sh` without Duo rows when there are none; verify actionlint, `screenshots-workflow-test.sh` and the contact sheet with and without Duo shots
+- [x] 4.3 Add `.github/scripts/ios-duo-screenshots.sh` and take the Duo set with it into `fastlane/screenshots/ios/<locale>/`; verify three upright 2853 × 2007 shots per language and `store-listing-check.sh` passes
+- [x] 4.4 Add "Runner cannot open the Duo" to `checked-by-hand.md` and the script to CONTRIBUTING.md
+
+## 5. Wrap-up
+
+- [x] 5.1 Run `./gradlew check` and `npx @fission-ai/openspec validate duo-store-screenshots`, and verify both pass
+- [x] 5.2 Run `./gradlew checkScenarios -Pchange=duo-store-screenshots` and verify every scenario has a test or a hand-check entry
 
 ## Workflow follow-up
 
