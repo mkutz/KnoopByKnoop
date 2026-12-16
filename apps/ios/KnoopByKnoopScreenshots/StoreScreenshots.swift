@@ -6,6 +6,7 @@ import XCTest
 /// language comes from `SCREENSHOT_LANGUAGE` (e.g. `de`), passed by the workflow as
 /// `TEST_RUNNER_SCREENSHOT_LANGUAGE`; the clock is set by the workflow before the run. The
 /// screenshots are attachments named `<n>-<name>`, copied out of the result bundle.
+/// `testDuoScreenshots` takes the three of the iPhone Duo the same way, on its own simulator.
 final class StoreScreenshots: XCTestCase {
 
   private let repository = URL(fileURLWithPath: #filePath)
@@ -70,40 +71,7 @@ final class StoreScreenshots: XCTestCase {
     shot(app, "3-waypoints")
 
     // 2: navigating between 03 and 21, started on the route nearby.
-    for position in positions {
-      XCUIDevice.shared.location = XCUILocation(location: position)
-      pause(1)
-    }
-    // The question needs the courses and a fresh position, which a fresh install may not have yet:
-    // navigation then starts towards the start, and is stopped to ask again.
-    var asked = false
-    for _ in 0..<5 {
-      for position in positions {
-        XCUIDevice.shared.location = XCUILocation(location: position)
-        pause(1)
-      }
-      app.buttons["navigate"].firstMatch.tap()
-      allowSystemAlert()
-      let nearby = app.buttons["startNearby"].firstMatch
-      if nearby.waitForExistence(timeout: 15) {
-        nearby.tap()
-        // The system asks for notifications once navigation runs.
-        allowSystemAlert()
-        asked = true
-        break
-      }
-      let stop = app.buttons["stop"].firstMatch
-      if stop.exists { stop.tap() }
-      pause(20)
-    }
-    XCTAssertTrue(asked, "no question to start nearby")
-    pause(3)
-    noClosedFerry(app)
-    XCTAssertTrue(app.buttons["stop"].firstMatch.waitForExistence(timeout: 30))
-    for position in positions {
-      XCUIDevice.shared.location = XCUILocation(location: position)
-      pause(2)
-    }
+    startNavigating(app, along: positions)
     shot(app, "2-navigate")
     app.buttons["stop"].firstMatch.tap()
     pause(2)
@@ -149,6 +117,81 @@ final class StoreScreenshots: XCTestCase {
     let dark = launch(appearance: "dark")
     openRoute(dark)
     shot(dark, "5-dark")
+  }
+
+  /// Starts navigating on the route between 03 and 21 by starting nearby, and moves along it to the
+  /// screenshot's spot.
+  private func startNavigating(_ app: XCUIApplication, along positions: [CLLocation]) {
+    for position in positions {
+      XCUIDevice.shared.location = XCUILocation(location: position)
+      pause(1)
+    }
+    // The question needs the courses and a fresh position, which a fresh install may not have yet:
+    // navigation then starts towards the start, and is stopped to ask again.
+    var asked = false
+    for _ in 0..<5 {
+      for position in positions {
+        XCUIDevice.shared.location = XCUILocation(location: position)
+        pause(1)
+      }
+      app.buttons["navigate"].firstMatch.tap()
+      allowSystemAlert()
+      let nearby = app.buttons["startNearby"].firstMatch
+      if nearby.waitForExistence(timeout: 15) {
+        nearby.tap()
+        // The system asks for notifications once navigation runs.
+        allowSystemAlert()
+        asked = true
+        break
+      }
+      let stop = app.buttons["stop"].firstMatch
+      if stop.exists { stop.tap() }
+      pause(20)
+    }
+    XCTAssertTrue(asked, "no question to start nearby")
+    pause(3)
+    noClosedFerry(app)
+    XCTAssertTrue(app.buttons["stop"].firstMatch.waitForExistence(timeout: 30))
+    for position in positions {
+      XCUIDevice.shared.location = XCUILocation(location: position)
+      pause(2)
+    }
+  }
+
+  /// The three iPhone Duo screenshots in one language, see `store-screenshots` "Screenshots on the
+  /// iPhone Duo": the inner screen, opened by the hinge and held wide, with the side panel beside the
+  /// map. Attached as `duo-<n>-<name>`, in the panel's own orientation; the workflow turns them upright.
+  func testDuoScreenshots() throws {
+    let positions = try XCTUnwrap(demo["RIDE_POSITIONS"]).split(separator: " ").map(location)
+    let hinge = try XCTUnwrap(XCUIDevice.shared.hinge, "no hinge: not an iPhone Duo")
+    XCUIDevice.shared.orientation = .portrait
+    hinge.angle = .pi
+    pause(5)
+    XCUIDevice.shared.location = XCUILocation(location: positions[0])
+
+    let app = launch(appearance: "light")
+    openRoute(app)
+    openRoute(app)
+    sidePanel(app)
+    shot(app, "duo-1-route")
+
+    startNavigating(app, along: positions)
+    shot(app, "duo-2-navigate")
+    app.buttons["stop"].firstMatch.tap()
+    pause(2)
+
+    app.terminate()
+    let dark = launch(appearance: "dark")
+    openRoute(dark)
+    sidePanel(dark)
+    shot(dark, "duo-3-dark")
+  }
+
+  /// Fails unless the side panel shows beside the map: the waypoint list, which the sheet only shows
+  /// when pulled up, is there without a drag.
+  private func sidePanel(_ app: XCUIApplication) {
+    let row = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Kinderdijk")).firstMatch
+    XCTAssertTrue(row.waitForExistence(timeout: 30) && row.isHittable, "no side panel")
   }
 
   /// Allows the system's question shown now, e.g. for notifications on the first Navigate, by its

@@ -1,8 +1,9 @@
 #!/bin/sh
 # Checks the store listing in fastlane/, see `store-listing`: every app language has every text,
 # each within its store's limit in characters, the support and privacy URLs on the website in the
-# listing's language, the same description on both stores, and five
-# screenshots per platform in sizes the stores take.
+# listing's language, the same description on both stores, five
+# screenshots per platform in sizes the stores take, and three iPhone Duo screenshots next to the
+# iPhone ones, told apart by size.
 # Names each file at fault and fails if there is one. Run from the repository root.
 # Usage: store-listing-check.sh [fastlane directory]
 set -eu
@@ -88,14 +89,26 @@ for locale in $locales; do
   ios="$root/screenshots/ios/$locale"
   android="$root/metadata/android/$locale/images/phoneScreenshots"
 
-  screenshots "$ios" iPhone
+  # The iPhone and the iPhone Duo screenshots share the folder; deliver sorts them by size.
+  iphone=0
+  duo=0
   for file in "$ios"/*.png; do
     [ -f "$file" ] || continue
     set -- $(size "$file")
-    if [ "$1" -ne 1320 ] || [ "$2" -ne 2868 ]; then
-      problem "$file: $1 × $2, needs 1320 × 2868"
+    if [ "$1" -eq 1320 ] && [ "$2" -eq 2868 ]; then
+      iphone=$((iphone + 1))
+    elif [ "$1" -eq 2853 ] && [ "$2" -eq 2007 ]; then
+      duo=$((duo + 1))
+    else
+      problem "$file: $1 × $2, needs 1320 × 2868 (iPhone) or 2853 × 2007 (iPhone Duo)"
     fi
   done
+  if [ "$iphone" -ne 5 ]; then
+    problem "$ios: $iphone iPhone screenshots, needs 5"
+  fi
+  if [ "$duo" -ne 3 ]; then
+    problem "$ios: $duo Duo screenshots, needs 3"
+  fi
 
   screenshots "$android" Android
   for file in "$android"/*.png; do

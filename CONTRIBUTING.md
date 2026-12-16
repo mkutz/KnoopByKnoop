@@ -70,9 +70,9 @@ What the App Store and Google Play show about the apps lives in `fastlane/`, in 
 
 - `fastlane/metadata/ios/<locale>/`: App Store name, subtitle, description, keywords, promotional text, support and privacy URLs; categories, copyright and the age rating (`app_rating_config.json`) one level up
 - `fastlane/metadata/android/<locale>/`: Google Play title and short description; `full_description.txt` is a link to the App Store description, so both stores say the same; phone screenshots in `images/phoneScreenshots/`, the feature graphic and icon only for `en-US`, which Google Play shows for the other languages too (the graphic's source is `design/store/feature-graphic.svg`)
-- `fastlane/screenshots/ios/<locale>/`: the iPhone screenshots, 1320 × 2868
+- `fastlane/screenshots/ios/<locale>/`: the iPhone screenshots, 1320 × 2868, and next to them the three iPhone Duo screenshots `duo-*.png`, 2853 × 2007; deliver puts each in its store slot by size
 
-The Build workflow checks that every language has every text within its store's limit and five screenshots per platform in sizes the stores take.
+The Build workflow checks that every language has every text within its store's limit, five screenshots per platform and three for the iPhone Duo, in sizes the stores take.
 
 Change the listing in a commit to `main`, then start the workflow **Release store listing** by hand.
 It replaces texts and screenshots on both stores; it uploads no build and submits nothing for review.
@@ -88,10 +88,12 @@ They show the loop in `fastlane/screenshots/demo-route.knoop` with the app set t
 4. A tapped place with its details
 5. The route in dark mode
 
+On the iPhone Duo, opened by the test and held wide so the side panel shows beside the map, there are three: the planned route, navigating, and dark mode.
+
 To retake them:
 
-1. Start the workflow **Store screenshots** by hand. It takes all 40 on an Android emulator and an iPhone simulator, in about 40 minutes, and needs no secrets; it commits nothing.
-2. Review the contact sheet `contact-sheet.png` in its artifact `store-screenshots-<run>`: one row per platform and language. Check the language, the clock at 12:00, the map tiles and the open place card.
+1. Start the workflow **Store screenshots** by hand. It takes all 52 on an Android emulator, an iPhone simulator and an iPhone Duo simulator, in about 40 minutes, and needs no secrets; it commits nothing.
+2. Review the contact sheet `contact-sheet.png` in its artifact `store-screenshots-<run>`: one row per platform, device and language. Check the language, the clock at 12:00, the map tiles and the open place card.
 3. Copy the artifact's `fastlane/` folder over the repository's, commit the screenshots to `main`, and start **Release store listing**.
 
 The positions and the place the screenshots use are in `fastlane/screenshots/demo.env`.

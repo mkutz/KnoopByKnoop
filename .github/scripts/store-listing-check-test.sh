@@ -37,6 +37,9 @@ reset() {
       png 1320 2868 "$listing/screenshots/ios/$locale/$number.png"
       png 1080 1920 "$android/images/phoneScreenshots/$number.png"
     done
+    for number in 1 2 3; do
+      png 2853 2007 "$listing/screenshots/ios/$locale/duo-$number.png"
+    done
   done
 }
 
@@ -101,5 +104,18 @@ case "$output" in *"phoneScreenshots/1.png"*) fail "a 1080 × 1920 Android scree
 reset
 png 1290 2796 "$listing/screenshots/ios/fr-FR/1.png"
 if sh "$script" "$listing" > /dev/null 2>&1; then fail "an iPhone screenshot of another size fails"; fi
+
+# Scenario: Missing Duo screenshot
+reset
+rm "$listing/screenshots/ios/fr-FR/duo-3.png"
+if output=$(sh "$script" "$listing" 2>&1); then fail "two French Duo screenshots fail"; fi
+case "$output" in *"screenshots/ios/fr-FR: 2 Duo screenshots, needs 3"*) ;; *) fail "names the French Duo screenshots, got: $output" ;; esac
+case "$output" in *"iPhone screenshots"*) fail "the French iPhone screenshots are still five, got: $output" ;; esac
+
+# Scenario: Wrong Duo screenshot size
+reset
+png 2000 1400 "$listing/screenshots/ios/nl-NL/duo-2.png"
+if output=$(sh "$script" "$listing" 2>&1); then fail "a 2000 × 1400 Duo screenshot fails"; fi
+case "$output" in *"ios/nl-NL/duo-2.png: 2000 × 1400, needs 1320 × 2868 (iPhone) or 2853 × 2007 (iPhone Duo)"*) ;; *) fail "names it, its size and the sizes the store takes, got: $output" ;; esac
 
 echo "store-listing-check.sh: all tests passed"

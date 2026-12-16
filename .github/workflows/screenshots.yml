@@ -160,9 +160,107 @@ jobs:
             ${{ runner.temp }}/results
           if-no-files-found: error
 
+  # The three iPhone Duo screenshots per language, see `store-screenshots` "Screenshots on the
+  # iPhone Duo": the test opens the simulator's hinge itself.
+  ios-duo:
+    name: iPhone Duo
+    runs-on: xcode-27
+    timeout-minutes: 120
+
+    steps:
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 21
+          distribution: temurin
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - run: brew install xcodegen imagemagick
+
+      - run: xcodegen --spec apps/ios/project.yml
+
+      - name: Create the simulator
+        run: |
+          xcodebuild -version
+          runtime=$(xcrun simctl list runtimes available | grep '^iOS' | tail -1 \
+            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+')
+          types=$(xcrun simctl list devicetypes)
+          case "$types" in
+            *com.apple.CoreSimulator.SimDeviceType.iPhone-Duo*) ;;
+            *)
+              echo "::error::This runner has no iPhone Duo simulator; it needs Xcode 27.3 or newer"
+              exit 1
+              ;;
+          esac
+          device=$(xcrun simctl create "Screenshots Duo" \
+            com.apple.CoreSimulator.SimDeviceType.iPhone-Duo "$runtime")
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+
+      # Before the clock moves, which can upset builds and signing.
+      - name: Build for testing
+        run: >
+          xcodebuild build-for-testing
+          -project apps/ios/KnoopByKnoop.xcodeproj
+          -scheme 'KnoopByKnoop Screenshots'
+          -destination "platform=iOS Simulator,id=$DEVICE"
+          -derivedDataPath "$RUNNER_TEMP/derived"
+          CODE_SIGNING_ALLOWED=NO
+
+      # As in the job iOS, see there.
+      - name: Set the clock
+        run: |
+          epoch=$(sh .github/scripts/coming-saturday.sh)
+          echo "MOMENT=$epoch" >> "$GITHUB_ENV"
+          sudo systemsetup -setusingnetworktime off
+          sudo systemsetup -settimezone Europe/Amsterdam
+          sudo date -u "$(date -u -r "$epoch" +%m%d%H%M%Y.%S)"
+          date
+
+      - name: Prepare the simulator
+        run: |
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" "$RUNNER_TEMP"/derived/Build/Products/Debug-iphonesimulator/KnoopByKnoop.app
+          xcrun simctl privacy "$DEVICE" grant location-always com.knoopbyknoop
+
+      - name: Seed the networks
+        run: sh .github/scripts/ios-seed-networks.sh "$DEVICE"
+
+      - name: Set the status bar
+        run: |
+          noon=$(date -u -r "$MOMENT" +%Y-%m-%dT%H:%M:%S.000Z)
+          xcrun simctl status_bar "$DEVICE" override --time "$noon" \
+            --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode notSupported
+
+      - name: Take the screenshots
+        run: |
+          for locale in $LOCALES; do
+            TEST_RUNNER_SCREENSHOT_LANGUAGE=${locale%-*} xcodebuild test-without-building \
+              -project apps/ios/KnoopByKnoop.xcodeproj \
+              -scheme 'KnoopByKnoop Screenshots' \
+              -destination "platform=iOS Simulator,id=$DEVICE" \
+              -derivedDataPath "$RUNNER_TEMP/derived" \
+              -resultBundlePath "$RUNNER_TEMP/results/$locale.xcresult" \
+              -only-testing:KnoopByKnoopScreenshots/StoreScreenshots/testDuoScreenshots
+            sh .github/scripts/ios-screenshots-from-results.sh \
+              "$RUNNER_TEMP/results/$locale.xcresult" "$RUNNER_TEMP/ios-duo/$locale" 3 duo-
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-duo-screenshots
+          path: |
+            ${{ runner.temp }}/ios-duo
+            ${{ runner.temp }}/results
+          if-no-files-found: error
+
   sheet:
     name: Contact sheet
-    needs: [android, ios]
+    needs: [android, ios, ios-duo]
     runs-on: ubuntu-latest
 
     steps:
@@ -183,6 +281,8 @@ jobs:
             cp "$RUNNER_TEMP/in/android-screenshots/$locale/images/phoneScreenshots/"*.png \
               "$out/fastlane/metadata/android/$locale/images/phoneScreenshots/"
             cp "$RUNNER_TEMP/in/ios-screenshots/ios/$locale/"*.png \
+              "$out/fastlane/screenshots/ios/$locale/"
+            cp "$RUNNER_TEMP/in/ios-duo-screenshots/ios-duo/$locale/"*.png \
               "$out/fastlane/screenshots/ios/$locale/"
           done
 
