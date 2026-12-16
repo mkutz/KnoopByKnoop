@@ -270,7 +270,9 @@ The waypoint list SHALL show each waypoint in one line as a badge with its numbe
 - **THEN** its line shows "End · Liège (Lüttich)", in German "Ende · Liège (Lüttich)"
 
 ### Requirement: Landscape layout
-In landscape, the app SHALL show the map and the waypoint list side by side, so both can be seen and used at the same time. While searching, the search field and its hits SHALL be at the top of the side panel, on both apps, see `place-search`, and the map SHALL keep its width. In portrait, the waypoint list SHALL stay a sheet over the map.
+In landscape, the app SHALL show the map and the waypoint list side by side, so both can be seen and used at the same time. While searching, the search field and its hits SHALL be at the top of the side panel, on both apps, see `place-search`, and the map SHALL keep its width. In portrait, the waypoint list SHALL stay a sheet over the map, except on a screen at least 600 points (iOS) or 600 dp (Android) wide, such as the unfolded inner screen of a foldable phone: such a screen SHALL be laid out as in landscape, and what these specs say about landscape SHALL apply to it.
+
+When the map's size changes while planning, e.g. by rotating, folding or unfolding the phone, the map SHALL show at least the part that was in view before, zooming out if needed. In the side panel, the waypoints' remove controls, the ferries and the coming knots SHALL keep the same margin from the panel's edge as the summary above them, and a ferry's state, a waypoint's name and a coming knot's place SHALL take a second line rather than be cut off.
 
 #### Scenario: Planning in landscape
 - **WHEN** the device is in landscape and the user taps knots 12 and 45 on the map
@@ -287,6 +289,26 @@ In landscape, the app SHALL show the map and the waypoint list side by side, so 
 #### Scenario: Typing in the search in landscape
 - **WHEN** an Android device is in landscape with a route planned, and the user taps the magnifier button and types "Amsterdam" with the on-screen keyboard
 - **THEN** the field and the hits show at the top of the side panel, the map keeps its width with the route on it, and picking a hit or Cancel brings the waypoints back with the same route
+
+#### Scenario: Unfolded in portrait
+- **WHEN** a route is planned on a foldable phone whose unfolded inner screen is 669 points wide, and the phone is unfolded and held in portrait
+- **THEN** the map and the side panel are shown side by side, as in landscape, and not a sheet over the map
+
+#### Scenario: Phone in portrait
+- **WHEN** a route is planned on a phone whose screen is 440 points wide, held in portrait
+- **THEN** the waypoint list is a sheet over the map
+
+#### Scenario: Folding with a route
+- **WHEN** the route 14 → 04 → 62 → 14 is planned and shown whole on the unfolded inner screen, and the user folds the phone
+- **THEN** the outer screen shows the whole route, including 14 and 61 at its west end, with the same route and network
+
+#### Scenario: Margins in the side panel
+- **WHEN** a route with a ferry is planned in landscape
+- **THEN** the ferry rows and the waypoints' remove controls are as far from the side panel's left edge as the route's length above them
+
+#### Scenario: Narrow side panel
+- **WHEN** the route 14 → 04 → 62 → 14 with the ferry 61 → 03 closed until 12:00 is planned on the unfolded inner screen in portrait, where the side panel is 268 points wide
+- **THEN** the ferry row shows "Closed until 12:00" and the waypoint row "Start · Kinderdijk" in full, on two lines where needed
 
 ### Requirement: Map, knots and courses one after the other
 On start, the app SHALL show the map right away, then the knots and connections of the selected knot network as soon as its graph is read, and then the courses of the connections once its geometry is read. Planning SHALL be possible as soon as the knots are shown.
