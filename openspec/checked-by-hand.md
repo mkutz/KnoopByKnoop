@@ -17,6 +17,8 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Switching without a pause — on Android
 - Navigation on Android 12 — on an Android 12 emulator with the app in another language than the phone, a replayed ride
 - Phone's language changed while navigating on Android 12 — on an Android 12 emulator, changing the phone's language during a replayed ride
+- Navigate with a slow speech system — by the Store screenshots workflow, whose iOS runner's speech system took about 100 s to answer: run 50009558432 (2026-12-17) went from "Start on the route nearby" to the navigation screenshot in all four languages, where runs 49992128349 and 50002258354 froze with the voice lookup on the main thread
+- Voice added while the app runs — on the iPhone: with the app in French and no French voice, add one under Settings › Accessibility › Spoken Content › Voices, come back to the app and navigate; the notices are in French. Not on the simulator, whose voices are built into its read-only runtime; there the lookup on each return to the app is checked (2026-12-17)
 
 ## knot-navigation
 
