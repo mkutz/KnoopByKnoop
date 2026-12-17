@@ -98,8 +98,10 @@ jobs:
 
       - name: Create the simulator
         run: |
-          runtime=$(xcrun simctl list runtimes available | grep '^iOS' | tail -1 \
-            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+')
+          # The newest general iOS runtime: one for a single device type, such as iOS-27-2-iPhone19-4,
+          # can't run other iPhones ("Incompatible device").
+          runtime=$(xcrun simctl list runtimes available \
+            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9]+(-[0-9]+)*$' | tail -1)
           echo "Runtime: $runtime"
           device=$(xcrun simctl create "Screenshots" \
             com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max "$runtime")
@@ -213,8 +215,10 @@ jobs:
         if: env.SKIP != 'true'
         run: |
           xcodebuild -version
-          runtime=$(xcrun simctl list runtimes available | grep '^iOS' | tail -1 \
-            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+')
+          # The newest general iOS runtime: one for a single device type, such as iOS-27-2-iPhone19-4,
+          # can't run other iPhones ("Incompatible device").
+          runtime=$(xcrun simctl list runtimes available \
+            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9]+(-[0-9]+)*$' | tail -1)
           types=$(xcrun simctl list devicetypes)
           case "$types" in
             *com.apple.CoreSimulator.SimDeviceType.iPhone-Duo*) ;;
