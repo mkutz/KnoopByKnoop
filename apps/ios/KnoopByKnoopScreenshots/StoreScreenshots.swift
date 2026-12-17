@@ -70,15 +70,20 @@ final class StoreScreenshots: XCTestCase {
     pause(2)
     shot(app, "3-waypoints")
 
-    // 2: navigating between 03 and 21, started on the route nearby.
-    startNavigating(app, along: positions)
-    shot(app, "2-navigate")
-    app.buttons["stop"].firstMatch.tap()
+    // 2: navigating between 03 and 21, started on the route nearby. Started again, so the panel is
+    // down: on an iPhone, Navigate is over the map, where the pulled-up panel covers it and takes
+    // the tap.
+    app.terminate()
+    let rider = launch(appearance: "light")
+    openRoute(rider)
+    startNavigating(rider, along: positions)
+    shot(rider, "2-navigate")
+    rider.buttons["stop"].firstMatch.tap()
     pause(2)
 
     // 4: a highlighted place, found by search so the map centres on it, then tapped. Started
     // again, so the panel is down and the map's buttons, the search among them, show.
-    app.terminate()
+    rider.terminate()
     let planner = launch(appearance: "light")
     openRoute(planner)
     // The public search service may be slow or busy; searched again up to three times.
