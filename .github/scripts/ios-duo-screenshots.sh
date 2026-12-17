@@ -18,10 +18,8 @@ if [ "$(printf '%s\n27.3\n' "$version" | sort -V | head -1)" != 27.3 ]; then
   exit 1
 fi
 
-# The newest general iOS runtime: one for a single device type, such as iOS-27-2-iPhone19-4,
-# can't run other iPhones ("Incompatible device").
-runtime=$(xcrun simctl list runtimes available \
-  | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9]+(-[0-9]+)*$' | tail -1)
+# The Duo opens only on iOS 27.3 or newer.
+runtime=$(sh .github/scripts/simulator-runtime.sh --min 27.3 iPhone-Duo)
 device=$(xcrun simctl create "Screenshots Duo" com.apple.CoreSimulator.SimDeviceType.iPhone-Duo "$runtime")
 trap 'xcrun simctl shutdown "$device" 2> /dev/null || true; xcrun simctl delete "$device"; rm -rf "$work"' EXIT
 

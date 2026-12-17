@@ -98,10 +98,7 @@ jobs:
 
       - name: Create the simulator
         run: |
-          # The newest general iOS runtime: one for a single device type, such as iOS-27-2-iPhone19-4,
-          # can't run other iPhones ("Incompatible device").
-          runtime=$(xcrun simctl list runtimes available \
-            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9]+(-[0-9]+)*$' | tail -1)
+          runtime=$(sh .github/scripts/simulator-runtime.sh iPhone-17-Pro-Max)
           echo "Runtime: $runtime"
           device=$(xcrun simctl create "Screenshots" \
             com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max "$runtime")
@@ -194,6 +191,14 @@ jobs:
           if [ "$lowest" != 27.3 ]; then
             echo "::warning::No iPhone Duo screenshots: the newest Xcode here is $version, opening the Duo needs 27.3 or newer; take them with .github/scripts/ios-duo-screenshots.sh"
             echo "SKIP=true" >> "$GITHUB_ENV"
+          # The Duo opens only on iOS 27.3 or newer, which an Xcode 27.3 may come without; its own
+          # runtime for iOS 27.2 (iOS-27-2-iPhone19-4) doesn't open it either.
+          elif runtime=$(sh .github/scripts/simulator-runtime.sh --min 27.3 iPhone-Duo); then
+            echo "Runtime: $runtime"
+            echo "RUNTIME=$runtime" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No iPhone Duo screenshots: Xcode $version here has no iOS 27.3 or newer simulator runtime, which the Duo needs; take them with .github/scripts/ios-duo-screenshots.sh"
+            echo "SKIP=true" >> "$GITHUB_ENV"
           fi
 
       - uses: actions/setup-java@v6
@@ -215,10 +220,6 @@ jobs:
         if: env.SKIP != 'true'
         run: |
           xcodebuild -version
-          # The newest general iOS runtime: one for a single device type, such as iOS-27-2-iPhone19-4,
-          # can't run other iPhones ("Incompatible device").
-          runtime=$(xcrun simctl list runtimes available \
-            | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9]+(-[0-9]+)*$' | tail -1)
           types=$(xcrun simctl list devicetypes)
           case "$types" in
             *com.apple.CoreSimulator.SimDeviceType.iPhone-Duo*) ;;
@@ -228,7 +229,7 @@ jobs:
               ;;
           esac
           device=$(xcrun simctl create "Screenshots Duo" \
-            com.apple.CoreSimulator.SimDeviceType.iPhone-Duo "$runtime")
+            com.apple.CoreSimulator.SimDeviceType.iPhone-Duo "$RUNTIME")
           echo "DEVICE=$device" >> "$GITHUB_ENV"
 
       # Before the clock moves, which can upset builds and signing.

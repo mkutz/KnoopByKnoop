@@ -37,6 +37,8 @@ jobs:
 
       - run: sh .github/scripts/check-workflow-secrets-test.sh
 
+      - run: sh .github/scripts/simulator-runtime-test.sh
+
       - run: sh .github/scripts/ios-device-family-test.sh
 
       - run: sh .github/scripts/store-listing-check-test.sh

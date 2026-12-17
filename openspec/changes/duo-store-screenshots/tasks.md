@@ -25,6 +25,7 @@
 - [x] 4.2 In `ios-duo`, select the newest Xcode and skip with a warning below 27.3; run the sheet job whenever Android and iPhone succeeded, copying Duo shots only where present, and `contact-sheet.sh` without Duo rows when there are none; verify actionlint, `screenshots-workflow-test.sh` and the contact sheet with and without Duo shots
 - [x] 4.3 Add `.github/scripts/ios-duo-screenshots.sh` and take the Duo set with it into `fastlane/screenshots/ios/<locale>/`; verify three upright 2853 × 2007 shots per language and `store-listing-check.sh` passes
 - [x] 4.4 Add "Runner cannot open the Duo" to `checked-by-hand.md` and the script to CONTRIBUTING.md
+- [x] 4.5 Found on 2026-12-17: the runner's Xcode 27.3 RC has no iOS 27.3 runtime, and its newest, `iOS-27-2-iPhone19-4`, can run the Duo only. Add `.github/scripts/simulator-runtime.sh` (the newest runtime supporting a device type, optionally from a minimum iOS version) with `simulator-runtime-test.sh` in the Build workflow; the iPhone job and the script take their runtime from it, and `ios-duo` skips with a warning without an iOS 27.3 or newer runtime for the Duo; verify the tests and a Store screenshots run
 
 ## 5. Wrap-up
 
