@@ -2,6 +2,8 @@ package com.knoopbyknoop.android
 
 import android.graphics.PointF
 import android.graphics.RectF
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.Gravity
 import androidx.compose.foundation.layout.Arrangement
@@ -65,6 +67,9 @@ import com.knoopbyknoop.core.PlaceLayer
 import com.knoopbyknoop.core.PlaceLook
 import com.knoopbyknoop.core.QuietRoads
 import com.knoopbyknoop.core.RiddenTrack
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -208,6 +213,8 @@ private const val RIDER_ARROW_PIXELS = 50f
 
 /** Knots are drawn and can be tapped from this zoom level on; below it the route is a line only. */
 private const val KNOT_MIN_ZOOM = 10.0
+
+private const val EMPTY_FEATURES = """{"type":"FeatureCollection","features":[]}"""
 
 /** The room around the rider and the nearest knot, in pixels. */
 private const val NEAREST_PADDING = 160
@@ -1612,16 +1619,52 @@ private class MapHolder {
     fitTo(focus, animated = true)
   }
 
+  /** Reads the network's layers off the main thread, one at a time and in order. */
+  private val layerReader = Executors.newSingleThreadExecutor()
+  private val mainThread = Handler(Looper.getMainLooper())
+
+  /** The file each network source is to show, to skip a read that a newer one replaced. */
+  private val handedOver = ConcurrentHashMap<String, File>()
+
+  /**
+   * Hands [file] to the source [sourceId], read off the main thread and let go of right after, so
+   * the layer is in the Java heap only for the handover, see `map-planning` "One network in memory
+   * at a time". MapLibre reading the file itself by `file://` took minutes for the courses on the
+   * emulator (2026-12-16).
+   */
+  private fun handOver(style: Style, sourceId: String, file: File, shown: () -> Unit = {}) {
+    handedOver[sourceId] = file
+    layerReader.execute {
+      if (handedOver[sourceId] != file) return@execute
+      // As bytes, decoded at once: `readText` grows a buffer by doubling, which costs twice over.
+      val text = runCatching { String(file.readBytes(), Charsets.UTF_8) }.getOrNull()
+      mainThread.post {
+        if (text == null || handedOver[sourceId] != file || this.style !== style) return@post
+        style.getSourceAs<GeoJsonSource>(sourceId)?.setGeoJson(text)
+        shown()
+      }
+    }
+  }
+
   private fun update() {
     val style = style ?: return
-    val layers = layers ?: return
+    val layers =
+      layers
+        ?: run {
+          // Between two networks: nothing of the previous one stays, see `map-planning` "One
+          // network in memory at a time".
+          if (shownLayers != null) {
+            handedOver.clear()
+            style.getSourceAs<GeoJsonSource>("knots")?.setGeoJson(EMPTY_FEATURES)
+            style.getSourceAs<GeoJsonSource>("connections")?.setGeoJson(EMPTY_FEATURES)
+            coursesHandedOver = false
+            shownLayers = null
+          }
+          return
+        }
     updateBridges(style)
     val previous = shownLayers
-    if (
-      previous == null ||
-        previous.knots !== layers.knots ||
-        previous.connections !== layers.connections
-    ) {
+    if (previous == null || previous.knots != layers.knots) {
       // Grey on the light map, dark on the dark map; a new style comes with no images.
       val knotsDark = styleDark == true
       layers.refs.forEach { ref ->
@@ -1630,9 +1673,11 @@ private class MapHolder {
           style.addImage(name, badgeBitmap(null, ref, dark = knotsDark))
         }
       }
-      style.getSourceAs<GeoJsonSource>("knots")?.setGeoJson(layers.knots)
-      style.getSourceAs<GeoJsonSource>("connections")?.setGeoJson(layers.connections)
-      coursesHandedOver = layers.hasCourses
+      handOver(style, "knots", layers.knots)
+    }
+    if (previous == null || previous.connections != layers.connections) {
+      val hasCourses = layers.hasCourses
+      handOver(style, "connections", layers.connections) { coursesHandedOver = hasCourses }
     }
     if (previous == null || previous.route !== layers.route) {
       layers.routeKnotList.forEach { (knot, role) ->

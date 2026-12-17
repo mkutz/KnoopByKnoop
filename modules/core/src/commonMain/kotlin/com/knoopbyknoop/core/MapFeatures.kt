@@ -176,9 +176,17 @@ object MapFeatures {
    * Points with the properties `id` and `ref` (the knot's number), one at every place a knot is
    * signposted, see `map-planning` "Knots signposted at several places".
    */
-  fun knots(graph: NetworkGraph): String =
-    featureCollection(graph.knots.values.flatMap { knot -> knot.positions.map { knot to it } }) {
-      (knot, position) ->
+  fun knots(graph: NetworkGraph): String = buildString { knots(graph, this) }
+
+  /**
+   * [knots] written into [out], e.g. straight into a file, so that the layer never has to fit into
+   * memory as a whole, see `map-planning` "Map layers built within little memory".
+   */
+  fun knots(graph: NetworkGraph, out: Appendable) =
+    writeFeatureCollection(
+      out,
+      graph.knots.values.flatMap { knot -> knot.positions.map { knot to it } },
+    ) { (knot, position) ->
       point(position)
       properties {
         property("id", knot.id.toString())
@@ -190,8 +198,15 @@ object MapFeatures {
    * One line per connection along its course, split where it runs on a bridge, with the property
    * `bridge`, see `map-planning` "Route and bridges".
    */
-  fun connections(geometry: NetworkGeometry): String =
-    featureCollection(geometry.courses.flatMap { pieces(it, geometry) }) { (line, bridge) ->
+  fun connections(geometry: NetworkGeometry): String = buildString { connections(geometry, this) }
+
+  /**
+   * [connections] written into [out], e.g. straight into a file, so that the layer never has to fit
+   * into memory as a whole, see `map-planning` "Map layers built within little memory".
+   */
+  fun connections(geometry: NetworkGeometry, out: Appendable) =
+    writeFeatureCollection(out, geometry.courses.flatMap { pieces(it, geometry) }) { (line, bridge)
+      ->
       lineString(line)
       properties { property("bridge", bridge.toString()) }
     }
@@ -269,9 +284,7 @@ object MapFeatures {
         }
         .filter { line -> line.distinct().size >= 2 }
     if (lines.isEmpty()) return null
-    val writer = FeatureWriter(StringBuilder())
-    writer.multiLineString(lines)
-    return writer.text.toString()
+    return buildString { FeatureWriter(this).multiLineString(lines) }
   }
 
   /** How far the simplified line of [closeLine] may stray from the course. */
@@ -608,20 +621,26 @@ object MapFeatures {
   private fun <T> featureCollection(
     items: Collection<T>,
     feature: FeatureWriter.(T) -> Unit,
-  ): String {
-    val writer = FeatureWriter(StringBuilder(items.size * 64))
-    writer.text.append("""{"type":"FeatureCollection","features":[""")
+  ): String =
+    StringBuilder(items.size * 64).also { writeFeatureCollection(it, items, feature) }.toString()
+
+  private fun <T> writeFeatureCollection(
+    out: Appendable,
+    items: Collection<T>,
+    feature: FeatureWriter.(T) -> Unit,
+  ) {
+    val writer = FeatureWriter(out)
+    out.append("""{"type":"FeatureCollection","features":[""")
     items.forEachIndexed { index, item ->
-      if (index > 0) writer.text.append(',')
-      writer.text.append("""{"type":"Feature",""")
+      if (index > 0) out.append(',')
+      out.append("""{"type":"Feature",""")
       writer.feature(item)
-      writer.text.append('}')
+      out.append('}')
     }
-    writer.text.append("]}")
-    return writer.text.toString()
+    out.append("]}")
   }
 
-  private class FeatureWriter(val text: StringBuilder) {
+  private class FeatureWriter(val text: Appendable) {
 
     private var hasProperty = false
 
@@ -684,7 +703,7 @@ object MapFeatures {
       val microdegrees = toMicrodegrees(degrees)
       if (microdegrees < 0) text.append('-')
       val absolute = if (microdegrees < 0) -microdegrees else microdegrees
-      text.append(absolute / 1_000_000).append('.')
+      text.append((absolute / 1_000_000).toString()).append('.')
       val fraction = (absolute % 1_000_000).toString()
       repeat(6 - fraction.length) { text.append('0') }
       text.append(fraction)

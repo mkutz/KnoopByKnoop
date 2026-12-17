@@ -41,8 +41,10 @@ On the Pixel, with a debug build where single sources can be left empty (a tempo
 
 ### Step 2: one network at a time, no strings on Android
 
+Android's half moved to `stream-map-layers-to-files` on 2026-12-16, after the hiking courses ran out of memory in production; iOS's half stays here.
+
 - Before a switch reads the new network, the map's `knots` and `connections` sources are emptied and the previous `LoadedNetwork` is let go, so two networks never sit in memory at once.
-- Android hands the sources a file URI (`GeoJsonSource.setUri("file://…")`, or `asset`-style URI), as iOS already does. `MapLayers` then carries the file, not its text, and `LoadedNetwork` no longer holds `knots`/`connections` strings.
+- Android hands the sources a file URI (`GeoJsonSource.setUri("file://…")`), as iOS already does. (Rejected in `stream-map-layers-to-files`: far too slow with MapLibre 13.8.0 on Android.) `MapLayers` then carries the file, not its text, and `LoadedNetwork` no longer holds `knots`/`connections` strings.
 - Alternative considered: streaming the file into `FeatureCollection` objects in Kotlin. Rejected: it still builds the whole collection in the Java heap and copies it to native memory.
 
 ### Step 3: cheaper GeoJSON sources

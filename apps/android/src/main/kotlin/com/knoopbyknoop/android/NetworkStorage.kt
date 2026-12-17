@@ -64,7 +64,7 @@ class NetworkStorage(private val directory: File) {
     network: IndexedNetworkType,
     name: String,
     withGeometry: Boolean,
-    build: () -> String,
+    build: (Appendable) -> Unit,
   ): File {
     val kinds =
       if (withGeometry) listOf(IndexedFileKind.GRAPH, IndexedFileKind.GEOMETRY)
@@ -76,8 +76,27 @@ class NetworkStorage(private val directory: File) {
     networksDirectory
       .listFiles { candidate -> candidate.name.startsWith(prefix) }
       ?.forEach { it.delete() }
-    writeAtomically(file, build().encodeToByteArray())
+    writeLayer(file, build)
     return file
+  }
+
+  /**
+   * Builds a layer straight into a temporary file and moves it into place when done, so that the
+   * layer never has to fit into memory as a whole, see `map-planning` "Map layers built within
+   * little memory". A build that fails leaves no file behind and is passed on. Each build has a
+   * temporary file of its own, named apart from the layers, so two builds of a layer at once do not
+   * get into each other's way.
+   */
+  private fun writeLayer(file: File, build: (Appendable) -> Unit) {
+    file.parentFile?.mkdirs()
+    val temporary = File.createTempFile(LAYER_BUILD_PREFIX, ".tmp", file.parentFile)
+    try {
+      temporary.bufferedWriter(Charsets.UTF_8).use(build)
+      check(temporary.renameTo(file)) { "Could not install ${file.name}" }
+    } catch (failure: Throwable) {
+      temporary.delete()
+      throw failure
+    }
   }
 
   /** Installs a verified file, replacing the installed file of the same network and kind. */
@@ -103,7 +122,11 @@ class NetworkStorage(private val directory: File) {
           // Map layer caches from before lines and courses were cached separately, and from before
           // a knot had a badge at each of its signposts.
           file.name.contains("-connections-") ||
-          file.name.contains("-knots-")
+          file.name.contains("-knots-") ||
+          // Left by a layer build that did not finish, as the app was stopped; a build takes
+          // seconds, so one this old is not running any more.
+          (file.name.endsWith(".tmp") &&
+            file.lastModified() < System.currentTimeMillis() - STALE_BUILD_MILLIS)
       }
       ?.forEach { it.delete() }
   }
@@ -155,6 +178,8 @@ class NetworkStorage(private val directory: File) {
   private fun fileOf(entry: NetworkIndexEntry) = File(networksDirectory, entry.file)
 
   companion object {
+    private const val LAYER_BUILD_PREFIX = ".layer-build-"
+    private const val STALE_BUILD_MILLIS = 60 * 60 * 1000L
 
     /** The first bytes of a graph file, enough for [GraphFile.formatVersion]. */
     fun readHeader(input: InputStream): ByteArray = input.use { stream ->

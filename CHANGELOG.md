@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- On Android, the app no longer runs out of memory and closes while it prepares the paths of the hiking or cycling network after a data update, as happened on some phones in 1.4.0
 - While navigating, riding on after a knot that has two signposts some way apart, such as 79 near Bonn coming from 80, no longer gives a false "Wrong direction" followed by "Back on route"
 - While navigating, if you miss a knot and join the route after it, navigation now asks after about 50 m whether to skip it, e.g. "Skip 80?", with "Skip" and "Keep 80" on the screen, and moves on to the next knot if you don't answer within 10 seconds, instead of leaving you without guidance until you pass the missed knot; a skipped stop is told, e.g. "Stop 80 skipped. Next 79"
 - On a foldable phone unfolded, or any screen at least 600 points wide, the waypoints now show beside the map also in portrait, as in landscape; when the screen changes size, e.g. on folding or rotating, the map keeps the part you were looking at in view; beside the map, the remove buttons and ferries now have a margin from the edge, and ferry times and names take a second line instead of being cut off, in both apps

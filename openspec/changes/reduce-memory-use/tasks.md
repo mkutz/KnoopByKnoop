@@ -9,8 +9,8 @@
 
 ## 2. One network at a time, no strings on Android
 
-- [ ] 2.1 Android: `MapLayers` and `LoadedNetwork` carry the cached files, not their text; `NetworkMap` sets the `knots` and `connections` sources by file URI. Check: existing unit tests and `assembleDebug` pass; knots, straight lines and courses show one after the other as in "Map, knots and courses one after the other".
-- [ ] 2.2 Android and iOS: on a switch, empty the `knots` and `connections` sources and let go of the previous network before the new one is read. Check with the script: the switch's peak is no higher than showing one network.
+- [x] 2.1 Moved to `stream-map-layers-to-files` (2026-12-16): Android's `MapLayers` and `LoadedNetwork` carry the cached files, read only to hand them to the map; file URIs were tried and rejected, see that change's design.
+- [ ] 2.2 iOS: on a switch, empty the `knots` and `connections` sources and let go of the previous network before the new one is read (Android's half moved to `stream-map-layers-to-files`, 2026-12-16). Check with the script: the switch's peak is no higher than showing one network, on both platforms.
 - [ ] 2.3 Measure again on the Pixel (1.2's scenarios) and note it here.
 
 ## 3. Cheaper GeoJSON sources

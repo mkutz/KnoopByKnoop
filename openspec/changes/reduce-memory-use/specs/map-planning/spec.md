@@ -16,7 +16,3 @@ In a release build, the app's memory, counted as anonymous memory plus swap, SHA
 #### Scenario: Navigating
 - **WHEN** the release build navigates a route for ten minutes
 - **THEN** the app's memory stays below 400 MB throughout
-
-#### Scenario: Switching networks on a phone with little memory
-- **WHEN** the app runs on an Android phone that gives an app only 192 MB of Java heap, and the user switches between the networks ten times
-- **THEN** every switch shows the new network with its courses, without the app crashing

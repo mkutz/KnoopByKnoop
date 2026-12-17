@@ -70,6 +70,7 @@ import com.knoopbyknoop.core.reattached
 import com.knoopbyknoop.core.routePointFor
 import com.knoopbyknoop.core.suggestRoundTrips
 import com.knoopbyknoop.core.tapAt
+import java.io.File
 import java.time.Instant
 import kotlin.coroutines.resume
 import kotlinx.coroutines.Dispatchers
@@ -90,10 +91,14 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** The map layers of the planner as GeoJSON, see [MapFeatures]. */
+/**
+ * The map layers of the planner as GeoJSON, see [MapFeatures]: the network's knots and connections
+ * as their cached files, which the map reads itself, see `map-planning` "One network in memory at a
+ * time".
+ */
 data class MapLayers(
-  val knots: String,
-  val connections: String,
+  val knots: File,
+  val connections: File,
   val route: String,
   val routeKnots: String,
   val routeKnotList: List<RouteKnot>,
@@ -306,8 +311,8 @@ private class LoadedNetwork(
   val hasGeometry: Boolean,
   val geometry: NetworkGeometry,
   val locator: KnotLocator,
-  val knots: String,
-  val connections: String,
+  val knots: File,
+  val connections: File,
   val refs: Set<String>,
 )
 
@@ -1189,10 +1194,17 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     closeRoundTrips()
     storage.saveRoute(null)
     remember(RouteHistory())
-    // The map stays until the other network is loaded, so it keeps its place; without a loaded
-    // network, taps are ignored meanwhile.
+    // Nothing of the previous network stays while the other one is read, see `map-planning` "One
+    // network in memory at a time"; the map keeps its place, and taps are ignored meanwhile.
     loaded = null
-    state = state.copy(network = network)
+    plannedSession = null
+    state =
+      state.copy(
+        network = network,
+        session = null,
+        layers = null,
+        description = RouteDescription.Empty,
+      )
     networkLoad = viewModelScope.launch {
       loadNetwork(network, waypointsFrom = { null }, graphFile)
     }
@@ -1640,17 +1652,13 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             geometry = NetworkGeometry.straightLines(graphFile.graph),
             locator = KnotLocator(graphFile.graph.knots.values),
             knots =
-              storage
-                .mapLayer(network, "knot-badges", withGeometry = false) {
-                  MapFeatures.knots(graphFile.graph)
-                }
-                .readText(),
+              storage.mapLayer(network, "knot-badges", withGeometry = false) {
+                MapFeatures.knots(graphFile.graph, it)
+              },
             connections =
-              storage
-                .mapLayer(network, "lines", withGeometry = false) {
-                  MapFeatures.connections(NetworkGeometry.straightLines(graphFile.graph))
-                }
-                .readText(),
+              storage.mapLayer(network, "lines", withGeometry = false) {
+                MapFeatures.connections(NetworkGeometry.straightLines(graphFile.graph), it)
+              },
             refs = graphFile.graph.knots.values.map { it.ref }.toSet(),
           )
       }
@@ -1713,11 +1721,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
           locator = withoutCourses.locator,
           knots = withoutCourses.knots,
           connections =
-            storage
-              .mapLayer(network, "courses", withGeometry = true) {
-                MapFeatures.connections(geometry)
-              }
-              .readText(),
+            storage.mapLayer(network, "courses", withGeometry = true) {
+              MapFeatures.connections(geometry, it)
+            },
           refs = withoutCourses.refs,
         )
       }
@@ -1787,6 +1793,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       .getWorkInfosForUniqueWorkFlow(NetworkSyncWorker.NAME)
       .collect {
         refreshCatalog()
+        // A switch reads its network meanwhile: read only once at a time, see `map-planning` "One
+        // network in memory at a time", and checked again once it is loaded.
+        networkLoad?.join()
         val graphEntry = storage.graphEntry(state.network) ?: return@collect
         val current = loaded
         val hasGeometry = state.status.hasGeometry
