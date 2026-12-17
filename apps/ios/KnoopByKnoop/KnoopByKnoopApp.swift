@@ -12,6 +12,7 @@ struct KnoopByKnoopApp: App {
   init() {
     Navigator.shared.endLeftoverSession()
     BaseMapRequests.install()
+    AppLanguage.lookUpVoice()
   }
 
   var body: some Scene {
@@ -28,10 +29,16 @@ struct KnoopByKnoopApp: App {
       // setting".
       .onChange(of: language) {
         AppLanguage.store()
+        AppLanguage.lookUpVoice()
         model.languageChanged()
       }
-      // While the app is visible, the navigation samples live, see `knot-navigation`.
-      .onChange(of: scenePhase) { _, phase in Navigator.shared.visible = phase == .active }
+      // While the app is visible, the navigation samples live, see `knot-navigation`. Back in the
+      // app, a voice may have been added in the settings, see `app-languages` "Voice looked up
+      // ahead".
+      .onChange(of: scenePhase) { _, phase in
+        Navigator.shared.visible = phase == .active
+        if phase == .active { AppLanguage.lookUpVoice() }
+      }
     }
   }
 }

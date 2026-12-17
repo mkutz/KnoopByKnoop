@@ -46,15 +46,44 @@ enum AppLanguage {
 
   /// The language the notices are spoken in: the app's where the phone has a voice for it, else
   /// English, so an English voice never reads another language, see `app-languages` "Spoken
-  /// notices in the language".
+  /// notices in the language". As `lookUpVoice()` found it; before it has for the app's language,
+  /// that language itself, see "Voice looked up ahead".
   static var speech: Language {
-    AVSpeechSynthesisVoice(language: voiceCode(current)) == nil ? .en : current
+    let code = code
+    return lookupLock.withLock { found?.code == code ? found?.speech : nil } ?? current
   }
 
-  /// The voice for `speech`.
+  /// The voice for `speech`, as `lookUpVoice()` found it; `nil`, the system's voice, before.
   static var voice: AVSpeechSynthesisVoice? {
-    AVSpeechSynthesisVoice(language: voiceCode(speech)) ?? AVSpeechSynthesisVoice(language: "en-GB")
+    let code = code
+    return lookupLock.withLock { found?.code == code ? found?.voice : nil }
   }
+
+  /// Finds out off the main thread whether the phone has a voice for the app's language, and keeps
+  /// it for `speech` and `voice`, see `app-languages` "Voice looked up ahead": asking the speech
+  /// system can take long, on a fresh simulator over a minute. Called at the start, on a change of
+  /// language and when the app comes back, where a voice may have been added in the settings.
+  static func lookUpVoice() {
+    let code = code
+    // One after the other, so the last language chosen is the one kept.
+    lookupQueue.async {
+      let language = Language.companion.of(code: code)
+      let own = AVSpeechSynthesisVoice(language: voiceCode(language))
+      let speech = own == nil ? Language.en : language
+      let voice = own ?? AVSpeechSynthesisVoice(language: "en-GB")
+      lookupLock.withLock { found = FoundVoice(code: code, speech: speech, voice: voice) }
+    }
+  }
+
+  private struct FoundVoice {
+    let code: String
+    let speech: Language
+    let voice: AVSpeechSynthesisVoice?
+  }
+
+  private static let lookupQueue = DispatchQueue(label: "com.knoopbyknoop.voice")
+  private static let lookupLock = NSLock()
+  nonisolated(unsafe) private static var found: FoundVoice?
 
   private static func voiceCode(_ language: Language) -> String {
     switch language {

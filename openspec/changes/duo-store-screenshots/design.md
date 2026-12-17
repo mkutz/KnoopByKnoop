@@ -69,7 +69,7 @@ The new job `ios-duo` runs beside `ios` on the same runner type and builds the s
 ## Risks / Trade-offs
 
 - **[The `xcode-27` runner lacks Xcode 27.3]** → It does as of 2026-12-16. The job skips with a warning, and the script takes the set on the Mac.
-- **[The image's Xcode 27.3 comes without the iOS 27.3 runtime]** → Happened on 2026-12-17: Xcode 27.3 RC with iOS 27.2 and the Duo's own `iOS-27-2-iPhone19-4`, on which the Duo doesn't open. The job skips with a warning then, as below Xcode 27.3, and the script stays the way.
+- **[The image's Xcode 27.3 comes without the iOS 27.3 runtime]** → Happened on 2026-12-17: Xcode 27.3 RC with iOS 27.2 and the Duo's own `iOS-27-2-iPhone19-4`, on which the Duo doesn't open: checked on the Mac the same day with a throwaway UI test, the Duo boots there and the app runs on the outer screen, but setting the hinge fails with "Setting hinge angle is unsupported on this device"; on iOS 27.3 the same test opens the inner screen, 951 × 669 pt. The job skips with a warning then, as below Xcode 27.3, and the script stays the way.
 - **[A later Xcode returns 2007 × 2853, or another size]** → The script pads only what is missing and fails on any size it can't bring to 2853 × 2007, so a change shows up as a failed run, not as a wrong upload.
 - **[The hinge opens, but the app keeps the outer screen's layout for a moment]** → The test waits until the side panel shows (a waypoint row hittable without a drag) before each shot.
 - **[A listing run before the Duo set is committed]** → None in the repository means none uploaded. The Duo slot stays empty, as it is today.

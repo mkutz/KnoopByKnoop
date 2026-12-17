@@ -10,6 +10,7 @@ De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 - Op een opengevouwen vouwtelefoon of een ander scherm van minstens 600 punten breed staan de routepunten nu ook staand naast de kaart, net als liggend; als het scherm van grootte verandert, bijvoorbeeld bij dichtvouwen of draaien, houdt de kaart het deel in beeld waar je naar keek; naast de kaart hebben de verwijderknoppen en veerponten nu ruimte tot de rand, en veertijden en namen krijgen een tweede regel in plaats van afgekapt te worden, in beide apps
 - Op een telefoon in liggende stand, een opengevouwen vouwtelefoon of een ander breed scherm staan de knoppen van de kaart nu linksonder op de kaart en Navigeren of Stoppen rechtsonder in het zijpaneel, zodat beide duimen erbij kunnen; op het buitenscherm van de iPhone Duo staan de knoppen van de kaart onder de camera nu aan de rand
 - Op de iPhone nemen de veerponten in het paneel nu net zo weinig ruimte in als de routepunten eronder, in plaats van onder elke pont een lege regel te laten
+- Op de iPhone wacht de app bij een tik op Navigeren niet meer op de spraakuitvoer van de telefoon, waardoor hij een tijd kon bevriezen; de stem voor de gesproken meldingen wordt nu vooraf opgezocht
 
 ## 1.4.0
 

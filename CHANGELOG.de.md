@@ -10,6 +10,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 - Auf einem aufgeklappten Faltphone oder einem anderen Bildschirm ab 600 Punkt Breite stehen die Wegpunkte jetzt auch im Hochformat neben der Karte, wie im Querformat; ändert sich die Bildschirmgröße, etwa beim Zu- oder Aufklappen oder Drehen, behält die Karte den Ausschnitt im Blick, den du gerade angesehen hast; neben der Karte haben die Entfernen-Knöpfe und Fähren jetzt Abstand zum Rand, und Fährzeiten und Namen bekommen eine zweite Zeile, statt abgeschnitten zu werden, in beiden Apps
 - Auf einem Handy im Querformat, einem aufgeklappten Faltphone oder einem anderen breiten Bildschirm stehen die Knöpfe der Karte jetzt unten links auf der Karte und Navigieren oder Beenden unten rechts in der Seitenleiste, sodass beide Daumen sie erreichen; auf dem Außenbildschirm des iPhone Duo stehen die Knöpfe der Karte unterhalb der Kamera jetzt am Rand
 - Auf dem iPhone brauchen die Fähren im Panel jetzt so wenig Platz wie die Wegpunkte darunter, statt unter jeder eine leere Zeile zu lassen
+- Auf dem iPhone wartet die App beim Tippen auf Navigieren nicht mehr auf die Sprachausgabe des Handys, was sie eine Weile einfrieren konnte; die Stimme für die Ansagen wird jetzt vorher gesucht
 
 ## 1.4.0
 

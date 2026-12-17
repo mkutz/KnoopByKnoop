@@ -8,6 +8,7 @@
 - On a foldable phone unfolded, or any screen at least 600 points wide, the waypoints now show beside the map also in portrait, as in landscape; when the screen changes size, e.g. on folding or rotating, the map keeps the part you were looking at in view; beside the map, the remove buttons and ferries now have a margin from the edge, and ferry times and names take a second line instead of being cut off, in both apps
 - On a phone in landscape, an unfolded foldable or another wide screen, the map's buttons now stand at the map's bottom left and Navigate or Stop at the panel's bottom right, so both thumbs reach them; on the outer screen of the iPhone Duo, the map's buttons below the camera now stand at the edge
 - On iPhone, the ferries in the panel now take as little room as the waypoints below them, instead of leaving an empty line under each
+- On iPhone, tapping Navigate no longer has the app wait for the phone's speech system, which could freeze it for a while; the voice for the spoken notices is now looked up ahead
 
 ## 1.4.0
 
