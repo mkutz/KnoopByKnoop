@@ -406,15 +406,19 @@ fun NetworkMap(
         .foregroundLoadColor(if (dark) OFFLINE_DARK_BACKGROUND else OFFLINE_LIGHT_BACKGROUND)
     MapView(context, options).apply {
       onCreate(null)
-      // Another size, e.g. on rotating, folding or unfolding the phone, keeps what was in view.
+      // Another width, e.g. on rotating, folding or unfolding the phone, keeps what was in view.
+      // Another height alone only while that settles: otherwise the panel's peek height and the
+      // keyboard change it, and a fit then could move the zoom across the knot zoom and back with
+      // the hint's length, see `map-planning` "Landscape layout".
       addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom
         ->
         val width = right - left
         val height = bottom - top
         val oldWidth = oldRight - oldLeft
         val oldHeight = oldBottom - oldTop
-        if ((width != oldWidth || height != oldHeight) && oldWidth > 0 && oldHeight > 0) {
-          holder.keepView(width, height)
+        if (oldWidth > 0 && oldHeight > 0) {
+          if (width != oldWidth) holder.keepView(width, height)
+          else if (height != oldHeight) holder.heightSettles(width, height)
         }
       }
       addOnDidFinishRenderingFrameListener { _, _, _ -> holder.markVisibleLayers(width, height) }
@@ -1539,7 +1543,7 @@ private class MapHolder {
    * there and back shows the same part again, not one zoomed out further each time.
    */
   private var keptView: LatLngBounds? = null
-  /** The map's size in pixels when [keptView] was taken or fitted. */
+  /** The map's size in pixels when [keptView] was taken or fitted; only its width is compared. */
   private var keptSize = 0 to 0
   /**
    * When the map last got another size: for 1.5 s, unless the user moves the map, [keptView] stays
@@ -1554,16 +1558,17 @@ private class MapHolder {
   }
 
   fun cameraStopped(width: Int, height: Int) {
-    if (!navigating && !resizing && (keptSize == 0 to 0 || keptSize == width to height)) {
-      // Not a stop caused by the map getting another size, which [keepView] handles.
+    if (!navigating && !resizing && (keptSize == 0 to 0 || keptSize.first == width)) {
+      // Not a stop caused by the map getting another width, which [keepView] handles; another
+      // height alone, from the panel or the keyboard, is kept with the part then in view.
       keptView = uncoveredView(width, height)
       keptSize = width to height
     }
   }
 
   /**
-   * After the map got another size while planning, shows at least the part that was in view before,
-   * zoomed out if needed; not while navigating, when the map follows the rider.
+   * After the map got another width while planning, shows at least the part that was in view
+   * before, zoomed out if needed; not while navigating, when the map follows the rider.
    */
   fun keepView(width: Int, height: Int) {
     keptSize = width to height
@@ -1577,6 +1582,16 @@ private class MapHolder {
         { if (resizing) fitKeptView() },
         300,
       )
+  }
+
+  /**
+   * The map got another height alone: fitted again only while another width settles, when the panel
+   * comes to rest at its new height; not otherwise, and without making that last longer.
+   */
+  fun heightSettles(width: Int, height: Int) {
+    if (!resizing) return
+    keptSize = width to height
+    fitKeptView()
   }
 
   private fun fitKeptView() {
