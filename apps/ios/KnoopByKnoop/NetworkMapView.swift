@@ -1243,11 +1243,13 @@ struct NetworkMapView: UIViewRepresentable {
     /// Called after every rendered frame until the knots and the courses are visible: MapLibre
     /// parses large layers on its own, so they show up some time after they were handed over.
     func mapViewDidFinishRenderingFrame(_ mapView: MLNMapView, fullyRendered: Bool) {
-      guard !StartupMarks.isMarked("courses") else { return }
-      if !mapView.visibleFeatures(in: mapView.bounds, styleLayerIdentifiers: ["knots"]).isEmpty {
+      guard !StartupMarks.isMarked("knots") || !StartupMarks.isMarked("courses") else { return }
+      if !StartupMarks.isMarked("knots"),
+        !mapView.visibleFeatures(in: mapView.bounds, styleLayerIdentifiers: ["knots"]).isEmpty
+      {
         StartupMarks.mark("knots")
       }
-      if coursesHandedOver,
+      if !StartupMarks.isMarked("courses"), coursesHandedOver,
         !mapView.visibleFeatures(
           in: mapView.bounds, styleLayerIdentifiers: ["connections", "connections-overview"]
         ).isEmpty

@@ -788,11 +788,16 @@ private class MapHolder {
    */
   fun markVisibleLayers(width: Int, height: Int) {
     val map = map ?: return
-    if (StartupMarks.isMarked("courses")) return
+    if (StartupMarks.isMarked("knots") && StartupMarks.isMarked("courses")) return
     val screen = RectF(0f, 0f, width.toFloat(), height.toFloat())
-    if (map.queryRenderedFeatures(screen, "knots").isNotEmpty()) StartupMarks.mark("knots")
     if (
-      coursesHandedOver &&
+      !StartupMarks.isMarked("knots") && map.queryRenderedFeatures(screen, "knots").isNotEmpty()
+    ) {
+      StartupMarks.mark("knots")
+    }
+    if (
+      !StartupMarks.isMarked("courses") &&
+        coursesHandedOver &&
         map.queryRenderedFeatures(screen, "connections", "connections-overview").isNotEmpty()
     ) {
       StartupMarks.mark("courses")

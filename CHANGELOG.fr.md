@@ -2,6 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
+## Unreleased
+
+- L'application utilise désormais environ deux fois moins de mémoire lorsqu'elle affiche un réseau, passe de la randonnée au vélo et navigue, et fonctionne ainsi de façon plus fiable sur les téléphones avec peu de mémoire : la carte ne reçoit que les points-nœuds et les chemins autour de ce que vous voyez, et en zoom arrière un aperçu simplifié du réseau
+
 ## 1.5.0
 
 - L'application ne manque plus de mémoire et ne se ferme plus pendant qu'elle prépare les chemins du réseau de randonnée ou de vélo après une mise à jour des données

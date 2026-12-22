@@ -29,7 +29,7 @@
 ## 3. Cheaper GeoJSON sources
 
 - [x] 3.1 Android and iOS: `maxzoom` 14 and a higher `tolerance` on the `knots` and `connections` sources. Check by eye at zoom 18 on both platforms: courses on their streets, knots in place, labels unchanged. Tried on Android (see 3.3), gained 3–5 %, and dropped again with group 4: the square sources are small, so their index depth no longer matters, and dropping it saves the check at zoom 18. Only the overview source of group 4 is indexed no deeper than zoom 10, where it stops being drawn.
-- [ ] 3.2 Core: leave out feature properties in `MapFeatures.knots`/`connections` that no layer of either app uses. Check: `MapFeaturesTest` updated, layers on both apps still styled as before.
+- [x] 3.2 Core: leave out feature properties in `MapFeatures.knots`/`connections` that no layer of either app uses. Check: `MapFeaturesTest` updated, layers on both apps still styled as before. Nothing to leave out (2026-12-22): the knots carry only `id` (to tell tapped knots apart) and `ref` (the badge), the connections only `bridge` (drawn apart), and the overview none.
 - [ ] 3.3 Measure again on the Pixel and the iPhone and note it here. If the scenarios stay below 400 MB (the budget then), skip group 4. First on the Pixel, 2026-12-18, with 3.1 on Android only (`maxzoom` 14, lines `tolerance` 0.5): showing hiking 1247 → 1226 MB, cycling 727 → 690 MB, so the depth of the index is not where the memory goes. Hiking at rest without panning, right after the switch: ~950 MB. Most of it comes with loading the whole network, whatever is in view, which is what step 4 addresses.
 
 ## 4. Only the part around the view (only if still above budget)
@@ -79,11 +79,17 @@
 
 ## 5. Checks
 
-- [ ] 5.1 "Switching networks on a phone with little memory": the API 31 AVD with a 192 MB heap, ten switches between the networks, each showing its courses, no crash.
-- [ ] 5.2 `openspec/checked-by-hand.md`: add the four "Memory use" scenarios under `map-planning`, with the reference devices, the script and the release build, and note the results of 2.3/3.3/4.3.
-- [ ] 5.3 "Startup times" and "Map, knots and courses one after the other" still met: five release starts on the reference devices.
-- [ ] 5.4 Changelog under Unreleased in `CHANGELOG.md`, `.de`, `.nl` and `.fr` (less memory, switching networks more reliable on phones with little memory).
-- [ ] 5.5 `./gradlew check` and `./gradlew checkScenarios -Pchange=reduce-memory-use`.
+- [x] 5.1 "Switching networks on a phone with little memory": the API 31 AVD with a 192 MB heap, ten switches between the networks, each showing its courses, no crash. Done 2026-12-22 (release build): twelve switches, the same process throughout, Java heap at most 146 MB, knots and courses of both networks at Rhenen, see `checked-by-hand.md`.
+- [ ] 5.2 `openspec/checked-by-hand.md`: add the four "Memory use" scenarios under `map-planning`, with the reference devices, the script and the release build, and note the results of 2.3/3.3/4.3. Added 2026-12-22 with the Pixel's results; still to add: the iPhone's. The time of a switch against 1.5.0 added 2026-12-22 (faster, see 5.3).
+- [ ] 5.3 "Startup times" and "Map, knots and courses one after the other" still met: five release starts on the reference devices. Pixel, 2026-12-22, release builds signed with the debug key, the same saved view in Gelderland with cycling, five cold starts each, startup marks (since process start):
+  - 1.5.0: map 161–184 ms, knots 1357–1533 ms, courses 1661–1806 ms.
+  - Now: map 165–181 ms, knots 923–1398 ms, courses 936–1073 ms. "Startup times" met (map < 1 s, knots < 2 s).
+  - The startup marks stopped looking for knots once the courses were marked, which hid the knots' time now that both come together; both apps now look for each until it is marked.
+  - Order: a screen recording of a cold start shows the knots and the courses in the same frame, with no straight connections before them: the geometry is read before the first squares are drawn. At a switch, knots with straight connections still come first (0.43 s), the courses after (0.73 s). "Map, knots and courses one after the other" says "then the knots with straight connections, then the connections along their course" — raised, and reworded in this change on 2026-12-22 (maintainer's choice): "then the knots, with straight connections until the courses are read", the knots may come with their courses where the geometry is read before they are drawn.
+  - Switches, screen recordings at 30 frames a second from the tap: hiking's knots ~0.8 s, everything ~1.5 s (1.5.0: 2.6 and 6.1 s); cycling's knots 0.43 s, courses 0.73 s (1.5.0: 2.4 and 4.2 s).
+  - iPhone still to measure.
+- [x] 5.4 Changelog under Unreleased in `CHANGELOG.md`, `.de`, `.nl` and `.fr` (less memory, switching networks more reliable on phones with little memory). Done 2026-12-22, one entry in all four.
+- [x] 5.5 `./gradlew check` and `./gradlew checkScenarios -Pchange=reduce-memory-use`. Both pass 2026-12-22; again before archiving.
 
 ## Workflow follow-up
 

@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
+## Unreleased
+
+- Die App braucht jetzt etwa halb so viel Speicher, während sie ein Netz zeigt, zwischen Wandern und Radfahren wechselt und navigiert, und läuft so zuverlässiger auf Handys mit wenig Speicher: Die Karte bekommt nur die Knotenpunkte und Wege um den sichtbaren Ausschnitt, und herausgezoomt eine vereinfachte Übersicht des Netzes
+
 ## 1.5.0
 
 - Der App geht nicht mehr der Speicher aus, sodass sie sich schließt, während sie nach einer Datenaktualisierung die Wege des Wander- oder Radnetzes vorbereitet

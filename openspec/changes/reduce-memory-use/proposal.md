@@ -41,7 +41,7 @@ None.
 
 ### Modified Capabilities
 
-- `map-planning`: a new requirement "Memory use" with a budget for showing a network, switching networks and navigating, measured on reference devices.
+- `map-planning`: a new requirement "Memory use" with a budget for showing a network, switching networks and navigating, measured on reference devices. "Map, knots and courses one after the other" allows the knots to come with their courses on start, where the geometry is read before the knots are drawn (with the squares around the view, both come after ~1 s on the Pixel).
 
 ## Impact
 

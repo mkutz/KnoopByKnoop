@@ -2,6 +2,10 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
+## Unreleased
+
+- De app gebruikt nu ongeveer half zoveel geheugen terwijl ze een netwerk toont, tussen wandelen en fietsen wisselt en navigeert, en werkt zo betrouwbaarder op telefoons met weinig geheugen: de kaart krijgt alleen de knooppunten en paden rond wat je ziet, en uitgezoomd een vereenvoudigd overzicht van het netwerk
+
 ## 1.5.0
 
 - Het geheugen van de app raakt niet meer op, waardoor ze sloot, terwijl ze na een data-update de paden van het wandel- of fietsnetwerk voorbereidt
