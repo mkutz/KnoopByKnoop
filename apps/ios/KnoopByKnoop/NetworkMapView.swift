@@ -61,7 +61,7 @@ private let bridgeEdgeWidth: CGFloat = 1.5
 func isBaseMapBridge(_ identifier: String) -> Bool { identifier.hasPrefix("bridge_") }
 
 /// Knots are drawn and can be tapped from this zoom level on.
-private let knotMinimumZoom = 10.0
+private let knotMinimumZoom = MapSquares.companion.DETAIL_ZOOM
 /// How close the position button goes.
 private let myPositionZoom = 14.0
 
@@ -1114,6 +1114,7 @@ struct NetworkMapView: UIViewRepresentable {
     }
 
     func mapViewRegionIsChanging(_ mapView: MLNMapView) {
+      refreshSquares(onlyBeyondShown: true)
       reportOffer(on: mapView)
       reportNote(on: mapView)
     }
@@ -1130,6 +1131,7 @@ struct NetworkMapView: UIViewRepresentable {
     }
 
     func mapView(_ mapView: MLNMapView, regionDidChangeAnimated animated: Bool) {
+      refreshSquares()
       // A move by the user or the app, not a fit of `keptView` nor the map's own move when it got
       // another size, which `keepView` handles.
       if !navigating, !fittingKeptView, !resizing, !changeReason.isEmpty,
@@ -1246,7 +1248,9 @@ struct NetworkMapView: UIViewRepresentable {
         StartupMarks.mark("knots")
       }
       if coursesHandedOver,
-        !mapView.visibleFeatures(in: mapView.bounds, styleLayerIdentifiers: ["connections"]).isEmpty
+        !mapView.visibleFeatures(
+          in: mapView.bounds, styleLayerIdentifiers: ["connections", "connections-overview"]
+        ).isEmpty
       {
         StartupMarks.mark("courses")
       }
@@ -1257,6 +1261,8 @@ struct NetworkMapView: UIViewRepresentable {
       self.style = style
       styleDark = loadingDark
       shownNetwork = nil
+      shownOverview = nil
+      shownSquares = nil
       shownRoute = nil
       quietRoads(on: style)
       addLayers(to: style)
@@ -1318,19 +1324,107 @@ struct NetworkMapView: UIViewRepresentable {
       mapView.styleURL = url
     }
 
+    /// The squares the `knots` and `connections` sources show, `nil` for none, of which squares.
+    private var shownSquares: (squares: MapSquares, range: SquareRange?)?
+
+    /// Builds the GeoJSON of the squares off the main thread, one view after the other.
+    private let squareQueue = DispatchQueue(label: "com.knoopbyknoop.squares")
+
+    /// The overview the `overview` source shows, `nil` for none.
+    private var shownOverview: URL?
+
+    /// Hands the `overview` source the whole network's overview below `MapSquares.DETAIL_ZOOM`,
+    /// where it is drawn, and empties it once the map stops at or above it: MapLibre keeps a
+    /// source's data whether it is drawn or not, ~140 MB for hiking's overview on Android
+    /// (2026-12-21), see `map-planning` "Memory use". Handed over while zooming out already, so it is
+    /// there when the map gets there.
+    private func refreshOverview(style: MLNStyle, layers: MapLayers, zoom: Double, moving: Bool) {
+      if zoom < MapSquares.companion.DETAIL_ZOOM {
+        if shownOverview != layers.overview {
+          (style.source(withIdentifier: "overview") as? MLNShapeSource)?.url = layers.overview
+          shownOverview = layers.overview
+          coursesHandedOver = layers.hasCourses
+        }
+      } else if !moving, shownOverview != nil {
+        (style.source(withIdentifier: "overview") as? MLNShapeSource)?.shape = nil
+        shownOverview = nil
+      }
+    }
+
+    /// Hands the `knots` and `connections` sources the squares around the view from
+    /// `MapSquares.DETAIL_ZOOM` on, where they are drawn, and nothing below it, see `map-planning`
+    /// "Memory use": from zoom 9, a view was up to 156 squares on Android (2026-12-22).
+    /// `onlyBeyondShown` skips it while the view is within the squares shown, e.g. while the map
+    /// moves.
+    private func refreshSquares(onlyBeyondShown: Bool = false) {
+      guard let style, let mapView, let layers else { return }
+      refreshOverview(style: style, layers: layers, zoom: mapView.zoomLevel, moving: onlyBeyondShown)
+      let squares = layers.squares
+      let shown = shownSquares.flatMap { $0.squares === squares ? $0 : nil }
+      let range: SquareRange?
+      if mapView.zoomLevel < MapSquares.companion.DETAIL_ZOOM {
+        range = nil
+      } else {
+        let bounds = mapView.visibleCoordinateBounds
+        let southWest = GeoPoint(latitude: bounds.sw.latitude, longitude: bounds.sw.longitude)
+        let northEast = GeoPoint(latitude: bounds.ne.latitude, longitude: bounds.ne.longitude)
+        let around = MapSquares.companion.around(southWest: southWest, northEast: northEast)
+        if let shownRange = shown?.range,
+          shownRange.contains(other: SquareRange.companion.covering(southWest: southWest, northEast: northEast))
+        {
+          // Within what is shown, the squares follow the view only once it stops.
+          if onlyBeyondShown || around == shownRange { return }
+        }
+        range = around
+      }
+      if let shown, shown.range == range { return }
+      shownSquares = (squares, range)
+      let hasCourses = layers.hasCourses
+      nonisolated(unsafe) let handing = squares
+      squareQueue.async { [weak self] in
+        let knots = range.map { handing.knots(range: $0) }
+        let connections = range.map { handing.connections(range: $0) }
+        let knotShape = knots.flatMap { try? MLNShape(data: Data($0.utf8), encoding: String.Encoding.utf8.rawValue) }
+        let connectionShape = connections.flatMap {
+          try? MLNShape(data: Data($0.utf8), encoding: String.Encoding.utf8.rawValue)
+        }
+        nonisolated(unsafe) let shapes = (knotShape, connectionShape)
+        DispatchQueue.main.async {
+          guard let self, let current = self.shownSquares, current.squares === handing, current.range == range,
+            self.style === style
+          else { return }
+          (style.source(withIdentifier: "knots") as? MLNShapeSource)?.shape = shapes.0
+          (style.source(withIdentifier: "connections") as? MLNShapeSource)?.shape = shapes.1
+          if range != nil { self.coursesHandedOver = hasCourses }
+        }
+      }
+    }
+
     private func update() {
-      guard let style, let layers else { return }
+      guard let style else { return }
+      guard let layers else {
+        // Between two networks: MapLibre lets go of the previous one's index before the next one
+        // is read, see `map-planning` "Memory use".
+        if shownNetwork != nil {
+          for id in ["knots", "connections", "overview"] {
+            (style.source(withIdentifier: id) as? MLNShapeSource)?.shape = nil
+          }
+          shownNetwork = nil
+          shownOverview = nil
+          shownSquares = nil
+          coursesHandedOver = false
+        }
+        return
+      }
       updateBridges(on: style)
-      if shownNetwork != layers.connections {
+      if shownNetwork != layers.overview {
         // Grey on the light map, dark on the dark map; a new style comes with no images.
         for ref in layers.refs where style.image(forName: KnotBadges.name(nil, ref)) == nil {
           style.setImage(KnotBadges.image(nil, ref, dark: styleDark == true), forName: KnotBadges.name(nil, ref))
         }
-        (style.source(withIdentifier: "knots") as? MLNShapeSource)?.url = layers.knots
-        (style.source(withIdentifier: "connections") as? MLNShapeSource)?.url = layers.connections
-        shownNetwork = layers.connections
-        coursesHandedOver = layers.hasCourses
+        shownNetwork = layers.overview
       }
+      refreshSquares()
       if shownRoute != layers.route + layers.routeKnots + layers.routePointWays {
         // Route knots change without the route, e.g. when only the start is set.
         for routeKnot in layers.routeKnotList {
@@ -1659,6 +1753,11 @@ struct NetworkMapView: UIViewRepresentable {
         styleDark == true ? UIColor(red: 0x26 / 255, green: 0x32 / 255, blue: 0x38 / 255, alpha: 1) : UIColor.white
       // Large network layers come from files, so the map parses them off the main thread.
       let sources = ["connections", "route", "route-knots", "knots"].map { MLNShapeSource(identifier: $0, shape: nil) }
+      // The overview is drawn only below `MapSquares.DETAIL_ZOOM`, so MapLibre indexes it no deeper,
+      // see `map-planning` "Memory use".
+      let overviewSource = MLNShapeSource(
+        identifier: "overview", shape: nil, options: [.maximumZoomLevel: Int(MapSquares.companion.DETAIL_ZOOM)])
+      style.addSource(overviewSource)
       // Not "arrow": the base map's sprite has an image of that name for one-way streets.
       style.setImage(KnotBadges.arrow(), forName: "route-arrow")
       sources.forEach(style.addSource)
@@ -1674,10 +1773,18 @@ struct NetworkMapView: UIViewRepresentable {
       style.addLayer(markerLayer)
       updateMarker()
 
+      // Zoomed out the overview, zoomed in the squares around the view, see `map-planning` "Memory
+      // use".
+      let overview = MLNLineStyleLayer(identifier: "connections-overview", source: overviewSource)
       let connections = MLNLineStyleLayer(identifier: "connections", source: sources[0])
-      connections.lineColor = NSExpression(forConstantValue: UIColor(Color.knoopGreen))
-      connections.lineWidth = NSExpression(forConstantValue: 2)
-      connections.lineOpacity = NSExpression(forConstantValue: 0.7)
+      for layer in [overview, connections] {
+        layer.lineColor = NSExpression(forConstantValue: UIColor(Color.knoopGreen))
+        layer.lineWidth = NSExpression(forConstantValue: 2)
+        layer.lineOpacity = NSExpression(forConstantValue: 0.7)
+      }
+      overview.maximumZoomLevel = Float(MapSquares.companion.DETAIL_ZOOM)
+      connections.minimumZoomLevel = Float(MapSquares.companion.DETAIL_ZOOM)
+      style.addLayer(overview)
       style.addLayer(connections)
 
       let route = MLNLineStyleLayer(identifier: "route", source: sources[1])

@@ -1,5 +1,6 @@
 package com.knoopbyknoop.core
 
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** What the planner shows next to the map, see `map-planning`. */
@@ -183,10 +184,11 @@ object MapFeatures {
    * memory as a whole, see `map-planning` "Map layers built within little memory".
    */
   fun knots(graph: NetworkGraph, out: Appendable) =
-    writeFeatureCollection(
-      out,
-      graph.knots.values.flatMap { knot -> knot.positions.map { knot to it } },
-    ) { (knot, position) ->
+    knotPositions(graph.knots.values.flatMap { knot -> knot.positions.map { knot to it } }, out)
+
+  /** The points of [knots] at their positions, with the properties of [knots]. */
+  internal fun knotPositions(knots: Collection<Pair<Knot, GeoPoint>>, out: Appendable) =
+    writeFeatureCollection(out, knots) { (knot, position) ->
       point(position)
       properties {
         property("id", knot.id.toString())
@@ -205,11 +207,48 @@ object MapFeatures {
    * into memory as a whole, see `map-planning` "Map layers built within little memory".
    */
   fun connections(geometry: NetworkGeometry, out: Appendable) =
-    writeFeatureCollection(out, geometry.courses.flatMap { pieces(it, geometry) }) { (line, bridge)
-      ->
+    connectionPieces(geometry.courses.flatMap { pieces(it, geometry) }, out)
+
+  /** The lines of [pieces] with the property `bridge`, as in [connections]. */
+  internal fun connectionPieces(
+    pieces: Collection<Pair<List<GeoPoint>, Boolean>>,
+    out: Appendable,
+  ) =
+    writeFeatureCollection(out, pieces) { (line, bridge) ->
       lineString(line)
       properties { property("bridge", bridge.toString()) }
     }
+
+  /**
+   * All connections of [geometry] for the map zoomed out, below [MapSquares.DETAIL_ZOOM]:
+   * simplified to within [OVERVIEW_TOLERANCE_METERS], which is less than a pixel there, and merged
+   * into one line feature per [OVERVIEW_SQUARES_PER_DEGREE] square, without properties, see
+   * `map-planning` "Memory use".
+   */
+  fun overview(geometry: NetworkGeometry): String = buildString { overview(geometry, this) }
+
+  /** [overview] written into [out], e.g. straight into a file. */
+  fun overview(geometry: NetworkGeometry, out: Appendable) {
+    val cells =
+      geometry.courses.groupBy { course ->
+        val first = course.first()
+        floor(first.latitude * OVERVIEW_SQUARES_PER_DEGREE).toInt() to
+          floor(first.longitude * OVERVIEW_SQUARES_PER_DEGREE).toInt()
+      }
+    writeFeatureCollection(out, cells.values) { courses ->
+      multiLineStringGeometry(courses.map { simplified(it, OVERVIEW_TOLERANCE_METERS) })
+      properties {}
+    }
+  }
+
+  /**
+   * How far the lines of [overview] may stray from the courses: half a pixel just below zoom 10
+   * (~95 m a pixel in the Netherlands). 15 m kept ~140 MB in MapLibre for hiking (2026-12-21).
+   */
+  internal const val OVERVIEW_TOLERANCE_METERS = 50.0
+
+  /** The size of the squares [overview] merges the lines in: a quarter degree. */
+  internal const val OVERVIEW_SQUARES_PER_DEGREE = 4
 
   /**
    * [line] in pieces that each run entirely on a bridge or entirely off one, according to
@@ -291,10 +330,13 @@ object MapFeatures {
   internal const val CLOSE_LINE_TOLERANCE_METERS = 20.0
 
   /**
-   * [line] with the points left out that lie within [CLOSE_LINE_TOLERANCE_METERS] of the line
-   * between the points kept (Douglas-Peucker).
+   * [line] with the points left out that lie within [toleranceMeters] of the line between the
+   * points kept (Douglas-Peucker).
    */
-  internal fun simplified(line: List<GeoPoint>): List<GeoPoint> {
+  internal fun simplified(
+    line: List<GeoPoint>,
+    toleranceMeters: Double = CLOSE_LINE_TOLERANCE_METERS,
+  ): List<GeoPoint> {
     if (line.size < 3) return line
     val keep = BooleanArray(line.size)
     keep[0] = true
@@ -304,7 +346,7 @@ object MapFeatures {
     while (spans.isNotEmpty()) {
       val (first, last) = spans.removeLast()
       var farthest = -1
-      var farthestMeters = CLOSE_LINE_TOLERANCE_METERS
+      var farthestMeters = toleranceMeters
       for (index in first + 1 until last) {
         val point = line[index]
         val meters = distanceToLine(point.latitude, point.longitude, line[first], line[last])
@@ -674,6 +716,13 @@ object MapFeatures {
         text.append(']')
       }
       text.append("]}")
+    }
+
+    /** A feature's MultiLineString geometry of [lines]. */
+    fun multiLineStringGeometry(lines: List<List<GeoPoint>>) {
+      text.append(""""geometry":""")
+      multiLineString(lines)
+      text.append(',')
     }
 
     fun properties(block: FeatureWriter.() -> Unit) {

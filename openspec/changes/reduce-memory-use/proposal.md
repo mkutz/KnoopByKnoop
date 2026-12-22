@@ -20,7 +20,7 @@ Why now:
 
 ## What Changes
 
-- **A memory budget:** the app stays below a set amount of anonymous RSS + swap while showing a network, switching networks and navigating, measured on a reference device.
+- **A memory budget:** the app stays below 600 MB of anonymous RSS + swap while showing a network, switching networks and navigating, measured on a reference device.
 - **Only one network in memory** (on Android done by `stream-map-layers-to-files`): switching networks lets go of the previous network's map data before the new one is read, so the peak of a switch is no higher than showing one network.
 - **Lighter map data:** the knots, lines and courses are handed to MapLibre in a form that costs less native memory. The design starts with measuring which source holds how much, then tunes the GeoJSON sources (lower index zoom, simplification), and gives MapLibre only the part of the network around the view if that is not enough.
 - **No GeoJSON strings on Android** (done by `stream-map-layers-to-files`): the map reads the cached files itself, as iOS already does, instead of the view model holding them as strings.

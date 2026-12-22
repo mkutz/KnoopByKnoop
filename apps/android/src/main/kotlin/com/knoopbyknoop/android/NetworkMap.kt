@@ -58,6 +58,7 @@ import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.MapFocus
 import com.knoopbyknoop.core.MapFocusKind
 import com.knoopbyknoop.core.MapPlace
+import com.knoopbyknoop.core.MapSquares
 import com.knoopbyknoop.core.NetworkGeometry
 import com.knoopbyknoop.core.NetworkGraph
 import com.knoopbyknoop.core.NetworkType
@@ -67,6 +68,7 @@ import com.knoopbyknoop.core.PlaceLayer
 import com.knoopbyknoop.core.PlaceLook
 import com.knoopbyknoop.core.QuietRoads
 import com.knoopbyknoop.core.RiddenTrack
+import com.knoopbyknoop.core.SquareRange
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -90,6 +92,7 @@ import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.layers.PropertyValue
 import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.android.style.sources.GeoJsonSource
 
 /**
@@ -212,9 +215,16 @@ private const val RIDER_ARROW_DP = 44f
 private const val RIDER_ARROW_PIXELS = 50f
 
 /** Knots are drawn and can be tapped from this zoom level on; below it the route is a line only. */
-private const val KNOT_MIN_ZOOM = 10.0
+private const val KNOT_MIN_ZOOM = MapSquares.DETAIL_ZOOM
 
 private const val EMPTY_FEATURES = """{"type":"FeatureCollection","features":[]}"""
+
+/**
+ * The overview of all connections is drawn only below [MapSquares.DETAIL_ZOOM], so MapLibre indexes
+ * it no deeper, see `map-planning` "Memory use".
+ */
+private val SOURCE_OPTIONS =
+  mapOf("overview" to GeoJsonOptions().withMaxZoom(MapSquares.DETAIL_ZOOM.toInt()))
 
 /** The room around the rider and the nearest knot, in pixels. */
 private const val NEAREST_PADDING = 160
@@ -426,11 +436,13 @@ fun NetworkMap(
         holder.map = map
         holder.placeCompass()
         map.addOnCameraIdleListener {
+          holder.refreshSquares()
           holder.cameraStopped(width, height)
           holder.place()?.let { holder.onMove(it, holder.knotArea()) }
         }
         // The offered place's choices stay at its flag while the map moves.
         map.addOnCameraMoveListener {
+          holder.refreshSquares(onlyBeyondShown = true)
           holder.reportOffer()
           holder.reportNote()
         }
@@ -779,7 +791,10 @@ private class MapHolder {
     if (StartupMarks.isMarked("courses")) return
     val screen = RectF(0f, 0f, width.toFloat(), height.toFloat())
     if (map.queryRenderedFeatures(screen, "knots").isNotEmpty()) StartupMarks.mark("knots")
-    if (coursesHandedOver && map.queryRenderedFeatures(screen, "connections").isNotEmpty()) {
+    if (
+      coursesHandedOver &&
+        map.queryRenderedFeatures(screen, "connections", "connections-overview").isNotEmpty()
+    ) {
       StartupMarks.mark("courses")
     }
   }
@@ -788,6 +803,8 @@ private class MapHolder {
     StartupMarks.mark("map")
     style = loaded
     shownLayers = null
+    shownSquares = null
+    handedOver.clear()
     // The appearance may have changed again while this style was loading.
     if (styleDark != dark) {
       reloadStyleIfAppearanceChanged()
@@ -1661,6 +1678,78 @@ private class MapHolder {
     }
   }
 
+  /** The squares the `knots` and `connections` sources show, `null` for none, of [MapSquares]. */
+  private var shownSquares: Pair<MapSquares, SquareRange?>? = null
+
+  /**
+   * Hands the `knots` and `connections` sources the squares around the view from
+   * [MapSquares.DETAIL_ZOOM] on, where they are drawn, and nothing below it, see `map-planning`
+   * "Memory use": from zoom 9, a view was up to 156 squares (2026-12-22). Built off the main
+   * thread; [onlyBeyondShown] skips it while the view is within the squares shown, e.g. while the
+   * map moves.
+   */
+  fun refreshSquares(onlyBeyondShown: Boolean = false) {
+    val style = style ?: return
+    val map = map ?: return
+    val layers = shownLayers ?: return
+    refreshOverview(style, layers, map.cameraPosition.zoom, onlyBeyondShown)
+    val squares = layers.squares
+    val shown = shownSquares?.takeIf { it.first === squares }
+    val range =
+      if (map.cameraPosition.zoom < MapSquares.DETAIL_ZOOM) null
+      else {
+        val bounds = map.projection.visibleRegion.latLngBounds
+        val southWest = GeoPoint(bounds.latitudeSouth, bounds.longitudeWest)
+        val northEast = GeoPoint(bounds.latitudeNorth, bounds.longitudeEast)
+        val shownRange = shown?.second
+        if (shownRange != null && SquareRange.covering(southWest, northEast) in shownRange) {
+          if (onlyBeyondShown) return
+          // Within what is shown, the squares follow the view only once it stops.
+          MapSquares.around(southWest, northEast).takeIf { it != shownRange } ?: return
+        } else MapSquares.around(southWest, northEast)
+      }
+    if (shown != null && shown.second == range) return
+    val handing = squares to range
+    shownSquares = handing
+    val hasCourses = layers.hasCourses
+    layerReader.execute {
+      if (shownSquares != handing) return@execute
+      val knots = range?.let { squares.knots(it) } ?: EMPTY_FEATURES
+      val connections = range?.let { squares.connections(it) } ?: EMPTY_FEATURES
+      mainThread.post {
+        if (shownSquares != handing || this.style !== style) return@post
+        style.getSourceAs<GeoJsonSource>("knots")?.setGeoJson(knots)
+        style.getSourceAs<GeoJsonSource>("connections")?.setGeoJson(connections)
+        if (range != null) coursesHandedOver = hasCourses
+      }
+    }
+  }
+
+  /**
+   * Hands the `overview` source the whole network's overview below [MapSquares.DETAIL_ZOOM], where
+   * it is drawn, and empties it once the map stops at or above it: MapLibre keeps a source's data
+   * whether it is drawn or not, ~140 MB for hiking's overview (2026-12-21), see `map-planning`
+   * "Memory use". Handed over while zooming out already, so it is there when the map gets there.
+   */
+  private fun refreshOverview(style: Style, layers: MapLayers, zoom: Double, moving: Boolean) {
+    if (zoom < MapSquares.DETAIL_ZOOM) {
+      if (handedOver["overview"] != layers.overview) {
+        val hasCourses = layers.hasCourses
+        handOver(style, "overview", layers.overview) { coursesHandedOver = hasCourses }
+      }
+    } else if (!moving && handedOver.remove("overview") != null) {
+      style.getSourceAs<GeoJsonSource>("overview")?.setGeoJson(EMPTY_FEATURES)
+    }
+  }
+
+  /** How the connections are drawn, zoomed out and in. */
+  private fun connectionLook() =
+    arrayOf<PropertyValue<*>>(
+      PropertyFactory.lineColor(GREEN),
+      PropertyFactory.lineWidth(2f),
+      PropertyFactory.lineOpacity(0.7f),
+    )
+
   private fun update() {
     val style = style ?: return
     val layers =
@@ -1670,8 +1759,10 @@ private class MapHolder {
           // network in memory at a time".
           if (shownLayers != null) {
             handedOver.clear()
-            style.getSourceAs<GeoJsonSource>("knots")?.setGeoJson(EMPTY_FEATURES)
-            style.getSourceAs<GeoJsonSource>("connections")?.setGeoJson(EMPTY_FEATURES)
+            shownSquares = null
+            listOf("knots", "connections", "overview").forEach {
+              style.getSourceAs<GeoJsonSource>(it)?.setGeoJson(EMPTY_FEATURES)
+            }
             coursesHandedOver = false
             shownLayers = null
           }
@@ -1679,7 +1770,7 @@ private class MapHolder {
         }
     updateBridges(style)
     val previous = shownLayers
-    if (previous == null || previous.knots != layers.knots) {
+    if (previous == null || previous.refs !== layers.refs) {
       // Grey on the light map, dark on the dark map; a new style comes with no images.
       val knotsDark = styleDark == true
       layers.refs.forEach { ref ->
@@ -1688,11 +1779,6 @@ private class MapHolder {
           style.addImage(name, badgeBitmap(null, ref, dark = knotsDark))
         }
       }
-      handOver(style, "knots", layers.knots)
-    }
-    if (previous == null || previous.connections != layers.connections) {
-      val hasCourses = layers.hasCourses
-      handOver(style, "connections", layers.connections) { coursesHandedOver = hasCourses }
     }
     if (previous == null || previous.route !== layers.route) {
       layers.routeKnotList.forEach { (knot, role) ->
@@ -1709,6 +1795,7 @@ private class MapHolder {
       updatePlaceFilters(style)
     }
     shownLayers = layers
+    refreshSquares()
     if (shownGraph !== graph) {
       // The map keeps its place: the one saved when the app was left, or the one before switching
       // to another network. Without one, it shows the route if there is one, or the network's
@@ -1781,6 +1868,7 @@ private class MapHolder {
     val problem = if (dark) PROBLEM_ON_DARK else PROBLEM_ON_LIGHT
     val casing = if (dark) PROBLEM_ON_LIGHT else "#FFFFFF"
     listOf(
+        "overview",
         "connections",
         "marker",
         "ridden-track",
@@ -1800,7 +1888,7 @@ private class MapHolder {
         "position",
       )
       .forEach {
-        style.addSource(GeoJsonSource(it))
+        style.addSource(GeoJsonSource(it, SOURCE_OPTIONS[it] ?: GeoJsonOptions()))
       }
     style.addImage("route-arrow", arrowBitmap())
     style.addImage(
@@ -1817,13 +1905,17 @@ private class MapHolder {
           PropertyFactory.circleStrokeWidth(3f),
         )
     )
+    // Zoomed out the overview, zoomed in the squares around the view, see `map-planning` "Memory
+    // use".
     style.addLayer(
-      LineLayer("connections", "connections")
-        .withProperties(
-          PropertyFactory.lineColor(GREEN),
-          PropertyFactory.lineWidth(2f),
-          PropertyFactory.lineOpacity(0.7f),
-        )
+      LineLayer("connections-overview", "overview").withProperties(*connectionLook()).apply {
+        maxZoom = MapSquares.DETAIL_ZOOM.toFloat()
+      }
+    )
+    style.addLayer(
+      LineLayer("connections", "connections").withProperties(*connectionLook()).apply {
+        minZoom = MapSquares.DETAIL_ZOOM.toFloat()
+      }
     )
     style.addLayer(
       LineLayer("route", "route")

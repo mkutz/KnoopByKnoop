@@ -38,6 +38,7 @@ import com.knoopbyknoop.core.KnotLocator
 import com.knoopbyknoop.core.Language
 import com.knoopbyknoop.core.MapFeatures
 import com.knoopbyknoop.core.MapPlace
+import com.knoopbyknoop.core.MapSquares
 import com.knoopbyknoop.core.MapTap
 import com.knoopbyknoop.core.NavigationRoute
 import com.knoopbyknoop.core.NavigationState
@@ -97,15 +98,20 @@ import kotlinx.coroutines.withTimeoutOrNull
  * time".
  */
 data class MapLayers(
-  val knots: File,
-  val connections: File,
+  /**
+   * The knots and connections by squares, for the part around the view, see `map-planning` "Memory
+   * use".
+   */
+  val squares: MapSquares,
+  /** All connections for the map zoomed out, see [MapFeatures.overview]. */
+  val overview: File,
   val route: String,
   val routeKnots: String,
   val routeKnotList: List<RouteKnot>,
   /** The ways of the route points, see `map-planning` "The line on the map". */
   val routePointWays: String,
   val refs: Set<String>,
-  /** Whether [connections] follow their course, or are straight lines without geometry. */
+  /** Whether the connections follow their course, or are straight lines without geometry. */
   val hasCourses: Boolean,
   /** The installed geometry, to split lines at bridges; `null` without courses. */
   val geometry: NetworkGeometry? = null,
@@ -311,8 +317,8 @@ private class LoadedNetwork(
   val hasGeometry: Boolean,
   val geometry: NetworkGeometry,
   val locator: KnotLocator,
-  val knots: File,
-  val connections: File,
+  val squares: MapSquares,
+  val overview: File,
   val refs: Set<String>,
 )
 
@@ -1645,19 +1651,18 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       withContext(Dispatchers.Default) {
         val graphEntry = storage.graphEntry(network) ?: return@withContext null
         val graphFile = readGraph ?: storage.graph(network) ?: return@withContext null
+        collectReadGarbage()
+        val straightLines = NetworkGeometry.straightLines(graphFile.graph)
         graphFile to
           LoadedNetwork(
             graphSha256 = graphEntry.sha256,
             hasGeometry = false,
-            geometry = NetworkGeometry.straightLines(graphFile.graph),
+            geometry = straightLines,
             locator = KnotLocator(graphFile.graph.knots.values),
-            knots =
-              storage.mapLayer(network, "knot-badges", withGeometry = false) {
-                MapFeatures.knots(graphFile.graph, it)
-              },
-            connections =
-              storage.mapLayer(network, "lines", withGeometry = false) {
-                MapFeatures.connections(NetworkGeometry.straightLines(graphFile.graph), it)
+            squares = MapSquares(straightLines),
+            overview =
+              storage.mapLayer(network, "zoomed-out-lines", withGeometry = false) {
+                MapFeatures.overview(straightLines, it)
               },
             refs = graphFile.graph.knots.values.map { it.ref }.toSet(),
           )
@@ -1703,6 +1708,16 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   }
 
   /**
+   * Asks for the garbage of reading a network file to be collected before the next step adds its
+   * own: the file read whole and the objects of parsing it, ~125 MB for hiking for a few tenths of
+   * a second, which made the peak of a switch to hiking (Pixel, 2026-12-21), see `map-planning`
+   * "Memory use". Called off the main thread.
+   */
+  private fun collectReadGarbage() {
+    System.gc()
+  }
+
+  /**
    * Step 2 of [loadNetwork], the geometry: the connections and the route are redrawn along their
    * course. The session stays, so planning goes on, and so does the map's place.
    */
@@ -1714,15 +1729,16 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val withCourses =
       withContext(Dispatchers.Default) {
         val geometry = storage.geometry(network, graphFile) ?: return@withContext null
+        collectReadGarbage()
         LoadedNetwork(
           graphSha256 = withoutCourses.graphSha256,
           hasGeometry = true,
           geometry = geometry,
           locator = withoutCourses.locator,
-          knots = withoutCourses.knots,
-          connections =
-            storage.mapLayer(network, "courses", withGeometry = true) {
-              MapFeatures.connections(geometry, it)
+          squares = MapSquares(geometry),
+          overview =
+            storage.mapLayer(network, "zoomed-out-courses", withGeometry = true) {
+              MapFeatures.overview(geometry, it)
             },
           refs = withoutCourses.refs,
         )
@@ -1762,8 +1778,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
   private fun layersFor(session: PlanningSession): MapLayers {
     val network = loaded!!
     return MapLayers(
-      knots = network.knots,
-      connections = network.connections,
+      squares = network.squares,
+      overview = network.overview,
       route = MapFeatures.route(session, network.geometry),
       routeKnots = MapFeatures.routeKnotsLayer(session),
       routeKnotList = MapFeatures.routeKnotMarkers(session),

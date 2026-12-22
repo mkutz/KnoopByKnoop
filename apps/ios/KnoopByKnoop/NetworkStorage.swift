@@ -101,6 +101,11 @@ final class NetworkStorage: @unchecked Sendable {
       // knot had a badge at each of its signposts.
       || name.contains("-connections-")
       || name.contains("-knots-")
+      // The whole network's knots and connections, which the map got before it was handed the
+      // squares around the view, see `map-planning` "Memory use".
+      || [IndexedNetworkType.cycling, .hiking].contains(where: { network in
+        ["knot-badges", "lines", "courses"].contains { name.hasPrefix("\(network.name.lowercased())-\($0)-") }
+      })
     {
       try? FileManager.default.removeItem(at: networksDirectory.appendingPathComponent(name))
     }

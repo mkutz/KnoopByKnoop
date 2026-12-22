@@ -123,6 +123,13 @@ class NetworkStorage(private val directory: File) {
           // a knot had a badge at each of its signposts.
           file.name.contains("-connections-") ||
           file.name.contains("-knots-") ||
+          // The whole network's knots and connections, which the map got before it was handed
+          // the squares around the view, see `map-planning` "Memory use".
+          IndexedNetworkType.entries.any { network ->
+            listOf("knot-badges", "lines", "courses").any {
+              file.name.startsWith("${network.name.lowercase()}-$it-")
+            }
+          } ||
           // Left by a layer build that did not finish, as the app was stopped; a build takes
           // seconds, so one this old is not running any more.
           (file.name.endsWith(".tmp") &&

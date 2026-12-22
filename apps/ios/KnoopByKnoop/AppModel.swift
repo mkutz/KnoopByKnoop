@@ -5,18 +5,21 @@ import KnoopByKnoopCore
 import Network
 import os
 
-/// The map layers of the planner: the network as GeoJSON files (large, parsed by the map off the
-/// main thread), the route and waypoints as GeoJSON text.
+/// The map layers of the planner: the network by squares and its overview as a GeoJSON file
+/// (parsed by the map off the main thread), the route and waypoints as GeoJSON text.
 struct MapLayers {
-  let knots: URL
-  let connections: URL
+  /// The knots and connections by squares, for the part around the view, see `map-planning`
+  /// "Memory use".
+  let squares: MapSquares
+  /// All connections for the map zoomed out, see `MapFeatures.overview`.
+  let overview: URL
   let route: String
   let routeKnots: String
   let routeKnotList: [RouteKnot]
   /// The ways of the route points, see `map-planning` "The line on the map".
   let routePointWays: String
   let refs: Set<String>
-  /// Whether `connections` follow their course, or are straight lines without geometry.
+  /// Whether the connections follow their course, or are straight lines without geometry.
   let hasCourses: Bool
   /// The installed geometry, to split lines at bridges; `nil` without courses.
   let geometry: NetworkGeometry?
@@ -31,8 +34,8 @@ private struct LoadedNetwork {
   let hasGeometry: Bool
   let geometry: NetworkGeometry
   let locator: KnotLocator
-  let knots: URL
-  let connections: URL
+  let squares: MapSquares
+  let overview: URL
   let refs: Set<String>
 }
 
@@ -707,9 +710,11 @@ final class AppModel: ObservableObject {
     storage.saveRoute(nil)
     remember(RouteHistory(before: []))
     self.network = network
-    // The map stays until the other network is loaded, so it keeps its place; without a loaded
+    // Nothing of the previous network stays while the other one is read, see `map-planning`
+    // "Memory use": the map empties its network sources and keeps its place; without a loaded
     // network, taps are ignored meanwhile.
     loaded = nil
+    layers = nil
     nonisolated(unsafe) let readGraph = graphFile
     networkLoad = Task { await loadNetwork(network, snapshot: nil, readGraph: readGraph) }
   }
@@ -1036,8 +1041,8 @@ final class AppModel: ObservableObject {
 
   private func layers(for prepared: PreparedSession, _ loaded: LoadedNetwork) -> MapLayers {
     MapLayers(
-      knots: loaded.knots,
-      connections: loaded.connections,
+      squares: loaded.squares,
+      overview: loaded.overview,
       route: prepared.route,
       routeKnots: prepared.routeKnots,
       routeKnotList: prepared.routeKnotMarkers,
@@ -1282,11 +1287,9 @@ final class AppModel: ObservableObject {
           hasGeometry: false,
           geometry: lines,
           locator: KnotLocator(knots: knots),
-          knots: storage.mapLayer(network: network, name: "knot-badges", withGeometry: false) {
-            MapFeatures.shared.knots(graph: graph)
-          },
-          connections: storage.mapLayer(network: network, name: "lines", withGeometry: false) {
-            MapFeatures.shared.connections(geometry: lines)
+          squares: MapSquares(geometry: lines),
+          overview: storage.mapLayer(network: network, name: "zoomed-out-lines", withGeometry: false) {
+            MapFeatures.shared.overview(geometry: lines)
           },
           refs: Set(knots.map(\.ref)))
       )
@@ -1328,14 +1331,14 @@ final class AppModel: ObservableObject {
         hasGeometry: true,
         geometry: geometry,
         locator: withoutCourses.locator,
-        knots: withoutCourses.knots,
-        connections: storage.mapLayer(network: network, name: "courses", withGeometry: true) {
-          MapFeatures.shared.connections(geometry: geometry)
+        squares: MapSquares(geometry: geometry),
+        overview: storage.mapLayer(network: network, name: "zoomed-out-courses", withGeometry: true) {
+          MapFeatures.shared.overview(geometry: geometry)
         },
         refs: withoutCourses.refs)
     }.value
     // Another network or newer data may have been loaded meanwhile.
-    guard network == self.network, loaded?.connections == withoutCourses.connections else { return }
+    guard network == self.network, loaded?.overview == withoutCourses.overview else { return }
     guard let withCourses else {
       // The courses can't be read: a route file waiting for them opens without.
       openPendingRouteFile(withoutCourses: true)
