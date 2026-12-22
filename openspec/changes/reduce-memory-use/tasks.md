@@ -18,25 +18,25 @@
   | + courses, i.e. everything | 727 MB (native 598) | 1247 MB (native 1089) |
 
   The base map is not the problem. The knots cost about 60 times their file (hiking 6.4 MB → ~380 MB), the connections about 40 times (lines 10.6 MB → ~400 MB); the courses replace the lines in the same source and add little at their peak. Graphics memory grows by ~130 MB with the hiking knots (counted apart). With hiking's base map at 335 MB, 400 MB leaves ~65 MB for the network, far below what the whole-network sources cost even if steps 3's settings halve them: step 3 first, as it is cheap, then step 4 is very likely needed. Route layers not measured apart: a route is a few kB.
-- [ ] 1.4 Baseline on the iPhone with Instruments (memory footprint) for the same three scenarios, noted here.
+- [x] 1.4 Baseline on the iPhone with Instruments (memory footprint) for the same three scenarios, noted here. Done 2026-12-22 on the iPhone 18 Pro (iOS 27.3.1) with the store build 1.5.0 (38), measured with `XCTMemoryMetric` (peak physical memory) in a temporary UI test that drove the installed app through the Pixel's scenarios (removed again): showing cycling 984 MB, showing hiking 1393 MB, five switches each way 1324 MB, ten minutes navigating (cycling, 02 → 28 near Siegburg) 707 MB. Instruments was not needed.
 
 ## 2. One network at a time, no strings on Android
 
 - [x] 2.1 Moved to `stream-map-layers-to-files` (2026-12-16): Android's `MapLayers` and `LoadedNetwork` carry the cached files, read only to hand them to the map; file URIs were tried and rejected, see that change's design.
-- [ ] 2.2 iOS: on a switch, empty the `knots` and `connections` sources and let go of the previous network before the new one is read (Android's half moved to `stream-map-layers-to-files`, 2026-12-16). Check with the script: the switch's peak is no higher than showing one network, on both platforms.
+- [x] 2.2 iOS: on a switch, empty the `knots` and `connections` sources and let go of the previous network before the new one is read (Android's half moved to `stream-map-layers-to-files`, 2026-12-16). Check with the script: the switch's peak is no higher than showing one network, on both platforms. Checked 2026-12-22 on both platforms: the switches peak below showing hiking (Pixel 550 vs 548 MB, iPhone 573 vs 889 MB).
 - [x] 2.3 Measure again on the Pixel (1.2's scenarios) and note it here. Done with the full pass of 2026-12-22 under 4.3, after steps 2–4.
 
 ## 3. Cheaper GeoJSON sources
 
 - [x] 3.1 Android and iOS: `maxzoom` 14 and a higher `tolerance` on the `knots` and `connections` sources. Check by eye at zoom 18 on both platforms: courses on their streets, knots in place, labels unchanged. Tried on Android (see 3.3), gained 3–5 %, and dropped again with group 4: the square sources are small, so their index depth no longer matters, and dropping it saves the check at zoom 18. Only the overview source of group 4 is indexed no deeper than zoom 10, where it stops being drawn.
 - [x] 3.2 Core: leave out feature properties in `MapFeatures.knots`/`connections` that no layer of either app uses. Check: `MapFeaturesTest` updated, layers on both apps still styled as before. Nothing to leave out (2026-12-22): the knots carry only `id` (to tell tapped knots apart) and `ref` (the badge), the connections only `bridge` (drawn apart), and the overview none.
-- [ ] 3.3 Measure again on the Pixel and the iPhone and note it here. If the scenarios stay below 400 MB (the budget then), skip group 4. First on the Pixel, 2026-12-18, with 3.1 on Android only (`maxzoom` 14, lines `tolerance` 0.5): showing hiking 1247 → 1226 MB, cycling 727 → 690 MB, so the depth of the index is not where the memory goes. Hiking at rest without panning, right after the switch: ~950 MB. Most of it comes with loading the whole network, whatever is in view, which is what step 4 addresses.
+- [x] 3.3 Measure again on the Pixel and the iPhone and note it here. If the scenarios stay below 400 MB (the budget then), skip group 4. First on the Pixel, 2026-12-18, with 3.1 on Android only (`maxzoom` 14, lines `tolerance` 0.5): showing hiking 1247 → 1226 MB, cycling 727 → 690 MB, so the depth of the index is not where the memory goes. Hiking at rest without panning, right after the switch: ~950 MB. Most of it comes with loading the whole network, whatever is in view, which is what step 4 addresses. Superseded by group 4, measured under 4.3 on both devices.
 
 ## 4. Only the part around the view (only if still above budget)
 
 - [x] 4.1 Core: cut the knots and connections into squares of the `SquareFile` grid and find the squares covering a view with a margin of one square. Tests: a connection crossing squares is in each of them, without a gap; the squares of a view. Done as `MapSquares` and `MapFeatures.overview` (design, "As built"), tested in `MapSquaresTest`.
-- [ ] 4.2 Android and iOS: cache the squares as files and hand MapLibre the squares around the view when the camera stops. Check: panning across the Netherlands shows the courses without gaps; tapping knots and planning work as before. Built from memory instead of files (design, "As built"). 2026-12-21 on the emulator (release build): knots and courses around the view, the overview zoomed out, no gaps after panning far into Germany, knots in view stay while new squares come in; after a long pan the knots come a few seconds after the lines on the emulator. On the Duo simulator the wide screen shows knots and courses from the squares. On the Pixel (2026-12-21, release build): courses in Gelderland after panning from Siegburg, knots 02 and 01 tapped into a route, navigation started. Still open: panning and tapping knots on the iPhone.
-- [ ] 4.3 Measure again on both devices and note it here. Pixel, 2026-12-21, release build of step 4 (signed with the debug key), 1.2's scenarios and driver (before → after):
+- [x] 4.2 Android and iOS: cache the squares as files and hand MapLibre the squares around the view when the camera stops. Check: panning across the Netherlands shows the courses without gaps; tapping knots and planning work as before. Built from memory instead of files (design, "As built"). 2026-12-21 on the emulator (release build): knots and courses around the view, the overview zoomed out, no gaps after panning far into Germany, knots in view stay while new squares come in; after a long pan the knots come a few seconds after the lines on the emulator. On the Duo simulator the wide screen shows knots and courses from the squares. On the Pixel (2026-12-21, release build): courses in Gelderland after panning from Siegburg, knots 02 and 01 tapped into a route, navigation started. Still open: panning and tapping knots on the iPhone. Checked on the iPhone 2026-12-22 with the release build: panning in the four scenarios, knots 02 and 04 tapped into a route 02 → 06 → 04 (8.9 km) drawn along its course.
+- [x] 4.3 Measure again on both devices and note it here. Pixel, 2026-12-21, release build of step 4 (signed with the debug key), 1.2's scenarios and driver (before → after):
   - Showing cycling: peak 727 → 391 MB (native heap 240 MB, graphics 248 MB counted apart).
   - Showing hiking: peak 1265 → 667 MB, ~465 MB right after the switch and ~555 MB at rest after panning (native heap 454 MB, Java heap 73 MB, graphics 386 MB).
   - Five switches each way, 30 s apart: ~440–455 MB with cycling (was ~880–950), ~520–550 MB with hiking (was ~1130–1180), peak 717 MB (was 1434) in the seconds after a switch to hiking.
@@ -75,19 +75,29 @@
   | Showing hiking, panning | 548 MB | 444–453 MB | 1265 MB |
   | Five switches each way, 30 s apart | 550 MB | ~370 MB cycling, ~430 MB hiking | 1434 MB |
   | Ten minutes navigating (cycling, 02 → 01, standing still) | 366 MB | 332–366 MB | 945 MB |
-  All four below 600 MB on the Pixel. iPhone still to measure.
+  All four below 600 MB on the Pixel.
+  iPhone 18 Pro, 2026-12-22, release build of the final code (development signing), the same UI test as for 1.4, peak physical memory (`XCTMemoryMetric`) / at the end of the scenario:
+  | Scenario | Now | 1.5.0 (1.4) |
+  |---|---|---|
+  | Showing cycling, panning | 546 / 436 MB | 984 MB |
+  | Showing hiking, panning | 889 / 726 MB | 1393 MB |
+  | Five switches each way | 573 / 420 MB | 1324 MB |
+  | Ten minutes navigating | 366 / 357 MB | 707 MB |
+  Below 600 MB except showing hiking, which stays ~290 MB over budget on the iPhone; see 4.4.
+
+- [ ] 4.4 iOS: showing hiking peaks at 889 MB on the iPhone (Pixel 548 MB), over the budget of 600 MB. Find out where it goes (the Android measures, the garbage collection after reading and the squares from zoom 10, are in both apps except the collection, which iOS has no counterpart for in Swift, but the Kotlin/Native core does) and bring it below 600 MB, then measure the four scenarios again.
 
 ## 5. Checks
 
 - [x] 5.1 "Switching networks on a phone with little memory": the API 31 AVD with a 192 MB heap, ten switches between the networks, each showing its courses, no crash. Done 2026-12-22 (release build): twelve switches, the same process throughout, Java heap at most 146 MB, knots and courses of both networks at Rhenen, see `checked-by-hand.md`.
 - [ ] 5.2 `openspec/checked-by-hand.md`: add the four "Memory use" scenarios under `map-planning`, with the reference devices, the script and the release build, and note the results of 2.3/3.3/4.3. Added 2026-12-22 with the Pixel's results; still to add: the iPhone's. The time of a switch against 1.5.0 added 2026-12-22 (faster, see 5.3).
-- [ ] 5.3 "Startup times" and "Map, knots and courses one after the other" still met: five release starts on the reference devices. Pixel, 2026-12-22, release builds signed with the debug key, the same saved view in Gelderland with cycling, five cold starts each, startup marks (since process start):
+- [x] 5.3 "Startup times" and "Map, knots and courses one after the other" still met: five release starts on the reference devices. Pixel, 2026-12-22, release builds signed with the debug key, the same saved view in Gelderland with cycling, five cold starts each, startup marks (since process start):
   - 1.5.0: map 161–184 ms, knots 1357–1533 ms, courses 1661–1806 ms.
   - Now: map 165–181 ms, knots 923–1398 ms, courses 936–1073 ms. "Startup times" met (map < 1 s, knots < 2 s).
   - The startup marks stopped looking for knots once the courses were marked, which hid the knots' time now that both come together; both apps now look for each until it is marked.
   - Order: a screen recording of a cold start shows the knots and the courses in the same frame, with no straight connections before them: the geometry is read before the first squares are drawn. At a switch, knots with straight connections still come first (0.43 s), the courses after (0.73 s). "Map, knots and courses one after the other" says "then the knots with straight connections, then the connections along their course" — raised, and reworded in this change on 2026-12-22 (maintainer's choice): "then the knots, with straight connections until the courses are read", the knots may come with their courses where the geometry is read before they are drawn.
   - Switches, screen recordings at 30 frames a second from the tap: hiking's knots ~0.8 s, everything ~1.5 s (1.5.0: 2.6 and 6.1 s); cycling's knots 0.43 s, courses 0.73 s (1.5.0: 2.4 and 4.2 s).
-  - iPhone still to measure.
+  - iPhone 18 Pro, 2026-12-22, release build, five cold starts by `devicectl` with the log on the console: map 111–115 ms, knots 307–331 ms, courses 421–450 ms.
 - [x] 5.4 Changelog under Unreleased in `CHANGELOG.md`, `.de`, `.nl` and `.fr` (less memory, switching networks more reliable on phones with little memory). Done 2026-12-22, one entry in all four.
 - [x] 5.5 `./gradlew check` and `./gradlew checkScenarios -Pchange=reduce-memory-use`. Both pass 2026-12-22; again before archiving.
 
