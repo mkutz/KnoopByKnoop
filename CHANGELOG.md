@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 
 - The app now needs about half the memory while it shows a network, switches between hiking and cycling, and navigates, so it runs more reliably on phones with little memory: the map is given only the knots and paths around what you see, and when zoomed out a simplified overview of the network
 
