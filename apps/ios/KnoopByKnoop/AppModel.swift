@@ -18,7 +18,6 @@ struct MapLayers {
   let routeKnotList: [RouteKnot]
   /// The ways of the route points, see `map-planning` "The line on the map".
   let routePointWays: String
-  let refs: Set<String>
   /// Whether the connections follow their course, or are straight lines without geometry.
   let hasCourses: Bool
   /// The installed geometry, to split lines at bridges; `nil` without courses.
@@ -36,7 +35,6 @@ private struct LoadedNetwork {
   let locator: KnotLocator
   let squares: MapSquares
   let overview: URL
-  let refs: Set<String>
 }
 
 /// A planning session with everything the screens show of it, prepared off the main thread.
@@ -1047,7 +1045,6 @@ final class AppModel: ObservableObject {
       routeKnots: prepared.routeKnots,
       routeKnotList: prepared.routeKnotMarkers,
       routePointWays: prepared.routePointWays,
-      refs: loaded.refs,
       hasCourses: loaded.hasGeometry,
       geometry: loaded.hasGeometry ? loaded.geometry : nil,
       closeLine: prepared.closeLine,
@@ -1290,8 +1287,7 @@ final class AppModel: ObservableObject {
           squares: MapSquares(geometry: lines),
           overview: storage.mapLayer(network: network, name: "zoomed-out-lines", withGeometry: false) {
             MapFeatures.shared.overview(geometry: lines)
-          },
-          refs: Set(knots.map(\.ref)))
+          })
       )
     }.value
     guard let (graphFile, withoutCourses) = prepared else {
@@ -1334,8 +1330,7 @@ final class AppModel: ObservableObject {
         squares: MapSquares(geometry: geometry),
         overview: storage.mapLayer(network: network, name: "zoomed-out-courses", withGeometry: true) {
           MapFeatures.shared.overview(geometry: geometry)
-        },
-        refs: withoutCourses.refs)
+        })
     }.value
     // Another network or newer data may have been loaded meanwhile.
     guard network == self.network, loaded?.overview == withoutCourses.overview else { return }

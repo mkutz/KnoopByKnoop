@@ -109,6 +109,12 @@ enum KnotBadges {
     role.map { "route-\($0.name.lowercased())-\(plate.key)-\(ref)-\(place ?? "")" } ?? "knot-\(ref)"
   }
 
+  /// The start of the map image name of a badge of a knot not on the route, followed by its number;
+  /// the appearance is part of it.
+  static func freeKnotPrefix(dark: Bool) -> String {
+    dark ? "knot-dark-" : "knot-light-"
+  }
+
   /// Room around the plate for the corner symbol, on every side so the plate stays centred.
   private static let cornerRoom: CGFloat = 5
 

@@ -13,6 +13,7 @@ struct KnoopByKnoopApp: App {
     Navigator.shared.endLeftoverSession()
     BaseMapRequests.install()
     AppLanguage.lookUpVoice()
+    KotlinHeap_iosKt.keepKotlinHeapTight()
   }
 
   var body: some Scene {

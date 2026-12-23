@@ -432,6 +432,8 @@ fun NetworkMap(
         }
       }
       addOnDidFinishRenderingFrameListener { _, _, _ -> holder.markVisibleLayers(width, height) }
+      addOnStyleImageMissingListener { name -> holder.addMissingBadge(name) }
+      addOnCanRemoveUnusedStyleImageListener { name -> holder.canRemoveImage(name) }
       getMapAsync { map ->
         holder.map = map
         holder.placeCompass()
@@ -772,6 +774,27 @@ private class MapHolder {
   private fun forgetStyle() {
     style = null
   }
+
+  /**
+   * Adds the badge of a knot not on the route when a symbol in view asks for it: all of a network's
+   * badges at once took ~160 MB for hiking's 3441 numbers on the iPhone simulator (2026-12-22), see
+   * `map-planning` "Memory use". Grey on the light map, dark on the dark map, as the name says.
+   */
+  fun addMissingBadge(name: String) {
+    val style = style ?: return
+    for (dark in listOf(false, true)) {
+      val prefix = freeKnotBadgePrefix(dark)
+      if (name.startsWith(prefix)) {
+        style.addImage(name, badgeBitmap(null, name.removePrefix(prefix), dark = dark))
+        return
+      }
+    }
+  }
+
+  /** The map lets go of a knot's badge once no tile in memory shows it; it asks for it again. */
+  fun canRemoveImage(name: String) =
+    name.startsWith(freeKnotBadgePrefix(dark = false)) ||
+      name.startsWith(freeKnotBadgePrefix(dark = true))
 
   /** Loads the same kind of style, base map or offline, again when the appearance changed. */
   fun reloadStyleIfAppearanceChanged() {
@@ -1775,16 +1798,7 @@ private class MapHolder {
         }
     updateBridges(style)
     val previous = shownLayers
-    if (previous == null || previous.refs !== layers.refs) {
-      // Grey on the light map, dark on the dark map; a new style comes with no images.
-      val knotsDark = styleDark == true
-      layers.refs.forEach { ref ->
-        val name = badgeName(null, ref)
-        if (style.getImage(name) == null) {
-          style.addImage(name, badgeBitmap(null, ref, dark = knotsDark))
-        }
-      }
-    }
+    // The knots' badges come when a symbol asks for one, see [addMissingBadge].
     if (previous == null || previous.route !== layers.route) {
       layers.routeKnotList.forEach { (knot, role) ->
         val plate = KnotPlate.of(knot.signRegion)
@@ -2053,7 +2067,12 @@ private class MapHolder {
       SymbolLayer("knots", "knots")
         .withProperties(
           PropertyFactory.iconImage(
-            Expression.concat(Expression.literal("knot-"), Expression.get("ref"))
+            // The appearance is part of the name, so a badge asked for while the previous style
+            // was still shown cannot end up on the next one, see [addMissingBadge].
+            Expression.concat(
+              Expression.literal(freeKnotBadgePrefix(dark = styleDark == true)),
+              Expression.get("ref"),
+            )
           ),
           PropertyFactory.iconAllowOverlap(true),
           PropertyFactory.iconIgnorePlacement(true),

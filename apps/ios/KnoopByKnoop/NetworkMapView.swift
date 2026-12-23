@@ -1276,6 +1276,26 @@ struct NetworkMapView: UIViewRepresentable {
       reloadStyleIfAppearanceChanged(on: mapView)
     }
 
+    /// The badge of a knot not on the route, drawn when a symbol in view asks for it: all of a
+    /// network's badges at once took ~160 MB for hiking's 3441 numbers on the iPhone simulator
+    /// (2026-12-22), see `map-planning` "Memory use". Grey on the light map, dark on the dark map, as
+    /// the name says.
+    func mapView(_ mapView: MLNMapView, didFailToLoadImage imageName: String) -> UIImage? {
+      for dark in [false, true] {
+        let prefix = KnotBadges.freeKnotPrefix(dark: dark)
+        if imageName.hasPrefix(prefix) {
+          return KnotBadges.image(nil, String(imageName.dropFirst(prefix.count)), dark: dark)
+        }
+      }
+      return nil
+    }
+
+    /// The map lets go of a knot's badge once no tile in memory shows it; it asks for it again.
+    func mapView(_ mapView: MLNMapView, shouldRemoveStyleImage imageName: String) -> Bool {
+      imageName.hasPrefix(KnotBadges.freeKnotPrefix(dark: false))
+        || imageName.hasPrefix(KnotBadges.freeKnotPrefix(dark: true))
+    }
+
     func mapViewDidFailLoadingMap(_ mapView: MLNMapView, withError error: Error) {
       useOfflineStyle(on: mapView)
     }
@@ -1419,13 +1439,8 @@ struct NetworkMapView: UIViewRepresentable {
         return
       }
       updateBridges(on: style)
-      if shownNetwork != layers.overview {
-        // Grey on the light map, dark on the dark map; a new style comes with no images.
-        for ref in layers.refs where style.image(forName: KnotBadges.name(nil, ref)) == nil {
-          style.setImage(KnotBadges.image(nil, ref, dark: styleDark == true), forName: KnotBadges.name(nil, ref))
-        }
-        shownNetwork = layers.overview
-      }
+      // The knots' badges come when a symbol asks for one, see `mapView(_:didFailToLoadImage:)`.
+      if shownNetwork != layers.overview { shownNetwork = layers.overview }
       refreshSquares()
       if shownRoute != layers.route + layers.routeKnots + layers.routePointWays {
         // Route knots change without the route, e.g. when only the start is set.
@@ -1890,7 +1905,9 @@ struct NetworkMapView: UIViewRepresentable {
       updateLegAhead()
 
       let knots = MLNSymbolStyleLayer(identifier: "knots", source: sources[3])
-      knots.iconImageName = NSExpression(format: "mgl_join({'knot-', ref})")
+      // The appearance is part of the name, so a badge asked for while the previous style was still
+      // shown cannot end up on the next one, see `mapView(_:didFailToLoadImage:)`.
+      knots.iconImageName = NSExpression(format: "mgl_join({%@, ref})", KnotBadges.freeKnotPrefix(dark: styleDark == true))
       knots.iconAllowsOverlap = NSExpression(forConstantValue: true)
       knots.iconIgnoresPlacement = NSExpression(forConstantValue: true)
       knots.minimumZoomLevel = Float(knotMinimumZoom)

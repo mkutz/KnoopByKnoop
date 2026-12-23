@@ -85,7 +85,31 @@
   | Ten minutes navigating | 366 / 357 MB | 707 MB |
   Below 600 MB except showing hiking, which stays ~290 MB over budget on the iPhone; see 4.4.
 
-- [ ] 4.4 iOS: showing hiking peaks at 889 MB on the iPhone (Pixel 548 MB), over the budget of 600 MB. Find out where it goes (the Android measures, the garbage collection after reading and the squares from zoom 10, are in both apps except the collection, which iOS has no counterpart for in Swift, but the Kotlin/Native core does) and bring it below 600 MB, then measure the four scenarios again.
+- [x] 4.4 iOS: showing hiking peaks at 889 MB on the iPhone (Pixel 548 MB), over the budget of 600 MB. Find out where it goes (the Android measures, the garbage collection after reading and the squares from zoom 10, are in both apps except the collection, which iOS has no counterpart for in Swift, but the Kotlin/Native core does) and bring it below 600 MB, then measure the four scenarios again.
+  Found 2026-12-22 in the iPhone 18 Pro simulator, a temporary UI test (removed again) driving the release build and `footprint` sampling it once a second, `malloc_history` with stack logging for what is held: the Kotlin heap stays at 150–200 MB; MapLibre held 3441 knot badge images of 48 KB, ~160 MB, as long as hiking was shown, added for every number of the network at once (`NetworkMapView` `update()`, Android `NetworkMap` the same); the rest comes and goes while panning.
+  Badges now come when a symbol asks for one (iOS `mapView(_:didFailToLoadImage:)`, Android `OnStyleImageMissingListener`) and go once no tile shows them (`shouldRemoveStyleImage`, `OnCanRemoveUnusedStyleImageListener`); the appearance is part of their name (`knot-light-`/`knot-dark-`), so a badge asked for while the previous style was shown cannot end up on the next one (seen on iOS before). Simulator, the same drive through ten places in Gelderland at zoom 10: 250–320 MB while panning, one spike of ~550 MB where the map jumps from the overview to the first place (before 450–700 MB, peak up to 857 MB). Light and dark badges checked on the simulator and the emulator.
+  iPhone 18 Pro, 2026-12-23, release build with the badges when asked for, the same UI test, peak / at the end of the scenario:
+  | Scenario | Now | 2026-12-22 | 1.5.0 (1.4) |
+  |---|---|---|---|
+  | Showing cycling, panning | 509 / 431 MB | 546 / 436 MB | 984 MB |
+  | Showing hiking, panning | 696 / 549 MB | 889 / 726 MB | 1393 MB |
+  | Five switches each way | 418 / 265 MB | 573 / 420 MB | 1324 MB |
+  | Ten minutes navigating | 360 / 350 MB | 366 / 357 MB | 707 MB |
+  Showing hiking is still ~100 MB over budget at its peak; at the end of panning it is within.
+  Where the rest goes, iPhone 2026-12-23, three more runs of showing hiking with a temporary log of the app's footprint every 0.5 s (removed again): `XCTMemoryMetric` peak 659, 615 and 615 MB, so ±40 MB between runs of the same build.
+  - The first switch to hiking after a start: 354 → 679 MB within half a second, then down in steps of 50–80 MB every ~5 s to ~460 MB after 20 s. It comes before the measured part of the UI test, so the table above doesn't show it; later switches stay below 420 MB (the switching row).
+  - Panning: 500–600 MB in one run, with the highest step when zooming in from 8 to 9 and 9 to 10 while the overview is drawn (+50 MB each) and handed squares at 10; in the other run ~100 MB more throughout the first pass (up to 697 MB), apparently still left from the switch.
+  - A Kotlin collection right after reading the graph and the courses, as on Android (`GC.collect()`, tried and removed again), changed neither: 661 MB after the switch. So the switch's peak is not Kotlin garbage of reading; next suspect is MapLibre reading the overview file and the squares at once.
+  The switch's peak in the iPhone 18 Pro simulator, 2026-12-23 (release build, `footprint` by category every ~0.4 s, cycling looking at Gelderland from zoom 10, restarted, then hiking): all of it is the Kotlin heap (App-Specific Tag 7), 173 → 265 MB, handed back over 20 s by the timer-driven collections; MapLibre's native heap stays at ~25 MB. A collection before reading freed cycling at once (172 → 68 MB) but the peak stayed (267 MB): Kotlin/Native lets the heap grow to what is left after a collection divided by `GC.targetHeapUtilization`, 0.5 by default, before it collects. With 0.8 (`keepKotlinHeapTight`, at the app's start): Kotlin heap 110 MB with cycling (was 172), 155 MB at the switch (was 265), footprint 215 MB at the switch (was 316–331), hiking shown ~2 s after the tap as before; the hiking drive peaked at 338 MB footprint in the simulator.
+  iPhone 18 Pro, 2026-12-23 afternoon, release build with the badges when asked for and the tighter Kotlin heap, the same UI test, peak / at the end of the scenario:
+  | Scenario | Now | Morning (badges) | 2026-12-22 | 1.5.0 (1.4) |
+  |---|---|---|---|---|
+  | Showing cycling, panning | 486 / 388 MB | 509 / 431 MB | 546 / 436 MB | 984 MB |
+  | Showing hiking, panning | 627, 589, 582 / 433–497 MB | 696, 659, 615, 615 / 549 MB | 889 / 726 MB | 1393 MB |
+  | Five switches each way | 420 / 346 MB | 418 / 265 MB | 573 / 420 MB | 1324 MB |
+  | Ten minutes navigating | 323 / 309 MB | 360 / 350 MB | 366 / 357 MB | 707 MB |
+  Showing hiking: two of three runs below 600 MB, one 27 MB over; on average 600 MB (morning 646 MB). The first switch after a start comes before the measured part and is not in the table.
+  The maintainer accepts showing hiking at ~600 MB on the iPhone (2026-12-23). A further step, if ever needed: the overview drawn at zoom 8–9 added ~50 MB per step on the phone. The Pixel has not been measured with the badges when asked for; Android's numbers above are from before them.
 
 ## 5. Checks
 

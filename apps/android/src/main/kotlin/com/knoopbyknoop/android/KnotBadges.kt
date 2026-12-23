@@ -106,6 +106,12 @@ fun badgeName(
   if (role == null) "knot-$ref"
   else "route-${role.name.lowercase()}-${plate.key}-$ref-${place.orEmpty()}"
 
+/**
+ * The start of the map image name of a badge of a knot not on the route, followed by its number;
+ * the appearance is part of it.
+ */
+fun freeKnotBadgePrefix(dark: Boolean) = if (dark) "knot-dark-" else "knot-light-"
+
 /** Room around the plate for the corner symbol, on every side so the plate stays centred. */
 private const val CORNER_ROOM = 9
 

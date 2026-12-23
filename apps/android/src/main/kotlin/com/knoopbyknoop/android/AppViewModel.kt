@@ -110,7 +110,6 @@ data class MapLayers(
   val routeKnotList: List<RouteKnot>,
   /** The ways of the route points, see `map-planning` "The line on the map". */
   val routePointWays: String,
-  val refs: Set<String>,
   /** Whether the connections follow their course, or are straight lines without geometry. */
   val hasCourses: Boolean,
   /** The installed geometry, to split lines at bridges; `null` without courses. */
@@ -319,7 +318,6 @@ private class LoadedNetwork(
   val locator: KnotLocator,
   val squares: MapSquares,
   val overview: File,
-  val refs: Set<String>,
 )
 
 /** Connects the planner with storage, the network sync and the core's planning logic. */
@@ -1664,7 +1662,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
               storage.mapLayer(network, "zoomed-out-lines", withGeometry = false) {
                 MapFeatures.overview(straightLines, it)
               },
-            refs = graphFile.graph.knots.values.map { it.ref }.toSet(),
           )
       }
     // Read only now, so changes to the route while the network was prepared are kept.
@@ -1740,7 +1737,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             storage.mapLayer(network, "zoomed-out-courses", withGeometry = true) {
               MapFeatures.overview(geometry, it)
             },
-          refs = withoutCourses.refs,
         )
       }
     // Another network or newer data may have been loaded meanwhile.
@@ -1784,7 +1780,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
       routeKnots = MapFeatures.routeKnotsLayer(session),
       routeKnotList = MapFeatures.routeKnotMarkers(session),
       routePointWays = MapFeatures.routePointWays(session),
-      refs = network.refs,
       hasCourses = network.hasGeometry,
       geometry = network.geometry.takeIf { network.hasGeometry },
       closeLine = MapFeatures.closeLine(session, network.geometry),

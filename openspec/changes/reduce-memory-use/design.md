@@ -68,7 +68,21 @@ As built (2026-12-21), after step 3 showed it is needed:
 
 Alternative considered: vector tiles (MBTiles/PMTiles) for the network, made on the phone or by the pipeline. Rejected for now: a new format, new tooling and a pipeline change, which is more than the January deadline allows. It stays the fallback if step 4 is not enough.
 
+### Knot badges when asked for
+
+Both apps added a badge image for every knot number of a network as soon as it was shown: 3441 for hiking, ~160 MB in MapLibre on the iPhone simulator (2026-12-22).
+Now MapLibre asks for a badge when a symbol in view needs it and drops it once no tile shows it.
+The appearance is part of the image name, so a badge asked for while the previous style was still shown cannot end up on the next one.
+
+### A tighter Kotlin heap on iOS
+
+Kotlin/Native collects when its heap reaches 90% of a target, and after each collection sets the target to what is left divided by `GC.targetHeapUtilization`, 0.5 by default: the heap may grow to twice its live objects before anything is collected, and freed pages go back to the system only over the following timer-driven collections. Reading hiking thus took the Kotlin heap from ~170 to ~265 MB for about 20 s. The iOS app sets the utilization to 0.8 at its start (`keepKotlinHeapTight`), which keeps the heap at about 1.25 times its live objects: ~155 MB at the switch. A collection right after reading, as on Android, doesn't help on iOS: the growth comes during reading, before it.
+
+Alternatives considered: a collection before or after reading (tried, the peak stayed), a fixed `maxHeapBytes` (would have to be tuned to the networks' size and makes collections nearly continuous once reached).
+
 ## Risks / Trade-offs
+
+- [More frequent Kotlin collections on iOS] → They run concurrently with the app; the switch to hiking took as long as before in the simulator. If panning or navigation ever stutters, the utilization goes back towards 0.5 first.
 
 - [The base map takes a large share] → Step 1 shows it. Then the offline base map's cache size or tile source settings are a step of their own here, or their own change.
 - [`maxzoom` 14 shows angular courses when zoomed in close] → Raise the tolerance less, or keep `maxzoom` 16. Checked by eye at zoom 18.
