@@ -311,11 +311,11 @@ How the map keeps what was in view when it gets another size is in "View kept on
 - **THEN** the ferry row shows "Closed until 12:00" and the waypoint row "Start · Kinderdijk" in full, on two lines where needed
 
 ### Requirement: Map, knots and courses one after the other
-On start, the app SHALL show the map right away, then the knots and connections of the selected knot network as soon as its graph is read, and then the courses of the connections once its geometry is read. Planning SHALL be possible as soon as the knots are shown.
+On start, the app SHALL show the map right away, then the knots and connections of the selected knot network as soon as its graph is read, and then the courses of the connections once its geometry is read; where the geometry is read before the knots are drawn, the knots MAY come with their courses. Planning SHALL be possible as soon as the knots are shown.
 
 #### Scenario: Normal start
 - **WHEN** the knot networks and their geometry are installed and the user starts the app
-- **THEN** the map is shown first, then the knots with straight connections, then the connections along their course, and no screen without a map is shown in between
+- **THEN** the map is shown first, then the knots, with straight connections until the courses are read, then the connections along their course, and no screen without a map is shown in between
 
 #### Scenario: Planning before the courses are shown
 - **WHEN** the knots are shown and the courses are not yet
@@ -335,6 +335,21 @@ In a release build, the map SHALL be shown within 1 second after the app was sta
 #### Scenario: First start without internet access on the reference devices
 - **WHEN** the release build is installed and started for the first time in airplane mode
 - **THEN** the map is shown within 1 second and the knots of the bundled graph within 2 seconds
+
+### Requirement: Memory use
+In a release build, the app's memory, counted as anonymous memory plus swap, SHALL stay below 600 MB while it shows a knot network, while it switches between the cycling and the hiking network, and while it navigates. It SHALL be measured on the reference devices named in the design, with the networks of the Netherlands, Belgium and Germany installed.
+
+#### Scenario: Showing a network
+- **WHEN** the release build shows the cycling or the hiking network with its courses, and the user pans and zooms across the Netherlands for a minute
+- **THEN** the app's memory stays below 600 MB throughout
+
+#### Scenario: Switching networks
+- **WHEN** the user switches from cycling to hiking and back five times, each time waiting until the courses are shown
+- **THEN** the app's memory stays below 600 MB throughout, also at the moment of each switch, and no switch takes longer than before
+
+#### Scenario: Navigating
+- **WHEN** the release build navigates a route for ten minutes
+- **THEN** the app's memory stays below 600 MB throughout
 
 ### Requirement: Long routes in the panel
 The planner panel (the sheet in portrait, the side panel in landscape) SHALL stay usable for routes of any length. The route's distance, the actions to clear the route and to return to the start, and the knot sequence SHALL stay at the top of the panel; the knot sequence SHALL be one line that scrolls sideways where it does not fit. The ferries of the route and the waypoint list SHALL scroll together below them.
@@ -1794,7 +1809,7 @@ Building a knot network's knots, straight connections and courses for the map SH
 - **THEN** both builds finish, and the layer is kept once
 
 ### Requirement: One network in memory at a time
-On Android, switching between the cycling and the hiking network SHALL let go of the previous network before the new one is read, so only one network is in memory at a time. A network SHALL be read only once at a time: when the data sync reports while a switch reads its network, the app SHALL wait for that read before checking whether the network has to be read again. The map SHALL keep its place meanwhile.
+Switching between the cycling and the hiking network SHALL let go of the previous network before the new one is read, so only one network is in memory at a time. A network SHALL be read only once at a time: when the data sync reports while a switch reads its network, the app SHALL wait for that read before checking whether the network has to be read again. The map SHALL keep its place meanwhile.
 
 #### Scenario: Switching networks on a phone with little memory
 - **WHEN** the app runs on an Android phone that gives an app only 192 MB of Java heap, and the user switches between the networks ten times
