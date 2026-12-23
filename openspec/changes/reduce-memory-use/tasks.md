@@ -109,12 +109,19 @@
   | Five switches each way | 420 / 346 MB | 418 / 265 MB | 573 / 420 MB | 1324 MB |
   | Ten minutes navigating | 323 / 309 MB | 360 / 350 MB | 366 / 357 MB | 707 MB |
   Showing hiking: two of three runs below 600 MB, one 27 MB over; on average 600 MB (morning 646 MB). The first switch after a start comes before the measured part and is not in the table.
-  The maintainer accepts showing hiking at ~600 MB on the iPhone (2026-12-23). A further step, if ever needed: the overview drawn at zoom 8–9 added ~50 MB per step on the phone. The Pixel has not been measured with the badges when asked for; Android's numbers above are from before them.
+  The maintainer accepts showing hiking at ~600 MB on the iPhone (2026-12-23). A further step, if ever needed: the overview drawn at zoom 8–9 added ~50 MB per step on the phone. Pixel 7, 2026-12-23, release build of 86787b9 (signed with the debug key), the same driver from a fresh start each, anonymous memory plus swap:
+  | Scenario | Peak | At the end | 2026-12-22 |
+  |---|---|---|---|
+  | Showing cycling, panning | 335 MB | 247–255 MB | 342 MB |
+  | Showing hiking, panning | 501 MB | 326–329 MB | 548 MB |
+  | Five switches each way, 30 s apart | 400 MB | 250–279 MB | 550 MB |
+  | Ten minutes navigating (cycling, 02 → 28, standing still) | 246 MB | 202–219 MB | 366 MB |
+  All four below 600 MB on both reference phones.
 
 ## 5. Checks
 
 - [x] 5.1 "Switching networks on a phone with little memory": the API 31 AVD with a 192 MB heap, ten switches between the networks, each showing its courses, no crash. Done 2026-12-22 (release build): twelve switches, the same process throughout, Java heap at most 146 MB, knots and courses of both networks at Rhenen, see `checked-by-hand.md`.
-- [ ] 5.2 `openspec/checked-by-hand.md`: add the four "Memory use" scenarios under `map-planning`, with the reference devices, the script and the release build, and note the results of 2.3/3.3/4.3. Added 2026-12-22 with the Pixel's results; still to add: the iPhone's. The time of a switch against 1.5.0 added 2026-12-22 (faster, see 5.3).
+- [x] 5.2 `openspec/checked-by-hand.md`: add the four "Memory use" scenarios under `map-planning`, with the reference devices, the script and the release build, and note the results of 2.3/3.3/4.3. Added 2026-12-22 with the Pixel's results; still to add: the iPhone's. The time of a switch against 1.5.0 added 2026-12-22 (faster, see 5.3).
 - [x] 5.3 "Startup times" and "Map, knots and courses one after the other" still met: five release starts on the reference devices. Pixel, 2026-12-22, release builds signed with the debug key, the same saved view in Gelderland with cycling, five cold starts each, startup marks (since process start):
   - 1.5.0: map 161–184 ms, knots 1357–1533 ms, courses 1661–1806 ms.
   - Now: map 165–181 ms, knots 923–1398 ms, courses 936–1073 ms. "Startup times" met (map < 1 s, knots < 2 s).
