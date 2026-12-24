@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
+## Unreleased
+
+- Ist eine Apple Watch mit dem iPhone gekoppelt (ab iOS 18), zeigt der Smart-Stapel der Uhr die Navigation jetzt in einer eigenen Ansicht: nahe am Knoten die Nummer, der du folgst, mit Abbiegepfeil und Entfernung, weiter weg den nächsten Knoten und abseits der Route den Pfeil. Eine App auf der Uhr ist nicht nötig
+
 ## 1.6.0
 
 - Die App braucht jetzt etwa halb so viel Speicher, während sie ein Netz zeigt, zwischen Wandern und Radfahren wechselt und navigiert, und läuft so zuverlässiger auf Handys mit wenig Speicher: Die Karte bekommt nur die Knotenpunkte und Wege um den sichtbaren Ausschnitt, und herausgezoomt eine vereinfachte Übersicht des Netzes

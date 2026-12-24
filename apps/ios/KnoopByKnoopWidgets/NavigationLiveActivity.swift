@@ -14,7 +14,7 @@ struct NavigationLiveActivity: Widget {
 
   var body: some WidgetConfiguration {
     ActivityConfiguration(for: NavigationActivityAttributes.self) { context in
-      LockScreenCard(state: context.state)
+      ActivityCard(state: context.state)
     } dynamicIsland: { context in
       DynamicIsland {
         DynamicIslandExpandedRegion(.leading, priority: 1) {
@@ -43,6 +43,103 @@ struct NavigationLiveActivity: Widget {
       } minimal: {
         Minimal(state: context.state)
       }
+    }
+    .withWatchLayout()
+  }
+}
+
+extension WidgetConfiguration {
+
+  /// Has the Apple Watch's Smart Stack ask for the small layout instead of building one from the
+  /// compact Dynamic Island, see `knot-navigation` "Live Activity on the Apple Watch".
+  fileprivate func withWatchLayout() -> some WidgetConfiguration {
+    if #available(iOS 18.0, *) {
+      return supplementalActivityFamilies([.small])
+    } else {
+      return self
+    }
+  }
+}
+
+/// The lock screen's card, or on the Apple Watch the small layout.
+private struct ActivityCard: View {
+  let state: NavigationActivityAttributes.ContentState
+
+  var body: some View {
+    if #available(iOS 18.0, *) {
+      CardForFamily(state: state)
+    } else {
+      LockScreenCard(state: state)
+    }
+  }
+}
+
+@available(iOS 18.0, *)
+private struct CardForFamily: View {
+  let state: NavigationActivityAttributes.ContentState
+  @Environment(\.activityFamily) private var family
+
+  var body: some View {
+    switch family {
+    case .small: WatchView(state: state)
+    default: LockScreenCard(state: state)
+    }
+  }
+}
+
+/// The Apple Watch's Smart Stack, without words and without Stop, which a stray tap on the wrist
+/// could hit, see `knot-navigation` "Live Activity on the Apple Watch".
+private struct WatchView: View {
+  let state: NavigationActivityAttributes.ContentState
+
+  var body: some View {
+    HStack(spacing: 12) {
+      if let row = state.row {
+        mainElement(row)
+        VStack(alignment: .leading, spacing: 4) {
+          Text(row.remaining ?? row.distance)
+            .font(.title2.bold().monospacedDigit())
+            .minimumScaleFactor(0.5)
+          secondKnot(row)
+        }
+      } else {
+        NumberOrFlag(ref: state.next).font(.title2.bold())
+      }
+      Spacer(minLength: 0)
+    }
+    .lineLimit(1)
+    .foregroundStyle(.white)
+    .padding(.horizontal, 12)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .activityBackgroundTint(Color(white: 0.11))
+  }
+
+  /// What to look for: the plate close to a knot, the next knot far from it, else the arrow.
+  @ViewBuilder private func mainElement(_ row: NavigationActivityAttributes.HeaderRowState) -> some View {
+    switch row.kind {
+    case .close:
+      if let follow = row.follow { SignPlateView(knot: follow, side: 38, turnDegrees: row.turnDegrees) }
+    case .far, .end:
+      if let next = row.next { SignKnot(knot: next, side: 46) }
+    case .wrongWay, .toRoute:
+      WarningTile(row: row, side: 46)
+    }
+  }
+
+  /// The next knot, or far from it, where that is the main element, the number to follow after ›.
+  @ViewBuilder private func secondKnot(_ row: NavigationActivityAttributes.HeaderRowState) -> some View {
+    switch row.kind {
+    case .far:
+      if let follow = row.follow {
+        HStack(spacing: 4) {
+          Image(systemName: "chevron.right").font(.caption.bold()).opacity(0.7)
+          SignKnot(knot: follow, side: 24)
+        }
+      }
+    case .close, .wrongWay, .toRoute:
+      if let next = row.next { SignKnot(knot: next, side: 24) }
+    case .end:
+      EmptyView()
     }
   }
 }

@@ -2,6 +2,10 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
+## Unreleased
+
+- Is er een Apple Watch met de iPhone gekoppeld (vanaf iOS 18), dan toont de slimme stapel van het horloge de navigatie nu in een eigen weergave: dicht bij een knooppunt het nummer dat je volgt met de afslagpijl en de afstand, verder weg het volgende knooppunt, en naast de route de pijl. Een app op het horloge is niet nodig
+
 ## 1.6.0
 
 - De app gebruikt nu ongeveer half zoveel geheugen terwijl ze een netwerk toont, tussen wandelen en fietsen wisselt en navigeert, en werkt zo betrouwbaarder op telefoons met weinig geheugen: de kaart krijgt alleen de knooppunten en paden rond wat je ziet, en uitgezoomd een vereenvoudigd overzicht van het netwerk

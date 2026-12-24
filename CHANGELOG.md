@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- With an Apple Watch paired with the iPhone (iOS 18 or later), the watch's Smart Stack now shows navigation in a layout of its own: the number to follow with the turn's arrow and the distance when close to a knot, the next knot when far from it, and the arrow when off route. No app on the watch is needed
+
 ## 1.6.0
 
 - The app now needs about half the memory while it shows a network, switches between hiking and cycling, and navigates, so it runs more reliably on phones with little memory: the map is given only the knots and paths around what you see, and when zoomed out a simplified overview of the network

@@ -22,6 +22,11 @@ A scenario gets a test as soon as one can check it; its line goes then.
 
 ## knot-navigation
 
+- Close to a knot on the watch — paired iPhone Air and Apple Watch Series 12 (42 mm) simulators, iOS and watchOS 27.3, `siegburg-going-on` ridden through a throwaway UI test, the Smart Stack opened by a swipe up in a watch UI test: 150 m before 02 the red plate 28 with ↑, "150 m" and 02, no words, no Stop (live-activity-on-the-watch, 2026-12-24); on a real watch on the next ride
+- Far from the next knot on the watch — the same ride: 02, "1.4 km" and › 28 with the end's corner symbol, nothing cut off (live-activity-on-the-watch, 2026-12-24)
+- Off route on the watch — the same ride past the turn after 02: the light tile with the arrow and "240 m" (live-activity-on-the-watch, 2026-12-24)
+- Riding the wrong way on the watch — the same ride turned back before 02: the light tile with the U-turn, 02 and "1.6 km", a few seconds after the iPhone (live-activity-on-the-watch, 2026-12-24)
+- Watch in German — the same ride with the app in German: the same as in English, with a decimal comma (live-activity-on-the-watch, 2026-12-24)
 - Same layout in every language — on the emulator and in the simulator: the header in English and German side by side, the same apart from the decimal comma
 - Next knot stays in place — replayed rides on the emulator and in the simulator (veluwe-43): screenshots from 3 km to close to 43, the badge in the same place
 - Recentering near a knot — mocked ride bridge-at-83 on the emulator and in the simulator: map dragged away about 300 m before 83 (sharp left), Recenter tapped about 240 m before it along the course: back on the rider, zoomed in on 83 and the route after it (zoom-for-tricky-turns, 2026-12-10)

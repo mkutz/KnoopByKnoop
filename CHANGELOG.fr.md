@@ -2,6 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
+## Unreleased
+
+- Avec une Apple Watch jumelée à l'iPhone (à partir d'iOS 18), la Pile intelligente de la montre affiche désormais la navigation dans une présentation dédiée : près d'un point-nœud, le numéro à suivre avec la flèche du virage et la distance, plus loin le prochain point-nœud, et hors itinéraire la flèche. Aucune app sur la montre n'est nécessaire
+
 ## 1.6.0
 
 - L'application utilise désormais environ deux fois moins de mémoire lorsqu'elle affiche un réseau, passe de la randonnée au vélo et navigue, et fonctionne ainsi de façon plus fiable sur les téléphones avec peu de mémoire : la carte ne reçoit que les points-nœuds et les chemins autour de ce que vous voyez, et en zoom arrière un aperçu simplifié du réseau
