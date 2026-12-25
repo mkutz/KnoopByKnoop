@@ -9,6 +9,6 @@
 
 - [x] 2.1 Add to `openspec/checked-by-hand.md` under `knot-navigation`: "Close to a knot on the watch", "Far from the next knot on the watch", "Off route on the watch", "Riding the wrong way on the watch", "Watch in German" — in a paired iPhone and Apple Watch simulator with a throwaway UI test riding a route, and on a real watch on a ride if the maintainer has one
 - [x] 2.2 Check them in the paired simulators: close, far, off route, wrong way, app in German; record the result in the checked-by-hand lines
-- [ ] 2.3 Check that the lock screen and the Dynamic Island look unchanged (iOS 18 simulator, and iOS 17 if a runtime is installed)
+- [x] 2.3 Check that the lock screen and the Dynamic Island look unchanged (done on iOS 27.3, 2026-12-24: compact and expanded island side by side with the build before the change, far from and close to a knot; no older iOS runtime was installed)
 - [x] 2.4 Add a CHANGELOG entry under Unreleased in CHANGELOG.md, .de, .nl and .fr
 - [x] 2.5 Run `./gradlew check` and `./gradlew checkScenarios -Pchange=live-activity-on-the-watch`

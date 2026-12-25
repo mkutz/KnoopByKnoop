@@ -32,6 +32,6 @@
 ## Risks / Trade-offs
 
 - **How the watch shows it is checked only by hand.** It needs a paired iPhone and watch simulator, or a real watch. Live Activities on a paired watch simulator need Xcode 16 or later. The simulators of Xcode 27.3 do relay them (2026-12-24), a few seconds late.
-- **Smart Stack relevance.** The watch decides when to put the Live Activity at the top. We don't control it beyond the existing updates.
+- **Smart Stack relevance.** The watch decides when to put the Live Activity at the top. We don't control it beyond the existing updates. In the simulator (2026-12-24, iPhone locked) the watch showed the Live Activity's icon above the clock but did not open the Smart Stack by itself. Our updates don't tap the wrist, as they carry no alert. Whether the notices' notifications do is open: none reached the simulated watch, which doesn't know the iPhone's app.
 - **Stale views.** The watch shows what the iPhone last sent. Between 100 m updates the distance may lag, just as on the lock screen today.
 - **More upkeep.** It's one more layout to keep in step when the header's row changes.
