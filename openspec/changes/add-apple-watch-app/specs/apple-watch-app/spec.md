@@ -173,10 +173,10 @@ The watch app SHALL let the rider stop the navigation, away from the row and onl
 - **THEN** the watch app says that the iPhone can't be reached, and doesn't show the navigation as ended
 
 ### Requirement: iPhone out of reach
-When the iPhone has been out of reach for 15 seconds during a navigation, the watch app SHALL mark what it shows as old, with a symbol and dimmed, so the rider doesn't trust an old distance. Once the iPhone is back, it SHALL show the current state, without taps for the notices missed. After 10 minutes out of reach it SHALL stop running in the background.
+When the iPhone has been out of reach for 30 seconds during a navigation, the watch app SHALL mark what it shows as old, with a symbol and dimmed, so the rider doesn't trust an old distance. Once the iPhone is back, it SHALL show the current state, without taps for the notices missed. After 10 minutes out of reach it SHALL stop running in the background.
 
 #### Scenario: Phone left behind
-- **WHEN** the rider walks away from the iPhone and it stays out of reach for 15 seconds
+- **WHEN** the rider walks away from the iPhone and it stays out of reach for 30 seconds
 - **THEN** the watch app dims the row and shows the symbol for no iPhone
 
 #### Scenario: Standing still

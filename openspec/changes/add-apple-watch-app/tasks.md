@@ -2,8 +2,8 @@
 
 ## 1. Trial on a real watch, before anything is built
 
-- [ ] 1.1 Write a throwaway watch app outside the repository with a location session at the coarsest accuracy, and an iPhone side that sends a message every 30 s; verify that both run on the maintainer's iPhone and Apple Watch
-- [ ] 1.2 With the wrist down and the iPhone locked for at least 20 minutes: check whether `isReachable` stays true and messages arrive within 2 s; record the result in the design
+- [x] 1.1 Write a throwaway watch app outside the repository with a location session at the coarsest accuracy, and an iPhone side that sends a message every 30 s; verify that both run on the maintainer's iPhone and Apple Watch
+- [ ] 1.2 With the wrist down and the iPhone locked for at least 20 minutes: check whether states sent with `updateApplicationContext` arrive and are confirmed within 2 s; record the result in the design
 - [ ] 1.3 In the same state, play the haptics of decision 6; record which can be felt and told apart, and correct the table
 - [ ] 1.4 Check whether raising the wrist shows the app after a minute and after 30 minutes, with the watch's "Return to Clock" at its default; record it in the design
 - [ ] 1.5 Check that a silent notification of the locked iPhone goes to the watch and not to the iPhone, and whether it taps; record it in the design
@@ -29,8 +29,8 @@
 
 ## 5. Connection
 
-- [ ] 5.1 iPhone: a `WatchLink` that activates `WCSession`, handles switching watches, and sends each new state (decision 4) only with the watch app installed; verify in the paired simulators that the state arrives with the app open and after opening it later
-- [ ] 5.2 iPhone: send notices with their tap and post the notification when no reply comes within 2 s or the watch isn't reachable (decision 5); verify "Watch app not running" and "No answer from the watch" in the simulators with the log
+- [ ] 5.1 iPhone: a `WatchLink` that activates `WCSession`, handles switching watches, and sends each new state (decision 4) only with the watch app installed, and again after 10 s without a change while the watch app runs (decision 9); verify in the paired simulators that the state arrives with the app open and after opening it later
+- [ ] 5.2 iPhone: send notices with their tap in the state, post the notification when no confirmation comes within 2 s, and at once while the watch app isn't running (decision 5); verify "Watch app not running" and "No answer from the watch" in the simulators with the log
 - [ ] 5.3 iPhone: take skip, keep and stop from the watch through `answerSkip` and `stop()`; verify "Answer too late" with a core test of `onSkipAnswer` and the rest in the simulators
 - [ ] 5.4 Watch: a `NavigationLink` that keeps the newest state by sequence number, confirms notices, drops those older than 10 s and knows how long the iPhone has been out of reach; verify "Late notice", "Phone back in reach" and "Standing still" in the simulators
 
