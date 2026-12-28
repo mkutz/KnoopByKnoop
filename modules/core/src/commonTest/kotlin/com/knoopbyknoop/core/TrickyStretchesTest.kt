@@ -41,6 +41,21 @@ class TrickyStretchesTest {
   }
 
   @Test
+  fun `a turn-back over two points close together counts with its sharpest angle`() {
+    // 30° and 5 m on 150°: the first point measures about 105°, the second about 165°.
+    val stretches = trickyStretches(course(0.0 to 200.0, 30.0 to 5.0, 150.0 to 200.0))
+
+    assertEquals(1, stretches.size)
+    assertEquals(1, stretches.single().turns)
+  }
+
+  @Test
+  fun `a bend within 10 m of the end is not measured`() {
+    // The zigzag's second bend is 5 m before the end of the course, where its knot is.
+    assertTrue(trickyStretches(course(0.0 to 200.0, 80.0 to 40.0, -90.0 to 5.0)).isEmpty())
+  }
+
+  @Test
   fun `one sharp turn`() {
     assertTrue(trickyStretches(course(0.0 to 200.0, 90.0 to 300.0)).isEmpty())
   }
