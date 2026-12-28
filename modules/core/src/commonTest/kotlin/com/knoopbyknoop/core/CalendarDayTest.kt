@@ -38,9 +38,57 @@ class CalendarDayTest {
   }
 
   @Test
+  fun `easter in other centuries and in late march`() {
+    val easters =
+      listOf(
+        CalendarDay(1818, 3, 22),
+        CalendarDay(1886, 4, 25),
+        CalendarDay(1943, 4, 25),
+        CalendarDay(1954, 4, 18),
+        CalendarDay(1981, 4, 19),
+        CalendarDay(2000, 4, 23),
+        CalendarDay(2008, 3, 23),
+        CalendarDay(2011, 4, 24),
+        CalendarDay(2019, 4, 21),
+        CalendarDay(2021, 4, 4),
+        CalendarDay(2025, 4, 20),
+        CalendarDay(2049, 4, 18),
+        CalendarDay(2076, 4, 19),
+        CalendarDay(2285, 3, 22),
+      )
+
+    assertEquals(easters, easters.map { CalendarDay.easter(it.year) })
+  }
+
+  @Test
+  fun `every day from 1900 to 2400 follows the day before`() {
+    var expected = CalendarDay(1900, 1, 1)
+    for (epochDay in CalendarDay(1900, 1, 1).epochDay..CalendarDay(2400, 12, 31).epochDay) {
+      val day = CalendarDay.ofEpochDay(epochDay)
+      assertEquals(expected, day)
+      assertEquals(epochDay, day.epochDay)
+      expected =
+        when {
+          day.day < CalendarDay.lengthOfMonth(day.year, day.month) -> day.copy(day = day.day + 1)
+          day.month < 12 -> CalendarDay(day.year, day.month + 1, 1)
+          else -> CalendarDay(day.year + 1, 1, 1)
+        }
+    }
+  }
+
+  @Test
+  fun `days of the week before 1970`() {
+    assertEquals(3, CalendarDay(1969, 12, 31).dayOfWeek, "Wednesday")
+    assertEquals(1, CalendarDay(1900, 1, 1).dayOfWeek, "Monday")
+    assertEquals(7, CalendarDay(1969, 12, 28).dayOfWeek, "Sunday")
+  }
+
+  @Test
   fun `nth weekday of a month`() {
     assertEquals(CalendarDay(2027, 3, 28), CalendarDay.nthDayOfWeek(2027, 3, 7, -1))
     assertEquals(CalendarDay(2026, 10, 25), CalendarDay.nthDayOfWeek(2026, 10, 7, -1))
+    assertEquals(CalendarDay(2026, 10, 18), CalendarDay.nthDayOfWeek(2026, 10, 7, -2))
+    assertEquals(CalendarDay(2026, 10, 30), CalendarDay.nthDayOfWeek(2026, 10, 5, -1))
     assertEquals(CalendarDay(2026, 11, 3), CalendarDay.nthDayOfWeek(2026, 11, 2, 1))
     assertEquals(CalendarDay(2027, 5, 8), CalendarDay.nthDayOfWeek(2027, 5, 6, 2))
   }
@@ -50,6 +98,8 @@ class CalendarDayTest {
     assertEquals(29, CalendarDay.lengthOfMonth(2028, 2))
     assertEquals(28, CalendarDay.lengthOfMonth(2027, 2))
     assertEquals(28, CalendarDay.lengthOfMonth(2100, 2))
+    assertEquals(29, CalendarDay.lengthOfMonth(2000, 2), "every 400 years")
+    assertEquals(28, CalendarDay.lengthOfMonth(1900, 2))
     assertEquals(30, CalendarDay.lengthOfMonth(2027, 9))
   }
 }
