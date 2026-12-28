@@ -280,4 +280,35 @@ class GuidedWayTest {
     assertEquals(3, points.size)
     assertEquals(at(500.0).longitude, points.first().longitude, 0.0001)
   }
+
+  @Test
+  fun `The distance to the next turn includes how far the rider is from the way`() {
+    val away = guided().at(at(500.0)).way.at(at(500.0, 25.0)).way
+
+    assertEquals("Left in 530 m", away.view(Language.EN).turn)
+    assertEquals("530 m", away.headerTurn(Language.EN).turnDistance)
+  }
+
+  @Test
+  fun `Points ahead start at the rider on a later stretch of the way`() {
+    // East to 1 km, then north.
+    val points = listOf(at(0.0), at(1000.0), at(1000.0, 1000.0))
+    val meters = listOf(0.0, 1000.0, 2000.0)
+    val way =
+      listOf(at(250.0), at(500.0), at(750.0), at(1000.0), at(1000.0, 250.0), at(1000.0, 500.0))
+        .fold(GuidedWay.of(PathWay(points, meters, listOf()))) { guided, point ->
+          guided.at(point).way
+        }
+
+    val ahead = way.pointsAhead()
+
+    assertEquals(2, ahead.size)
+    assertEquals(at(1000.0, 500.0).latitude, ahead.first().latitude, 0.0001)
+    assertEquals(at(1000.0).longitude, ahead.first().longitude, 0.0001)
+  }
+
+  @Test
+  fun `Without a doubtful junction the header has no picture sentence`() {
+    assertNull(guided().at(at(500.0)).way.headerTurn(Language.EN).pictureSentence)
+  }
 }
