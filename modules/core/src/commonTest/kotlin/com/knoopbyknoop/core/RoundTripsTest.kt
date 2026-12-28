@@ -112,6 +112,45 @@ class RoundTripsTest {
   }
 
   @Test
+  fun `round trips from a route point repeat little and differ`() {
+    val from = grid.knots.getValue(middle)
+    val connection = grid.connectionBetween(middle, middle + 1)!!
+    val place = GeoPoint(from.latitude, from.longitude + 1.0 / 68.458)
+    val point =
+      routePointKnot(
+        position = place,
+        NetworkType.CYCLING,
+        CoursePlace(connection, 0.5, place, 0.0),
+      )
+
+    val roundTrips = PlanningSession.start(grid).tap(point).suggestRoundTrips(20_000)
+
+    // The point's connection counts as ridden once, by the legs to and from the point.
+    fun ridden(roundTrip: RoundTrip) =
+      roundTrip.knots.drop(1).dropLast(1).zipWithNext { a, b -> pairOf(a.id, b.id) } +
+        pairOf(middle, middle + 1)
+    fun meters(stretch: Pair<Long, Long>) =
+      grid.connectionBetween(stretch.first, stretch.second)!!.lengthMeters
+    assertTrue(roundTrips.size >= 2, "${roundTrips.size}")
+    for (roundTrip in roundTrips) {
+      val repeated =
+        ridden(roundTrip).groupBy { it }.values.sumOf { same -> same.drop(1).sumOf(::meters) }
+      assertTrue(repeated <= roundTrip.lengthMeters / 10, "$repeated of ${roundTrip.lengthMeters}")
+    }
+    for (first in roundTrips) for (second in roundTrips) {
+      if (first === second) continue
+      val common = (ridden(first).toSet() intersect ridden(second).toSet()).sumOf(::meters)
+      assertTrue(common < minOf(first.lengthMeters, second.lengthMeters) * 0.5)
+    }
+  }
+
+  @Test
+  fun `the lengths offered for cycling and hiking`() {
+    assertEquals(listOf(20_000, 30_000, 40_000, 60_000), roundTripLengths(NetworkType.CYCLING))
+    assertEquals(listOf(5_000, 10_000, 15_000, 20_000), roundTripLengths(NetworkType.HIKING))
+  }
+
+  @Test
   fun `Same suggestions again`() {
     fun suggested() = start(grid, middle).suggestRoundTrips(30_000).map { it.knots }
 
