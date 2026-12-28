@@ -709,6 +709,44 @@ class RouteProgressTest {
     assertEquals("4.0 of 12.4 km ridden, next knot 30", navigation.progress(fix).strip.description)
   }
 
+  @Test
+  fun `progress with a screen reader on a short route`() {
+    val short = ride(listOf("24", "12", "30"), listOf(300, 500))
+    val started = start(short, short.fix(0.0, "18:20"))
+    val fix = short.fix(400.0, "18:22")
+
+    val navigation = started.update(short.fix(300.0, "18:21")).navigation.update(fix).navigation
+
+    assertEquals("400 of 800 m ridden, next knot 30", navigation.progress(fix).strip.description)
+  }
+
+  @Test
+  fun `the course back to the route on a later leg`() {
+    // 24 → 12 (1 km) → 30 (4 km), straight east; the rider is 200 m past 12.
+    val long = ride(listOf("24", "12", "30"), listOf(1000, 3000))
+    val courses =
+      long.knots.zipWithNext { from, to ->
+        listOf(GeoPoint(from.latitude, from.longitude), GeoPoint(to.latitude, to.longitude))
+      }
+    val progress =
+      RouteProgress.of(
+        long.knots,
+        long.graph,
+        courses,
+        setOf(),
+        long.knots.map { GeoPoint(it.latitude, it.longitude) },
+      )
+    fun east(meters: Double) = BASE_LONGITUDE + meters / metersPerDegreeLongitude
+    val rejoin = RouteProgress.Rejoin(GeoPoint(BASE_LATITUDE, east(1500.0)), leg = 1, along = 500.0)
+
+    val stretch = assertNotNull(progress.stretchAhead(2, 1200.0, rejoin))
+
+    assertEquals(east(1200.0), stretch.points.first().longitude, 0.00001)
+    assertEquals(east(2500.0), stretch.points.last().longitude, 0.00001, "1 km beyond the rejoin")
+    assertEquals(1500.0, stretch.restMeters, 1.0)
+    assertNull(progress.stretchAhead(2, 1200.0, rejoin.copy(leg = 0)), "a rejoin on another leg")
+  }
+
   // Requirement: Navigation with the screen off
 
   @Test
