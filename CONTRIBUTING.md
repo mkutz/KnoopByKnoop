@@ -44,6 +44,7 @@ Every entry also goes, translated, into `CHANGELOG.de.md`, `CHANGELOG.nl.md` and
 The Specs workflow fails when a section or an entry is missing in one of them (`.github/scripts/changelog-languages-check.sh`), and a release or store listing run stops before uploading anything.
 The release only runs when the latest Build on `main` succeeded; later commits may only change Markdown files.
 It uploads the Android App Bundle to Google Play's internal testing track, with the run number of the Release workflow as build number.
+When GitHub has no runner for a job (the iOS jobs need the `xcode-27` image, which is sometimes busy), the job fails after 15 minutes with "not acquired by Runner"; the workflow **Retry runner outages** then reruns the failed jobs of Build, Release and Store screenshots by itself, keeping the jobs that passed, up to the third attempt. Runs with any other failure are left for you.
 A platform whose secrets are not all set is skipped with a notice in the run, e.g. iOS until the App Store Connect secrets exist; the release fails only when neither platform can be released.
 
 The release workflows need these repository secrets:

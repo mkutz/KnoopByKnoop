@@ -481,6 +481,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Release revokes its development certificate — by the next release run: the step "Revoke the run's development certificate" logs "Revoked development certificate <serial>", and the developer portal's certificate list has no new "Created via API" development certificate
 - Failed release revokes its development certificate — by reading release-ios.yml (the step has `if: always()` and only needs the list noted before the archive), or by a release that fails after the archive
 - Revoking fails — by reading release-ios.yml: errors become a `::warning::` with the serial, and the step has `continue-on-error: true`
+- A release uploads nothing twice — on GitHub: Release 1.7.0 on 2026-12-30, rerun twice by hand after runner outages, kept the Android job of attempt 1 (same start time, no second upload to Google Play); to be seen again with the automatic retry at the next outage
 
 ## route-sharing
 

@@ -1,0 +1,61 @@
+name: Retry runner outages
+
+# Reruns the failed jobs of a Build, Release or Store screenshots run when every one of them failed
+# because GitHub had no runner for it, up to the run's third attempt, see `release-delivery` "Retry
+# after runner outages". Jobs that passed are kept, so a release uploads nothing twice. Uses only
+# the workflow's own token; it checks out `main`, never the code of the run it retries.
+on:
+  workflow_run:
+    workflows: [Build, Release, Store screenshots]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  retry:
+    name: Rerun after a runner outage
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      actions: write
+      checks: read
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      WORKFLOW: ${{ github.event.workflow_run.name }}
+
+    steps:
+
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Failed jobs and their annotations
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" --paginate \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | "\(.id)\t\(.name)"' \
+            > failed-jobs.txt
+          : > jobs.txt
+          while IFS="$(printf '\t')" read -r id name; do
+            messages=$(gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" --jq '[.[].message] | join(" | ")')
+            printf '%s\t%s\n' "$name" "$messages" >> jobs.txt
+          done < failed-jobs.txt
+          cat jobs.txt
+
+      - name: Decide and rerun
+        run: |
+          decision=$(sh .github/scripts/runner-outage-retry.sh "$ATTEMPT" jobs.txt 2> reason.txt)
+          {
+            echo "### $WORKFLOW run $RUN_ID, attempt $ATTEMPT: $decision"
+            echo
+            sed 's/^/    /' reason.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat reason.txt
+          if [ "$decision" = retry ]; then
+            gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
+          fi
