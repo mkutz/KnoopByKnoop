@@ -2,10 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
-## Unreleased
+## 1.7.0
 
-- Jede Ansage beginnt jetzt nach einem kurzen Moment Stille, damit Bluetooth-Hörgeräte und -Kopfhörer, die erst mit dem Ton aufwachen, die ersten Wörter nicht mehr verschlucken. Die Warnung bei falscher Richtung bittet auf Englisch und Niederländisch jetzt, wenn möglich zu wenden
 - Umkehren im Planungsbereich dreht die Route um: Eine Rundtour bleibt eine vom selben Start, nur andersherum gefahren, und jede andere Route beginnt an ihrem alten Ende. Jeder Abschnitt nimmt den Verlauf seiner neuen Richtung, in beiden Apps und im Webplaner
+- Jede Ansage beginnt jetzt nach einem kurzen Moment Stille, damit Bluetooth-Hörgeräte und -Kopfhörer, die erst mit dem Ton aufwachen, die ersten Wörter nicht mehr verschlucken. Die Warnung bei falscher Richtung bittet auf Englisch und Niederländisch jetzt, wenn möglich zu wenden
 - Ist eine Apple Watch mit dem iPhone gekoppelt (ab iOS 18), zeigt der Smart-Stapel der Uhr die Navigation jetzt in einer eigenen Ansicht: nahe am Knoten die Nummer, der du folgst, mit Abbiegepfeil und Entfernung, weiter weg den nächsten Knoten und abseits der Route den Pfeil. Eine App auf der Uhr ist nicht nötig
 
 ## 1.6.0

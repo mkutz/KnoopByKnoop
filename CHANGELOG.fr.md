@@ -2,10 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
-## Unreleased
+## 1.7.0
 
-- Chaque annonce commence désormais après un court instant de silence, pour que les aides auditives et écouteurs Bluetooth qui se réveillent avec le son ne coupent plus les premiers mots. En anglais et en néerlandais, l'avertissement de mauvaise direction demande de faire demi-tour si possible
 - Inverser dans le panneau de planification retourne l'itinéraire : une boucle reste une boucle depuis le même départ, parcourue dans l'autre sens, et tout autre itinéraire commence à son ancienne arrivée. Chaque tronçon prend le tracé de son nouveau sens, dans les deux applications et le planificateur web
+- Chaque annonce commence désormais après un court instant de silence, pour que les aides auditives et écouteurs Bluetooth qui se réveillent avec le son ne coupent plus les premiers mots. En anglais et en néerlandais, l'avertissement de mauvaise direction demande de faire demi-tour si possible
 - Avec une Apple Watch jumelée à l'iPhone (à partir d'iOS 18), la Pile intelligente de la montre affiche désormais la navigation dans une présentation dédiée : près d'un point-nœud, le numéro à suivre avec la flèche du virage et la distance, plus loin le prochain point-nœud, et hors itinéraire la flèche. Aucune app sur la montre n'est nécessaire
 
 ## 1.6.0

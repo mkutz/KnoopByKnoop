@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
 
-- Each spoken notice now starts after a short moment of silence, so Bluetooth hearing aids and earbuds that wake up with the sound no longer cut off its first words. The warning for riding the wrong way asks to turn around when possible
 - Reverse in the planner panel turns the route around: a round trip stays one from the same start, ridden the other way, and any other route starts at its old end. Each stretch takes the course of its new direction, in both apps and the web planner
+- Each spoken notice now starts after a short moment of silence, so Bluetooth hearing aids and earbuds that wake up with the sound no longer cut off its first words. The warning for riding the wrong way asks to turn around when possible
 - With an Apple Watch paired with the iPhone (iOS 18 or later), the watch's Smart Stack now shows navigation in a layout of its own: the number to follow with the turn's arrow and the distance when close to a knot, the next knot when far from it, and the arrow when off route. No app on the watch is needed
 
 ## 1.6.0
