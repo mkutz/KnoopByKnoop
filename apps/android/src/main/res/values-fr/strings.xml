@@ -39,6 +39,7 @@
   <string name="straight_ways">Le chemin vers un lieu choisi n\'est encore qu\'une ligne droite, sa longueur aussi</string>
   <string name="no_route_for">Pas d\'itinéraire pour %1$s</string>
   <string name="back_to_start">Retour au départ</string>
+  <string name="reverse">Inverser</string>
   <string name="export_gpx">Exporter en GPX</string>
   <string name="share">Partager</string>
   <string name="share_route_file">Itinéraire pour Knoop by Knoop</string>

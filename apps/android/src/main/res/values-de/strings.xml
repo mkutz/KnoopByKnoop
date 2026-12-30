@@ -39,6 +39,7 @@
   <string name="straight_ways">Der Weg zu einem gewählten Ort ist bisher nur eine Luftlinie, ebenso seine Länge</string>
   <string name="no_route_for">Keine Route für %1$s</string>
   <string name="back_to_start">Zurück zum Start</string>
+  <string name="reverse">Umkehren</string>
   <string name="export_gpx">GPX exportieren</string>
   <string name="share">Teilen</string>
   <string name="share_route_file">Route für Knoop by Knoop</string>

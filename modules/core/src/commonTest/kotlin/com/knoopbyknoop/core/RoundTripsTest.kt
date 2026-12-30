@@ -151,6 +151,21 @@ class RoundTripsTest {
   }
 
   @Test
+  fun `Reverse a taken suggestion - the same loop the other way and as long`() {
+    // Every leg of the grid has the same course both ways.
+    val taken = start(grid, middle).suggestRoundTrips(20_000).first().session
+
+    val reversed = taken.reversed()
+
+    assertEquals(taken.waypoints.reversed(), reversed.waypoints)
+    assertEquals(middle, reversed.waypoints.first().id)
+    assertEquals(middle, reversed.waypoints.last().id)
+    val original = taken.route!!.summary as RouteSummary.Complete
+    val back = reversed.route!!.summary as RouteSummary.Complete
+    assertEquals(original.lengthMeters, back.lengthMeters)
+  }
+
+  @Test
   fun `Same suggestions again`() {
     fun suggested() = start(grid, middle).suggestRoundTrips(30_000).map { it.knots }
 

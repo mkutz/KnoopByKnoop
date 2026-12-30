@@ -252,6 +252,56 @@ class PlanningTest {
     assertEquals(listOf(KnotRole.START, KnotRole.STOP), start.preview.knots.map { it.role })
   }
 
+  // Requirement: Reverse the route
+
+  @Test
+  fun `Reverse a route - the end becomes the start and the stops come in reverse order`() {
+    val reversed = withStop.reversed()
+
+    assertEquals(listOf(knot45, knot30, knot12), reversed.waypoints)
+    assertEquals(listOf(knot45, knot30, knot12), assertNotNull(reversed.route).waypoints)
+  }
+
+  @Test
+  fun `Reverse a round trip - same start and stops in reverse order`() {
+    val roundTrip = session.tapAll(knot12, knot30, knot45).returnToStart()
+
+    val reversed = roundTrip.reversed()
+
+    assertEquals(listOf(knot12, knot45, knot30, knot12), reversed.waypoints)
+    assertTrue(reversed.canReverse)
+    assertFalse(reversed.canReturnToStart, "still a round trip")
+  }
+
+  @Test
+  fun `Reverse with a route point - the flag and the named place swap ends and keep their names`() {
+    val home = TestNetwork.pointOn(knot7, knot45, 0.5)
+    val cafe =
+      TestNetwork.pointOn(knot30, knot45, 0.5).let {
+        it.copy(
+          routePoint = it.routePoint!!.copy(placeKind = "ice_cream", placeName = "Eiscafé Riviera")
+        )
+      }
+    val route = session.placed(home).tap(knot12).endAt(cafe)
+    assertEquals(listOf(home, knot12, cafe), route.waypoints)
+
+    val reversed = route.reversed()
+
+    assertEquals(listOf(cafe, knot12, home), reversed.waypoints)
+    assertEquals("Eiscafé Riviera", reversed.waypoints.first().routePoint?.placeName)
+    assertNull(reversed.waypoints.last().routePoint?.placeName)
+    assertNotNull(reversed.route)
+  }
+
+  @Test
+  fun `No Reverse without a route - only a start`() {
+    val startOnly = session.tap(knot12)
+
+    assertFalse(startOnly.canReverse)
+    assertSame(startOnly, startOnly.reversed())
+    assertTrue(withStop.canReverse)
+  }
+
   @Test
   fun `Spot made a round trip - the tapped start spot returns as the end`() {
     // Home as a spot halfway along 7–45, then 30.

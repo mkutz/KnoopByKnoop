@@ -94,6 +94,15 @@ class RouteHistoryTest {
   }
 
   @Test
+  fun `Undo Reverse`() {
+    val reversed = plan(knot12, knot30, knot45).edit { it.reversed() }
+    assertEquals(listOf(knot45, knot30, knot12), reversed.session.waypoints)
+
+    val undone = reversed.undo()
+    assertEquals(listOf(knot12, knot30, knot45), undone.session.waypoints)
+  }
+
+  @Test
   fun `Undo Clear`() {
     val cleared = plan(knot12, knot30, knot45).edit { it.clear() }
     assertEquals(listOf(), cleared.session.waypoints)

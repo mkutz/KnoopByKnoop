@@ -408,6 +408,11 @@ class Planner(
     session?.takeIf { it.canReturnToStart }?.let { edit(it.returnToStart()) }
   }
 
+  /** Turns the route around, see `map-planning` "Reverse the route". */
+  fun reverse() {
+    session?.takeIf { it.canReverse }?.let { edit(it.reversed()) }
+  }
+
   fun clear() {
     session?.takeIf { it.waypoints.isNotEmpty() }?.let { edit(it.clear()) }
   }

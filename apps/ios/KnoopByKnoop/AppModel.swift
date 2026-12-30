@@ -993,6 +993,11 @@ final class AppModel: ObservableObject {
     change(edit: true) { $0.canReturnToStart ? $0.returnToStart() : nil }
   }
 
+  /// Turns the route around, see `map-planning` "Reverse the route".
+  func reverse() {
+    change(edit: true) { $0.canReverse ? $0.reversed() : nil }
+  }
+
   private var changes: Task<Void, Never>?
 
   /// Applies a planning change and prepares its map layers off the main thread: routing on a large

@@ -784,23 +784,27 @@ private struct WaypointSheet: View {
     }
   }
 
-  /// Back to start with its label, Share, Clear and Undo, each when available, in one row below
-  /// the route's knots, with the download symbols at its end, see `map-planning` "Clear actions in
-  /// the planner panel" and `network-sync` "Base map ready for the ride". Where the row does not fit,
-  /// Back to start shows its icon only.
+  /// Back to start with its label, Reverse, Share, Clear and Undo, each when available, in one row
+  /// below the route's knots, with the download symbols at its end, see `map-planning` "Clear actions
+  /// in the planner panel" and `network-sync` "Base map ready for the ride". Where the row does not
+  /// fit, Back to start shows its icon only, and then the gaps narrow.
   @ViewBuilder private var routeActions: some View {
     let undo = model.canUndo && !model.navigating
+    let reverse = session.canReverse && !model.navigating
     let downloads = model.baseMap != nil || model.pathData != nil
-    if session.canReturnToStart || model.canShareRoute || !session.waypoints.isEmpty || undo || downloads {
+    if session.canReturnToStart || reverse || model.canShareRoute || !session.waypoints.isEmpty || undo
+      || downloads
+    {
       ViewThatFits(in: .horizontal) {
-        actionRow(backToStartLabel: true, undo: undo)
-        actionRow(backToStartLabel: false, undo: undo)
+        actionRow(backToStartLabel: true, reverse: reverse, undo: undo)
+        actionRow(backToStartLabel: false, reverse: reverse, undo: undo)
+        actionRow(backToStartLabel: false, reverse: reverse, undo: undo, spacing: 4)
       }
     }
   }
 
-  private func actionRow(backToStartLabel: Bool, undo: Bool) -> some View {
-    HStack(spacing: 8) {
+  private func actionRow(backToStartLabel: Bool, reverse: Bool, undo: Bool, spacing: CGFloat = 8) -> some View {
+    HStack(spacing: spacing) {
       if session.canReturnToStart {
         if backToStartLabel {
           Button("Back to start", systemImage: "arrow.uturn.backward") { model.returnToStart() }
@@ -811,6 +815,9 @@ private struct WaypointSheet: View {
         } else {
           IconAction(title: "Back to start", systemImage: "arrow.uturn.backward") { model.returnToStart() }
         }
+      }
+      if reverse {
+        IconAction(title: "Reverse", systemImage: "arrow.up.arrow.down") { model.reverse() }
       }
       if model.canShareRoute {
         // The route file for Knoop by Knoop and, where it can be made, GPX for other apps, see

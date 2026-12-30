@@ -40,6 +40,7 @@
   <string name="straight_ways">The way to a chosen place is only a straight line so far, and so is its length</string>
   <string name="no_route_for">No route for %1$s</string>
   <string name="back_to_start">Back to start</string>
+  <string name="reverse">Reverse</string>
   <string name="export_gpx">Export GPX</string>
   <string name="share">Share</string>
   <string name="share_route_file">Route for Knoop by Knoop</string>

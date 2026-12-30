@@ -43,6 +43,15 @@ class RouteDirectionsTest {
     assertEquals(back, geometry.courseOf(routeThrough(knot02, knot28)))
   }
 
+  // Covers `map-planning` "Reverse the route" of `openspec/changes/reverse-route`.
+  @Test
+  fun `Course for the other direction - the reversed route runs on the way back`() {
+    val reversed = PlanningSession.start(graph, listOf(knot28, knot02)).reversed()
+
+    assertEquals(listOf(knot02, knot28), reversed.waypoints)
+    assertEquals(back, geometry.courseOf(reversed.route!!))
+  }
+
   @Test
   fun `out and back`() {
     val line = assertNotNull(geometry.courseOf(routeThrough(knot28, knot02, knot28)))

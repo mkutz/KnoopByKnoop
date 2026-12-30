@@ -262,13 +262,16 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Undo a swiped-away waypoint — on the emulator and in the simulator: plan 3 waypoints, remove the middle one (swipe its row away on Android, minus control and Delete on iOS), Undo, it is back and stays; a second Undo takes back the edit before
 - One look on Android — on the emulator: switch, gear, groups, note, card and loading notes look alike
 - Readable on glass — on the devices, light and dark, over bright and dark map areas
-- Back to start on a narrow phone — on the emulator at 360 dp (`wm size 1080x2400`, `wm density 480`) and on a 375 pt iPhone: a cycling route after an edit shows Back to start as an icon, the other actions and both symbols in one row; TalkBack and VoiceOver read "Back to start"
+- Back to start on a narrow phone — on the emulator at 360 dp (`wm size 1080x2400`, `wm density 480`) and on a 375 pt iPhone: a cycling route after an edit shows Back to start as an icon, Reverse, the other actions and both symbols in one row; TalkBack and VoiceOver read "Back to start" (with Reverse: emulator, 2026-12-29)
+- Round trip on a narrow phone — on the emulator at 360 dp: a round trip after an edit shows Reverse, Share, Clear, Undo and both symbols in one row, no Back to start (2026-12-29)
+- No Reverse while navigating — on the emulator and in the simulator: plan a route, choose Navigate, no Reverse in the panel; it is back after Stop
+- Reverse with a screen reader — on the devices: TalkBack and VoiceOver read "Reverse" as a button
 - Zoom buttons as one control — on the devices: one group, read as "Zoom in" and "Zoom out"
 - Navigate in landscape — on the emulator and in the simulator: Navigate at the bottom right corner of the side panel, the floating action button on Android and the round button on iOS, and the last waypoint scrolls clear of it (iPhone 18 Pro, Duo, Android emulator, 2026-12-16)
 - Navigate stands out — on the devices: on Android a rounded-square floating button
 - Stop stands out — on the devices: on Android the red floating button in Navigate's place, no Stop in the header
 - Stop in landscape on Android — on the emulator in landscape while navigating: the red floating action button at the side panel's bottom right, no Stop in the header (2026-12-16)
-- Icon buttons with a screen reader — on the devices with a screen reader
+- Icon buttons with a screen reader — on the devices with a screen reader, including Reverse
 - Name of an icon button on Android — on Android
 - Readable actions — on the devices by measuring contrast
 - Readable actions in dark mode — on the devices in dark mode by measuring contrast

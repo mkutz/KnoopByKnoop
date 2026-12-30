@@ -1571,6 +1571,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     state.session?.takeIf { it.canReturnToStart }?.let { edit(it.returnToStart()) }
   }
 
+  /** Turns the route around, see `map-planning` "Reverse the route". */
+  fun reverse() {
+    state.session?.takeIf { it.canReverse }?.let { edit(it.reversed()) }
+  }
+
   /**
    * An edit by the user: keeps the route before it to take back, then shows [session], see
    * `map-planning` "Undo route edits". Changes the app makes by itself go to [update] directly.

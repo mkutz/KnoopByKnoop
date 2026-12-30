@@ -4,6 +4,7 @@ Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
 ## Unreleased
 
+- Umkehren im Planungsbereich dreht die Route um: Eine Rundtour bleibt eine vom selben Start, nur andersherum gefahren, und jede andere Route beginnt an ihrem alten Ende. Jeder Abschnitt nimmt den Verlauf seiner neuen Richtung, in beiden Apps und im Webplaner
 - Ist eine Apple Watch mit dem iPhone gekoppelt (ab iOS 18), zeigt der Smart-Stapel der Uhr die Navigation jetzt in einer eigenen Ansicht: nahe am Knoten die Nummer, der du folgst, mit Abbiegepfeil und Entfernung, weiter weg den nächsten Knoten und abseits der Route den Pfeil. Eine App auf der Uhr ist nicht nötig
 
 ## 1.6.0

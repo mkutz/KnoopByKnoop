@@ -927,6 +927,7 @@ class PlannerPage(private val root: HTMLElement) {
       val actions = element("div", "actions")
       if (session.canReturnToStart)
         actions.append(button(text("backToStart")) { planner.returnToStart() })
+      if (session.canReverse) actions.append(button(text("reverse")) { planner.reverse() })
       actions.append(button(text("clear")) { planner.clear() })
       append(actions)
       if (description is RouteDescription.Complete) ferries(description)?.let { append(it) }

@@ -166,6 +166,31 @@ class PlannerTest {
   }
 
   @Test
+  fun `Reverse in the planner - the route turned around, and Undo brings it back`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K73).forEach { planner.clickOn(it) }
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
+
+    planner.reverse()
+    assertEquals(listOf("73", "83", "02"), planner.waypoints)
+
+    planner.undo()
+    assertEquals(listOf("02", "83", "73"), planner.waypoints)
+  }
+
+  @Test
+  fun `Reverse a round trip in the planner - same start, stops the other way`() = runTest {
+    val planner = ready()
+    listOf(K02, K83, K73).forEach { planner.clickOn(it) }
+    planner.returnToStart()
+    assertEquals(listOf("02", "83", "73", "02"), planner.waypoints)
+
+    planner.reverse()
+
+    assertEquals(listOf("02", "73", "83", "02"), planner.waypoints)
+  }
+
+  @Test
   fun `Distance and knots - the panel's summary in riding order`() = runTest {
     val planner = ready()
     planner.clickOn(K02)

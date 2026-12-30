@@ -1200,6 +1200,7 @@ private fun RouteActions(state: AppState, viewModel: AppViewModel) {
   val session = state.session ?: return
   val context = LocalContext.current
   val backToStart = session.canReturnToStart
+  val reverse = session.canReverse && !state.navigating
   val share = viewModel.canShareRoute
   // The share sheets' titles, read here as resources can't be read in the click handlers.
   val routeFileTitle = stringResource(R.string.share_route_file)
@@ -1207,10 +1208,12 @@ private fun RouteActions(state: AppState, viewModel: AppViewModel) {
   val clear = session.waypoints.isNotEmpty()
   val undo = state.canUndo && !state.navigating
   val downloads = state.baseMap != null || state.pathData != null
-  if (!backToStart && !share && !clear && !undo && !downloads) return
-  val row: @Composable (Boolean) -> Unit = { label ->
+  if (!backToStart && !reverse && !share && !clear && !undo && !downloads) return
+  // The last choice narrows the gaps, so Reverse fits on phones 360 dp wide, see `map-planning`
+  // "Clear actions in the planner panel".
+  val row: @Composable (Boolean, Dp) -> Unit = { label, gap ->
     Row(
-      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      horizontalArrangement = Arrangement.spacedBy(gap),
       verticalAlignment = Alignment.CenterVertically,
       modifier = Modifier.padding(vertical = 4.dp),
     ) {
@@ -1240,6 +1243,12 @@ private fun RouteActions(state: AppState, viewModel: AppViewModel) {
             viewModel::returnToStart,
           )
       }
+      if (reverse)
+        IconAction(
+          stringResource(R.string.reverse),
+          R.drawable.ic_action_reverse,
+          viewModel::reverse,
+        )
       if (share)
         ShareAction(
           onRouteFile = {
@@ -1278,7 +1287,12 @@ private fun RouteActions(state: AppState, viewModel: AppViewModel) {
       }
     }
   }
-  FirstThatFits(Modifier.fillMaxWidth(), { row(true) }, { row(false) })
+  FirstThatFits(
+    Modifier.fillMaxWidth(),
+    { row(true, 8.dp) },
+    { row(false, 8.dp) },
+    { row(false, 4.dp) },
+  )
 }
 
 /**

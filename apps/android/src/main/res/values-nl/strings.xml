@@ -39,6 +39,7 @@
   <string name="straight_ways">De weg naar een gekozen plek is nog maar een rechte lijn, en de lengte ook</string>
   <string name="no_route_for">Geen route voor %1$s</string>
   <string name="back_to_start">Terug naar de start</string>
+  <string name="reverse">Omdraaien</string>
   <string name="export_gpx">GPX exporteren</string>
   <string name="share">Delen</string>
   <string name="share_route_file">Route voor Knoop by Knoop</string>

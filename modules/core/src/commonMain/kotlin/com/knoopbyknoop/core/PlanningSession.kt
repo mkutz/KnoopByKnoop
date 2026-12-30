@@ -58,6 +58,13 @@ private constructor(
   val canReturnToStart: Boolean
     get() = waypoints.size >= 2 && waypoints.last() != waypoints.first()
 
+  /**
+   * Whether [reversed] can turn the route around: a route with a start and an end, see
+   * `map-planning` "Reverse the route".
+   */
+  val canReverse: Boolean
+    get() = route != null
+
   /** The route points among the waypoints, each once. */
   val routePoints: List<Knot>
     get() = waypoints.filter { it.isRoutePoint }.distinct()
