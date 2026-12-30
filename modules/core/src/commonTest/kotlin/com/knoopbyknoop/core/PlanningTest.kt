@@ -303,6 +303,18 @@ class PlanningTest {
   }
 
   @Test
+  fun `No Reverse for there and back - the same knots both ways`() {
+    val thereAndBack = session.tap(knot12).tap(knot30).returnToStart()
+    val longer = session.tap(knot12).tap(knot30).tap(knot45).endAt(knot30).returnToStart()
+
+    assertEquals(listOf(knot12, knot30, knot12), thereAndBack.waypoints)
+    assertFalse(thereAndBack.canReverse)
+    assertEquals(listOf(knot12, knot30, knot45, knot30, knot12), longer.waypoints)
+    assertFalse(longer.canReverse)
+    assertTrue(longer.endAt(knot7).canReverse)
+  }
+
+  @Test
   fun `Spot made a round trip - the tapped start spot returns as the end`() {
     // Home as a spot halfway along 7–45, then 30.
     val home = TestNetwork.pointOn(knot7, knot45, 0.5)

@@ -62,8 +62,11 @@ private constructor(
    * Whether [reversed] can turn the route around: a route with a start and an end, see
    * `map-planning` "Reverse the route".
    */
+  /**
+   * A route that turning around changes: not one that reads the same both ways, like 12 → 30 → 12.
+   */
   val canReverse: Boolean
-    get() = route != null
+    get() = route != null && waypoints.reversed() != waypoints
 
   /** The route points among the waypoints, each once. */
   val routePoints: List<Knot>

@@ -22,7 +22,7 @@ The three panels build their action rows by hand:
 
 ## Decisions
 
-**1. Use `PlanningSession.reversed()` as it is.** Reversing the waypoint list already gives both behaviors the spec asks for: a round trip `[14, 61, 62, 14]` becomes `[14, 62, 61, 14]`, same start, and any other route starts at its old end. Route points are waypoints like knots, so they move with the list and keep their names. A small core property `canReverse` (a route exists) keeps the "when is it shown" rule in one place for the three panels, like `canReturnToStart`. Alternative: a separate round-trip rule rotating the list; not needed, since the reversed list of a loop already starts and ends at the start.
+**1. Use `PlanningSession.reversed()` as it is.** Reversing the waypoint list already gives both behaviors the spec asks for: a round trip `[14, 61, 62, 14]` becomes `[14, 62, 61, 14]`, same start, and any other route starts at its old end. Route points are waypoints like knots, so they move with the list and keep their names. A small core property `canReverse` (a route exists, and its reversed waypoints differ from it, so there and back 12 → 30 → 12 shows no button that would do nothing) keeps the "when is it shown" rule in one place for the three panels, like `canReturnToStart`. Alternative: a separate round-trip rule rotating the list; not needed, since the reversed list of a loop already starts and ends at the start.
 
 **2. Place: after Back to start, before Share.** Back to start and Reverse both change the route's shape; Share, Clear and Undo act on the route as a whole or on the history. On a round trip Back to start is gone, so Reverse leads the row there.
 

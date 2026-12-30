@@ -33,3 +33,7 @@
 - [x] 5.2 Changelog entry under Unreleased in `CHANGELOG.md`, `.de`, `.nl`, `.fr`: a Reverse button in the panel turns the route around, round trips included, in both apps and the web planner
 - [x] 5.3 `./gradlew spotlessApply` and `./gradlew check`
 - [x] 5.4 Run `./gradlew checkScenarios -Pchange=reverse-route`
+
+## 6. Found on the iPhone
+
+- [x] 6.1 `canReverse` false for a route that reads the same both ways (A → B → A tapped Reverse and nothing happened); test `No Reverse for there and back` in `PlanningTest.kt`

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Reverse the route
-Reverse in the panel SHALL turn the route around: the waypoints in reverse order, each leg planned again for its new riding direction. A round trip SHALL stay a round trip from the same start, with its stops in reverse order; any other route SHALL start at its old end. Route points SHALL keep their places and names. Reverse SHALL be shown for every route with a start and an end, and not while navigating.
+Reverse in the panel SHALL turn the route around: the waypoints in reverse order, each leg planned again for its new riding direction. A round trip SHALL stay a round trip from the same start, with its stops in reverse order; any other route SHALL start at its old end. Route points SHALL keep their places and names. Reverse SHALL be shown for every route with a start and an end that turning around changes, and not while navigating; a route that reads the same both ways, such as there and back 12 → 30 → 12, SHALL show no Reverse.
 
 #### Scenario: Reverse a route
 - **WHEN** the route is 12 → 30 → 45 and the user chooses Reverse
@@ -25,6 +25,10 @@ Reverse in the panel SHALL turn the route around: the waypoints in reverse order
 
 #### Scenario: No Reverse without a route
 - **WHEN** only a start is chosen
+- **THEN** no Reverse is shown
+
+#### Scenario: No Reverse for there and back
+- **WHEN** the route is 12 → 30 → 12, or another route that reads the same both ways
 - **THEN** no Reverse is shown
 
 #### Scenario: No Reverse while navigating
