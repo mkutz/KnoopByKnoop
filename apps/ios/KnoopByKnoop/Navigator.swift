@@ -315,6 +315,9 @@ final class Navigator: NSObject, ObservableObject {
       Task { @MainActor in
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AppLanguage.voice
+        // Bluetooth hearing aids and earbuds wake up with the sound and would cut off the first
+        // words, see `knot-navigation` "Spoken notices".
+        utterance.preUtteranceDelay = 0.3
         self?.speech.speak(utterance)
       }
     }

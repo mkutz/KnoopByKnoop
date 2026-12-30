@@ -798,7 +798,7 @@ class NavigationTest {
     val (navigation, notices) = started.ride(*approach, *back.toTypedArray())
     assertTrue(navigation.wrongWay)
     assertEquals(
-      listOf("Wrong direction, turn around, next 12"),
+      listOf("Wrong direction, turn around when possible, next 12"),
       notices.filter { it.kind == NoticeKind.WRONG_WAY }.map { it.text },
     )
   }
@@ -1659,7 +1659,7 @@ class NavigationTest {
 
   // Requirement: Riding the wrong way
 
-  private val wrongWayText = "Wrong direction, turn around, next 45"
+  private val wrongWayText = "Wrong direction, turn around when possible, next 45"
 
   private fun ridingBack() = start(east = 0.0).navigation.ride(fix(500.0), fix(340.0))
 
@@ -1707,6 +1707,18 @@ class NavigationTest {
       riding.copy(language = Language.NL).text,
     )
     assertEquals("Mauvaise direction, suivant 45", riding.copy(language = Language.FR).text)
+  }
+
+  @Test
+  fun `Wrong direction in Dutch - asks to turn around when possible`() {
+    val dutch = start(east = 0.0).navigation.inLanguage(Language.NL, Language.NL, fix(0.0))
+
+    val (_, notices) = dutch.ride(fix(500.0), fix(340.0))
+
+    assertEquals(
+      "Verkeerde richting, keer om waar mogelijk, volgend knooppunt 45",
+      notices.single().text,
+    )
   }
 
   @Test
@@ -1823,7 +1835,7 @@ class NavigationTest {
     assertTrue(navigation.wrongWay)
     assertFalse(navigation.offRoute)
     assertEquals(
-      listOf("Wrong direction, turn around, next 12"),
+      listOf("Wrong direction, turn around when possible, next 12"),
       notices.filter { it.kind == NoticeKind.WRONG_WAY }.map { it.text },
     )
     assertEquals("Wrong direction, next 12", navigation.display.text)

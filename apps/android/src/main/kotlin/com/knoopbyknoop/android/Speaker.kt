@@ -98,9 +98,14 @@ class Speaker(context: Context) {
   }
 
   private fun speakNow(text: String) {
-    val id = "notice-${nextId++}"
-    synchronized(speaking) { speaking += id }
+    val number = nextId++
+    val silence = "silence-$number"
+    val id = "notice-$number"
+    synchronized(speaking) { speaking += listOf(silence, id) }
     audioManager.requestAudioFocus(focusRequest)
+    // Bluetooth hearing aids and earbuds wake up with the sound and would cut off the first
+    // words, see `knot-navigation` "Spoken notices".
+    speech.playSilentUtterance(LEAD_IN_MILLISECONDS, TextToSpeech.QUEUE_ADD, silence)
     speech.speak(text, TextToSpeech.QUEUE_ADD, null, id)
   }
 
@@ -114,5 +119,9 @@ class Speaker(context: Context) {
         onSilent.also { onSilent = null }
       }
     action?.invoke()
+  }
+
+  private companion object {
+    const val LEAD_IN_MILLISECONDS = 300L
   }
 }

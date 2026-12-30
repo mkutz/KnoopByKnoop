@@ -407,7 +407,7 @@
 406 50.82709,6.99525 ±5 off | COARSE | Next 21, 642 m, about 2 min | 642 m to 21 · end around 15:35
 407 50.82707,6.99539 ±5 off | COARSE | Next 21, 642 m, about 2 min | 642 m to 21 · end around 15:35
 408 50.82705,6.99553 ±5 off | COARSE | Next 21, 642 m, about 2 min | 642 m to 21 · end around 15:35
-409 50.82703,6.99568 ±5 off | WRONG_WAY Wrong direction, turn around, next 21 | FINE | Wrong direction, next 21, 642 m | 642 m to 21 · end around 15:35
+409 50.82703,6.99568 ±5 off | WRONG_WAY Wrong direction, turn around when possible, next 21 | FINE | Wrong direction, next 21, 642 m | 642 m to 21 · end around 15:35
 410 50.82700,6.99582 ±5 off | FINE | Wrong direction, next 21, 642 m | 642 m to 21 · end around 15:35
 411 50.82699,6.99596 ±5 off | FINE | Wrong direction, next 21, 642 m | 642 m to 21 · end around 15:35
 412 50.82697,6.99611 ±5 off | FINE | Wrong direction, next 21, 642 m | 642 m to 21 · end around 15:35

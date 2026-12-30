@@ -49,6 +49,7 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Location access denied — on the devices
 - Screen off — on the devices
 - Music playing — on the devices
+- Over Bluetooth hearing aids — on the iPhone and the Pixel with Bluetooth earbuds that were silent for a minute: a notice is heard from its first word; on the emulator the silence before each notice ends and audio focus is given back after the notice (2026-12-30)
 - Far from the next knot in German — on Android at large text sizes
 - Lock screen — on the devices
 - Dynamic Island — on the iPhone

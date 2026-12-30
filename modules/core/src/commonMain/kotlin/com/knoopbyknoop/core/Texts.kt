@@ -143,7 +143,10 @@ internal interface Texts {
   /** The choice to keep the knot, e.g. `Keep 80`, or `Keep the stop`. */
   fun keepChoice(ref: String?): String
 
-  /** E.g. `Wrong direction, turn around, next 45`, see `knot-navigation` "Riding the wrong way". */
+  /**
+   * E.g. `Wrong direction, turn around when possible, next 45`, see `knot-navigation` "Riding the
+   * wrong way".
+   */
   fun wrongWay(next: String): String
 
   /** The short form of [wrongWay] for the panel and outside the app. */
@@ -282,7 +285,7 @@ internal interface Texts {
   /** E.g. `Back on route, on to the end`. */
   fun backOnRoutePoint(role: WaypointRole): String
 
-  /** E.g. `Wrong direction, turn around, on to the end`. */
+  /** E.g. `Wrong direction, turn around when possible, on to the end`. */
   fun wrongWayPoint(role: WaypointRole): String
 
   /** E.g. `Wrong direction, on to the end`. */
@@ -407,7 +410,7 @@ internal object EnglishTexts : Texts {
 
   override fun keepChoice(ref: String?) = ref?.let { "Keep $it" } ?: "Keep the stop"
 
-  override fun wrongWay(next: String) = "Wrong direction, turn around, next $next"
+  override fun wrongWay(next: String) = "Wrong direction, turn around when possible, next $next"
 
   override fun wrongWayNext(next: String) = "Wrong direction, next $next"
 
@@ -582,7 +585,8 @@ internal object EnglishTexts : Texts {
 
   override fun backOnRoutePoint(role: WaypointRole) = "Back on route, ${onTo(role)}"
 
-  override fun wrongWayPoint(role: WaypointRole) = "Wrong direction, turn around, ${onTo(role)}"
+  override fun wrongWayPoint(role: WaypointRole) =
+    "Wrong direction, turn around when possible, ${onTo(role)}"
 
   override fun wrongWayNextPoint(role: WaypointRole) = "Wrong direction, ${onTo(role)}"
 
@@ -1024,7 +1028,8 @@ internal object DutchTexts : Texts {
 
   override fun keepChoice(ref: String?) = ref?.let { "$it houden" } ?: "Tussenstop houden"
 
-  override fun wrongWay(next: String) = "Verkeerde richting, keer om, volgend knooppunt $next"
+  override fun wrongWay(next: String) =
+    "Verkeerde richting, keer om waar mogelijk, volgend knooppunt $next"
 
   override fun wrongWayNext(next: String) = "Verkeerde richting, volgende $next"
 
@@ -1210,7 +1215,7 @@ internal object DutchTexts : Texts {
     "Terug op de route, verder naar ${point(role)}"
 
   override fun wrongWayPoint(role: WaypointRole) =
-    "Verkeerde richting, keer om, verder naar ${point(role)}"
+    "Verkeerde richting, keer om waar mogelijk, verder naar ${point(role)}"
 
   override fun wrongWayNextPoint(role: WaypointRole) =
     "Verkeerde richting, verder naar ${point(role)}"
