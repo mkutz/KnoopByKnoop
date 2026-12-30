@@ -480,11 +480,11 @@ The map SHALL extend behind the system's status bar and navigation bar, while th
 - **THEN** the compass is below the search field, and the clock and the status icons, the battery among them, are not covered
 
 ### Requirement: Clear actions in the planner panel
-Navigate SHALL be the most prominent action, filled, with the navigation arrow and without a label: on iOS a round button of 56 pt, and on Android a Material floating action button, a rounded square of 56 dp. In portrait it SHALL stand at the panel's top right edge over the map, below the map's buttons and moving with the panel. Wherever the panel is beside the map, it SHALL stand at the bottom right corner of the side panel, where the right thumb reaches it when the phone is held with both hands, and the side panel's last row SHALL stay visible and tappable above it. While navigating, Stop SHALL take Navigate's place, shape and size, filled red with the stop icon. Where Stop is not in the header, the header row SHALL have the panel's whole width, so the next knot sits in its middle (see `knot-navigation` "Number to follow"). Stop SHALL have the same size in every app language, and SHALL be announced as "Stop" to screen readers and show its name on a long press on Android. Back to start, with an icon and its label, Share, Clear and Undo, as icon buttons, SHALL be shown in one row in the panel below the route's knots, each only when available, with the download symbols at the row's end (see `network-sync` "Base map ready for the ride"); there SHALL be no "More actions" menu. Where the row does not fit, Back to start SHALL show its icon only, still named "Back to start" to screen readers and on a long press on Android. The header SHALL stay one row on phones 360 dp wide. Icon buttons SHALL be announced by name to screen readers. In light and in dark appearance, the labels of all these actions SHALL have a contrast of at least 4.5:1, and their icons at least 3:1, against what they are shown on.
+Navigate SHALL be the most prominent action, filled, with the navigation arrow and without a label: on iOS a round button of 56 pt, and on Android a Material floating action button, a rounded square of 56 dp. In portrait it SHALL stand at the panel's top right edge over the map, below the map's buttons and moving with the panel. Wherever the panel is beside the map, it SHALL stand at the bottom right corner of the side panel, where the right thumb reaches it when the phone is held with both hands, and the side panel's last row SHALL stay visible and tappable above it. While navigating, Stop SHALL take Navigate's place, shape and size, filled red with the stop icon. Where Stop is not in the header, the header row SHALL have the panel's whole width, so the next knot sits in its middle (see `knot-navigation` "Number to follow"). Stop SHALL have the same size in every app language, and SHALL be announced as "Stop" to screen readers and show its name on a long press on Android. Back to start, with an icon and its label, Reverse, Share, Clear and Undo, as icon buttons, SHALL be shown in one row in the panel below the route's knots, each only when available, with the download symbols at the row's end (see `network-sync` "Base map ready for the ride"); there SHALL be no "More actions" menu. Where the row does not fit, Back to start SHALL show its icon only, still named "Back to start" to screen readers and on a long press on Android. The header SHALL stay one row on phones 360 dp wide. Icon buttons SHALL be announced by name to screen readers. In light and in dark appearance, the labels of all these actions SHALL have a contrast of at least 4.5:1, and their icons at least 3:1, against what they are shown on.
 
 #### Scenario: Navigate stands out
 - **WHEN** a complete route is planned in portrait
-- **THEN** Navigate shows as a filled button with the navigation arrow, without a label, at the panel's top right edge over the map: round on iOS, and on Android a floating action button, a rounded square; below the knots, the panel shows Back to start with its label, if the route is not a round trip yet, then Share, Clear and, after an edit, Undo as icon buttons, and the download symbols at the end, in one row, also 360 dp wide
+- **THEN** Navigate shows as a filled button with the navigation arrow, without a label, at the panel's top right edge over the map: round on iOS, and on Android a floating action button, a rounded square; below the knots, the panel shows Back to start with its label, if the route is not a round trip yet, then Reverse, Share, Clear and, after an edit, Undo as icon buttons, and the download symbols at the end, in one row, also 360 dp wide
 
 #### Scenario: Stop stands out
 - **WHEN** the rider is navigating in portrait
@@ -500,7 +500,7 @@ Navigate SHALL be the most prominent action, filled, with the navigation arrow a
 
 #### Scenario: Icon buttons with a screen reader
 - **WHEN** a screen reader (TalkBack, VoiceOver) moves through the panel of a route planned by tapping
-- **THEN** it announces "Navigate", "Back to start", "Share", "Clear" and "Undo" as buttons
+- **THEN** it announces "Navigate", "Back to start", "Reverse", "Share", "Clear" and "Undo" as buttons
 
 #### Scenario: Name of an icon button on Android
 - **WHEN** the user long-presses Clear on Android
@@ -520,11 +520,15 @@ Navigate SHALL be the most prominent action, filled, with the navigation arrow a
 
 #### Scenario: Back to start on a narrow phone
 - **WHEN** a complete cycling route that is not a round trip is planned on a phone 360 dp wide, after an edit
-- **THEN** the row shows Back to start as an icon only, Share, Clear, Undo and the map and network symbols in one row, and a screen reader announces "Back to start" as a button
+- **THEN** the row shows Back to start as an icon only, Reverse, Share, Clear, Undo and the map and network symbols in one row, and a screen reader announces "Back to start" as a button
 
 #### Scenario: Stop in landscape on Android
 - **WHEN** the rider is navigating on Android in landscape
 - **THEN** Stop is the red floating action button at the bottom right corner of the side panel, in Navigate's place, and the side panel's header shows no Stop
+
+#### Scenario: Round trip on a narrow phone
+- **WHEN** a cycling round trip is planned on a phone 360 dp wide, after an edit
+- **THEN** the row shows Reverse, Share, Clear, Undo and the map and network symbols in one row, without Back to start
 
 ### Requirement: Light and dark appearance
 The app SHALL follow the appearance chosen in the info sheet, by default the system's light or dark appearance: the base map, the planner panel and the controls over the map SHALL all be light or all be dark. The dark base map SHALL show the same details as the light one, with water in blue and paths and roads visible against the land. Switching the appearance while the app is open SHALL switch the app without moving the map or changing the route, and without interrupting navigation. On Android, an appearance chosen in the info sheet SHALL reach the base map when the sheet closes, so the sheet's own switch stays smooth. The knots, the route and the highlighted knots SHALL stay distinguishable on the dark map.
@@ -1622,7 +1626,7 @@ When the user chooses Navigate, every planning tool still open SHALL close at on
 - **THEN** the map does not move for it once the position or the knots are found
 
 ### Requirement: Undo route edits
-Undo in the panel SHALL take back the last edit of the route being planned, and each further Undo the edit before, back to the oldest edit kept; there SHALL be no redo. An edit SHALL be every change the user makes to the waypoints while planning: a tapped knot, spot or place added, with the note's choices for it counting as part of that tap, "Start here", "Add stop here" and "End here", a waypoint removed or moved, Back to start, Clear, and a route file opened on the same network (see `route-sharing` "Open a route file"). Changes the app makes by itself, such as the courses coming in or a waypoint dropped after a data update, SHALL NOT be edits, and Undo SHALL keep what they brought. At least the last 50 edits SHALL be kept, also when the app is closed and opened again. Undo SHALL be shown only when there is an edit to take back and not while navigating. Switching the network, also by opening a route file of the other network, SHALL discard the edits with the route. A knot that no longer exists SHALL be left out when an edit is taken back, as on a restart.
+Undo in the panel SHALL take back the last edit of the route being planned, and each further Undo the edit before, back to the oldest edit kept; there SHALL be no redo. An edit SHALL be every change the user makes to the waypoints while planning: a tapped knot, spot or place added, with the note's choices for it counting as part of that tap, "Start here", "Add stop here" and "End here", a waypoint removed or moved, Back to start, Reverse, Clear, and a route file opened on the same network (see `route-sharing` "Open a route file"). Changes the app makes by itself, such as the courses coming in or a waypoint dropped after a data update, SHALL NOT be edits, and Undo SHALL keep what they brought. At least the last 50 edits SHALL be kept, also when the app is closed and opened again. Undo SHALL be shown only when there is an edit to take back and not while navigating. Switching the network, also by opening a route file of the other network, SHALL discard the edits with the route. A knot that no longer exists SHALL be left out when an edit is taken back, as on a restart.
 
 #### Scenario: Undo a tap
 - **WHEN** the route is 12 → 45 and the user taps 30, which becomes a stop, and then chooses Undo
@@ -1647,6 +1651,10 @@ Undo in the panel SHALL take back the last edit of the route being planned, and 
 #### Scenario: Undo Back to start
 - **WHEN** the route 12 → 45 became a round trip with Back to start and the user chooses Undo
 - **THEN** the route is 12 → 45 again
+
+#### Scenario: Undo Reverse
+- **WHEN** the route 12 → 30 → 45 was turned around with Reverse and the user chooses Undo
+- **THEN** the route is 12 → 30 → 45 again
 
 #### Scenario: Undo Clear
 - **WHEN** the user clears the route 12 → 30 → 45 and chooses Undo
@@ -1825,3 +1833,42 @@ When the map's width changes while planning, e.g. by rotating, folding or unfold
 #### Scenario: Hint on two lines at the knot zoom
 - **WHEN** the app is in German on a phone in portrait, no waypoints are set, and the map is at the zoom where knots start to show, so the hint takes two lines with knots in view and one line without
 - **THEN** the knots and the hint stay as they are while nobody touches the map, and do not switch back and forth
+
+### Requirement: Reverse the route
+Reverse in the panel SHALL turn the route around: the waypoints in reverse order, each leg planned again for its new riding direction. A round trip SHALL stay a round trip from the same start, with its stops in reverse order; any other route SHALL start at its old end. Route points SHALL keep their places and names. Reverse SHALL be shown for every route with a start and an end that turning around changes, and not while navigating; a route that reads the same both ways, such as there and back 12 → 30 → 12, SHALL show no Reverse.
+
+#### Scenario: Reverse a route
+- **WHEN** the route is 12 → 30 → 45 and the user chooses Reverse
+- **THEN** the route is 45 → 30 → 12
+
+#### Scenario: Reverse a round trip
+- **WHEN** the route is the round trip 14 → 61 → 62 → 14 and the user chooses Reverse
+- **THEN** the route is the round trip 14 → 62 → 61 → 14, still starting and ending at 14
+
+#### Scenario: Reverse a taken suggestion
+- **WHEN** the user took a suggested round trip from 14 and chooses Reverse
+- **THEN** the route is that round trip from 14 ridden the other way, with the same length when every leg has the same course in both directions
+
+#### Scenario: Course for the other direction
+- **WHEN** the leg from 28 to 02 at the Sieg bridge in Siegburg-Zange runs on a `forward` way, the way back on a `backward` way, and the user reverses the route 28 → 02
+- **THEN** the route 02 → 28 runs on the `backward` way
+
+#### Scenario: Reverse with a route point
+- **WHEN** the route runs from a flag at home through 02 and 28 to the café "Eiscafé Riviera" and the user chooses Reverse
+- **THEN** the route starts at the café, passes 28 and 02 and ends at the flag at home, both with their names
+
+#### Scenario: No Reverse without a route
+- **WHEN** only a start is chosen
+- **THEN** no Reverse is shown
+
+#### Scenario: No Reverse for there and back
+- **WHEN** the route is 12 → 30 → 12, or another route that reads the same both ways
+- **THEN** no Reverse is shown
+
+#### Scenario: No Reverse while navigating
+- **WHEN** the rider is navigating
+- **THEN** no Reverse is shown
+
+#### Scenario: Reverse with a screen reader
+- **WHEN** a screen reader (TalkBack, VoiceOver) reaches Reverse
+- **THEN** it announces "Reverse" as a button
