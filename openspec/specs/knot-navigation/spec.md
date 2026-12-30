@@ -327,7 +327,7 @@ The rider SHALL be told they are off route when they pass a knot that is not on 
 - **THEN** the app gives no distance and direction notice, only the turn notices
 
 ### Requirement: Spoken notices
-Every notice SHALL be spoken in English, also with the screen off and while other apps are in use. Knot numbers SHALL be spoken as numbers, so "08" is spoken as "eight". Other audio SHALL be lowered while a notice is spoken and restored after it.
+Every notice SHALL be spoken in English, also with the screen off and while other apps are in use. Knot numbers SHALL be spoken as numbers, so "08" is spoken as "eight". Other audio SHALL be lowered while a notice is spoken and restored after it. Each notice SHALL start after a moment of silence of about 300 ms, so Bluetooth hearing aids, earbuds and car systems that wake up with the sound do not cut off its first words.
 
 #### Scenario: Screen off
 - **WHEN** the rider passes a knot while the screen is off
@@ -340,6 +340,10 @@ Every notice SHALL be spoken in English, also with the screen off and while othe
 #### Scenario: Music playing
 - **WHEN** a notice is spoken while music plays
 - **THEN** the music is lowered while the notice is spoken and plays on at its volume afterwards
+
+#### Scenario: Over Bluetooth hearing aids
+- **WHEN** the rider hears the notices through Bluetooth hearing aids or earbuds that were silent before
+- **THEN** they hear the whole notice, "In 200 m turn right" and not only "right"
 
 ### Requirement: Navigation with the screen off
 Navigation SHALL keep running with the screen off and while other apps are in use. While navigating, the app SHALL show outside the app what its header shows (see "Number to follow", "Direction to the route", "Header on the way to the route"), without words, in the same way in every app language, renewed about every 100 m of the route and with every change of state, with a button to stop. Showing them SHALL NOT need more location fixes than navigating does.
@@ -1285,11 +1289,11 @@ While navigating, the badges of the route's knots and the next knot's ring SHALL
 - **THEN** 27's badge is shown in full on top of the position dot, with the dot's blue around it
 
 ### Requirement: Riding the wrong way
-While navigating with the network's courses, a rider within 30 m of the course of the current leg who has ridden at least 150 m back along it from the furthest place they reached on that leg, and has moved at least 100 m in a straight line from that place, SHALL be told they are riding the wrong way. The same SHALL apply on the course of the previous leg after passing a knot: a rider within 30 m of that course, and not within 30 m of the current leg's course, who has ridden at least 150 m back along it away from the place where they passed that knot, and has moved at least 100 m in a straight line from the furthest place they reached, SHALL be told they are riding the wrong way, naming the next knot. The app SHALL say it once and show it until they turn around, pass the next knot or leave the course. It SHALL NOT plan a new route.
+While navigating with the network's courses, a rider within 30 m of the course of the current leg who has ridden at least 150 m back along it from the furthest place they reached on that leg, and has moved at least 100 m in a straight line from that place, SHALL be told they are riding the wrong way. The same SHALL apply on the course of the previous leg after passing a knot: a rider within 30 m of that course, and not within 30 m of the current leg's course, who has ridden at least 150 m back along it away from the place where they passed that knot, and has moved at least 100 m in a straight line from the furthest place they reached, SHALL be told they are riding the wrong way, naming the next knot. The spoken warning SHALL ask them to turn around when possible, not as a bare command. The app SHALL say it once and show it until they turn around, pass the next knot or leave the course. It SHALL NOT plan a new route.
 
 #### Scenario: Riding back along the route
 - **WHEN** the rider heading to 28 joined the route 2.0 km before 28 and has ridden 150 m back along it, away from 28
-- **THEN** the app says "Wrong direction, turn around, next 28" once
+- **THEN** the app says "Wrong direction, turn around when possible, next 28" once
 
 #### Scenario: Wrong direction in the panel
 - **WHEN** the rider is riding the wrong way, 2.2 km along the route from 28
@@ -1302,6 +1306,10 @@ While navigating with the network's courses, a rider within 30 m of the course o
 #### Scenario: In the app's language
 - **WHEN** the app is in German and the rider is riding the wrong way
 - **THEN** the app says "Falsche Richtung, bitte wenden, nächster Knotenpunkt 28", and the header looks as in English
+
+#### Scenario: Wrong direction in Dutch
+- **WHEN** the app is in Dutch and the rider is riding the wrong way
+- **THEN** the app says "Verkeerde richting, keer om waar mogelijk, volgend knooppunt 28"
 
 #### Scenario: Turning around
 - **WHEN** the rider who was told they ride the wrong way turns around and has ridden 50 m along the route towards 28
@@ -1345,7 +1353,7 @@ While navigating with the network's courses, a rider within 30 m of the course o
 
 #### Scenario: Turning back after the last knot
 - **WHEN** the rider passed 20, the next leg is the ferry to 21, and they turn around and ride 150 m back along the course 19 → 20, away from 20
-- **THEN** the app says "Wrong direction, turn around, next 21" once and shows the wrong-direction header
+- **THEN** the app says "Wrong direction, turn around when possible, next 21" once and shows the wrong-direction header
 
 #### Scenario: Turning around again after the last knot
 - **WHEN** that rider turns around and rides 50 m back towards 20
@@ -1365,7 +1373,7 @@ While navigating with the network's courses, a rider within 30 m of the course o
 
 #### Scenario: Riding back from a merged knot's other node
 - **WHEN** that rider passes 45 at its other node, turns around and rides 150 m back along the course from 24
-- **THEN** the app says "Wrong direction, turn around, next 12" once
+- **THEN** the app says "Wrong direction, turn around when possible, next 12" once
 
 ### Requirement: Leaving the guided way
 When the rider is more than 30 m from the guided way on two location fixes in a row, the app SHALL find a new way from their position and riding direction, at most once every 10 seconds. It SHALL keep the last way until it has a new one. While the rider is more than 15 m from the way, the distances shown SHALL include how far they are from it, and the line on the map SHALL start at the rider.
