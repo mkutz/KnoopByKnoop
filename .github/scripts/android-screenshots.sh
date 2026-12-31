@@ -181,6 +181,7 @@ settle() {
 
 shot() {
   settle
+  one_wifi_symbol
   adb exec-out screencap -p > "$shots/$1.png"
   echo "$language: $1"
 }
@@ -201,6 +202,49 @@ geo_fix() {
   adb emu geo fix "$longitude" "$latitude" > /dev/null
 }
 
+# Moves the rider along RIDE_POSITIONS to the last one, about 30 m every 4 seconds: at 2 seconds they
+# would ride 15 m/s, where the app takes a position for a jump and shows no riding direction.
+ride() {
+  for position in $RIDE_POSITIONS; do
+    geo_fix "$position"
+    pause 4
+  done
+}
+
+# Whether the map shows the rider's arrow: its blue (POSITION_BLUE), which neither the ridden line
+# nor anything else on the map has, above the panel. The dot of a standing rider is hidden by the
+# start's flag.
+rider_arrow() {
+  adb exec-out screencap | python3 -c '
+import struct, sys
+data = sys.stdin.buffer.read()
+width, height = struct.unpack("<II", data[:8])
+pixels = data[len(data) - width * height * 4:]
+found = 0
+for y in range(height // 10, height * 6 // 10):
+    row = pixels[y * width * 4:(y + 1) * width * 4]
+    found += sum(
+        abs(r - 0x1A) < 5 and abs(g - 0x73) < 5 and abs(b - 0xE8) < 5
+        for r, g, b in zip(row[0::4], row[1::4], row[2::4]))
+sys.exit(found < 50)'
+}
+
+# The screenshot while navigating: once the map has loaded, the rider moves again, as the app shows a
+# rider standing for 10 seconds without a direction.
+riding_shot() {
+  settle
+  one_wifi_symbol
+  for _ in 1 2 3; do
+    ride
+    if rider_arrow; then
+      adb exec-out screencap -p > "$shots/$1.png"
+      echo "$language: $1"
+      return 0
+    fi
+  done
+  fail "no arrow for the rider in $language"
+}
+
 demo_mode() {
   adb shell settings put global sysui_demo_allowed 1
   for command in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" \
@@ -209,6 +253,35 @@ demo_mode() {
     # shellcheck disable=SC2086
     adb shell am broadcast -a com.android.systemui.demo -e command $command > /dev/null
   done
+}
+
+# Starts the demo status bar again until it shows one Wi-Fi symbol, see android-wifi-symbols.sh.
+one_wifi_symbol() {
+  for _ in 1 2 3 4 5; do
+    symbols=$(adb shell dumpsys activity service com.android.systemui/.SystemUIService \
+      | sh .github/scripts/android-wifi-symbols.sh)
+    [ "$symbols" = 1 ] && return 0
+    adb shell am broadcast -a com.android.systemui.demo -e command exit > /dev/null
+    pause 2
+    demo_mode
+    pause 3
+  done
+  fail "${symbols:-no} Wi-Fi symbols in the status bar"
+}
+
+# Sets the app's language to $locale and leaves the app stopped. Android can drop it again seconds
+# after the app's first start on a fresh emulator (seen on Android 17), so it is checked after a start.
+use_language() {
+  for _ in 1 2 3; do
+    adb shell cmd locale set-app-locales "$package" --locales "$locale"
+    adb shell am force-stop "$package"
+    adb shell am start -n "$activity" > /dev/null
+    pause 10
+    kept=$(adb shell cmd locale get-app-locales "$package")
+    adb shell am force-stop "$package"
+    case "$kept" in *"[$locale]"*) return 0 ;; esac
+  done
+  fail "the app did not keep the language $locale"
 }
 
 adb shell input keyevent KEYCODE_WAKEUP
@@ -231,10 +304,11 @@ for locale in $locales; do
   shots="$out/$locale/images/phoneScreenshots"
   mkdir -p "$shots"
   adb shell cmd uimode night no
-  adb shell cmd locale set-app-locales "$package" --locales "$locale"
-  adb shell am force-stop "$package"
+  use_language
 
-  # 1: the planned route with the panel.
+  # 1: the planned route with the panel. Opened twice: on the first start the app shows the
+  # position, which can come after the route was fitted.
+  open_route
   open_route
   shot 1-route
 
@@ -282,11 +356,8 @@ for locale in $locales; do
   pause 3
   no_closed_ferry
   wait_for "$(text stop)" 30 exact
-  for position in $RIDE_POSITIONS; do
-    geo_fix "$position"
-    pause 2
-  done
-  shot 2-navigate
+  ride
+  riding_shot 2-navigate
   wait_for "$(text stop)" 30 exact
   tap "$x" "$y"
   pause 2

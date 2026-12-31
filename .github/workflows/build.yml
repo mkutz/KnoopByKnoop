@@ -39,6 +39,8 @@ jobs:
 
       - run: sh .github/scripts/simulator-runtime-test.sh
 
+      - run: sh .github/scripts/android-wifi-symbols-test.sh
+
       - run: sh .github/scripts/ios-wait-for-wallpapers-test.sh
 
       - run: sh .github/scripts/ios-take-screenshots-test.sh

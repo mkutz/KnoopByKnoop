@@ -77,7 +77,7 @@ final class StoreScreenshots: XCTestCase {
     let rider = launch(appearance: "light")
     openRoute(rider)
     startNavigating(rider, along: positions)
-    shot(rider, "2-navigate")
+    ridingShot(along: positions, "2-navigate")
     rider.buttons["stop"].firstMatch.tap()
     pause(2)
 
@@ -157,10 +157,57 @@ final class StoreScreenshots: XCTestCase {
     pause(3)
     noClosedFerry(app)
     XCTAssertTrue(app.buttons["stop"].firstMatch.waitForExistence(timeout: 30))
+    ride(along: positions)
+  }
+
+  /// Moves the rider along `positions`, about 30 m every 4 seconds: at 2 seconds they would ride
+  /// 15 m/s, where the app takes a position for a jump and shows no riding direction.
+  private func ride(along positions: [CLLocation]) {
     for position in positions {
       XCUIDevice.shared.location = XCUILocation(location: position)
-      pause(2)
+      pause(4)
     }
+  }
+
+  /// Attaches the screenshot while navigating: once the map has loaded, the rider moves again, as the
+  /// app shows a rider standing for 10 seconds without a direction. Fails without the arrow.
+  private func ridingShot(along positions: [CLLocation], _ name: String) {
+    _ = settledScreenshot()
+    for _ in 0..<3 {
+      ride(along: positions)
+      let screenshot = XCUIScreen.main.screenshot()
+      if showsRiderArrow(screenshot) {
+        attach(screenshot, name)
+        return
+      }
+    }
+    XCTFail("no arrow for the rider")
+  }
+
+  /// Whether the map shows the rider's arrow, by its system blue, which neither the ridden line nor
+  /// anything else on the screen has. The dot of a standing rider is hidden by the start's flag.
+  private func showsRiderArrow(_ screenshot: XCUIScreenshot) -> Bool {
+    guard let image = screenshot.image.cgImage, let space = CGColorSpace(name: CGColorSpace.sRGB)
+    else { return false }
+    let width = image.width
+    let height = image.height
+    var pixels = [UInt8](repeating: 0, count: width * height * 4)
+    let drawn = pixels.withUnsafeMutableBytes { buffer in
+      guard
+        let context = CGContext(
+          data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8,
+          bytesPerRow: width * 4, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+      else { return false }
+      context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+      return true
+    }
+    guard drawn else { return false }
+    var found = 0
+    for pixel in stride(from: 0, to: pixels.count, by: 4)
+    where pixels[pixel] < 6 && abs(Int(pixels[pixel + 1]) - 136) < 6 && pixels[pixel + 2] > 249 {
+      found += 1
+    }
+    return found >= 100
   }
 
   /// The three iPhone Duo screenshots in one language, see `store-screenshots` "Screenshots on the
@@ -180,7 +227,7 @@ final class StoreScreenshots: XCTestCase {
     shot(app, "duo-1-route")
 
     startNavigating(app, along: positions)
-    shot(app, "duo-2-navigate")
+    ridingShot(along: positions, "duo-2-navigate")
     app.buttons["stop"].firstMatch.tap()
     pause(2)
 
@@ -245,6 +292,10 @@ final class StoreScreenshots: XCTestCase {
   /// Waits until the screen stops changing (map tiles loaded): three equal screenshots 3 s apart,
   /// at most 90 seconds, then attaches it.
   private func shot(_ app: XCUIApplication, _ name: String) {
+    attach(settledScreenshot(), name)
+  }
+
+  private func settledScreenshot() -> XCUIScreenshot {
     var previous = Data()
     var same = 0
     var screenshot = XCUIScreen.main.screenshot()
@@ -256,6 +307,10 @@ final class StoreScreenshots: XCTestCase {
       if same >= 2 { break }
       previous = current
     }
+    return screenshot
+  }
+
+  private func attach(_ screenshot: XCUIScreenshot, _ name: String) {
     let attachment = XCTAttachment(screenshot: screenshot)
     attachment.name = name
     attachment.lifetime = .keepAlways
