@@ -145,18 +145,16 @@ jobs:
           xcrun simctl status_bar "$DEVICE" override --time "$noon" \
             --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode notSupported
 
+      # Some minutes after its first boot the simulator renders its wallpapers, and the UI test gets
+      # no answers meanwhile.
+      - name: Wait for the wallpapers
+        run: sh .github/scripts/ios-wait-for-wallpapers.sh "$DEVICE"
+
       - name: Take the screenshots
         run: |
           for locale in $LOCALES; do
-            TEST_RUNNER_SCREENSHOT_LANGUAGE=${locale%-*} xcodebuild test-without-building \
-              -project apps/ios/KnoopByKnoop.xcodeproj \
-              -scheme 'KnoopByKnoop Screenshots' \
-              -destination "platform=iOS Simulator,id=$DEVICE" \
-              -derivedDataPath "$RUNNER_TEMP/derived" \
-              -resultBundlePath "$RUNNER_TEMP/results/$locale.xcresult" \
-              -only-testing:KnoopByKnoopScreenshots/StoreScreenshots/testScreenshots
-            sh .github/scripts/ios-screenshots-from-results.sh \
-              "$RUNNER_TEMP/results/$locale.xcresult" "$RUNNER_TEMP/ios/$locale"
+            sh .github/scripts/ios-take-screenshots.sh "$DEVICE" "$locale" testScreenshots \
+              "$RUNNER_TEMP/ios/$locale"
           done
 
       - uses: actions/upload-artifact@v7
@@ -273,19 +271,17 @@ jobs:
           xcrun simctl status_bar "$DEVICE" override --time "$noon" \
             --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode notSupported
 
+      # As in the job iOS, see there.
+      - name: Wait for the wallpapers
+        if: env.SKIP != 'true'
+        run: sh .github/scripts/ios-wait-for-wallpapers.sh "$DEVICE"
+
       - name: Take the screenshots
         if: env.SKIP != 'true'
         run: |
           for locale in $LOCALES; do
-            TEST_RUNNER_SCREENSHOT_LANGUAGE=${locale%-*} xcodebuild test-without-building \
-              -project apps/ios/KnoopByKnoop.xcodeproj \
-              -scheme 'KnoopByKnoop Screenshots' \
-              -destination "platform=iOS Simulator,id=$DEVICE" \
-              -derivedDataPath "$RUNNER_TEMP/derived" \
-              -resultBundlePath "$RUNNER_TEMP/results/$locale.xcresult" \
-              -only-testing:KnoopByKnoopScreenshots/StoreScreenshots/testDuoScreenshots
-            sh .github/scripts/ios-screenshots-from-results.sh \
-              "$RUNNER_TEMP/results/$locale.xcresult" "$RUNNER_TEMP/ios-duo/$locale" 3 duo-
+            sh .github/scripts/ios-take-screenshots.sh "$DEVICE" "$locale" testDuoScreenshots \
+              "$RUNNER_TEMP/ios-duo/$locale" 3 duo-
           done
 
       - uses: actions/upload-artifact@v7

@@ -39,6 +39,10 @@ jobs:
 
       - run: sh .github/scripts/simulator-runtime-test.sh
 
+      - run: sh .github/scripts/ios-wait-for-wallpapers-test.sh
+
+      - run: sh .github/scripts/ios-take-screenshots-test.sh
+
       - run: sh .github/scripts/ios-device-family-test.sh
 
       - run: sh .github/scripts/store-listing-check-test.sh
