@@ -187,7 +187,8 @@ class RoundTripsTest {
     assertEquals(listOf(21_200), onlyOuter.map { it.lengthMeters })
     val both = start(NetworkGraph(knots, shared + inner + outer), 1).suggestRoundTrips(20_000)
 
-    assertEquals(listOf(20_000), both.map { it.lengthMeters })
+    // The two ways from 5 to 1 are a loop of their own, 17.2 km, that shares less than half.
+    assertEquals(listOf(20_000, 17_200), both.map { it.lengthMeters })
   }
 
   @Test
@@ -225,6 +226,80 @@ class RoundTripsTest {
     assertEquals(2, roundTrips.last().knots.count { it.id == 39L })
   }
 
+  /** Rings that share only the start, knot 1, each of 8 connections and [lengths] meters long. */
+  private fun ringsAround(vararg lengths: Int): NetworkGraph {
+    val knots = mutableListOf(knot(1, 0.0, 0.0))
+    val connections = mutableListOf<Connection>()
+    lengths.forEachIndexed { index, meters ->
+      val heading = index * 2 * kotlin.math.PI / lengths.size
+      val radius = meters / 1000.0 / 2 / kotlin.math.PI
+      val ids = (1..7).map { index * 10L + 10 + it }
+      ids.forEachIndexed { position, id ->
+        val angle = heading + kotlin.math.PI + (position + 1) * kotlin.math.PI / 4
+        knots +=
+          knot(
+            id,
+            radius * (kotlin.math.sin(heading) + kotlin.math.sin(angle)),
+            radius * (kotlin.math.cos(heading) + kotlin.math.cos(angle)),
+          )
+      }
+      connections += along(meters / 8, 1, *ids.toLongArray(), 1)
+    }
+    return NetworkGraph(knots, connections)
+  }
+
+  @Test
+  fun `Filled up with other lengths`() {
+    val roundTrips = start(ringsAround(24_000, 20_000, 25_000), 1).suggestRoundTrips(20_000)
+
+    assertEquals(
+      listOf(20_000 to true, 24_000 to false, 25_000 to false),
+      roundTrips.map { it.lengthMeters to it.fits },
+    )
+  }
+
+  @Test
+  fun `Enough that fit`() {
+    val rings = ringsAround(20_000, 23_000, 20_400, 20_800)
+
+    val roundTrips = start(rings, 1).suggestRoundTrips(20_000)
+
+    assertEquals(listOf(20_000, 20_400, 20_800), roundTrips.map { it.lengthMeters })
+    assertTrue(roundTrips.all { it.fits })
+  }
+
+  @Test
+  fun `Too far off to fill up`() {
+    val rings = ringsAround(20_000, 27_000)
+    // The longer one is there to be found.
+    assertEquals(27_000, start(rings, 1).suggestRoundTrips(27_000).first().lengthMeters)
+
+    assertEquals(
+      listOf(20_000),
+      start(rings, 1).suggestRoundTrips(20_000).map { it.lengthMeters },
+    )
+  }
+
+  @Test
+  fun `Fitting figure of eight before another length`() {
+    // North of the start two rings that meet at 39, 20 km; south of it one ring of 24 km.
+    val lower = ring(1.6, 1.6, 1, 2, 39, 4)
+    val upper = ring(4.8, 1.6, 39, 5, 6, 7).drop(1)
+    val south = listOf(knot(11, 2.6, -2.6), knot(12, 0.0, -5.2), knot(13, -2.6, -2.6))
+    val graph =
+      NetworkGraph(
+        lower + upper + south,
+        along(2500, 1, 2, 39, 4, 1) + along(2500, 39, 5, 6, 7, 39) + along(6000, 1, 11, 12, 13, 1),
+      )
+
+    val roundTrips = start(graph, 1).suggestRoundTrips(20_000)
+
+    assertEquals(
+      listOf(20_000 to true, 24_000 to false),
+      roundTrips.map { it.lengthMeters to it.fits },
+    )
+  }
+
   @Test
   fun `Start at a river`() {
     // Over the ferry 1-2 a ring of 20 km; on the start's bank a ring of 21 km.
@@ -251,11 +326,11 @@ class RoundTripsTest {
 
   @Test
   fun `Network too coarse`() {
-    val graph = NetworkGraph(ring(3.5, 3.5, 1, 2, 3, 4, 5), along(5000, 1, 2, 3, 4, 5, 1))
+    val graph = NetworkGraph(ring(3.5, 3.5, 1, 2, 3, 4, 5), along(5400, 1, 2, 3, 4, 5, 1))
 
     val roundTrip = start(graph, 1).suggestRoundTrips(20_000).single()
 
-    assertEquals(25_000, roundTrip.lengthMeters)
+    assertEquals(27_000, roundTrip.lengthMeters)
     assertFalse(roundTrip.fits)
   }
 

@@ -2,6 +2,10 @@
 
 Die deutsche Fassung von [CHANGELOG.md](CHANGELOG.md), ab Version 1.1.0.
 
+## Unreleased
+
+- Rundtour bietet jetzt mehr Auswahl: Sind weniger als drei Rundtouren etwa so lang wie gewünscht, folgen weitere, die bis zu 30 % kürzer oder länger sind, jede mit ihrer tatsächlichen Länge und dem Hinweis, dass sie länger oder kürzer ist
+
 ## 1.7.0
 
 - Umkehren im Planungsbereich dreht die Route um: Eine Rundtour bleibt eine vom selben Start, nur andersherum gefahren, und jede andere Route beginnt an ihrem alten Ende. Jeder Abschnitt nimmt den Verlauf seiner neuen Richtung, in beiden Apps und im Webplaner

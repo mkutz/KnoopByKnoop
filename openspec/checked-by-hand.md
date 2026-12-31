@@ -258,7 +258,10 @@ A scenario gets a test as soon as one can check it; its line goes then.
 - Suggestions closed — on the emulator and in the simulator: the close button, a tap on the map, also zoomed out, and back on Android leave the start alone
 - App closed during suggestions — on the emulator and in the simulator: end the app with a suggestion shown, it opens with the start alone
 - Suggestions with a screen reader — on the devices with TalkBack and VoiceOver: the next suggestion is announced with its position and distance, the arrows, "Take this one" and close by name
-- Closest round trip shown — on the emulator and in the simulator: 20 km from 12 in Jülich shows 27 km, "The closest to 20 km from here."
+- Shorter round trip shown — on the emulator and in the simulator: 20 km from 02 in Siegburg shows 17 km first, "Shorter than 20 km.", in all four languages (2026-12-31)
+- Longer round trip shown — on the emulator and in the simulator: the next one from there is 25 km, "Longer than 20 km.", in all four languages (2026-12-31)
+- Length note with a screen reader — on the devices with TalkBack and VoiceOver: the next suggestion of 20 km from 02 in Siegburg is announced as "2 of 2, 25 km, Longer than 20 km." (TalkBack's text read from the emulator's accessibility tree, 2026-12-31; not yet heard on a device)
+- Closest round trip shown — on the emulator and in the simulator: 20 km from 12 in Jülich shows 27 km, "The closest to 20 km from here." (2026-12-31)
 - No round trip found — on the emulator and in the simulator: 20 km from 89 in Herne, "No round trip of about 20 km from here." with the lengths still offered
 - Undo a swiped-away waypoint — on the emulator and in the simulator: plan 3 waypoints, remove the middle one (swipe its row away on Android, minus control and Delete on iOS), Undo, it is back and stays; a second Undo takes back the edit before
 - One look on Android — on the emulator: switch, gear, groups, note, card and loading notes look alike

@@ -93,8 +93,8 @@ struct RoundTripPanel: View {
         position(found, description)
       }
     }
-    if found.suggestion?.fits == false {
-      Text("The closest to \(Self.kilometers(found.wantedMeters)) from here.")
+    if let note = lengthNote(found) {
+      Text(verbatim: note)
         .font(.callout)
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
@@ -147,11 +147,19 @@ struct RoundTripPanel: View {
         localized: "No round trip of about \(Self.kilometers(found.wantedMeters)) from here.", bundle: AppLanguage.bundle)
     }
     let position = String(localized: "\(found.shown + 1) of \(found.suggestions.count)", bundle: AppLanguage.bundle)
-    let closest =
-      found.suggestion?.fits == false
-      ? String(localized: "The closest to \(Self.kilometers(found.wantedMeters)) from here.", bundle: AppLanguage.bundle)
-      : nil
-    return ([position, description.distance] + [closest].compactMap { $0 }).joined(separator: ", ")
+    return ([position, description.distance] + [lengthNote(found)].compactMap { $0 }).joined(separator: ", ")
+  }
+
+  /// How the suggestion shown misses the wanted length, `nil` if it fits it.
+  private func lengthNote(_ found: FoundRoundTrips) -> String? {
+    guard let suggestion = found.suggestion, !suggestion.fits else { return nil }
+    let wanted = Self.kilometers(found.wantedMeters)
+    if found.suggestions.count == 1 {
+      return String(localized: "The closest to \(wanted) from here.", bundle: AppLanguage.bundle)
+    }
+    return Int(suggestion.lengthMeters) > found.wantedMeters
+      ? String(localized: "Longer than \(wanted).", bundle: AppLanguage.bundle)
+      : String(localized: "Shorter than \(wanted).", bundle: AppLanguage.bundle)
   }
 
   private static func kilometers(_ meters: Int) -> String { "\(meters / 1000) km" }

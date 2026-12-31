@@ -12,8 +12,8 @@ import kotlin.math.sin
  *
  * @property session the plan once the suggestion is taken, see "Suggestion as a route"
  * @property knots every knot to ride along in order, from the start back to the start
- * @property fits whether the length is within 10% of the wanted one; `false` for the closest round
- *   trip where none is, see "Closest round trip"
+ * @property fits whether the length is within 10% of the wanted one; `false` for those that fill up
+ *   where fewer than three are, and for the closest one, see "Closest round trip"
  */
 class RoundTrip
 internal constructor(
@@ -33,9 +33,10 @@ fun roundTripLengths(network: NetworkType): List<Int> =
   }
 
 /**
- * Up to three round trips of about [wantedMeters] from the start, the best first, or only the
- * closest one, marked as not fitting, see `route-planning` "Suggested round trips". Empty if there
- * is none, or unless the start is the only waypoint. Takes a while, so not for the main thread.
+ * Up to three round trips of about [wantedMeters] from the start, the best first, filled up with
+ * those within 30% where fewer than three fit, or only the closest one if none is within that, see
+ * `route-planning` "Suggested round trips". Empty if there is none, or unless the start is the only
+ * waypoint. Takes a while, so not for the main thread.
  */
 fun PlanningSession.suggestRoundTrips(wantedMeters: Int): List<RoundTrip> {
   require(wantedMeters > 0) { "A round trip needs a length, was $wantedMeters" }
@@ -107,17 +108,21 @@ private class RoundTripSearch(
       candidates
         .filter { it.lengthError <= MAX_LENGTH_ERROR }
         .sortedWith(compareBy({ it.passesKnotTwice }, { it.cost }))
-    for (loop in fitting) {
+    val others =
+      candidates
+        .filter { it.lengthError > MAX_LENGTH_ERROR && it.lengthError <= MAX_FILL_LENGTH_ERROR }
+        .sortedWith(compareBy({ it.passesKnotTwice }, { it.lengthError }))
+    for (loop in fitting + others) {
       if (suggested.size == MAX_SUGGESTIONS) break
       if (chosen.any { loop.sharesTooMuchWith(it) }) continue
-      val roundTrip = roundTripOf(loop, fits = true) ?: continue
+      val roundTrip = roundTripOf(loop, fits = loop.lengthError <= MAX_LENGTH_ERROR) ?: continue
       chosen += loop
       suggested += roundTrip
     }
     if (suggested.isNotEmpty()) return suggested
     return listOfNotNull(
       candidates
-        .filter { it.lengthError > MAX_LENGTH_ERROR }
+        .filter { it.lengthError > MAX_FILL_LENGTH_ERROR }
         .sortedBy { it.lengthError }
         .firstNotNullOfOrNull { roundTripOf(it, fits = false) }
     )
@@ -310,6 +315,8 @@ private class RoundTripSearch(
   private companion object {
     const val MAX_SUGGESTIONS = 3
     const val MAX_LENGTH_ERROR = 0.1
+    /** How far off the wanted length a loop may be where fewer than three fit. */
+    const val MAX_FILL_LENGTH_ERROR = 0.3
     const val MAX_REPEATED = 0.1
     /** The share of the shorter loop that two suggestions stay below. */
     const val MAX_SHARED = 0.5

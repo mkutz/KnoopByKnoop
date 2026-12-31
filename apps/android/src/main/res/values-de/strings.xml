@@ -178,5 +178,7 @@
   <string name="round_trip_take">Diese nehmen</string>
   <string name="round_trip_close">Rundtouren schließen</string>
   <string name="round_trip_closest">Von hier am nächsten an %1$s.</string>
+  <string name="round_trip_longer">Länger als %1$s.</string>
+  <string name="round_trip_shorter">Kürzer als %1$s.</string>
   <string name="round_trip_none">Keine Rundtour von etwa %1$s ab hier.</string>
 </resources>

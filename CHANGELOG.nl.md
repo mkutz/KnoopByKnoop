@@ -2,6 +2,10 @@
 
 De Nederlandse versie van [CHANGELOG.md](CHANGELOG.md), vanaf versie 1.1.0.
 
+## Unreleased
+
+- Rondrit biedt nu meer keuze: zijn er minder dan drie rondritten van ongeveer de gewenste afstand, dan volgen er andere die tot 30% korter of langer zijn, elk met de werkelijke afstand en de vermelding dat ze langer of korter zijn
+
 ## 1.7.0
 
 - Omdraaien in het planningspaneel draait de route om: een rondrit blijft een rondrit vanaf dezelfde start, andersom gereden, en elke andere route begint bij haar oude einde. Elk stuk volgt het verloop van zijn nieuwe richting, in beide apps en de webplanner

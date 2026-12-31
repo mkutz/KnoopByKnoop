@@ -178,5 +178,7 @@
   <string name="round_trip_take">Deze nemen</string>
   <string name="round_trip_close">Rondritten sluiten</string>
   <string name="round_trip_closest">Het dichtst bij %1$s vanaf hier.</string>
+  <string name="round_trip_longer">Langer dan %1$s.</string>
+  <string name="round_trip_shorter">Korter dan %1$s.</string>
   <string name="round_trip_none">Geen rondrit van ongeveer %1$s vanaf hier.</string>
 </resources>

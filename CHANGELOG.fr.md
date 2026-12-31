@@ -2,6 +2,10 @@
 
 La version française de [CHANGELOG.md](CHANGELOG.md), à partir de la version 1.1.0.
 
+## Unreleased
+
+- Boucle offre désormais plus de choix : si moins de trois boucles ont à peu près la distance souhaitée, d'autres jusqu'à 30 % plus courtes ou plus longues suivent, chacune avec sa distance réelle et l'indication qu'elle est plus longue ou plus courte
+
 ## 1.7.0
 
 - Inverser dans le panneau de planification retourne l'itinéraire : une boucle reste une boucle depuis le même départ, parcourue dans l'autre sens, et tout autre itinéraire commence à son ancienne arrivée. Chaque tronçon prend le tracé de son nouveau sens, dans les deux applications et le planificateur web

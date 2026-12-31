@@ -184,5 +184,7 @@
   <string name="round_trip_take">Take this one</string>
   <string name="round_trip_close">Close round trips</string>
   <string name="round_trip_closest">The closest to %1$s from here.</string>
+  <string name="round_trip_longer">Longer than %1$s.</string>
+  <string name="round_trip_shorter">Shorter than %1$s.</string>
   <string name="round_trip_none">No round trip of about %1$s from here.</string>
 </resources>

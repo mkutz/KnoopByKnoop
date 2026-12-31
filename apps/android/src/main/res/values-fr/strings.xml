@@ -178,5 +178,7 @@
   <string name="round_trip_take">Choisir celle-ci</string>
   <string name="round_trip_close">Fermer les boucles</string>
   <string name="round_trip_closest">La plus proche de %1$s depuis ici.</string>
+  <string name="round_trip_longer">Plus longue que %1$s.</string>
+  <string name="round_trip_shorter">Plus courte que %1$s.</string>
   <string name="round_trip_none">Pas de boucle d\'environ %1$s depuis ici.</string>
 </resources>

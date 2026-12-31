@@ -19,13 +19,14 @@ class RealRoundTripsTest {
     val roundTrips = PlanningSession.start(area.graph, listOf(siegburg)).suggestRoundTrips(20_000)
 
     assertTrue(roundTrips.size in 1..3, "${roundTrips.size} round trips")
+    assertEquals(roundTrips.sortedByDescending { it.fits }, roundTrips, "those that fit first")
     roundTrips.forEach { roundTrip ->
-      assertTrue(roundTrip.fits)
       assertEquals(
         listOf(siegburg, siegburg),
         listOf(roundTrip.knots.first(), roundTrip.knots.last()),
       )
-      assertTrue(roundTrip.lengthMeters in 18_000..22_000, "${roundTrip.lengthMeters} m")
+      val lengths = if (roundTrip.fits) 18_000..22_000 else 14_000..26_000
+      assertTrue(roundTrip.lengthMeters in lengths, "${roundTrip.lengthMeters} m")
       val ridden =
         roundTrip.knots.zipWithNext { from, to ->
           pairOf(from.id, to.id) to area.graph.connectionBetween(from.id, to.id)!!.lengthMeters

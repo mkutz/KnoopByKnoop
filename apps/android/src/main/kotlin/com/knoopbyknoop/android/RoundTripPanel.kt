@@ -93,6 +93,7 @@ private fun Suggestion(
   description: RouteDescription.Complete,
   viewModel: AppViewModel,
 ) {
+  val lengthNote = lengthNote(found)
   // Below each other where they do not fit next to each other, at large text sizes.
   FlowRow(
     horizontalArrangement = Arrangement.SpaceBetween,
@@ -126,7 +127,8 @@ private fun Suggestion(
         softWrap = false,
         modifier =
           Modifier.semantics {
-            contentDescription = "$position, ${description.distance}"
+            contentDescription =
+              listOfNotNull(position, description.distance, lengthNote).joinToString(", ")
             liveRegion = LiveRegionMode.Polite
           },
       )
@@ -140,12 +142,12 @@ private fun Suggestion(
         }
     }
   }
-  if (!found.suggestions[found.shown].fits)
+  // Announced with the position above, as it comes and goes from one suggestion to the next.
+  if (lengthNote != null)
     Text(
-      stringResource(R.string.round_trip_closest, kilometers(found.wantedMeters)),
+      lengthNote,
       style = MaterialTheme.typography.bodyMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
-      modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
   RouteKnots(description)
   Row(
@@ -165,6 +167,20 @@ private fun Suggestion(
     }
     CloseRoundTrips(viewModel)
   }
+}
+
+/** How the suggestion shown misses the wanted length, `null` if it fits it. */
+@Composable
+private fun lengthNote(found: FoundRoundTrips): String? {
+  val suggestion = found.suggestions[found.shown]
+  if (suggestion.fits) return null
+  val note =
+    when {
+      found.suggestions.size == 1 -> R.string.round_trip_closest
+      suggestion.lengthMeters > found.wantedMeters -> R.string.round_trip_longer
+      else -> R.string.round_trip_shorter
+    }
+  return stringResource(note, kilometers(found.wantedMeters))
 }
 
 /** The arrow of "Show less", turned to the side, for the suggestion before or after. */

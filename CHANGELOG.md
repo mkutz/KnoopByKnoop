@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Round trip now offers more to choose from: where fewer than three round trips are about as long as you want, others up to 30% shorter or longer follow, each with its real distance and marked as longer or shorter
+
 ## 1.7.0
 
 - Reverse in the planner panel turns the route around: a round trip stays one from the same start, ridden the other way, and any other route starts at its old end. Each stretch takes the course of its new direction, in both apps and the web planner
